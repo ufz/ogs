@@ -18,6 +18,7 @@
 #include "BaseLib/ConfigTree.h"
 #include "BaseLib/FileTools.h"
 #include "BaseLib/Logging.h"
+#include "BaseLib/RunTime.h"
 #include "BaseLib/StringTools.h"
 #include "GeoLib/GEOObjects.h"
 #include "GeoLib/IO/AsciiRasterInterface.h"
@@ -622,9 +623,28 @@ ProjectData::ProjectData(BaseLib::ConfigTree const& project_config,
     //! \ogs_file_param{prj__nonlinear_solvers}
     parseNonlinearSolvers(project_config.getConfigSubtree("nonlinear_solvers"));
 
+    // TimeLoop::initialize(), which sets and outputs the initial conditions,
+    // runs after this and is timed separately as "Time step #0".
+    BaseLib::RunTime initialization_timer;
+    initialization_timer.start();
+
+    // Before the time loop is created: the processes' equation systems and
+    // solution vectors are built with it, and they need the DOF tables
+    // Process::initialize() constructs.
+    INFO("Initialize processes.");
+    for (auto& p : _processes)
+    {
+        p->initialize(_media);
+    }
+
     //! \ogs_file_param{prj__time_loop}
     parseTimeLoop(project_config.getConfigSubtree("time_loop"),
                   output_directory);
+
+    INFO(
+        "[time] Initialization of the processes and construction of the time "
+        "loop took {:g} s.",
+        initialization_timer.elapsed());
 }
 
 void ProjectData::parseProcessVariables(

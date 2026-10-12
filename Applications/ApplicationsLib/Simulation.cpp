@@ -88,12 +88,6 @@ void Simulation::initializeDataStructures(
     project_data = std::make_unique<ProjectData>(project_config, outdir,
                                                  mesh_dir, script_dir);
 
-    INFO("Initialize processes.");
-    for (auto& p : project_data->getProcesses())
-    {
-        p->initialize(project_data->getMedia());
-    }
-
     // Check intermediately that config parsing went fine.
     checkAndInvalidate(project_config);
     BaseLib::ConfigTree::assertNoSwallowedErrors();
