@@ -327,11 +327,19 @@ PYBIND11_MODULE(OGSSimulator, m)
              "get current OGS time")
         .def("end_time", &OGSSimulation::endTime, "get end OGS time")
         .def("is_finished", &OGSSimulation::isFinished,
-             "tells if no further time step is to be executed")
+             "tells if no further time step is to be executed; this is the "
+             "condition to use for a time-stepping loop, not "
+             "current_time() < end_time(), since the time loop may finish "
+             "before end_time() is reached (e.g. on a stalled or a throwing "
+             "time step)")
         .def("execute_simulation", &OGSSimulation::executeSimulation,
              "execute OGS simulation")
         .def("execute_time_step", &OGSSimulation::executeTimeStep,
-             "execute OGS time step")
+             "execute one OGS time step; returns a non-zero exit code both "
+             "when the simulation is already finished (no step is taken) "
+             "and when a step is taken but fails to converge or throws, so a "
+             "time-stepping loop should check is_finished() rather than "
+             "the return code to tell those two cases apart")
         .def("mesh", &OGSSimulation::getMesh,
              pybind11::return_value_policy::automatic_reference,
              pybind11::arg("name"), "get unstructured grid from ogs")
