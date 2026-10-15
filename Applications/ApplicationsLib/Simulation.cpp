@@ -127,9 +127,7 @@ bool Simulation::executeTimeStep()
     {
         return false;
     }
-    auto const result = time_loop.executeTimeStep();
-    time_loop.calculateNextTimeStep();
-    return result;
+    return time_loop.executeTimeStep();
 }
 
 bool Simulation::isFinished() const
@@ -161,7 +159,6 @@ bool Simulation::executeSimulation()
     while (!time_loop.isFinished())
     {
         time_loop.executeTimeStep();
-        time_loop.calculateNextTimeStep();
     }
 
     return time_loop.lastStepConverged();

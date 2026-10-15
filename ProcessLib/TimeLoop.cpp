@@ -511,6 +511,24 @@ void TimeLoop::initialize()
 
 bool TimeLoop::executeTimeStep()
 {
+    try
+    {
+        return executeTimeStepUnguarded();
+    }
+    catch (...)
+    {
+        // The time has advanced but the step is not done; a driver that
+        // catches the exception must see the loop as finished, and
+        // outputLastTimeStep() must not write the half-solved step as the
+        // last one.
+        finished_ = true;
+        last_step_converged_ = false;
+        throw;
+    }
+}
+
+bool TimeLoop::executeTimeStepUnguarded()
+{
     BaseLib::RunTime time_timestep;
     time_timestep.start();
 
@@ -527,16 +545,10 @@ bool TimeLoop::executeTimeStep()
         preTsNonlinearSolvePostTs(_current_time, _dt(), timesteps);
     INFO("[time] Time step #{:d} took {:g} s.", timesteps,
          time_timestep.elapsed());
-    return last_step_converged_;
-}
 
-void TimeLoop::calculateNextTimeStep()
-{
     const double prev_dt = _dt();
     // keep a copy of _current_time to check if a new point in time is computed
     auto const current_time = _current_time;
-
-    const std::size_t timesteps = _accepted_steps + 1;
 
     auto const time_step_constraints = generateOutputTimeStepConstraints(
         calculateUniqueFixedTimesForAllOutputs(_outputs));
@@ -563,10 +575,11 @@ void TimeLoop::calculateNextTimeStep()
             "Time stepping stops at time step {:d} and time {}.",
             _dt, current_time, timesteps, _current_time);
         finished_ = true;
-        return;
+        return last_step_converged_;
     }
 
-    finished_ = _current_time >= _end_time || _current_time + _dt() > _end_time;
+    updateFinished();
+    return last_step_converged_;
 }
 
 void TimeLoop::outputLastTimeStep() const

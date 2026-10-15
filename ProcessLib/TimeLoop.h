@@ -37,21 +37,27 @@ public:
              std::unique_ptr<NumLib::StaggeredCoupling>&& staggered_coupling,
              const NumLib::Time& start_time, const NumLib::Time& end_time);
 
+    /// Initialise the outputs, the initial conditions and the first step size.
     void initialize();
     void outputLastTimeStep() const;
 
     ~TimeLoop();
 
-    bool executeTimeStep();
-
-    /// Computes and sets the next timestep.
+    /// Executes one time step and decides the size of the next one.
     ///
-    /// \attention The timestepper might reject the current timestep and repeat
-    /// it (with a reduced timestep size).
+    /// \attention The timestepper might reject the step just taken and have
+    /// it repeated (with a reduced step size).
     ///
     /// Sets isFinished() accordingly; callers determine whether to continue
-    /// the time loop by checking isFinished() afterwards.
-    void calculateNextTimeStep();
+    /// the time loop by checking isFinished() afterwards. A step that throws
+    /// also finishes the time loop.
+    ///
+    /// \pre !isFinished(); a call on a finished time loop would take a step
+    ///      beyond the end time or repeat the step at which it stalled.
+    ///
+    /// \return Whether the solvers of the step taken converged, see
+    /// lastStepConverged().
+    bool executeTimeStep();
 
     /// Whether no further time step is to be executed: either the end time
     /// is reached, the time integration stopped making progress or a time step
@@ -122,6 +128,8 @@ private:
                          OutputClassMember output_class_member) const;
 
 private:
+    /// The body of executeTimeStep(), without its handling of a throwing step.
+    bool executeTimeStepUnguarded();
     void updateFinished();
     std::vector<TimeStepConstraintCallback> generateOutputTimeStepConstraints(
         std::vector<double>&& fixed_times) const;
@@ -141,7 +149,7 @@ private:
     int _repeating_times_of_rejected_step = 0;
     bool _previous_step_rejected = false;
     bool last_step_converged_ = true;
-    /// Set by initialize() and calculateNextTimeStep(), see isFinished().
+    /// Set by initialize() and executeTimeStep(), see isFinished().
     bool finished_ = false;
 
     /// Number of global coupling iterations of the previous time step in the
