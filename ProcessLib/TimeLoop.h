@@ -49,9 +49,14 @@ public:
     /// \attention The timestepper might reject the current timestep and repeat
     /// it (with a reduced timestep size).
     ///
-    /// \returns true if the simulation (time) has not finished, yet, false
-    /// otherwise.
-    bool calculateNextTimeStep();
+    /// Sets isFinished() accordingly; callers determine whether to continue
+    /// the time loop by checking isFinished() afterwards.
+    void calculateNextTimeStep();
+
+    /// Whether no further time step is to be executed: either the end time
+    /// is reached, the time integration stopped making progress or a time step
+    /// threw. Every driver of the time loop stops on this condition.
+    bool isFinished() const { return finished_; }
 
     NumLib::Time endTime() const { return _end_time; }
     NumLib::Time currentTime() const { return _current_time; }
@@ -117,6 +122,7 @@ private:
                          OutputClassMember output_class_member) const;
 
 private:
+    void updateFinished();
     std::vector<TimeStepConstraintCallback> generateOutputTimeStepConstraints(
         std::vector<double>&& fixed_times) const;
     void preOutputInitialConditions(NumLib::Time const& t,
@@ -135,6 +141,8 @@ private:
     int _repeating_times_of_rejected_step = 0;
     bool _previous_step_rejected = false;
     bool last_step_converged_ = true;
+    /// Set by initialize() and calculateNextTimeStep(), see isFinished().
+    bool finished_ = false;
 
     /// Number of global coupling iterations of the previous time step in the
     /// staggered scheme. It drives the time step size control of all processes.

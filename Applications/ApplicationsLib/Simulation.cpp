@@ -123,13 +123,18 @@ double Simulation::endTime() const
 bool Simulation::executeTimeStep()
 {
     auto& time_loop = project_data->getTimeLoop();
-    if (time_loop.currentTime() < time_loop.endTime())
+    if (time_loop.isFinished())
     {
-        auto const result = time_loop.executeTimeStep();
-        time_loop.calculateNextTimeStep();
-        return result;
+        return false;
     }
-    return false;
+    auto const result = time_loop.executeTimeStep();
+    time_loop.calculateNextTimeStep();
+    return result;
+}
+
+bool Simulation::isFinished() const
+{
+    return project_data->getTimeLoop().isFinished();
 }
 
 MeshLib::Mesh& Simulation::getMesh(std::string const& name)
@@ -153,13 +158,10 @@ bool Simulation::executeSimulation()
 {
     INFO("Solve processes.");
     auto& time_loop = project_data->getTimeLoop();
-    while (time_loop.currentTime() < time_loop.endTime())
+    while (!time_loop.isFinished())
     {
         time_loop.executeTimeStep();
-        if (!time_loop.calculateNextTimeStep())
-        {
-            break;
-        }
+        time_loop.calculateNextTimeStep();
     }
 
     return time_loop.lastStepConverged();

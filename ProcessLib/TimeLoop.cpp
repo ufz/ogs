@@ -451,6 +451,11 @@ static ProcessData const* findAssemblyStorageOwner(
     return it == per_process_data.end() ? nullptr : it->get();
 }
 
+void TimeLoop::updateFinished()
+{
+    finished_ = _current_time >= _end_time || _current_time + _dt() > _end_time;
+}
+
 /// initialize output, convergence criterion, etc.
 void TimeLoop::initialize()
 {
@@ -492,6 +497,7 @@ void TimeLoop::initialize()
     std::tie(_dt, _previous_step_rejected) =
         computeTimeStepping(0.0, _current_time, _accepted_steps,
                             _rejected_steps, time_step_constraints);
+    updateFinished();
 
     // Output initial conditions
     {
@@ -524,7 +530,7 @@ bool TimeLoop::executeTimeStep()
     return last_step_converged_;
 }
 
-bool TimeLoop::calculateNextTimeStep()
+void TimeLoop::calculateNextTimeStep()
 {
     const double prev_dt = _dt();
     // keep a copy of _current_time to check if a new point in time is computed
@@ -556,15 +562,11 @@ bool TimeLoop::calculateNextTimeStep()
             "previous rejected time step.\n"
             "Time stepping stops at time step {:d} and time {}.",
             _dt, current_time, timesteps, _current_time);
-        return false;
+        finished_ = true;
+        return;
     }
 
-    if (_current_time >= _end_time || _current_time + _dt() > _end_time)
-    {
-        return false;
-    }
-
-    return true;
+    finished_ = _current_time >= _end_time || _current_time + _dt() > _end_time;
 }
 
 void TimeLoop::outputLastTimeStep() const

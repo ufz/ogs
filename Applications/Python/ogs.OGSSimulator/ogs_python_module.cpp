@@ -193,6 +193,15 @@ public:
     {
         OGS_ALWAYS_ASSERT(initialized());
 
+        if (simulation->isFinished())
+        {
+            // No step is taken. The non-zero code is for the caller only; it
+            // must not become the simulation's status, which would skip the
+            // test definitions in finalize() and report a successful
+            // simulation as failed.
+            return EXIT_FAILURE;
+        }
+
         try
         {
             bool solver_succeeded = simulation->executeTimeStep();
@@ -216,6 +225,12 @@ public:
     {
         OGS_ALWAYS_ASSERT(initialized());
         return simulation->endTime();
+    }
+
+    bool isFinished() const
+    {
+        OGS_ALWAYS_ASSERT(initialized());
+        return simulation->isFinished();
     }
 
     OGSMesh& getMesh(std::string const& name)
@@ -311,6 +326,8 @@ PYBIND11_MODULE(OGSSimulator, m)
         .def("current_time", &OGSSimulation::currentTime,
              "get current OGS time")
         .def("end_time", &OGSSimulation::endTime, "get end OGS time")
+        .def("is_finished", &OGSSimulation::isFinished,
+             "tells if no further time step is to be executed")
         .def("execute_simulation", &OGSSimulation::executeSimulation,
              "execute OGS simulation")
         .def("execute_time_step", &OGSSimulation::executeTimeStep,

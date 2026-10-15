@@ -106,8 +106,10 @@ def test_simulator():
     )
     bc_values_for_first_time_step[:] = np.ones(number_of_points) * 5e6
 
+    assert not sim.is_finished()
     assert sim.execute_time_step() == 0
     print("Python: sim.execute_time_step() done")
+    assert not sim.is_finished()
     top_boundary_grid: OGSMesh = sim.mesh("cuboid_1x1x1_hex_27_top_boundary")
 
     cells, celltypes = top_boundary_grid.cells()
@@ -135,7 +137,15 @@ def test_simulator():
         print("Python: error: data arrays contain different values")
 
     print("Python: sim.execute_time_step() ...")
-    sim.execute_time_step()
+    assert sim.execute_time_step() == 0
     print("Python: sim.execute_time_step() done")
+    # The project takes exactly two time steps.
+    assert sim.is_finished()
+    assert sim.current_time() == sim.end_time()
+    # Once finished, no further time step is executed.
+    assert sim.execute_time_step() != 0
+    assert sim.current_time() == sim.end_time()
     print("Python: sim.close() ...")
-    sim.close()
+    # The no-op call above is reported to the caller but is not a failure:
+    # the simulation finished successfully.
+    assert sim.close() == 0
