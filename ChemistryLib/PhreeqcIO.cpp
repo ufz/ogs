@@ -389,6 +389,26 @@ PhreeqcIO::PhreeqcIO(MeshLib::Mesh const& mesh,
             "and output will be exchanged via in-memory strings.");
         instance_pool_ = std::make_unique<PhreeqcInstancePool>(
             _database, std::max(1, num_chemistry_threads_));
+
+        // The header definitions persist in a PHREEQC instance, so they are
+        // sent once per instance instead of with every chemical system.
+        std::ostringstream os;
+        os << std::scientific
+           << std::setprecision(std::numeric_limits<double>::max_digits10);
+        writeInputHeader(os);
+        os << "END\n";
+        std::string const header = os.str();
+        for (int i = 0; i < instance_pool_->size(); ++i)
+        {
+            int const id = instance_pool_->getInstanceForThread(i);
+            if (RunString(id, header.c_str()) != IPQ_OK)
+            {
+                OutputErrorString(id);
+                OGS_FATAL(
+                    "Failed to send the input header to PHREEQC instance {}.",
+                    id);
+            }
+        }
     }
     else
     {
@@ -1039,8 +1059,6 @@ std::string PhreeqcIO::generateInputForSystem(
     os << std::scientific
        << std::setprecision(std::numeric_limits<double>::max_digits10);
 
-    writeInputHeader(os);
-
     // Each pool instance processes exactly one system with solution ID 1.
     // The prev_solution_id follows the same remapping convention as in file
     // mode: num_chemical_systems + chemical_system_id + 1.
@@ -1071,8 +1089,7 @@ void PhreeqcIO::parseOutputForSystem(std::string_view const output_content,
     StringViewLineIterator line_iter(output_content);
     std::string_view line;
 
-    line_iter.getline(line);  // skip headline
-
+    // No headline: PHREEQC prints it only in the run that sent the header.
     int const num_skipped_lines =
         1 + (!_chemical_system->surface.empty() ? 1 : 0) +
         (!_chemical_system->exchangers.empty() ? 1 : 0);
