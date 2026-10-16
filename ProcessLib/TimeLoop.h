@@ -39,6 +39,7 @@ public:
 
     /// Initialise the outputs, the initial conditions and the first step size.
     void initialize();
+    /// Writes the last time step's output and logs the step statistics.
     void outputLastTimeStep() const;
 
     ~TimeLoop();

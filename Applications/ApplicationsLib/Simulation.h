@@ -43,6 +43,7 @@ public:
     /// ProcessLib::TimeLoop::isFinished().
     OGS_EXPORT_SYMBOL bool isFinished() const;
     OGS_EXPORT_SYMBOL bool executeSimulation();
+    /// Writes the last time step's output and logs the step statistics.
     OGS_EXPORT_SYMBOL void outputLastTimeStep() const;
     OGS_EXPORT_SYMBOL MeshLib::Mesh& getMesh(std::string const& name);
     OGS_EXPORT_SYMBOL std::vector<std::string> getMeshNames() const;
