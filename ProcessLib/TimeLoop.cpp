@@ -422,6 +422,11 @@ void TimeLoop::updateFinished()
 
 void TimeLoop::initialize()
 {
+    INFO("Time step #0 started. Time: {}. Step size: 0.", _current_time());
+
+    BaseLib::RunTime init_timer;
+    init_timer.start();
+
     for (auto const& process_data : _per_process_data)
     {
         auto& pcs = process_data->process;
@@ -458,6 +463,8 @@ void TimeLoop::initialize()
 
     calculateNonEquilibriumInitialResiduum(
         _per_process_data, _process_solutions, _process_solutions_prev);
+
+    INFO("Time step #0 took {:g} s.", init_timer.elapsed());
 }
 
 bool TimeLoop::executeTimeStep()
