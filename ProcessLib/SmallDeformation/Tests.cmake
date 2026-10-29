@@ -227,3 +227,16 @@ endif()
 if(OGS_USE_PETSC)
 NotebookTest(NOTEBOOKFILE Mechanics/ReleaseNodalForceKirsch/mpi_parallel_run_kirsch.py RUNTIME 30)
 endif()
+
+if(OGS_USE_PIP AND NOT (OGS_USE_MPI OR OGS_USE_PETSC OR OGS_USE_LIS)
+   AND TARGET ogs AND TARGET vtkdiff)
+    add_test(NAME python-SmallDeformation-BondedBeam2D
+        COMMAND ${Python_EXECUTABLE}
+            ${PROJECT_SOURCE_DIR}/Tests/Python/Mechanics/verify_bonded_beam.py
+            --ogs $<TARGET_FILE:ogs>
+            --vtkdiff $<TARGET_FILE:vtkdiff>
+            --project ${Data_SOURCE_DIR}/Mechanics/Linear/BondedBeam2D/case.prj
+            --output ${Data_BINARY_DIR}/Mechanics/Linear/BondedBeam2D)
+    set_tests_properties(python-SmallDeformation-BondedBeam2D PROPERTIES
+        LABELS "default;python;small" TIMEOUT 60)
+endif()
