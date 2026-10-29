@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: Copyright (c) OpenGeoSys Community (opengeosys.org)
 # SPDX-License-Identifier: BSD-3-Clause
 
-"""Verify Plate2D mechanics."""
+"""Verify Plate2D mechanics and the rejection of invalid inputs."""
 
 import argparse
 import json
@@ -112,7 +112,7 @@ def full_reference(points, quads, top, force, beam):
     return state, matrix, rhs, free
 
 
-def make_case(project, folder, nx=2, beam=True, reverse=False, angle=0.0):
+def make_case(project, folder, nx=2, beam=True, reverse=False, angle=0.0, invalid=None):
     folder.mkdir(parents=True, exist_ok=False)
     xy = np.array([[x, y, 0] for y in [0.0, 1.0] for x in np.linspace(0, 2, nx + 1)])
     theta = np.deg2rad(angle)
@@ -123,7 +123,15 @@ def make_case(project, folder, nx=2, beam=True, reverse=False, angle=0.0):
     top = np.arange(nx + 1, 2 * (nx + 1))
     quads = np.array([[i, i + 1, i + nx + 2, i + nx + 1] for i in range(nx)])
     force = rotation @ np.array([0.0, -1.0])
-    write_mesh(folder / "domain.vtu", xy, quads, vtk.VTK_QUAD)
+    if invalid == "bulk_3d":
+        write_mesh(
+            folder / "domain.vtu",
+            np.vstack([xy, xy + [0, 0, 1]]),
+            np.hstack([quads, quads + len(xy)]),
+            vtk.VTK_HEXAHEDRON,
+        )
+    else:
+        write_mesh(folder / "domain.vtu", xy, quads, vtk.VTK_QUAD)
     write_mesh(
         folder / "bottom.vtu",
         xy[: nx + 1],
@@ -136,34 +144,76 @@ def make_case(project, folder, nx=2, beam=True, reverse=False, angle=0.0):
     members = np.array([[i, i + 1] for i in range(nx)])
     if reverse:
         members = members[:, ::-1]
-    write_mesh(folder / "plate.vtu", xy[top], members, vtk.VTK_LINE, top)
+    plate_xy, plate_ids, plate_type = xy[top].copy(), top, vtk.VTK_LINE
+    if invalid == "unused_node":
+        members = members[:-1]
+    elif invalid == "off_plane":
+        plate_xy[1, 2] = 0.5
+    elif invalid == "zero_length":
+        plate_xy[1] = plate_xy[0]
+    elif invalid == "nan_node":
+        plate_xy[1, 0] = np.nan
+    elif invalid == "quadratic":
+        members, plate_type = [[0, nx, 1]], vtk.VTK_QUADRATIC_EDGE
+    elif invalid == "stale_map":
+        plate_ids = np.r_[top[:-1], 999]  # no such bulk node
+    elif invalid == "single_node":
+        plate_xy, plate_ids, members, plate_type = (
+            plate_xy[:1],
+            top[:1],
+            [[0]],
+            vtk.VTK_VERTEX,
+        )
+    write_mesh(
+        folder / "plate.vtu",
+        plate_xy,
+        members,
+        plate_type,
+        None if invalid == "missing_map" else plate_ids,
+    )
     tree = ET.parse(project)
     root = tree.getroot()
     params = {p.findtext("name"): p for p in root.findall("./parameters/parameter")}
     params["Fx"].find("value").text = str(force[0])
     params["Fy"].find("value").text = str(force[1])
+    source_term = root.find('.//source_term[type="Plate2D"]')
     if not beam:
-        source_term = root.find('.//source_term[type="Plate2D"]')
         root.find(".//source_terms").remove(source_term)
-    reference, _, _, _ = full_reference(xy, quads, top, force, beam)
-    reader = vtk.vtkXMLUnstructuredGridReader()
-    reader.SetFileName(str(folder / "domain.vtu"))
-    reader.Update()
-    field = numpy_to_vtk(reference[: 2 * len(xy)].reshape(-1, 2), deep=True)
-    field.SetName("displacement")
-    reader.GetOutput().GetPointData().AddArray(field)
-    writer = vtk.vtkXMLUnstructuredGridWriter()
-    writer.SetFileName(str(folder / "reference.vtu"))
-    writer.SetInputData(reader.GetOutput())
-    writer.SetDataModeToBinary()
-    assert writer.Write() == 1
+    if invalid == "zero_ea":
+        source_term.find("axial_stiffness").text = "0"
+    if invalid == "negative_ei":
+        source_term.find("bending_stiffness").text = "-1"
+    if invalid == "component":
+        source_term.find("component").text = "1"
+    if invalid == "axisymmetric":
+        for mesh in root.findall("./meshes/mesh"):
+            mesh.set("axially_symmetric", "true")
+    if invalid == "axisymmetric_plate":
+        root.find('./meshes/mesh[.="plate.vtu"]').set("axially_symmetric", "true")
+    if invalid == "bulk_3d":
+        root.find(".//specific_body_force").text = "0 0 0"
+        root.find("./process_variables/process_variable/components").text = "3"
+        params["u0"].find("values").text = "0 0 0"
+    if invalid is None:
+        reference, _, _, _ = full_reference(xy, quads, top, force, beam)
+        reader = vtk.vtkXMLUnstructuredGridReader()
+        reader.SetFileName(str(folder / "domain.vtu"))
+        reader.Update()
+        field = numpy_to_vtk(reference[: 2 * len(xy)].reshape(-1, 2), deep=True)
+        field.SetName("displacement")
+        reader.GetOutput().GetPointData().AddArray(field)
+        writer = vtk.vtkXMLUnstructuredGridWriter()
+        writer.SetFileName(str(folder / "reference.vtu"))
+        writer.SetInputData(reader.GetOutput())
+        writer.SetDataModeToBinary()
+        assert writer.Write() == 1
     tree.write(folder / "case.prj", encoding="utf-8", xml_declaration=True)
     return xy, quads, top, force
 
 
 # Valid cases (bare continuum, bonded beam, reversed connectivity, rotated problem,
 # two refinements) must match the independent reference in displacement, free force
-# and total reaction.
+# and total reaction. Invalid configurations must fail with their diagnostic.
 parser = argparse.ArgumentParser(
     description="Verify bonded beam against independent energy integration."
 )
@@ -171,6 +221,11 @@ parser.add_argument("--ogs", type=Path, required=True)
 parser.add_argument("--vtkdiff", type=Path, required=True)
 parser.add_argument("--project", type=Path, required=True)
 parser.add_argument("--output", type=Path, required=True)
+parser.add_argument(
+    "--skip-richards-mechanics",
+    action="store_true",
+    help="Skip the checks that need RichardsMechanics, for builds without it.",
+)
 args = parser.parse_args()
 executable = args.ogs.resolve()
 # Fixed folder, emptied first: no stale results, nothing piles up across runs.
@@ -254,6 +309,87 @@ for name, options in [
             "free_force_error_N_per_m": weak_error,
             "mid_displacement_m": actual.reshape(-1, 2)[top[len(top) // 2]].tolist(),
         }
+    )
+
+
+def expect_failure(command, case, message):
+    run = subprocess.run(command, capture_output=True, text=True, check=False)
+    log = run.stdout + run.stderr
+    (case / "ogs.log").write_text(log)
+    assert run.returncode != 0, case.name
+    assert message in log, case.name
+
+
+for invalid, message in [
+    ("zero_ea", "positive finite"),
+    ("negative_ei", "positive finite"),
+    ("component", "component 0"),
+    ("axisymmetric", "axially symmetric true"),
+    ("axisymmetric_plate", "requires a planar mesh"),
+    ("bulk_3d", "bulk mesh dimension 3"),
+    ("missing_map", "bulk node ids map"),
+    ("stale_map", "expected 4; check that its bulk_node_ids"),
+    ("unused_node", "mesh 'plate' contains unused node 2"),
+    ("off_plane", "in the xy plane; element 0 of mesh 'plate' spans"),
+    ("zero_length", "spans (0, 0, 0)"),
+    ("nan_node", "spans (nan, 0, 0)"),
+    ("quadratic", "two-node line elements; element 0 of mesh 'plate' has 3"),
+    ("single_node", "at least two nodes"),
+]:
+    case = out / ("invalid_" + invalid)
+    make_case(args.project, case, invalid=invalid)
+    expect_failure(
+        [str(executable), str(case / "case.prj"), "-o", str(case / "results")],
+        case,
+        message,
+    )
+
+if not args.skip_richards_mechanics:
+    # RichardsMechanics reaches Plate2D assembly without a Jacobian under Picard.
+    case = out / "invalid_picard"
+    case.mkdir()
+    nx = 2
+    lattice = {}
+    points = []
+    for j in range(3):
+        for i in range(2 * nx + 1):
+            if i % 2 == 0 or j != 1:
+                lattice[i, j] = len(points)
+                points.append([i / 2, j / 2, 0.0])
+    quad8 = [
+        [lattice[i, 0], lattice[i + 2, 0], lattice[i + 2, 2], lattice[i, 2]]
+        + [lattice[i + 1, 0], lattice[i + 2, 1], lattice[i + 1, 2], lattice[i, 1]]
+        for i in range(0, 2 * nx, 2)
+    ]
+    write_mesh(case / "domain.vtu", points, quad8, vtk.VTK_QUADRATIC_QUAD)
+    top = [lattice[i, 2] for i in range(0, 2 * nx + 1, 2)]
+    write_mesh(
+        case / "plate.vtu",
+        np.asarray(points)[top],
+        [[k, k + 1] for k in range(nx)],
+        vtk.VTK_LINE,
+        top,
+    )
+    project = args.project.with_name("picard_richards_mechanics.prj")
+    expect_failure(
+        [str(executable), str(project), "-m", str(case), "-o", str(case / "results")],
+        case,
+        "requires the Newton nonlinear solver",
+    )
+    # The same term on the scalar pressure must be rejected by the factory.
+    tree = ET.parse(project)
+    displacement, pressure = tree.findall("./process_variables/process_variable")
+    source_terms = displacement.find("source_terms")
+    displacement.remove(source_terms)
+    pressure.append(source_terms)
+    meshes, case = case, out / "invalid_scalar_variable"
+    case.mkdir()
+    project = case / "case.prj"
+    tree.write(project, encoding="utf-8", xml_declaration=True)
+    expect_failure(
+        [str(executable), str(project), "-m", str(meshes), "-o", str(case / "results")],
+        case,
+        "1 variable components",
     )
 
 print(json.dumps(results, indent=2))
