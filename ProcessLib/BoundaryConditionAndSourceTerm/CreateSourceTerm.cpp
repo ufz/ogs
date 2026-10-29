@@ -10,6 +10,7 @@
 #include "CreateEmbeddedAnchor.h"
 #include "CreateNodalSourceTerm.h"
 #include "CreateVolumetricSourceTerm.h"
+#include "Plate2D.h"
 #include "Python/CreatePythonSourceTerm.h"
 #include "SourceTerm.h"
 #include "SourceTermConfig.h"
@@ -74,6 +75,31 @@ std::unique_ptr<SourceTermBase> createSourceTerm(
             config.config, config.mesh, std::move(dof_table_source_term),
             source_term_mesh.getID(), variable_id, config.component_id,
             parameters);
+    }
+    if (type == "Plate2D")
+    {
+        //! \ogs_file_param{prj__process_variables__process_variable__source_terms__source_term__type}
+        config.config.checkConfigParameter("type", "Plate2D");
+        if (config.component_id != 0 || bulk_mesh.getDimension() != 2 ||
+            bulk_mesh.isAxiallySymmetric() ||
+            dof_table_bulk.getNumberOfVariableComponents(variable_id) != 2)
+        {
+            OGS_FATAL(
+                "Plate2D requires component 0 of planar displacement[2]; got "
+                "component {}, bulk mesh dimension {}, axially symmetric {}, "
+                "{} variable components.",
+                config.component_id, bulk_mesh.getDimension(),
+                bulk_mesh.isAxiallySymmetric(),
+                dof_table_bulk.getNumberOfVariableComponents(variable_id));
+        }
+        auto map = dof_table_bulk.deriveBoundaryConstrainedMap(
+            variable_id, {0, 1}, std::move(source_term_mesh_subset));
+        return std::make_unique<Plate2D>(
+            std::move(map), source_term_mesh,
+            //! \ogs_file_param{prj__process_variables__process_variable__source_terms__source_term__Plate2D__axial_stiffness}
+            config.config.getConfigParameter<double>("axial_stiffness"),
+            //! \ogs_file_param{prj__process_variables__process_variable__source_terms__source_term__Plate2D__bending_stiffness}
+            config.config.getConfigParameter<double>("bending_stiffness"));
     }
     if (type == "Anchor")
     {
