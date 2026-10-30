@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="BHE_1P.prj">
+    <!-- BHE_1P solved by Newton with a central differences Jacobian instead
+         of Picard. -->
+    <add sel="/*/processes/process/process_variables" pos="after">
+        <jacobian_assembler>
+            <type>CentralDifferences</type>
+            <epsilons>1e-08 1e-08</epsilons>
+        </jacobian_assembler>
+    </add>
+    <replace sel="/*/time_loop/processes/process/nonlinear_solver/text()">basic_newton</replace>
+    <replace sel="/*/nonlinear_solvers/nonlinear_solver/name/text()">basic_newton</replace>
+    <replace sel="/*/nonlinear_solvers/nonlinear_solver/type/text()">Newton</replace>
+    <replace sel="/*/nonlinear_solvers/nonlinear_solver/max_iter/text()">50</replace>
+    <replace sel="//output/prefix/text()">BHE_1P_newton</replace>
+    <replace sel="//test_definition/vtkdiff[1]/file/text()">BHE_1P_newton_ts_10_t_600.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/file/text()">BHE_1P_newton_ts_10_t_600.000000.vtu</replace>
+</OpenGeoSysProjectDiff>

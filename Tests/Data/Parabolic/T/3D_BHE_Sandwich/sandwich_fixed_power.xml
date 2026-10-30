@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="sandwich.prj">
+    <!-- sandwich with a fixed BHE power of 10 W instead of a prescribed
+         inflow temperature, run for ten time steps. -->
+    <replace sel="//flow_and_temperature_control/type/text()">Power</replace>
+    <remove sel="//flow_and_temperature_control/temperature"/>
+    <add sel="//flow_and_temperature_control">
+        <power>10</power>
+    </add>
+    <replace sel="//convergence_criterion/reltol/text()">1.e-6</replace>
+    <replace sel="//time_stepping/timesteps/pair/repeat/text()">10</replace>
+    <replace sel="//output/prefix/text()">sandwich_fixed_power</replace>
+    <remove sel="/*/parameters/parameter[name='Curve_Scale']"/>
+    <remove sel="/*/parameters/parameter[name='BHE_inflow_temp']"/>
+    <replace sel="//linear_solver/lis/text()">-i cg -p jacobi -tol 1e-16 -maxiter 10000</replace>
+    <remove sel="/*/curves"/>
+    <replace sel="//test_definition/vtkdiff[1]/file/text()">sandwich_fixed_power_ts_10_t_600.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/file/text()">sandwich_fixed_power_ts_10_t_600.000000.vtu</replace>
+</OpenGeoSysProjectDiff>

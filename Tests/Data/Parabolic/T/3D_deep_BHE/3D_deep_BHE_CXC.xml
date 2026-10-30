@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="3D_deep_BHE_CXA.prj">
+    <!-- 3D_deep_BHE_CXA with a coaxial borehole heat exchanger with centred
+         (CXC) instead of annular (CXA) inlet. -->
+    <replace sel="//borehole_heat_exchanger/type/text()">CXC</replace>
+    <replace sel="//output/prefix/text()">3D_deep_BHE_CXC</replace>
+    <replace sel="//test_definition/vtkdiff[1]/file/text()">3D_deep_BHE_CXC_ts_10_t_600.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/file/text()">3D_deep_BHE_CXC_ts_10_t_600.000000.vtu</replace>
+</OpenGeoSysProjectDiff>
