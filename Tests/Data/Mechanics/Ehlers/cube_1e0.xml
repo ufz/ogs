@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="cube_1e3.prj">
+    <!-- cube_1e3.prj on a single element, solved with CG, and with every
+         time step written. -->
+    <replace sel="/*/mesh/text()">cube_1x1x1_hex_1e0.vtu</replace>
+    <replace sel="//output/prefix/text()">cube_1e0</replace>
+    <replace sel="//output/timesteps/pair[1]/repeat/text()">10000000</replace>
+    <remove sel="//output/timesteps/pair[2]"/>
+    <replace sel="//linear_solver/lis/text()">-i CG -p jacobi -tol 1e-16 -maxiter 10000</replace>
+    <replace sel="//linear_solver/eigen/solver_type/text()">CG</replace>
+    <remove sel="/*/test_definition"/>
+    <add sel="/*">
+        <test_definition>
+            <vtkdiff>
+                <file>cube_1e0_ts_101_t_2.550000.vtu</file>
+                <field>displacement</field>
+                <absolute_tolerance>3e-15</absolute_tolerance>
+                <relative_tolerance>0</relative_tolerance>
+            </vtkdiff>
+            <vtkdiff>
+                <file>cube_1e0_ts_101_t_2.550000.vtu</file>
+                <field>sigma</field>
+                <absolute_tolerance>3e-13</absolute_tolerance>
+                <relative_tolerance>0</relative_tolerance>
+            </vtkdiff>
+            <vtkdiff>
+                <file>cube_1e0_ts_203_t_5.100000.vtu</file>
+                <field>displacement</field>
+                <absolute_tolerance>1e-15</absolute_tolerance>
+                <relative_tolerance>0</relative_tolerance>
+            </vtkdiff>
+            <vtkdiff>
+                <file>cube_1e0_ts_203_t_5.100000.vtu</file>
+                <field>sigma</field>
+                <absolute_tolerance>8.5e-14</absolute_tolerance>
+                <relative_tolerance>0</relative_tolerance>
+            </vtkdiff>
+        </test_definition>
+    </add>
+</OpenGeoSysProjectDiff>
