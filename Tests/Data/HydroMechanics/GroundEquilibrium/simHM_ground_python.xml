@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="simHM_ground.prj">
+    <!-- simHM_ground with all boundary conditions given by the Python
+         objects in pythonBCsOGS.py. -->
+    <add sel="/*/meshes" pos="after">
+        <python_script>pythonBCsOGS.py</python_script>
+    </add>
+    <remove sel="/*/parameters/parameter[name='AmbientPressure']"/>
+    <remove sel="/*/parameters/parameter[name='PressureProfile']"/>
+    <remove sel="/*/parameters/parameter[name='ZeroDisplacement']"/>
+    <remove sel="/*/parameters/parameter[name='NormalStressProfile']"/>
+    <remove sel="//process_variable[name='pressure']/boundary_conditions"/>
+    <add sel="//process_variable[name='pressure']/initial_condition" pos="after">
+        <boundary_conditions>
+            <boundary_condition>
+                <mesh>mesh_boundary_surf</mesh>
+                <type>Python</type>
+                <bc_object>AmbientPressure_py</bc_object>
+                <flush_stdout>true</flush_stdout>
+            </boundary_condition>
+            <boundary_condition>
+                <mesh>mesh_boundary_right</mesh>
+                <type>Python</type>
+                <bc_object>PressureProfile_py</bc_object>
+                <flush_stdout>true</flush_stdout>
+            </boundary_condition>
+        </boundary_conditions>
+    </add>
+    <remove sel="//process_variable[name='displacement']/boundary_conditions"/>
+    <add sel="//process_variable[name='displacement']">
+        <boundary_conditions>
+            <boundary_condition>
+                <mesh>mesh_boundary_left</mesh>
+                <type>Python</type>
+                <component>0</component>
+                <bc_object>LateralDisplacement_py</bc_object>
+                <flush_stdout>true</flush_stdout>
+            </boundary_condition>
+            <boundary_condition>
+                <mesh>mesh_boundary_down</mesh>
+                <type>Python</type>
+                <component>1</component>
+                <bc_object>BottomDisplacement_py</bc_object>
+                <flush_stdout>true</flush_stdout>
+            </boundary_condition>
+            <boundary_condition>
+                <mesh>mesh_boundary_right</mesh>
+                <type>Python</type>
+                <component>0</component>
+                <bc_object>NormalStressProfile_py</bc_object>
+                <flush_stdout>true</flush_stdout>
+            </boundary_condition>
+        </boundary_conditions>
+    </add>
+    <replace sel="//output/prefix/text()">simHM_ground_python</replace>
+    <replace sel="//test_definition/vtkdiff[1]/regex/text()">simHM_ground_python_ts_.*_t_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/regex/text()">simHM_ground_python_ts_.*_t_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[3]/regex/text()">simHM_ground_python_ts_.*_t_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[4]/regex/text()">simHM_ground_python_ts_.*_t_.*.vtu</replace>
+</OpenGeoSysProjectDiff>

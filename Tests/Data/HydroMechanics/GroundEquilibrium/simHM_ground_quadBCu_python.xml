@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="simHM_ground_python.xml">
+    <!-- simHM_ground_python with an indentation given by Python boundary
+         conditions on the surface, applied in ten time steps; see
+         simHM_ground_quadBCu.xml. -->
+    <add sel="//process_variable[name='displacement']/boundary_conditions">
+        <boundary_condition>
+            <mesh>mesh_boundary_surf</mesh>
+            <type>Python</type>
+            <component>1</component>
+            <bc_object>SurfaceDisplacement_py</bc_object>
+            <flush_stdout>true</flush_stdout>
+        </boundary_condition>
+        <boundary_condition>
+            <mesh>mesh_boundary_surf</mesh>
+            <type>Python</type>
+            <component>1</component>
+            <bc_object>Traction4Monitoring_py</bc_object>
+            <flush_stdout>true</flush_stdout>
+        </boundary_condition>
+    </add>
+    <replace sel="//time_stepping/timesteps/pair/repeat/text()">10</replace>
+    <replace sel="//time_stepping/timesteps/pair/delta_t/text()">1e5</replace>
+    <replace sel="//output/prefix/text()">simHM_ground_quadBCu_python</replace>
+    <add sel="//linear_solver/eigen" pos="before">
+        <lis>-i bicg -p ilut -ilut_drop 1e-4 -ilut_rate 10 -tol 1e-10 -maxiter 3000</lis>
+    </add>
+    <replace sel="//test_definition/vtkdiff[1]/regex/text()">simHM_ground_quadBCu_python_ts_.*_t_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[1]/absolute_tolerance/text()">1.1e-10</replace>
+    <replace sel="//test_definition/vtkdiff[2]/regex/text()">simHM_ground_quadBCu_python_ts_.*_t_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[3]/regex/text()">simHM_ground_quadBCu_python_ts_.*_t_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[4]/regex/text()">simHM_ground_quadBCu_python_ts_.*_t_.*.vtu</replace>
+</OpenGeoSysProjectDiff>
