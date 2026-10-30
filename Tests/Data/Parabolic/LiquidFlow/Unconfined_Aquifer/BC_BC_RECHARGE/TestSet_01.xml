@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="../BC_BC/TestSet_01.prj">
+    <!-- BC_BC with a constant volumetric recharge on the whole domain. -->
+    <add sel="/*/meshes">
+        <mesh>BC_DOMAIN.vtu</mesh>
+    </add>
+    <remove sel="//phase[type='AqueousLiquid']/properties/property[name='density']"/>
+    <add sel="//phase[type='AqueousLiquid']/properties/property[name='viscosity']" pos="before">
+        <property>
+            <name>density</name>
+            <type>Constant</type>
+            <value> 1 </value>
+        </property>
+    </add>
+    <add sel="/*/parameters">
+        <parameter>
+            <name>recharge</name>
+            <type>Constant</type>
+            <value>3.543E-09</value>
+        </parameter>
+    </add>
+    <add sel="//process_variable[name='pressure']">
+        <source_terms>
+            <source_term>
+                <mesh>BC_DOMAIN</mesh>
+                <type>Volumetric</type>
+                <parameter>recharge</parameter>
+            </source_term>
+        </source_terms>
+    </add>
+    <replace sel="//test_definition/vtkdiff[1]/absolute_tolerance/text()">2e-10</replace>
+    <replace sel="//test_definition/vtkdiff[2]/absolute_tolerance/text()">2e-10</replace>
+    <replace sel="//test_definition/vtkdiff[3]/absolute_tolerance/text()">2e-10</replace>
+    <replace sel="//test_definition/vtkdiff[4]/absolute_tolerance/text()">2e-10</replace>
+    <replace sel="//test_definition/vtkdiff[5]/absolute_tolerance/text()">2e-10</replace>
+    <replace sel="//test_definition/vtkdiff[6]/absolute_tolerance/text()">2e-10</replace>
+    <replace sel="//test_definition/vtkdiff[7]/absolute_tolerance/text()">2e-10</replace>
+    <replace sel="//test_definition/vtkdiff[8]/absolute_tolerance/text()">2e-10</replace>
+    <replace sel="//test_definition/vtkdiff[9]/absolute_tolerance/text()">2e-10</replace>
+    <replace sel="//test_definition/vtkdiff[10]/absolute_tolerance/text()">2e-10</replace>
+</OpenGeoSysProjectDiff>

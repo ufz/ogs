@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="cuboid_1x1x1_hex_1000_Dirichlet_Dirichlet_1.prj">
+    <!-- Initial pressure -1 and the Dirichlet value -1 on the left boundary
+         part. -->
+    <replace sel="//output/prefix/text()">part_of_left_boundary_to_part_of_right_boundary_primary_variable_constraint_dirichlet_top_3</replace>
+    <replace sel="/*/parameters/parameter[name='p0']/value/text()">-1</replace>
+    <replace sel="/*/parameters/parameter[name='part_of_left_boundary_Dirichlet']/value/text()">-1</replace>
+    <replace sel="//test_definition/vtkdiff/regex/text()">part_of_left_boundary_to_part_of_right_boundary_primary_variable_constraint_dirichlet_top_3_ts_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff/absolute_tolerance/text()">2e-15</replace>
+</OpenGeoSysProjectDiff>
