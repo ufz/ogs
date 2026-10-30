@@ -1,43 +1,11 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
-<OpenGeoSysProjectDiff base_file="cube_ortho_phi0.183_petsc.prj">
-    <remove sel="/*/test_definition"/>
-    <add sel="/*">
-        <test_definition>
-            <vtkdiff>
-                <file>THM_ortho-thermal-expansion-phi0.183_ts_10_t_1.000000.vtu</file>
-                <reference_file>expected_cube_ortho-thermal-expansion_phi0.183ts_10_t_1.000000.vtu</reference_file>
-                <field>displacement</field>
-                <absolute_tolerance>1e-8</absolute_tolerance>
-                <relative_tolerance>1e-8</relative_tolerance>
-            </vtkdiff>
-            <vtkdiff>
-                <file>THM_ortho-thermal-expansion-phi0.183_ts_10_t_1.000000.vtu</file>
-                <reference_file>expected_cube_ortho-thermal-expansion_phi0.183ts_10_t_1.000000.vtu</reference_file>
-                <field>pressure</field>
-                <absolute_tolerance>1e-5</absolute_tolerance>
-                <relative_tolerance>1e-5</relative_tolerance>
-            </vtkdiff>
-            <vtkdiff>
-                <file>THM_ortho-thermal-expansion-phi0.183_ts_10_t_1.000000.vtu</file>
-                <reference_file>expected_cube_ortho-thermal-expansion_phi0.183ts_10_t_1.000000.vtu</reference_file>
-                <field>temperature</field>
-                <absolute_tolerance>1e-8</absolute_tolerance>
-                <relative_tolerance>1e-8</relative_tolerance>
-            </vtkdiff>
-            <vtkdiff>
-                <file>THM_ortho-thermal-expansion-phi0.183_ts_10_t_1.000000.vtu</file>
-                <reference_file>expected_cube_ortho-thermal-expansion_phi0.183ts_10_t_1.000000.vtu</reference_file>
-                <field>sigma</field>
-                <absolute_tolerance>1e-5</absolute_tolerance>
-                <relative_tolerance>1e-5</relative_tolerance>
-            </vtkdiff>
-            <vtkdiff>
-                <file>THM_ortho-thermal-expansion-phi0.183_ts_10_t_1.000000.vtu</file>
-                <reference_file>expected_cube_ortho-thermal-expansion_phi0.183ts_10_t_1.000000.vtu</reference_file>
-                <field>epsilon</field>
-                <absolute_tolerance>1e-8</absolute_tolerance>
-                <relative_tolerance>1e-8</relative_tolerance>
-            </vtkdiff>
-        </test_definition>
+<OpenGeoSysProjectDiff base_file="cube_ortho_phi0_183.xml">
+    <!-- cube_ortho_phi0_183 with tighter convergence tolerances of the
+         last three components and a PETSc linear solver configuration. -->
+    <replace sel="//convergence_criterion/reltols/text()">1e-15 1e-8 2e-15 3e-15 2e-15</replace>
+    <add sel="/*/linear_solvers/linear_solver">
+        <petsc>
+            <parameters>-mat_type seqaij -pc_type ilu -ksp_type cg -ksp_atol 1e-10 -ksp_rtol 1e-10 -ksp_view</parameters>
+        </petsc>
     </add>
 </OpenGeoSysProjectDiff>

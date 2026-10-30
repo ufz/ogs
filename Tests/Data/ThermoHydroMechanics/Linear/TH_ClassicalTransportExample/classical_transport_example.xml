@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="classical_transport_example_full_upwind.prj">
+    <!-- classical_transport_example_full_upwind stabilised by isotropic
+         diffusion instead of full upwinding. -->
+    <replace sel="/*/processes/process/numerical_stabilization/type/text()">IsotropicDiffusion</replace>
+    <add sel="/*/processes/process/numerical_stabilization/type" pos="after">
+        <tuning_parameter>0.15</tuning_parameter>
+    </add>
+    <replace sel="//output/prefix/text()">classical_transport_example</replace>
+    <replace sel="//test_definition/vtkdiff[1]/file/text()">classical_transport_example_t_4800.00.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/file/text()">classical_transport_example_t_4800.00.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[3]/file/text()">classical_transport_example_t_4800.00.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[4]/file/text()">classical_transport_example_t_7200.00.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[5]/file/text()">classical_transport_example_t_7200.00.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[6]/file/text()">classical_transport_example_t_7200.00.vtu</replace>
+</OpenGeoSysProjectDiff>

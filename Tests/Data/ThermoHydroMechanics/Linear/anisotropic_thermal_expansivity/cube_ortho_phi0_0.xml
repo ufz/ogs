@@ -1,5 +1,15 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
-<OpenGeoSysProjectDiff base_file="cube_ortho_phi0.0.prj">
+<OpenGeoSysProjectDiff base_file="cube_ortho_phi0.183.prj">
+    <!-- cube_ortho_phi0.183 with a vanishing porosity, i.e. the solid
+         thermal expansion only. -->
+    <replace sel="//independent_variable[variable_name='liquid_phase_pressure']/slope/text()">1e-4</replace>
+    <replace sel="//property[name='porosity']/value/text()">1.0e-6</replace>
+    <replace sel="/*/parameters/parameter[name='E']/value/text()">1.0</replace>
+    <remove sel="//convergence_criterion/reltols"/>
+    <add sel="//convergence_criterion">
+        <abstols>1e-5 1e-2 1e-5 1e-5 1e-5</abstols>
+    </add>
+    <replace sel="//output/prefix/text()">THM_ortho-thermal-expansion-phi0</replace>
     <remove sel="/*/test_definition"/>
     <add sel="/*">
         <test_definition>
