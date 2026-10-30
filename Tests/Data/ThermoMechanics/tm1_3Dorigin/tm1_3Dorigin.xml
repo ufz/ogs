@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="../tm1_3Dcube/tm1_3Dcube.prj">
+    <!-- tm1_3Dcube with other material parameters, the y-displacement fixed
+         at the origin only, and temperatures prescribed on two surfaces. -->
+    <replace sel="/*/mesh/text()">tm1_3Dorigin.vtu</replace>
+    <replace sel="/*/geometry/text()">tm1_3Dorigin.gml</replace>
+    <replace sel="//property[name='thermal_expansivity']/value/text()">1e-3</replace>
+    <replace sel="//output/prefix/text()">tm1_3Dorigin</replace>
+    <replace sel="/*/parameters/parameter[name='E']/index_values/value/text()">1.0e+10</replace>
+    <replace sel="/*/parameters/parameter[name='nu']/index_values/value/text()">0.2</replace>
+    <add sel="/*/parameters/parameter[name='T1']" pos="before">
+        <parameter>
+            <name>T0</name>
+            <type>Constant</type>
+            <value>-10</value>
+        </parameter>
+    </add>
+    <replace sel="/*/parameters/parameter[name='T1']/value/text()">10</replace>
+    <remove sel="//process_variable[name='displacement']/boundary_conditions"/>
+    <add sel="//process_variable[name='displacement']">
+        <boundary_conditions>
+            <boundary_condition>
+                <geometrical_set>geometry</geometrical_set>
+                <geometry>SURFACE1</geometry>
+                <type>Dirichlet</type>
+                <component>0</component>
+                <parameter>zero</parameter>
+            </boundary_condition>
+            <boundary_condition>
+                <geometrical_set>geometry</geometrical_set>
+                <geometry>POINT_ORIGIN</geometry>
+                <type>Dirichlet</type>
+                <component>1</component>
+                <parameter>zero</parameter>
+            </boundary_condition>
+            <boundary_condition>
+                <geometrical_set>geometry</geometrical_set>
+                <geometry>SURFACE3</geometry>
+                <type>Dirichlet</type>
+                <component>2</component>
+                <parameter>zero</parameter>
+            </boundary_condition>
+        </boundary_conditions>
+    </add>
+    <add sel="//process_variable[name='temperature']/boundary_conditions">
+        <boundary_condition>
+            <geometrical_set>geometry</geometrical_set>
+            <geometry>SURFACE5</geometry>
+            <type>Dirichlet</type>
+            <component>0</component>
+            <parameter>T0</parameter>
+        </boundary_condition>
+    </add>
+    <replace sel="//test_definition/vtkdiff[1]/file/text()">tm1_3Dorigin_ts_1_t_1.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[1]/absolute_tolerance/text()">1e-11</replace>
+    <replace sel="//test_definition/vtkdiff[2]/file/text()">tm1_3Dorigin_ts_1_t_1.000000.vtu</replace>
+</OpenGeoSysProjectDiff>

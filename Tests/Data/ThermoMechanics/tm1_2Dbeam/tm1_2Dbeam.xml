@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="../tm1_3Dsquare/tm1_3Dsquare.xml">
+    <!-- tm1_3Dsquare for a beam: the y-displacement is fixed on a second
+         surface and the system is solved by SparseLU. -->
+    <replace sel="/*/mesh/text()">tm1_2Dbeam.vtu</replace>
+    <replace sel="/*/geometry/text()">tm1_2Dbeam.gml</replace>
+    <replace sel="//convergence_criterion/reltols/text()"> 1e-9 1e-9 1e+15 1e-9 </replace>
+    <replace sel="//output/prefix/text()">tm1_2Dbeam</replace>
+    <add sel="//process_variable[name='displacement']/boundary_conditions/boundary_condition[3]" pos="before">
+        <boundary_condition>
+            <geometrical_set>geometry</geometrical_set>
+            <geometry>SURFACE3</geometry>
+            <type>Dirichlet</type>
+            <component>1</component>
+            <parameter>zero</parameter>
+        </boundary_condition>
+    </add>
+    <replace sel="//process_variable[name='temperature']/boundary_conditions/boundary_condition[1]/geometry/text()">SURFACE5</replace>
+    <replace sel="//process_variable[name='temperature']/boundary_conditions/boundary_condition[2]/geometry/text()">SURFACE6</replace>
+    <remove sel="//linear_solver/lis"/>
+    <remove sel="//linear_solver/eigen"/>
+    <add sel="//linear_solver/petsc" pos="before">
+        <eigen>
+            <solver_type>SparseLU</solver_type>
+            <scaling>true</scaling>
+        </eigen>
+    </add>
+    <replace sel="//test_definition/vtkdiff[1]/file/text()">tm1_2Dbeam_ts_1_t_1.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/file/text()">tm1_2Dbeam_ts_1_t_1.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/absolute_tolerance/text()">8e-11</replace>
+</OpenGeoSysProjectDiff>
