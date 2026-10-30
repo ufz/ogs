@@ -6,7 +6,7 @@ if((NOT OGS_USE_MPI) AND ISSUE_3486_RESOLVED)
 endif()
 
 if((NOT OGS_USE_MPI) AND ISSUE_3486_RESOLVED)
-    OgsTest(PROJECTFILE Parabolic/ThermalTwoPhaseFlowPP/HeatPipe/Twophase_HeatPipe_quad_curve_large.prj RUNTIME 170)
+    OgsTest(PROJECTFILE Parabolic/ThermalTwoPhaseFlowPP/HeatPipe/Twophase_HeatPipe_quad_curve_large.xml RUNTIME 170)
 endif()
 
 if(NOT OGS_USE_MPI)
