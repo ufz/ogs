@@ -5,11 +5,13 @@
 
 #include <libxml/parser.h>
 #include <libxml/xmlstring.h>
+#include <spdlog/fmt/ranges.h>
 #include <xml_patch.h>
 
 #include <filesystem>
 #include <fstream>
 #include <regex>
+#include <set>
 #include <sstream>
 
 #include "DisableFPE.h"
@@ -275,21 +277,39 @@ void readAndPatchPrj(std::stringstream& prj_stream, std::string& prj_file,
                 "if a patch file was already specified as the "
                 "prj-file.");
         }
-        auto patch = xmlReadFile(prj_file.c_str(), nullptr, 0);
-        auto node = xmlDocGetRootElement(patch);
-        xmlChar const base_file_string[] = "base_file";
-        auto base_file = xmlGetProp(node, base_file_string);
-        if (base_file == nullptr)
+        // Follow the base_file chain of patch files down to the prj file;
+        // the patches are applied in order from the root to the given one.
+        std::vector<std::string> chain;
+        std::set<std::filesystem::path> visited;
+        while (BaseLib::getFileExtension(prj_file) == ".xml")
         {
-            OGS_FATAL(
-                "Error reading base prj file (base_file attribute) in given "
-                "patch file {:s}.",
-                prj_file);
+            if (!visited.insert(std::filesystem::weakly_canonical(prj_file))
+                     .second)
+            {
+                OGS_FATAL(
+                    "Cycle in base_file chain of patch files: {:s} -> {:s}.",
+                    fmt::join(chain, " -> "), prj_file);
+            }
+            auto patch = xmlReadFile(prj_file.c_str(), nullptr, 0);
+            auto node = xmlDocGetRootElement(patch);
+            xmlChar const base_file_string[] = "base_file";
+            auto base_file = xmlGetProp(node, base_file_string);
+            if (base_file == nullptr)
+            {
+                xmlFreeDoc(patch);
+                OGS_FATAL(
+                    "Error reading base prj file (base_file attribute) in "
+                    "given patch file {:s}.",
+                    prj_file);
+            }
+            chain.push_back(prj_file);
+            prj_file =
+                BaseLib::joinPaths(BaseLib::extractPath(prj_file),
+                                   reinterpret_cast<char const*>(base_file));
+            xmlFree(base_file);
+            xmlFreeDoc(patch);
         }
-        patch_files = {prj_file};
-        std::stringstream ss;
-        ss << base_file;
-        prj_file = BaseLib::joinPaths(BaseLib::extractPath(prj_file), ss.str());
+        patch_files.assign(chain.rbegin(), chain.rend());
     }
 
     // read base prj file into stream
