@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="SimpleAxisymmetricCreepWithAnalyticSolution.prj">
+    <!-- The same creep problem with the MFront PowerLawLinearCreep behaviour
+         instead of the built-in CreepBGRa model; the linear creep part is
+         switched off (A2 = 0). -->
+    <replace sel="/*/mesh/text()">SimpleAxisymmetricCreepWithAnalyticSolutionMFront.vtu</replace>
+    <remove sel="/*/processes/process/constitutive_relation"/>
+    <add sel="/*/processes/process/integration_order" pos="after">
+        <constitutive_relation>
+            <type>MFront</type>
+            <behaviour>PowerLawLinearCreep</behaviour>
+            <material_properties>
+                <material_property name="YoungModulus" parameter="E"/>
+                <material_property name="PoissonRatio" parameter="nu"/>
+                <material_property name="PowerLawFactor" parameter="A"/>
+                <material_property name="PowerLawEnergy" parameter="Q"/>
+                <material_property name="PowerLawExponent" parameter="n"/>
+                <material_property name="ReferenceStress" parameter="sigma_f"/>
+                <material_property name="LinearLawFactor" parameter="A2"/>
+                <material_property name="LinearLawEnergy" parameter="Q"/>
+                <material_property name="SaltGrainSize" parameter="Dgrain"/>
+            </material_properties>
+        </constitutive_relation>
+    </add>
+    <replace sel="//output/prefix/text()">SimpleAxisymmetricCreepWithAnalyticalSolutionMFront</replace>
+    <add sel="/*/parameters/parameter[name='E']" pos="before">
+        <parameter>
+            <name>A2</name>
+            <type>Constant</type>
+            <value>0.0</value>
+        </parameter>
+        <parameter>
+            <name>Dgrain</name>
+            <type>Constant</type>
+            <value>5e-2</value>
+        </parameter>
+    </add>
+    <replace sel="//test_definition/vtkdiff/file/text()">SimpleAxisymmetricCreepWithAnalyticalSolutionMFront_ts_1000_t_100.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff/reference_file/text()">SimpleAxisymmetricCreepWithAnalyticSolutionMFront.vtu</replace>
+    <replace sel="//test_definition/vtkdiff/absolute_tolerance/text()">2e-6</replace>
+</OpenGeoSysProjectDiff>

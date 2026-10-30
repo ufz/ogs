@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="iglu_quarter_plane_strain.xml">
+    <!-- iglu_quarter_plane_strain on a quadratic mesh. -->
+    <replace sel="/*/mesh/text()">tm_q_quad.vtu</replace>
+    <replace sel="/*/processes/process/integration_order/text()">3</replace>
+    <replace sel="/*/time_loop/processes/process/convergence_criterion/abstol/text()">1e-10</replace>
+    <replace sel="//output/prefix/text()">tm_q_quad</replace>
+    <replace sel="//linear_solver/lis/text()">-i bicgstab -p ilu -tol 1e-11 -maxiter 10000</replace>
+    <replace sel="//linear_solver/eigen/precon_type/text()">ILUT</replace>
+    <replace sel="//test_definition/vtkdiff[1]/file/text()">tm_q_quad_ts_20_t_20000.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[1]/reference_file/text()">expected_tm_q_quad_ts_20_t_20000.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/file/text()">tm_q_quad_ts_20_t_20000.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/reference_file/text()">expected_tm_q_quad_ts_20_t_20000.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[3]/file/text()">tm_q_quad_ts_20_t_20000.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[3]/reference_file/text()">expected_tm_q_quad_ts_20_t_20000.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[4]/file/text()">tm_q_quad_ts_20_t_20000.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[4]/reference_file/text()">expected_tm_q_quad_ts_20_t_20000.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[field='displacement']/absolute_tolerance/text()">5e-10</replace>
+    <replace sel="//test_definition/vtkdiff[field='sigma']/relative_tolerance/text()">0</replace>
+    <replace sel="//test_definition/vtkdiff[field='epsilon']/absolute_tolerance/text()">6e-6</replace>
+    <replace sel="//test_definition/vtkdiff[field='epsilon']/relative_tolerance/text()">0</replace>
+</OpenGeoSysProjectDiff>

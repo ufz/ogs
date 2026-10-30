@@ -11,8 +11,8 @@ if(NOT (OGS_USE_MPI OR OGS_USE_LIS))
     OgsTest(PROJECTFILE ThermoMechanics/CreepBGRa/Verification/m2_3Dload/m2_3Dload.prj RUNTIME 9)
     OgsTest(PROJECTFILE ThermoMechanics/CreepBGRa/Verification/m2_3Dloadbt/m2_3Dloadbt.prj RUNTIME 26)
     OgsTest(PROJECTFILE ThermoMechanics/InitialStates/into_initial_state.prj)
-    OgsTest(PROJECTFILE ThermoMechanics/InitialStates/equilibrium_restart.prj)
-    OgsTest(PROJECTFILE ThermoMechanics/InitialStates/non_equilibrium_initial_state.prj)
+    OgsTest(PROJECTFILE ThermoMechanics/InitialStates/equilibrium_restart.xml)
+    OgsTest(PROJECTFILE ThermoMechanics/InitialStates/non_equilibrium_initial_state.xml)
     OgsTest(PROJECTFILE ThermoMechanics/EmbeddedAnchorSourceTerm/prism_hex.prj)
     NotebookTest(NOTEBOOKFILE ThermoMechanics/CreepBGRa/CreepAfterExcavation/creep-after-excavation.py RUNTIME 128)
     # Staggered Scheme
@@ -41,10 +41,10 @@ if(NOT (OGS_USE_MPI OR OGS_USE_LIS))
     OgsTest(PROJECTFILE ThermoMechanics/tm2_1Dfixc/tm2_1Dfixc.prj RUNTIME 25)
     #--
     OgsTest(PROJECTFILE ThermoMechanics/cube_1e3.prj RUNTIME 2)
-    OgsTest(PROJECTFILE ThermoMechanics/iglu_quarter_plane_strain.prj RUNTIME 7)
+    OgsTest(PROJECTFILE ThermoMechanics/iglu_quarter_plane_strain.xml RUNTIME 7)
     OgsTest(PROJECTFILE ThermoMechanics/iglu_axisymmetric_plane_strain.prj)
-    OgsTest(PROJECTFILE ThermoMechanics/iglu_quarter_plane_strain_quad.prj RUNTIME 45)
-    OgsTest(PROJECTFILE ThermoMechanics/iglu_axisymmetric_plane_strain_quad.prj)
+    OgsTest(PROJECTFILE ThermoMechanics/iglu_quarter_plane_strain_quad.xml RUNTIME 45)
+    OgsTest(PROJECTFILE ThermoMechanics/iglu_axisymmetric_plane_strain_quad.xml)
 endif()
 
 if(NOT (OGS_USE_LIS OR OGS_USE_MPI OR ENABLE_ASAN))
@@ -60,7 +60,7 @@ endif()
 
 if(OGS_USE_MFRONT AND NOT (OGS_USE_LIS OR OGS_USE_MPI))
     OgsTest(
-        PROJECTFILE ThermoMechanics/CreepBGRa/SimpleAxisymmetricCreep/SimpleAxisymmetricCreepWithAnalyticSolutionMFront.prj
+        PROJECTFILE ThermoMechanics/CreepBGRa/SimpleAxisymmetricCreep/SimpleAxisymmetricCreepWithAnalyticSolutionMFront.xml
         RUNTIME 6
     )
 endif()

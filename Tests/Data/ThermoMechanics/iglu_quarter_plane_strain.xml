@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="iglu_axisymmetric_plane_strain.prj">
+    <!-- The iglu as a plane strain quarter instead of an axisymmetric
+         model. -->
+    <remove sel="/*/mesh/@axially_symmetric"/>
+    <replace sel="/*/mesh/text()">tm_q.vtu</replace>
+    <replace sel="/*/geometry/text()">quarter_group.gml</replace>
+    <add sel="/*/geometry" pos="after">
+        <search_length_algorithm>
+            <type>fixed</type>
+            <value>1e-6</value>
+        </search_length_algorithm>
+    </add>
+    <replace sel="/*/time_loop/processes/process/convergence_criterion/abstol/text()">1e-11</replace>
+    <add sel="/*/time_loop/processes/process/convergence_criterion/abstol" pos="after">
+        <reltol>1e-14</reltol>
+    </add>
+    <replace sel="//output/prefix/text()">tm_q</replace>
+    <replace sel="//process_variable[name='displacement']/boundary_conditions/boundary_condition[1]/geometry/text()">left</replace>
+    <replace sel="//process_variable[name='displacement']/boundary_conditions/boundary_condition[1]/component/text()">0</replace>
+    <replace sel="//linear_solver/eigen/precon_type/text()">DIAGONAL</replace>
+    <replace sel="//test_definition/vtkdiff[1]/file/text()">tm_q_ts_20_t_20000.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[1]/reference_file/text()">expected_tm_q_ts_20_t_20000.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/file/text()">tm_q_ts_20_t_20000.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/reference_file/text()">expected_tm_q_ts_20_t_20000.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[3]/file/text()">tm_q_ts_20_t_20000.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[3]/reference_file/text()">expected_tm_q_ts_20_t_20000.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[4]/file/text()">tm_q_ts_20_t_20000.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[4]/reference_file/text()">expected_tm_q_ts_20_t_20000.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[field='temperature']/absolute_tolerance/text()">2e-6</replace>
+    <replace sel="//test_definition/vtkdiff[field='temperature']/relative_tolerance/text()">1e-15</replace>
+    <replace sel="//test_definition/vtkdiff[field='sigma']/absolute_tolerance/text()">5e-6</replace>
+    <replace sel="//test_definition/vtkdiff[field='sigma']/relative_tolerance/text()">1e-15</replace>
+    <replace sel="//test_definition/vtkdiff[field='epsilon']/absolute_tolerance/text()">5e-6</replace>
+    <replace sel="//test_definition/vtkdiff[field='epsilon']/relative_tolerance/text()">1e-15</replace>
+</OpenGeoSysProjectDiff>
