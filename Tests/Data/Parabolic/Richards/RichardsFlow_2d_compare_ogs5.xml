@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="RichardsFlow_2d_small.prj">
+    <!-- RichardsFlow_2d_small run to t = 100 s and compared with the OGS-5
+         pressure solution with piecewise linear curves. -->
+    <replace sel="//time_stepping/t_end/text()">100</replace>
+    <remove sel="/*/curves/curve[name='capillary_pressure']/interpolation"/>
+    <remove sel="/*/curves/curve[name='capillary_pressure']/left_end_slope"/>
+    <remove sel="/*/curves/curve[name='relative_permeability']/interpolation"/>
+    <replace sel="//test_definition/vtkdiff/file/text()">richards_ts_100_t_100.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff/reference_file/text()">h_us_quad_1000.vtu</replace>
+    <add sel="//test_definition/vtkdiff/field" pos="after">
+        <reference_field>PRESSURE1</reference_field>
+    </add>
+    <replace sel="//test_definition/vtkdiff/absolute_tolerance/text()">1e-1</replace>
+    <replace sel="//test_definition/vtkdiff/relative_tolerance/text()">1e-1</replace>
+</OpenGeoSysProjectDiff>
