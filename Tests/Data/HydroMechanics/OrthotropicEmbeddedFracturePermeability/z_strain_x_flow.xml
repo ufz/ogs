@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="x_strain_y_flow.prj">
+    <!-- x_strain_y_flow with the strain applied in z-direction and the flow in
+         x-direction. -->
+    <replace sel="//output/prefix/text()">z_strain_x_flow</replace>
+    <remove sel="//output/variables/variable[.='epsilon']"/>
+    <add sel="//output/variables/variable[.='epsilon_xy']" pos="after">
+        <variable>epsilon</variable>
+    </add>
+    <replace sel="//process_variable[name='displacement']/boundary_conditions/boundary_condition[1]/geometry/text()">bottom</replace>
+    <replace sel="//process_variable[name='displacement']/boundary_conditions/boundary_condition[1]/component/text()">2</replace>
+    <replace sel="//process_variable[name='displacement']/boundary_conditions/boundary_condition[2]/geometry/text()">top</replace>
+    <replace sel="//process_variable[name='displacement']/boundary_conditions/boundary_condition[2]/component/text()">2</replace>
+    <replace sel="//process_variable[name='pressure']/boundary_conditions/boundary_condition[1]/geometry/text()">left</replace>
+    <replace sel="//process_variable[name='pressure']/boundary_conditions/boundary_condition[2]/geometry/text()">right</replace>
+    <replace sel="//test_definition/vtkdiff[1]/regex/text()">z_strain_x_flow_ts_.*_t_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/regex/text()">z_strain_x_flow_ts_.*_t_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[3]/regex/text()">z_strain_x_flow_ts_.*_t_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[4]/regex/text()">z_strain_x_flow_ts_.*_t_.*.vtu</replace>
+</OpenGeoSysProjectDiff>
