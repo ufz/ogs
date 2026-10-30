@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="cube_1e0_neumann.prj">
+    <!-- cube_1e0_neumann on the 1e5 mesh. -->
+    <replace sel="/*/mesh/text()">cube_1x1x1_hex_1e5.vtu</replace>
+    <replace sel="/*/time_loop/output/prefix/text()">cube_1e5_neumann</replace>
+    <replace sel="/*/test_definition/vtkdiff/file/text()">cube_1e5_neumann_ts_1_t_1.000000.vtu</replace>
+    <replace sel="/*/test_definition/vtkdiff/reference_file/text()">cube_1x1x1_hex_1e5.vtu</replace>
+    <replace sel="/*/test_definition/vtkdiff/absolute_tolerance/text()">1e-2</replace>
+    <replace sel="/*/test_definition/vtkdiff/relative_tolerance/text()">1e-2</replace>
+</OpenGeoSysProjectDiff>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="square_1e2_volumetricsourceterm.prj">
+    <!-- square_1e2_volumetricsourceterm on the 1e3 mesh with the Dirichlet
+         values raised by one. -->
+    <replace sel="/*/meshes/mesh[1]/text()">square_1x1_quad_1e3.vtu</replace>
+    <replace sel="/*/meshes/mesh[2]/text()">square_1x1_quad_1e3_volumetric_source_term.vtu</replace>
+    <replace sel="/*/meshes/mesh[3]/text()">square_1x1_quad_1e3_geometry_right.vtu</replace>
+    <replace sel="/*/meshes/mesh[4]/text()">square_1x1_quad_1e3_geometry_left.vtu</replace>
+    <replace sel="/*/time_loop/output/prefix/text()">square_1e3_volumetricsourceterm</replace>
+    <replace sel="/*/parameters/parameter[name='p_Dirichlet_left']/value/text()">2</replace>
+    <replace sel="/*/parameters/parameter[name='p_Dirichlet_right']/value/text()">1</replace>
+    <replace sel="/*/process_variables/process_variable/boundary_conditions/boundary_condition[1]/mesh/text()">square_1x1_quad_1e3_geometry_left</replace>
+    <replace sel="/*/process_variables/process_variable/boundary_conditions/boundary_condition[2]/mesh/text()">square_1x1_quad_1e3_geometry_right</replace>
+    <replace sel="/*/process_variables/process_variable/source_terms/source_term/mesh/text()">square_1x1_quad_1e3_volumetric_source_term</replace>
+    <replace sel="/*/test_definition/vtkdiff/file/text()">square_1e3_volumetricsourceterm_ts_1_t_1.000000.vtu</replace>
+    <replace sel="/*/test_definition/vtkdiff/reference_file/text()">square_1x1_quad_1e3_volumetricsourceterm_analytical_solution.vtu</replace>
+    <replace sel="/*/test_definition/vtkdiff/absolute_tolerance/text()">1e-10</replace>
+    <replace sel="/*/test_definition/vtkdiff/relative_tolerance/text()">1e-11</replace>
+</OpenGeoSysProjectDiff>

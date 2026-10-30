@@ -47,7 +47,7 @@ else:
 # %%
 resolution = "2e4"
 subprocess.run(
-    f"ogs cube_{resolution}.prj -o {out_dir} > {out_dir}/log.txt",
+    f"ogs cube_{resolution}.xml -o {out_dir} > {out_dir}/log.txt",
     shell=True,
     check=True,
 )

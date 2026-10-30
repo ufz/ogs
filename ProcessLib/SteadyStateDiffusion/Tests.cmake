@@ -27,14 +27,20 @@ foreach(mesh_size 1e0 1e1 1e2 1e3)
         )
     endif()
 
+    # The 1e0 project files are the bases of the other mesh sizes' patches.
+    if("${mesh_size}" STREQUAL "1e0")
+        set(_ext prj)
+    else()
+        set(_ext xml)
+    endif()
     if(NOT (OGS_USE_MPI OR OGS_USE_LIS))
         OgsTest(
             PROJECTFILE
-                Elliptic/cube_1x1x1_SteadyStateDiffusion/cube_${mesh_size}_newton.prj
+                Elliptic/cube_1x1x1_SteadyStateDiffusion/cube_${mesh_size}_newton.${_ext}
         )
         OgsTest(
             PROJECTFILE
-                Elliptic/cube_1x1x1_SteadyStateDiffusion/cube_${mesh_size}_neumann.prj
+                Elliptic/cube_1x1x1_SteadyStateDiffusion/cube_${mesh_size}_neumann.${_ext}
         )
     endif()
 endforeach()
@@ -45,15 +51,21 @@ if(NOT (OGS_USE_MPI OR OGS_USE_LIS))
         if("${mesh_size}" STREQUAL "1e6")
             set(RUNTIME 75)
         endif()
+        # cube_1e4.prj is the base of the other mesh sizes' patches.
+        if("${mesh_size}" STREQUAL "1e4")
+            set(_ext prj)
+        else()
+            set(_ext xml)
+        endif()
         OgsTest(
-            PROJECTFILE Elliptic/cube_1x1x1_SteadyStateDiffusion/cube_${mesh_size}.prj
+            PROJECTFILE Elliptic/cube_1x1x1_SteadyStateDiffusion/cube_${mesh_size}.${_ext}
             RUNTIME ${RUNTIME}
             NAME_SUFFIX ${mesh_size}
         )
 
         OgsTest(
             PROJECTFILE
-                Elliptic/cube_1x1x1_SteadyStateDiffusion/cube_${mesh_size}_neumann.prj
+                Elliptic/cube_1x1x1_SteadyStateDiffusion/cube_${mesh_size}_neumann.xml
             RUNTIME ${RUNTIME}
             NAME_SUFFIX ${mesh_size}_Neumann
         )
@@ -140,7 +152,7 @@ if(NOT (OGS_USE_MPI OR OGS_USE_LIS))
         )
 
         OgsTest(
-            PROJECTFILE Elliptic/line_1_SteadyStateDiffusion/line_${mesh_size}_neumann.prj
+            PROJECTFILE Elliptic/line_1_SteadyStateDiffusion/line_${mesh_size}_neumann.xml
             NAME_SUFFIX ${mesh_size}_Neumann
         )
         OgsTest(PROJECTFILE Elliptic/cube_1x1x1_SteadyStateDiffusion/drainage_excavation.prj)
@@ -164,7 +176,7 @@ if(NOT (OGS_USE_MPI OR OGS_USE_LIS))
 
         OgsTest(
             PROJECTFILE
-                Elliptic/line_1_SteadyStateDiffusion/line_${mesh_size}_time_dep_neumann.prj
+                Elliptic/line_1_SteadyStateDiffusion/line_${mesh_size}_time_dep_neumann.xml
             NAME_SUFFIX ${mesh_size}_Time_Dep_Neumann
         )
     endforeach()
@@ -172,17 +184,17 @@ endif()
 
 # Some Neumann BC tests
 if(NOT (OGS_USE_MPI OR OGS_USE_LIS))
-    OgsTest(PROJECTFILE Elliptic/cube_1x1x1_SteadyStateDiffusion/cube_1e3_top_neumann.prj)
+    OgsTest(PROJECTFILE Elliptic/cube_1x1x1_SteadyStateDiffusion/cube_1e3_top_neumann.xml)
     OgsTest(PROJECTFILE Elliptic/cube_1x1x1_SteadyStateDiffusion/cube_1e3_bottom_neumann.prj)
     # Some Neumann BC tests -- Newton
-    OgsTest(PROJECTFILE Elliptic/cube_1x1x1_SteadyStateDiffusion/cube_1e3_top_neumann_newton.prj)
-    OgsTest(PROJECTFILE Elliptic/cube_1x1x1_SteadyStateDiffusion/cube_1e3_bottom_neumann_newton.prj)
+    OgsTest(PROJECTFILE Elliptic/cube_1x1x1_SteadyStateDiffusion/cube_1e3_top_neumann_newton.xml)
+    OgsTest(PROJECTFILE Elliptic/cube_1x1x1_SteadyStateDiffusion/cube_1e3_bottom_neumann_newton.xml)
     # test SurfaceFlux
     OgsTest(PROJECTFILE Elliptic/cube_1x1x1_SteadyStateDiffusion/cube_1e3_calculatesurfaceflux.prj)
-    OgsTest(PROJECTFILE Elliptic/cube_1x1x1_SteadyStateDiffusion/cube_1e3_neumann_calculatesurfaceflux.prj)
-    OgsTest(PROJECTFILE Elliptic/cube_1x1x1_SteadyStateDiffusion/cube_2e3_prism_surfaceflux_left_right.prj)
-    OgsTest(PROJECTFILE Elliptic/cube_1x1x1_SteadyStateDiffusion/cube_2e3_prism_surfaceflux_front_back.prj)
-    OgsTest(PROJECTFILE Elliptic/cube_1x1x1_SteadyStateDiffusion/cube_2e3_prism_surfaceflux_top_bottom.prj)
+    OgsTest(PROJECTFILE Elliptic/cube_1x1x1_SteadyStateDiffusion/cube_1e3_neumann_calculatesurfaceflux.xml)
+    OgsTest(PROJECTFILE Elliptic/cube_1x1x1_SteadyStateDiffusion/cube_2e3_prism_surfaceflux_left_right.xml)
+    OgsTest(PROJECTFILE Elliptic/cube_1x1x1_SteadyStateDiffusion/cube_2e3_prism_surfaceflux_front_back.xml)
+    OgsTest(PROJECTFILE Elliptic/cube_1x1x1_SteadyStateDiffusion/cube_2e3_prism_surfaceflux_top_bottom.xml)
     OgsTest(PROJECTFILE Elliptic/wedge_1x1x1_SteadyStateDiffusion/wedge_1e3_prism_surfaceflux_diagonal.prj)
 endif()
 
@@ -194,13 +206,13 @@ if(NOT OGS_USE_MPI)
 endif()
 # WEDGE 1x1 GROUNDWATER FLOW TEST -- same setup as above test but in cartesian coordinates
 if(NOT (OGS_USE_MPI OR OGS_USE_LIS))
-    OgsTest(PROJECTFILE Elliptic/square_1x1_SteadyStateDiffusion/wedge_1e2_axi_ang_0.02.prj)
+    OgsTest(PROJECTFILE Elliptic/square_1x1_SteadyStateDiffusion/wedge_1e2_axi_ang_0.02.xml)
     # SQUARE 1x1 GROUNDWATER FLOW TEST -- AXIALLY SYMMETRIC, 1e4
     # The results were compared to an analytical solution (method of manufactured
     # solutions). The vtkdiff comparison is against the numerical solution.
-    OgsTest(PROJECTFILE Elliptic/square_1x1_SteadyStateDiffusion/square_1e4_axi.prj)
+    OgsTest(PROJECTFILE Elliptic/square_1x1_SteadyStateDiffusion/square_1e4_axi.xml)
     # WEDGE 1x1 GROUNDWATER FLOW TEST -- same setup as above test but in cartesian coordinates
-    OgsTest(PROJECTFILE Elliptic/square_1x1_SteadyStateDiffusion/wedge_1e4_axi_ang_0.02.prj)
+    OgsTest(PROJECTFILE Elliptic/square_1x1_SteadyStateDiffusion/wedge_1e4_axi_ang_0.02.xml)
 endif()
 
 # Serial XDMF output
@@ -254,11 +266,11 @@ if(OGS_USE_MPI AND TARGET xdmfdiff)
         WRAPPER mpirun -np 3
     )
     OgsTest(
-        PROJECTFILE EllipticPETSc/cube_1e3_XDMF_np3_2files.prj
+        PROJECTFILE EllipticPETSc/cube_1e3_XDMF_np3_2files.xml
         WRAPPER mpirun -np 3
     )
     OgsTest(
-        PROJECTFILE EllipticPETSc/cube_1e3_XDMF_np3_3files.prj
+        PROJECTFILE EllipticPETSc/cube_1e3_XDMF_np3_3files.xml
         WRAPPER mpirun -np 3
     )
     OgsTest(
@@ -296,8 +308,13 @@ if(OGS_USE_MPI)
                 WRAPPER mpirun -np 1
             )
         endif()
+        if("${mesh_size}" STREQUAL "1e0")
+            set(_ext prj)
+        else()
+            set(_ext xml)
+        endif()
         OgsTest(
-            PROJECTFILE Elliptic/cube_1x1x1_SteadyStateDiffusion/cube_${mesh_size}_neumann.prj
+            PROJECTFILE Elliptic/cube_1x1x1_SteadyStateDiffusion/cube_${mesh_size}_neumann.${_ext}
             WRAPPER mpirun -np 1
         )
     endforeach()
@@ -311,14 +328,19 @@ if(OGS_USE_MPI)
         if("${mesh_size}" STREQUAL "1e6")
             set(RUNTIME 430)
         endif()
+        if("${mesh_size}" STREQUAL "1e4")
+            set(_ext prj)
+        else()
+            set(_ext xml)
+        endif()
         OgsTest(
-            PROJECTFILE Elliptic/cube_1x1x1_SteadyStateDiffusion/cube_${mesh_size}.prj
+            PROJECTFILE Elliptic/cube_1x1x1_SteadyStateDiffusion/cube_${mesh_size}.${_ext}
             RUNTIME ${RUNTIME}
             WRAPPER mpirun -np 1
         )
         OgsTest(
             PROJECTFILE
-                Elliptic/cube_1x1x1_SteadyStateDiffusion/cube_${mesh_size}_neumann.prj
+                Elliptic/cube_1x1x1_SteadyStateDiffusion/cube_${mesh_size}_neumann.xml
             RUNTIME ${RUNTIME}
             WRAPPER mpirun -np 1
         )
@@ -372,7 +394,7 @@ if(OGS_USE_MPI)
         )
 
         OgsTest(
-            PROJECTFILE Elliptic/line_1_SteadyStateDiffusion/line_${mesh_size}_neumann.prj
+            PROJECTFILE Elliptic/line_1_SteadyStateDiffusion/line_${mesh_size}_neumann.xml
             WRAPPER mpirun -np 1
             NAME_SUFFIX ${mesh_size}_Neumann
         )
@@ -387,14 +409,14 @@ if(NOT (OGS_USE_MPI OR OGS_USE_LIS))
     # analytical solution in 2 dimensions is valid:
     # u(x,y) = ln(sqrt((x-xi)^2+(y-eta)^2))/(2 * Pi)
     OgsTest(PROJECTFILE Elliptic/circle_radius_1/circle_1e1_axi.prj)
-    OgsTest(PROJECTFILE Elliptic/circle_radius_1/circle_1e2_axi.prj)
-    OgsTest(PROJECTFILE Elliptic/circle_radius_1/circle_1e3_axi.prj)
-    OgsTest(PROJECTFILE Elliptic/circle_radius_1/circle_1e4_axi.prj)
-    OgsTest(PROJECTFILE Elliptic/circle_radius_1/circle_1e5_axi.prj)
+    OgsTest(PROJECTFILE Elliptic/circle_radius_1/circle_1e2_axi.xml)
+    OgsTest(PROJECTFILE Elliptic/circle_radius_1/circle_1e3_axi.xml)
+    OgsTest(PROJECTFILE Elliptic/circle_radius_1/circle_1e4_axi.xml)
+    OgsTest(PROJECTFILE Elliptic/circle_radius_1/circle_1e5_axi.xml)
     OgsTest(PROJECTFILE Elliptic/circle_radius_1/circle_1e6_axi.prj RUNTIME 4)
     OgsTest(PROJECTFILE Elliptic/square_1x1_SteadyStateDiffusion/square_1e6_with_nodal_sources.prj RUNTIME 30)
     OgsTest(PROJECTFILE Elliptic/square_1x1_SteadyStateDiffusion/square_1e2_volumetricsourceterm.prj)
-    OgsTest(PROJECTFILE Elliptic/square_1x1_SteadyStateDiffusion/square_1e3_volumetricsourceterm.prj)
+    OgsTest(PROJECTFILE Elliptic/square_1x1_SteadyStateDiffusion/square_1e3_volumetricsourceterm.xml)
     OgsTest(PROJECTFILE Elliptic/quarter_disc/quarter_disc_neumann.prj)
     OgsTest(PROJECTFILE Elliptic/quarter_circle/quarter_circle_neumann.prj)
     # the analytical solution is: sin(2*Pi*x-Pi/2)*sin(2*Pi*y-Pi/2)
@@ -402,7 +424,7 @@ if(NOT (OGS_USE_MPI OR OGS_USE_LIS))
     OgsTest(PROJECTFILE Elliptic/square_1x1_SteadyStateDiffusion/square_1e3_volumetricsourcetermdataarray.prj)
     OgsTest(PROJECTFILE Elliptic/square_1x1_SteadyStateDiffusion_Python/square_1e3_laplace_eq.prj)
     OgsTest(PROJECTFILE Elliptic/square_1x1_SteadyStateDiffusion_Python/square_1e3_poisson_sin_x_sin_y.prj)
-    OgsTest(PROJECTFILE Elliptic/square_1x1_SteadyStateDiffusion_Python/square_1e5_poisson_sin_x_sin_y.prj)
+    OgsTest(PROJECTFILE Elliptic/square_1x1_SteadyStateDiffusion_Python/square_1e5_poisson_sin_x_sin_y.xml)
 endif()
 
 if(OGS_USE_EIGEN_UNSUPPORTED AND NOT (OGS_USE_MPI OR OGS_USE_LIS))

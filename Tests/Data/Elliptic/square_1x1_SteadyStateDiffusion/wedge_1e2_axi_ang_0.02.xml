@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="square_1e2_axi.prj">
+    <!-- The axially symmetric square_1e2_axi solved on a thin 3D wedge in
+         Cartesian coordinates; the radius is sqrt(x^2 + y^2), the axis is z. -->
+    <remove sel="/*/mesh/@axially_symmetric"/>
+    <replace sel="/*/mesh/text()">wedge-1e2-ang-0.02.vtu</replace>
+    <replace sel="/*/geometry/text()">wedge-ang-0.02.gml</replace>
+    <replace sel="/*/time_loop/output/prefix/text()">wedge_1e2_ang_0.02</replace>
+    <replace sel="/*/parameters/parameter[name='solution']/expression/text()">sin(2*pi*z) * (x^2 + y^2)</replace>
+    <replace sel="/*/parameters/parameter[name='dsolution_dy']/expression/text()">-2*pi * cos(2*pi*z) * (x^2 + y^2)</replace>
+    <replace sel="/*/parameters/parameter[name='ambient_temperature']/expression/text()">3 * sin(2*pi*z)</replace>
+    <replace sel="/*/parameters/parameter[name='source_term']/expression/text()">4 * sin(2*pi*z) * (pi^2 * (x^2 + y^2) - 1)</replace>
+    <replace sel="/*/process_variables/process_variable/source_terms/source_term/mesh/text()">wedge-1e2-ang-0.02</replace>
+    <replace sel="/*/test_definition/vtkdiff/file/text()">wedge_1e2_ang_0.02_ts_1_t_1.000000.vtu</replace>
+    <replace sel="/*/test_definition/vtkdiff/absolute_tolerance/text()">4e-14</replace>
+</OpenGeoSysProjectDiff>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="line_1e1.prj">
+    <!-- line_1e1 with a Neumann instead of a Dirichlet condition on the right. -->
+    <replace sel="/*/time_loop/output/prefix/text()">line_1e1_neumann</replace>
+    <replace sel="/*/parameters/parameter[name='p_Dirichlet_left']/value/text()">1</replace>
+    <replace sel="/*/parameters/parameter[name='p_Dirichlet_left']/name/text()">p_neumann</replace>
+    <replace sel="/*/parameters/parameter[name='p_Dirichlet_right']/name/text()">p_Dirichlet</replace>
+    <replace sel="/*/process_variables/process_variable/boundary_conditions/boundary_condition[1]/parameter/text()">p_Dirichlet</replace>
+    <replace sel="/*/process_variables/process_variable/boundary_conditions/boundary_condition[2]/type/text()">Neumann</replace>
+    <replace sel="/*/process_variables/process_variable/boundary_conditions/boundary_condition[2]/parameter/text()">p_neumann</replace>
+    <replace sel="/*/test_definition/vtkdiff/file/text()">line_1e1_neumann_ts_1_t_1.000000.vtu</replace>
+    <replace sel="/*/test_definition/vtkdiff/reference_field/text()">D1_left_N1_right</replace>
+    <replace sel="/*/test_definition/vtkdiff/absolute_tolerance/text()">1e-14</replace>
+    <replace sel="/*/test_definition/vtkdiff/relative_tolerance/text()">1e-14</replace>
+</OpenGeoSysProjectDiff>
