@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="flow_fully_saturated.prj">
+    <!-- flow_fully_saturated with an anisotropic permeability tensor. -->
+    <replace sel="//medium/properties/property[name='permeability']/value/text()">7.75e-13 3.8971143170299739104e-13 3.8971143170299739104e-13 3.25e-13</replace>
+    <replace sel="//output/prefix/text()">flow_fully_saturated_anisotropic</replace>
+    <replace sel="//test_definition/vtkdiff[1]/regex/text()">flow_fully_saturated_anisotropic_ts_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/regex/text()">flow_fully_saturated_anisotropic_ts_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[3]/regex/text()">flow_fully_saturated_anisotropic_ts_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[4]/regex/text()">flow_fully_saturated_anisotropic_ts_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[5]/regex/text()">flow_fully_saturated_anisotropic_ts_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[6]/regex/text()">flow_fully_saturated_anisotropic_ts_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[7]/regex/text()">flow_fully_saturated_anisotropic_ts_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[4]/absolute_tolerance/text()">2e-15</replace>
+    <replace sel="//test_definition/vtkdiff[4]/relative_tolerance/text()">2e-15</replace>
+</OpenGeoSysProjectDiff>
