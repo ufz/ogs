@@ -161,7 +161,7 @@ if(NOT OGS_USE_LIS)
     if(NOT OGS_USE_MPI)
         OgsTest(PROJECTFILE Mechanics/m1_1Dload/m1_1Dload.prj)
         OgsTest(PROJECTFILE Mechanics/m1_1Dlozenge/m1_1Dlozenge.prj)
-        OgsTest(PROJECTFILE Mechanics/m1_2Dload/m1_2Dload.prj)
+        OgsTest(PROJECTFILE Mechanics/m1_2Dload/m1_2Dload.xml)
 
         if(OGS_USE_MFRONT)
             OgsTest(PROJECTFILE Mechanics/m1_3Dbottom/m1_3Dbottom.prj)
@@ -169,8 +169,8 @@ if(NOT OGS_USE_LIS)
 
         OgsTest(PROJECTFILE Mechanics/m1_3Dgravity/m1_3Dgravity.prj)
         OgsTest(PROJECTFILE Mechanics/m1_3Dload/m1_3Dload.prj)
-        OgsTest(PROJECTFILE Mechanics/m1_3Dsquare/m1_3Dsquare.prj RUNTIME 9)
-        OgsTest(PROJECTFILE Mechanics/m1_3Dtopload/m1_3Dtopload.prj RUNTIME 3)
+        OgsTest(PROJECTFILE Mechanics/m1_3Dsquare/m1_3Dsquare.xml RUNTIME 9)
+        OgsTest(PROJECTFILE Mechanics/m1_3Dtopload/m1_3Dtopload.xml RUNTIME 3)
 
         # Tests for Principal Stress Output
         OgsTest(PROJECTFILE Mechanics/Linear/PrincipalStress/sphere.prj)

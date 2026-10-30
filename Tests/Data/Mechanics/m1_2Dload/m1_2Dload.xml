@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="../m1_1Dload/m1_1Dload.prj">
+    <!-- m1_1Dload with another Young's modulus, all displacement components
+         fixed on SURFACE1, and two additional Neumann loads; only the
+         convergence of the z-displacement is checked. -->
+    <replace sel="/*/mesh/text()">m1_2Dload.vtu</replace>
+    <replace sel="/*/geometry/text()">m1_2Dload.gml</replace>
+    <replace sel="//convergence_criterion/reltols/text()"> 1.0e+15 1.0e+15 1.0e-9 </replace>
+    <replace sel="//output/prefix/text()">m1_2Dload</replace>
+    <replace sel="/*/parameters/parameter[name='E']/index_values/value/text()">1.25E+10</replace>
+    <replace sel="/*/parameters/parameter[name='sigma0']/value/text()">5.e+8</replace>
+    <add sel="/*/parameters">
+        <parameter>
+            <name>-sigma0</name>
+            <type>Constant</type>
+            <value>-5.e+8</value>
+        </parameter>
+    </add>
+    <replace sel="//process_variable/boundary_conditions/boundary_condition[2]/geometry/text()">SURFACE1</replace>
+    <replace sel="//process_variable/boundary_conditions/boundary_condition[3]/geometry/text()">SURFACE1</replace>
+    <add sel="//process_variable/boundary_conditions">
+        <boundary_condition>
+            <geometrical_set>geometry</geometrical_set>
+            <geometry>SURFACE11</geometry>
+            <type>Neumann</type>
+            <component>2</component>
+            <parameter>sigma0</parameter>
+        </boundary_condition>
+        <boundary_condition>
+            <geometrical_set>geometry</geometrical_set>
+            <geometry>SURFACE7</geometry>
+            <type>Neumann</type>
+            <component>0</component>
+            <parameter>-sigma0</parameter>
+        </boundary_condition>
+    </add>
+    <replace sel="//linear_solver/petsc/parameters/text()">-sd_ksp_type cg -sd_pc_type bjacobi -sd_ksp_rtol 1e-10 -sd_ksp_max_it 10000</replace>
+    <replace sel="//test_definition/vtkdiff/file/text()">m1_2Dload_ts_1_t_1.000000.vtu</replace>
+</OpenGeoSysProjectDiff>
