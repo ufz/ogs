@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="classical_transport_example.prj">
+    <!-- classical_transport_example stabilised by full upwinding instead of
+         isotropic diffusion; output only at the fixed output times. -->
+    <remove sel="/*/processes/process/numerical_stabilization"/>
+    <add sel="/*/processes/process">
+        <numerical_stabilization>
+            <type>FullUpwind</type>
+            <cutoff_velocity>0.0</cutoff_velocity>
+        </numerical_stabilization>
+    </add>
+    <replace sel="//output/prefix/text()">classical_transport_example_full_upwind</replace>
+    <remove sel="//output/timesteps"/>
+    <replace sel="//output/fixed_output_times/text()">4800 7200</replace>
+    <remove sel="/*/test_definition"/>
+    <add sel="/*">
+        <test_definition>
+            <vtkdiff>
+                <file>classical_transport_example_full_upwind_t_4800.00.vtu</file>
+                <field>C</field>
+                <absolute_tolerance>1e-9</absolute_tolerance>
+                <relative_tolerance>1e-12</relative_tolerance>
+            </vtkdiff>
+            <vtkdiff>
+                <file>classical_transport_example_full_upwind_t_7200.00.vtu</file>
+                <field>C</field>
+                <absolute_tolerance>1e-9</absolute_tolerance>
+                <relative_tolerance>1e-12</relative_tolerance>
+            </vtkdiff>
+            <vtkdiff>
+                <file>classical_transport_example_full_upwind_t_4800.00.vtu</file>
+                <field>pressure</field>
+                <absolute_tolerance>1e-9</absolute_tolerance>
+                <relative_tolerance>1e-12</relative_tolerance>
+            </vtkdiff>
+            <vtkdiff>
+                <file>classical_transport_example_full_upwind_t_7200.00.vtu</file>
+                <field>pressure</field>
+                <absolute_tolerance>1e-9</absolute_tolerance>
+                <relative_tolerance>1e-12</relative_tolerance>
+            </vtkdiff>
+            <vtkdiff>
+                <file>classical_transport_example_full_upwind_t_4800.00.vtu</file>
+                <field>velocity</field>
+                <absolute_tolerance>1e-12</absolute_tolerance>
+                <relative_tolerance>1e-12</relative_tolerance>
+            </vtkdiff>
+            <vtkdiff>
+                <file>classical_transport_example_full_upwind_t_7200.00.vtu</file>
+                <field>velocity</field>
+                <absolute_tolerance>1e-12</absolute_tolerance>
+                <relative_tolerance>1e-12</relative_tolerance>
+            </vtkdiff>
+        </test_definition>
+    </add>
+</OpenGeoSysProjectDiff>

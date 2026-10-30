@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="DiffusionAndStorageAndAdvection.prj">
+    <!-- DiffusionAndStorageAndAdvection with longitudinal and transversal
+         dispersion. -->
+    <replace sel="//property[name='density']/independent_variable[variable_name='liquid_phase_pressure']/slope/text()">2e-5</replace>
+    <replace sel="//medium/properties/property[name='longitudinal_dispersivity']/value/text()">1</replace>
+    <replace sel="//medium/properties/property[name='transversal_dispersivity']/value/text()">1</replace>
+    <replace sel="/*/time_loop/global_process_coupling/max_iter/text()">30</replace>
+    <replace sel="//output/prefix/text()">DiffusionAndStorageAndAdvectionAndDispersion</replace>
+    <replace sel="//test_definition/vtkdiff[1]/regex/text()">DiffusionAndStorageAndAdvectionAndDispersion_ts_[0-9]*_t_[0-9]*.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/regex/text()">DiffusionAndStorageAndAdvectionAndDispersion_ts_[0-9]*_t_[0-9]*.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[3]/regex/text()">DiffusionAndStorageAndAdvectionAndDispersion_ts_[0-9]*_t_[0-9]*.000000.vtu</replace>
+</OpenGeoSysProjectDiff>

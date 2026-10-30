@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="grad_c_and_grad_p.prj">
+    <!-- grad_c_and_grad_p with C_left = 0.5 and a volumetric source term r
+         for the concentration. -->
+    <replace sel="/*/meshes/mesh[1]/text()">grad_c_and_grad_p_and_r.vtu</replace>
+    <replace sel="/*/meshes/mesh[2]/text()">grad_c_and_grad_p_and_r_left.vtu</replace>
+    <replace sel="/*/meshes/mesh[3]/text()">grad_c_and_grad_p_and_r_right.vtu</replace>
+    <replace sel="/*/parameters/parameter[name='C_left']/value/text()">0.5</replace>
+    <replace sel="//process_variable[name='pressure']/boundary_conditions/boundary_condition[1]/mesh/text()">grad_c_and_grad_p_and_r_left</replace>
+    <replace sel="//process_variable[name='pressure']/boundary_conditions/boundary_condition[2]/mesh/text()">grad_c_and_grad_p_and_r_right</replace>
+    <replace sel="//process_variable[name='C']/boundary_conditions/boundary_condition[1]/mesh/text()">grad_c_and_grad_p_and_r_right</replace>
+    <replace sel="//process_variable[name='C']/boundary_conditions/boundary_condition[2]/mesh/text()">grad_c_and_grad_p_and_r_left</replace>
+    <add sel="/*/parameters">
+        <parameter>
+            <name>r</name>
+            <type>Constant</type>
+            <value>-5e-10</value>
+        </parameter>
+    </add>
+    <add sel="//process_variable[name='C']">
+        <source_terms>
+            <source_term>
+                <mesh>grad_c_and_grad_p_and_r</mesh>
+                <type>Volumetric</type>
+                <parameter>r</parameter>
+            </source_term>
+        </source_terms>
+    </add>
+    <replace sel="//output/prefix/text()">grad_c_and_grad_p_and_r</replace>
+    <replace sel="//test_definition/vtkdiff[1]/file/text()">grad_c_and_grad_p_and_r_ts_4_t_400000000.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/file/text()">grad_c_and_grad_p_and_r_ts_4_t_400000000.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[3]/file/text()">grad_c_and_grad_p_and_r_ts_4_t_400000000.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[4]/file/text()">grad_c_and_grad_p_and_r_ts_4_t_400000000.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[5]/file/text()">grad_c_and_grad_p_and_r_ts_4_t_400000000.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[6]/file/text()">grad_c_and_grad_p_and_r_ts_4_t_400000000.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[field='C']/absolute_tolerance/text()">2.8e-8</replace>
+    <replace sel="//test_definition/vtkdiff[field='CFlux']/absolute_tolerance/text()">3.4e-13</replace>
+    <replace sel="//test_definition/vtkdiff[field='CFlux_residual']/absolute_tolerance/text()">3.1e-13</replace>
+    <replace sel="//test_definition/vtkdiff[field='darcy_velocity']/absolute_tolerance/text()">5.6e-15</replace>
+    <replace sel="//test_definition/vtkdiff[field='darcy_velocity_residual']/absolute_tolerance/text()">1.7e-15</replace>
+</OpenGeoSysProjectDiff>

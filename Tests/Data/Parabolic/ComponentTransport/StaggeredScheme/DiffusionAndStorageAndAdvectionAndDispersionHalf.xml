@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="DiffusionAndStorageAndAdvectionAndDispersion.xml">
+    <!-- DiffusionAndStorageAndAdvectionAndDispersion with the concentration
+         prescribed on the left half of the boundary only and a smaller
+         transversal dispersivity. -->
+    <replace sel="//property[name='density']/independent_variable[variable_name='liquid_phase_pressure']/reference_condition/text()">0</replace>
+    <replace sel="//property[name='density']/independent_variable[variable_name='liquid_phase_pressure']/slope/text()">5e-5</replace>
+    <replace sel="//medium/properties/property[name='transversal_dispersivity']/value/text()">0.1</replace>
+    <replace sel="//output/prefix/text()">DiffusionAndStorageAndAdvectionAndDispersionHalf</replace>
+    <replace sel="//process_variable[name='Si']/boundary_conditions/boundary_condition[geometry='left']/geometry/text()">left_half</replace>
+    <replace sel="//test_definition/vtkdiff[1]/regex/text()">DiffusionAndStorageAndAdvectionAndDispersionHalf_ts_[0-9]*_t_[0-9]*.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/regex/text()">DiffusionAndStorageAndAdvectionAndDispersionHalf_ts_[0-9]*_t_[0-9]*.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[3]/regex/text()">DiffusionAndStorageAndAdvectionAndDispersionHalf_ts_[0-9]*_t_[0-9]*.000000.vtu</replace>
+</OpenGeoSysProjectDiff>
