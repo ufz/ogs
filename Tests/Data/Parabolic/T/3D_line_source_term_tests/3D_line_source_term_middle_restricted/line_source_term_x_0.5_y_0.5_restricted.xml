@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="../3D_line_source_term_middle/line_source_term_x_0.5_y_0.5.prj">
+    <!-- line_source_term_x_0.5_y_0.5 with the line source restricted to a
+         part of the line x = 0.5, y = 0.5. -->
+    <replace sel="/*/meshes/mesh[2]/text()">line_at_x_0.5_y_0.5_restricted.vtu</replace>
+    <replace sel="//output/prefix/text()">3D_line_source_term_restricted</replace>
+    <replace sel="//source_term/mesh/text()">line_at_x_0.5_y_0.5_restricted</replace>
+    <replace sel="//test_definition/vtkdiff[1]/file/text()">3D_line_source_term_restricted_ts_1_t_1.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[1]/absolute_tolerance/text()">1e-15</replace>
+    <replace sel="//test_definition/vtkdiff[2]/file/text()">3D_line_source_term_restricted_ts_1_t_1.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/absolute_tolerance/text()">1.1e-14</replace>
+    <replace sel="//test_definition/vtkdiff[2]/relative_tolerance/text()">5e-12</replace>
+</OpenGeoSysProjectDiff>

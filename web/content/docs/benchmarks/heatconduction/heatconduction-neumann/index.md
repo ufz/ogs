@@ -60,7 +60,8 @@ Same project was also setup to be solved with the Newton-Raphson method, see
 
 Another two project files were tested with a mass-lumping method used to
 reduce oscillations for particularly small ratios of element size to time step
-increment. See `picard_masslumping.prj` and `newton_masslumping.prj` files.
+increment. See `picard_masslumping.prj` and the `newton_masslumping.xml` patch
+of it.
 
 ## Results and evaluation
 

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="../286k_prisms/line_source_term_in_cylinder.prj">
+    <!-- The 286k_prisms setup on the coarser mesh with 49k prisms. -->
+    <replace sel="/*/meshes/mesh[1]/text()">Cylinder_r_1_h_1_prism_49k.vtu</replace>
+    <replace sel="/*/meshes/mesh[3]/text()">Cylinder_r_1_h_1_prism_49k_heterogeneous_barrel.vtu</replace>
+    <replace sel="//output/prefix/text()">3D_line_source_term_in_cylinder_49k</replace>
+    <replace sel="//boundary_condition/mesh/text()">Cylinder_r_1_h_1_prism_49k_heterogeneous_barrel</replace>
+    <replace sel="//test_definition/vtkdiff/file/text()">3D_line_source_term_in_cylinder_49k_ts_1_t_1.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff/reference_file/text()">Cylinder_r_1_h_1_prism_49k.vtu</replace>
+    <replace sel="//test_definition/vtkdiff/absolute_tolerance/text()">0.2</replace>
+</OpenGeoSysProjectDiff>

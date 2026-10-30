@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="picard_masslumping.prj">
+    <!-- picard_masslumping solved by Newton with a tighter absolute
+         tolerance. -->
+    <replace sel="//convergence_criterion/abstol/text()">1e-12</replace>
+    <replace sel="/*/nonlinear_solvers/nonlinear_solver/type/text()">Newton</replace>
+    <replace sel="//output/prefix/text()">newton_masslumping</replace>
+    <replace sel="//test_definition/vtkdiff[1]/file/text()">newton_masslumping_ts_1_t_78125.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/file/text()">newton_masslumping_ts_3_t_234375.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[3]/file/text()">newton_masslumping_ts_65_t_5078125.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[4]/file/text()">newton_masslumping_ts_405_t_31640625.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[5]/file/text()">newton_masslumping_ts_500_t_39062500.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[6]/file/text()">newton_masslumping_ts_1_t_78125.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[7]/file/text()">newton_masslumping_ts_3_t_234375.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[8]/file/text()">newton_masslumping_ts_65_t_5078125.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[9]/file/text()">newton_masslumping_ts_405_t_31640625.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[10]/file/text()">newton_masslumping_ts_500_t_39062500.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[3]/absolute_tolerance/text()">1e-12</replace>
+    <replace sel="//test_definition/vtkdiff[4]/absolute_tolerance/text()">1e-12</replace>
+    <replace sel="//test_definition/vtkdiff[5]/absolute_tolerance/text()">1e-12</replace>
+</OpenGeoSysProjectDiff>
