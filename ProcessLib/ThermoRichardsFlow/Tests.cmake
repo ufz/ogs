@@ -10,8 +10,8 @@ if(NOT (OGS_USE_MPI OR OGS_USE_LIS))
     )
     OgsTest(PROJECTFILE ThermoRichardsFlow/RichardsFlow2D/RichardsFlow_2d_small_Picard.prj RUNTIME 6)
     OgsTest(PROJECTFILE ThermoRichardsFlow/RichardsFlow2D/RichardsFlow_2d_compare_ogs5.prj RUNTIME 1)
-    OgsTest(PROJECTFILE ThermoRichardsFlow/SimplifiedMechanics/TRuni_saturated.prj RUNTIME 1)
-    OgsTest(PROJECTFILE ThermoRichardsFlow/SimplifiedMechanics/TRuni_unsaturated.prj RUNTIME 1)
+    OgsTest(PROJECTFILE ThermoRichardsFlow/SimplifiedMechanics/TRuni_saturated.xml RUNTIME 1)
+    OgsTest(PROJECTFILE ThermoRichardsFlow/SimplifiedMechanics/TRuni_unsaturated.xml RUNTIME 1)
 endif()
 
 AddTest(
@@ -63,14 +63,14 @@ AddTest(
 )
 
 if(NOT OGS_USE_MPI)
-    OgsTest(PROJECTFILE ThermoRichardsFlow/SimplifiedMechanics/TRcustom_unsaturated.prj RUNTIME 1)
+    OgsTest(PROJECTFILE ThermoRichardsFlow/SimplifiedMechanics/TRcustom_unsaturated.xml RUNTIME 1)
     OgsTest(PROJECTFILE ThermoRichardsFlow/SimplifiedMechanics/TRhyd_saturated.prj RUNTIME 1)
 endif()
 
 if(NOT (OGS_USE_MPI OR OGS_USE_LIS))
-    OgsTest(PROJECTFILE ThermoRichardsFlow/SimplifiedMechanics/TRhyd_unsaturated.prj RUNTIME 1)
-    OgsTest(PROJECTFILE ThermoRichardsFlow/SimplifiedMechanics/TRuni_unsaturated_bishopstest.prj RUNTIME 1)
-    OgsTest(PROJECTFILE ThermoRichardsFlow/SimplifiedMechanics/TRhyd_unsaturated_bishopstest.prj RUNTIME 1)
+    OgsTest(PROJECTFILE ThermoRichardsFlow/SimplifiedMechanics/TRhyd_unsaturated.xml RUNTIME 1)
+    OgsTest(PROJECTFILE ThermoRichardsFlow/SimplifiedMechanics/TRuni_unsaturated_bishopstest.xml RUNTIME 1)
+    OgsTest(PROJECTFILE ThermoRichardsFlow/SimplifiedMechanics/TRhyd_unsaturated_bishopstest.xml RUNTIME 1)
     OgsTest(PROJECTFILE ThermoRichardsFlow/TaskCDECOVALEX2023/Decovalex-0-TRF.prj RUNTIME 7)
     OgsTest(PROJECTFILE ThermoRichardsFlow/TaskCDECOVALEX2023/Decovalex-0-TRF_DeVries.xml RUNTIME 7)
 endif()
@@ -85,7 +85,7 @@ endif()
 
 #PETSc
 if(OGS_USE_MPI)
-    OgsTest(PROJECTFILE ThermoRichardsFlow/SimplifiedMechanics/TRuni_unsaturated.prj WRAPPER mpirun -np 1 RUNTIME 5)
+    OgsTest(PROJECTFILE ThermoRichardsFlow/SimplifiedMechanics/TRuni_unsaturated.xml WRAPPER mpirun -np 1 RUNTIME 5)
     OgsTest(
         PROJECTFILE
             ThermoRichardsFlow/TaskCDECOVALEX2023/WithPicardNonLinearSolverAndPETSc/Decovalex-0-TRF.prj
