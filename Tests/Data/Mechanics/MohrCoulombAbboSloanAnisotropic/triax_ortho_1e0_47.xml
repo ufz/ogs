@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="triax_ORTHO_original.prj">
+    <!-- triax_ORTHO_original.prj with the anisotropy directions e0 and e1 rotated by 47
+         degrees, cf. run_script.txt, and with a test definition. -->
+    <replace sel="//convergence_criterion/abstol/text()">1e-14</replace>
+    <replace sel="//time_stepping/minimum_dt/text()">0.01</replace>
+    <replace sel="//output/prefix/text()">triax_ortho_47</replace>
+    <replace sel="/*/parameters/parameter[name='e0']/values/text()">0.6862416378687336 0.7273736415730486</replace>
+    <replace sel="/*/parameters/parameter[name='e1']/values/text()">-0.7273736415730486 0.6862416378687336</replace>
+    <add sel="/*">
+        <test_definition>
+            <vtkdiff>
+                <file>triax_ortho_47_ts_200_t_2.000000.vtu</file>
+                <field>displacement</field>
+                <absolute_tolerance>1e-14</absolute_tolerance>
+                <relative_tolerance>1e-14</relative_tolerance>
+            </vtkdiff>
+            <vtkdiff>
+                <file>triax_ortho_47_ts_200_t_2.000000.vtu</file>
+                <field>sigma</field>
+                <!-- E is 1e10 -> E * u_tol = 1e-4 -->
+                <absolute_tolerance>1e-4</absolute_tolerance>
+                <relative_tolerance>1e-4</relative_tolerance>
+            </vtkdiff>
+        </test_definition>
+    </add>
+</OpenGeoSysProjectDiff>
