@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="aniso_expansion_x45.prj">
+    <!-- aniso_expansion_x45 with the local coordinate system rotated by
+         45 degrees about the y-axis and the expansion along the first
+         local direction. -->
+    <replace sel="//output/prefix/text()">anisotropic_thermal_expansion_y45</replace>
+    <replace sel="/*/parameters/parameter[name='e0']/values/text()">0.7071067811865476 0.0 -0.7071067811865476</replace>
+    <replace sel="/*/parameters/parameter[name='e1']/values/text()">0 1 0</replace>
+    <replace sel="/*/parameters/parameter[name='e2']/values/text()">0.7071067811865476 0.0 0.7071067811865476</replace>
+    <replace sel="/*/parameters/parameter[name='expansivity_vector']/values/text()">2e-4 0 0</replace>
+    <replace sel="//test_definition/vtkdiff/file/text()">anisotropic_thermal_expansion_y45_ts_1_t_1000000.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff/reference_file/text()">expected_anisotropic_thermal_expansion_y45_ts_1_t_1000000.000000.vtu</replace>
+</OpenGeoSysProjectDiff>
