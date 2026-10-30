@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="single_fracture_3compartments_flow_CHZ.prj">
+    <!-- single_fracture_3compartments_flow_CHZ with a compressive initial
+         effective stress of 2e5 Pa in the matrix and in the fracture. -->
+    <replace sel="//output/prefix/text()">single_fracture_3compartments_flow_CHZ_sigma0</replace>
+    <replace sel="/*/parameters/parameter[name='effective_stress0']/values/text()">-2e5 -2e5 -2e5 0</replace>
+    <replace sel="/*/parameters/parameter[name='fracture_effective_stress0']/values/text()">0 -2e5</replace>
+    <replace sel="//test_definition/vtkdiff[1]/file/text()">single_fracture_3compartments_flow_CHZ_sigma0_ts_356_t_500.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/file/text()">single_fracture_3compartments_flow_CHZ_sigma0_ts_356_t_500.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[3]/file/text()">single_fracture_3compartments_flow_CHZ_sigma0_ts_356_t_500.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[4]/file/text()">single_fracture_3compartments_flow_CHZ_sigma0_ts_356_t_500.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[5]/file/text()">single_fracture_3compartments_flow_CHZ_sigma0_ts_356_t_500.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[6]/file/text()">single_fracture_3compartments_flow_CHZ_sigma0_ts_356_t_500.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[7]/file/text()">single_fracture_3compartments_flow_CHZ_sigma0_ts_356_t_500.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[8]/file/text()">single_fracture_3compartments_flow_CHZ_sigma0_ts_356_t_500.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[9]/file/text()">single_fracture_3compartments_flow_CHZ_sigma0_ts_356_t_500.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[10]/file/text()">single_fracture_3compartments_flow_CHZ_sigma0_ts_356_t_500.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[11]/file/text()">single_fracture_3compartments_flow_CHZ_sigma0_ts_356_t_500.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[12]/file/text()">single_fracture_3compartments_flow_CHZ_sigma0_ts_356_t_500.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[13]/file/text()">single_fracture_3compartments_flow_CHZ_sigma0_ts_356_t_500.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[14]/file/text()">single_fracture_3compartments_flow_CHZ_sigma0_ts_356_t_500.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[15]/file/text()">single_fracture_3compartments_flow_CHZ_sigma0_ts_356_t_500.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[field='pressure']/absolute_tolerance/text()">1.1e-10</replace>
+    <replace sel="//test_definition/vtkdiff[field='pressure_interpolated']/absolute_tolerance/text()">1.1e-10</replace>
+    <replace sel="//test_definition/vtkdiff[field='fracture_stress']/absolute_tolerance/text()">5e-10</replace>
+    <replace sel="//test_definition/vtkdiff[field='fracture_stress']/relative_tolerance/text()">1e-11</replace>
+    <replace sel="//test_definition/vtkdiff[field='sigma']/absolute_tolerance/text()">5e-9</replace>
+    <replace sel="//test_definition/vtkdiff[field='fracture_stress_avg']/absolute_tolerance/text()">5e-10</replace>
+    <replace sel="//test_definition/vtkdiff[field='fracture_stress_avg']/relative_tolerance/text()">1e-11</replace>
+    <replace sel="//test_definition/vtkdiff[field='sigma_avg']/absolute_tolerance/text()">5e-9</replace>
+</OpenGeoSysProjectDiff>

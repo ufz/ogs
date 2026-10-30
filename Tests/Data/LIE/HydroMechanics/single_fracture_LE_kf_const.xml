@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="single_fracture_LE_kf_cubic.prj">
+    <!-- single_fracture_LE_kf_cubic with a constant fracture permeability
+         instead of the cubic law. -->
+    <replace sel="//output/prefix/text()">out_single_fracture_LE_kf_const</replace>
+    <replace sel="//medium[@id='1']/properties/property[name='permeability']/type/text()">Constant</replace>
+    <add sel="//medium[@id='1']/properties/property[name='permeability']">
+        <value>8.33333E-12</value>
+    </add>
+    <replace sel="//test_definition/vtkdiff[1]/regex/text()">out_single_fracture_LE_kf_const_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/regex/text()">out_single_fracture_LE_kf_const_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[3]/regex/text()">out_single_fracture_LE_kf_const_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[4]/regex/text()">out_single_fracture_LE_kf_const_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[5]/regex/text()">out_single_fracture_LE_kf_const_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[6]/regex/text()">out_single_fracture_LE_kf_const_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[7]/regex/text()">out_single_fracture_LE_kf_const_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[8]/regex/text()">out_single_fracture_LE_kf_const_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[9]/regex/text()">out_single_fracture_LE_kf_const_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[10]/regex/text()">out_single_fracture_LE_kf_const_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[11]/regex/text()">out_single_fracture_LE_kf_const_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[12]/regex/text()">out_single_fracture_LE_kf_const_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[13]/regex/text()">out_single_fracture_LE_kf_const_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[14]/regex/text()">out_single_fracture_LE_kf_const_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[15]/regex/text()">out_single_fracture_LE_kf_const_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[16]/regex/text()">out_single_fracture_LE_kf_const_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[17]/regex/text()">out_single_fracture_LE_kf_const_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[field='sigma_avg']/absolute_tolerance/text()">9e-10</replace>
+    <replace sel="//test_definition/vtkdiff[field='sigma_avg']/relative_tolerance/text()">2.4e-11</replace>
+</OpenGeoSysProjectDiff>

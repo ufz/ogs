@@ -1,9 +1,9 @@
 # LIE; HydroMechanics
 if (NOT (OGS_USE_LIS OR OGS_USE_MPI))
     OgsTest(PROJECTFILE LIE/HydroMechanics/single_fracture_constK.prj RUNTIME 7)
-    OgsTest(PROJECTFILE LIE/HydroMechanics/single_fracture_CZ_kf_const.prj RUNTIME 191)
-    OgsTest(PROJECTFILE LIE/HydroMechanics/single_fracture_CZ_kf_cubic.prj RUNTIME 86)
-    OgsTest(PROJECTFILE LIE/HydroMechanics/single_fracture_LE_kf_const.prj RUNTIME 67)
+    OgsTest(PROJECTFILE LIE/HydroMechanics/single_fracture_CZ_kf_const.xml RUNTIME 191)
+    OgsTest(PROJECTFILE LIE/HydroMechanics/single_fracture_CZ_kf_cubic.xml RUNTIME 86)
+    OgsTest(PROJECTFILE LIE/HydroMechanics/single_fracture_LE_kf_const.xml RUNTIME 67)
     OgsTest(PROJECTFILE LIE/HydroMechanics/single_fracture_LE_kf_cubic.prj RUNTIME 43)
 endif()
 
@@ -29,7 +29,7 @@ endif()
 if(NOT (OGS_USE_LIS OR OGS_USE_MPI))
     OgsTest(
         PROJECTFILE
-            LIE/HydroMechanics/single_fracture_3compartments_flow_linear_aperture0_e.prj
+            LIE/HydroMechanics/single_fracture_3compartments_flow_linear_aperture0_e.xml
     )
 
     OgsTest(
@@ -40,7 +40,7 @@ if(NOT (OGS_USE_LIS OR OGS_USE_MPI))
 
     OgsTest(
         PROJECTFILE
-            LIE/HydroMechanics/single_fracture_3compartments_flow_CHZ_sigma0.prj
+            LIE/HydroMechanics/single_fracture_3compartments_flow_CHZ_sigma0.xml
     )
 
     OgsTest(
