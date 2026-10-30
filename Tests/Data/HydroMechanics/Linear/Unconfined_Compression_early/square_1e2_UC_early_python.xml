@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="square_1e2_UC_early.prj">
+    <!-- square_1e2_UC_early with the Dirichlet boundary conditions given by
+         the Python objects in python_boundary.py. -->
+    <add sel="/*/geometry" pos="after">
+        <python_script>python_boundary.py</python_script>
+    </add>
+    <replace sel="//output/prefix/text()">square_1e2_UC_early_python</replace>
+    <replace sel="//process_variable[name='displacement']/boundary_conditions/boundary_condition[1]/type/text()">Python</replace>
+    <replace sel="//process_variable[name='displacement']/boundary_conditions/boundary_condition[1]/parameter"><bc_object>bc_u_D_0</bc_object></replace>
+    <replace sel="//process_variable[name='displacement']/boundary_conditions/boundary_condition[2]/type/text()">Python</replace>
+    <replace sel="//process_variable[name='displacement']/boundary_conditions/boundary_condition[2]/parameter"><bc_object>bc_u_D_0</bc_object></replace>
+    <replace sel="//process_variable[name='displacement']/boundary_conditions/boundary_condition[3]/type/text()">Python</replace>
+    <replace sel="//process_variable[name='displacement']/boundary_conditions/boundary_condition[3]/parameter"><bc_object>bc_u_D_top</bc_object></replace>
+    <replace sel="//process_variable[name='pressure']/boundary_conditions/boundary_condition[1]/type/text()">Python</replace>
+    <replace sel="//process_variable[name='pressure']/boundary_conditions/boundary_condition[1]/parameter"><bc_object>bc_p_D_0</bc_object></replace>
+    <remove sel="/*/parameters/parameter[name='dirichlet0']"/>
+    <remove sel="/*/parameters/parameter[name='displacementTop']"/>
+    <replace sel="//test_definition/vtkdiff[1]/regex/text()">square_1e2_UC_early_python_ts.*_t_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/regex/text()">square_1e2_UC_early_python_ts.*_t_.*.vtu</replace>
+</OpenGeoSysProjectDiff>

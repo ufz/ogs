@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="square_1e2.prj">
+    <!-- square_1e2 with linear displacement elements on a quad4 mesh. -->
+    <replace sel="/*/mesh/text()">square_1x1_quad4_1e2.vtu</replace>
+    <replace sel="/*/processes/process/integration_order/text()">2</replace>
+    <replace sel="//output/prefix/text()">square_1e2_linear</replace>
+    <replace sel="//process_variable[name='displacement']/order/text()">1</replace>
+    <replace sel="//test_definition/vtkdiff[1]/regex/text()">square_1e2_linear_ts_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/regex/text()">square_1e2_linear_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[3]/regex/text()">square_1e2_linear_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[4]/regex/text()">square_1e2_linear_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[5]/regex/text()">square_1e2_linear_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[6]/regex/text()">square_1e2_linear_.*.vtu</replace>
+</OpenGeoSysProjectDiff>
