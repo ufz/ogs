@@ -80,7 +80,6 @@ public:
      * (\f$a_1\f$, \f$a_2\f$, ..., \f$a_n\f$) corresponding to the intervals
      * given by iter_times_vector.
      * A time step size is calculated by \f$\Delta t_{n+1} = a * \Delta t_{n}\f$
-     * @param fixed_times_for_output a vector of fixed time points for output
      */
     IterationNumberBasedTimeStepping(
         double const t_initial,
@@ -90,8 +89,7 @@ public:
         double const initial_dt,
         MultiplyerInterpolationType const multiplier_interpolation_type,
         std::vector<int>&& iter_times_vector,
-        std::vector<double>&& multiplier_vector,
-        std::vector<double> const& fixed_times_for_output);
+        std::vector<double>&& multiplier_vector);
 
     ~IterationNumberBasedTimeStepping() override = default;
 
@@ -127,8 +125,6 @@ private:
     const int _max_iter;
     /// The number of nonlinear iterations.
     int _iter_times = 0;
-
-    std::vector<double> const _fixed_times_for_output;
 };
 
 /// Find a multiplier for the given number of iterations.

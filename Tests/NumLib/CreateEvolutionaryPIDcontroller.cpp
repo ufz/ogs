@@ -23,7 +23,7 @@ TEST_P(NumLibCreateEvolutionaryPIDcontrollerEmptyTimeInterval, CreationThrows)
         t_initial, t_end, 0, 0, 0, 0, 0, 0};
     EXPECT_ANY_THROW(
         auto fixed_time_step_algorithm =
-            NumLib::createEvolutionaryPIDcontroller(std::move(parameters), {}));
+            NumLib::createEvolutionaryPIDcontroller(std::move(parameters)));
 }
 
 INSTANTIATE_TEST_SUITE_P(

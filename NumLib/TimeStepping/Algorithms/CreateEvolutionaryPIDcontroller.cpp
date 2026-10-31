@@ -43,8 +43,7 @@ EvolutionaryPIDcontrollerParameters parseEvolutionaryPIDcontroller(
 }
 
 std::unique_ptr<TimeStepAlgorithm> createEvolutionaryPIDcontroller(
-    EvolutionaryPIDcontrollerParameters const& config,
-    std::vector<double> const& fixed_times_for_output)
+    EvolutionaryPIDcontrollerParameters const& config)
 {
     if (Time(config.t_end) <= Time(config.t0))
     {
@@ -62,7 +61,6 @@ std::unique_ptr<TimeStepAlgorithm> createEvolutionaryPIDcontroller(
                                                        config.h_max,
                                                        config.rel_h_min,
                                                        config.rel_h_max,
-                                                       config.tol,
-                                                       fixed_times_for_output);
+                                                       config.tol);
 }
 }  // end of namespace NumLib

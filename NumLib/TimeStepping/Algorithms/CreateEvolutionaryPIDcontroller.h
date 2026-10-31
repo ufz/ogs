@@ -4,7 +4,6 @@
 #pragma once
 
 #include <memory>
-#include <vector>
 
 namespace BaseLib
 {
@@ -35,6 +34,5 @@ EvolutionaryPIDcontrollerParameters parseEvolutionaryPIDcontroller(
 /// Create an EvolutionaryPIDcontroller time stepper from the given
 /// configuration
 std::unique_ptr<TimeStepAlgorithm> createEvolutionaryPIDcontroller(
-    EvolutionaryPIDcontrollerParameters const& config,
-    std::vector<double> const& fixed_times_for_output);
+    EvolutionaryPIDcontrollerParameters const& config);
 }  // end of namespace NumLib

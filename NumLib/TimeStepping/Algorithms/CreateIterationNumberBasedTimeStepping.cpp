@@ -69,8 +69,7 @@ parseIterationNumberBasedTimeStepping(BaseLib::ConfigTree const& config)
 /// Create a IterationNumberBasedTimeStepping time stepper from the given
 /// configuration.
 std::unique_ptr<TimeStepAlgorithm> createIterationNumberBasedTimeStepping(
-    IterationNumberBasedTimeSteppingParameters&& parameters,
-    std::vector<double> const& fixed_times_for_output)
+    IterationNumberBasedTimeSteppingParameters&& parameters)
 {
     if (Time(parameters.t_end) <= Time(parameters.t_initial))
     {
@@ -86,7 +85,7 @@ std::unique_ptr<TimeStepAlgorithm> createIterationNumberBasedTimeStepping(
         parameters.maximum_dt, parameters.initial_dt,
         parameters.multiplier_interpolation_type,
         std::move(parameters.number_iterations),
-        std::move(parameters.multiplier), fixed_times_for_output);
+        std::move(parameters.multiplier));
 }
 
 }  // namespace NumLib

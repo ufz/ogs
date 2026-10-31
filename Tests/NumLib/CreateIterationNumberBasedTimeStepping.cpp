@@ -28,7 +28,7 @@ TEST_P(NumLibCreateIterationNumberBasedTimeSteppingEmptyTimeInterval,
         {},        {}};
     EXPECT_ANY_THROW(auto fixed_time_step_algorithm =
                          NumLib::createIterationNumberBasedTimeStepping(
-                             std::move(parameters), {}));
+                             std::move(parameters)));
 }
 
 INSTANTIATE_TEST_SUITE_P(
