@@ -48,6 +48,12 @@ if(NOT (OGS_USE_MPI OR OGS_USE_LIS))
         RUNTIME 1
     )
     OgsTest(PROJECTFILE ThermoRichardsMechanics/PointHeatSource/point_heat_source_2D.prj RUNTIME 4)
+    OgsTest(
+        PROJECTFILE ThermoRichardsMechanics/PointHeatSource/point_heat_source_2D.prj
+        PATCH_FILES point_heat_source_2D_submesh_fixed_output_times.xml
+        NAME_SUFFIX submesh_fixed_output_times
+        RUNTIME 4
+    )
     OgsTest(PROJECTFILE ThermoRichardsMechanics/TaskCDECOVALEX2023/Decovalex-0.prj RUNTIME 15)
     OgsTest(PROJECTFILE ThermoRichardsMechanics/CTF1/CTF1.prj RUNTIME 3)
 endif()

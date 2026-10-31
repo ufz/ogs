@@ -40,8 +40,6 @@ std::unique_ptr<TimeLoop> createTimeLoop(
             //! \ogs_file_param{prj__time_loop__outputs}
             : createOutputs(config.getConfigSubtree("outputs"),
                             output_directory, meshes);
-    auto const fixed_times_for_output =
-        calculateUniqueFixedTimesForAllOutputs(outputs);
 
     if (auto const submesh_residuum_output_config_tree =
             //! \ogs_file_param{prj__time_loop__submesh_residuum_output}
@@ -73,6 +71,12 @@ std::unique_ptr<TimeLoop> createTimeLoop(
             process->initializeAssemblyOnSubmeshes({});
         }
     }
+
+    // Computed after the submesh residuum output (if any) has been added:
+    // FixedTimeStepping builds its schedule from these times, so they have to
+    // cover all outputs, a submesh residuum output included.
+    auto const fixed_times_for_output =
+        calculateUniqueFixedTimesForAllOutputs(outputs);
 
     auto per_process_data = createPerProcessData(
         //! \ogs_file_param{prj__time_loop__processes}
