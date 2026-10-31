@@ -635,8 +635,8 @@ NumLib::NonlinearSolverStatus TimeLoop::solveUncoupledEquationSystems(
                 timestep_id, t, process_id);
 
             if (!process_data->timestep_algorithm->canReduceTimestepSize(
-                    process_data->timestep_current,
-                    process_data->timestep_previous))
+                    process_data->timestep_previous,
+                    process_data->timestep_current))
             {
                 // save unsuccessful solution
                 for (auto const& output : _outputs)
