@@ -193,10 +193,13 @@ void Process::setInitialConditions(
 
     MathLib::LinAlg::finalizeAssembly(x);
     MathLib::LinAlg::copy(x, x_prev);  // pushState
+}
 
-    MathLib::LinAlg::setLocalAccessibleVector(x);
-    MathLib::LinAlg::setLocalAccessibleVector(x_prev);
-
+void Process::postInitialConditions(
+    std::vector<GlobalVector*> const& process_solutions,
+    double const t,
+    int const process_id)
+{
     setInitialConditionsConcreteProcess(process_solutions, t, process_id);
 }
 

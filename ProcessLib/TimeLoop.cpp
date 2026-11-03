@@ -6,6 +6,7 @@
 #include <algorithm>
 #include <range/v3/algorithm/any_of.hpp>
 #include <range/v3/algorithm/contains.hpp>
+#include <range/v3/view/concat.hpp>
 
 #include "BaseLib/Error.h"
 #include "BaseLib/RunTime.h"
@@ -138,6 +139,21 @@ setInitialConditions(
         auto const process_id = process_data->process_id;
         pcs.setInitialConditions(process_solutions, process_solutions_prev,
                                  t0(), process_id);
+    }
+
+    // In a staggered scheme, a process gathers the solutions of all processes
+    // in postInitialConditions, so all must be set and accessible first.
+    for (auto* const x :
+         ranges::views::concat(process_solutions, process_solutions_prev))
+    {
+        MathLib::LinAlg::setLocalAccessibleVector(*x);
+    }
+
+    for (auto const& process_data : per_process_data)
+    {
+        auto& pcs = process_data->process;
+        auto const process_id = process_data->process_id;
+        pcs.postInitialConditions(process_solutions, t0(), process_id);
 
         auto& time_disc = *process_data->time_disc;
         time_disc.setInitialState(t0());  // push IC
