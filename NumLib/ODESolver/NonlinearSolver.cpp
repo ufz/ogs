@@ -79,6 +79,41 @@ bool solvePicard(GlobalLinearSolver& linear_solver, GlobalMatrix& A,
 #endif
 }  // namespace detail
 
+namespace
+{
+//! Shared by Picard and Newton once \c r_neq is computed.
+template <typename System>
+void finalizeNonEquilibriumInitialResiduum(System& equation_system,
+                                           GlobalVector& r_neq,
+                                           int const process_id)
+{
+    // Set the values of the selected entries of r_neq, which are associated
+    // with the equations that do not need initial residual compensation, to
+    // zero.
+    auto selected_global_indices =
+        equation_system.getIndicesOfResiduumWithoutInitialCompensation();
+
+#ifdef USE_PETSC
+    // Ghost entry with global index 0 is encoded as -global_size
+    // After abs(), it appears as global_size and must be converted back to 0
+    auto const global_size = r_neq.size();
+    for (auto& idx : selected_global_indices)
+    {
+        if (idx == global_size)
+        {
+            idx = 0;
+        }
+    }
+#endif
+
+    std::vector<double> const zero_entries(selected_global_indices.size(), 0.0);
+    r_neq.set(selected_global_indices, zero_entries);
+    equation_system.setReleaseNodalForces(&r_neq, process_id);
+
+    MathLib::LinAlg::finalizeAssembly(r_neq);
+}
+}  // namespace
+
 void NonlinearSolver<NonlinearSolverTag::Picard>::
     calculateNonEquilibriumInitialResiduum(
         std::vector<GlobalVector*> const& x,
@@ -102,30 +137,8 @@ void NonlinearSolver<NonlinearSolverTag::Picard>::
     MathLib::LinAlg::matMult(A, *x[process_id], *_r_neq);
     MathLib::LinAlg::axpy(*_r_neq, -1.0, rhs);  // res -= rhs
 
-    // Set the values of the selected entries of _r_neq, which are associated
-    // with the equations that do not need initial residual compensation, to
-    // zero.
-    auto selected_global_indices =
-        _equation_system->getIndicesOfResiduumWithoutInitialCompensation();
-
-#ifdef USE_PETSC
-    // Ghost entry with global index 0 is encoded as -global_size
-    // After abs(), it appears as global_size and must be converted back to 0
-    auto const global_size = _r_neq->size();
-    for (auto& idx : selected_global_indices)
-    {
-        if (idx == global_size)
-        {
-            idx = 0;
-        }
-    }
-#endif
-
-    std::vector<double> const zero_entries(selected_global_indices.size(), 0.0);
-    _r_neq->set(selected_global_indices, zero_entries);
-    _equation_system->setReleaseNodalForces(_r_neq, process_id);
-
-    MathLib::LinAlg::finalizeAssembly(*_r_neq);
+    finalizeNonEquilibriumInitialResiduum(*_equation_system, *_r_neq,
+                                          process_id);
 
     NumLib::GlobalMatrixProvider::provider.releaseMatrix(A);
     NumLib::GlobalVectorProvider::provider.releaseVector(rhs);
@@ -414,30 +427,8 @@ void NonlinearSolver<NonlinearSolverTag::Newton>::
     _r_neq = &NumLib::GlobalVectorProvider::provider.getVector(_r_neq_id);
     _equation_system->getResidual(*x[process_id], *x_prev[process_id], *_r_neq);
 
-    // Set the values of the selected entries of _r_neq, which are associated
-    // with the equations that do not need initial residual compensation, to
-    // zero.
-    auto selected_global_indices =
-        _equation_system->getIndicesOfResiduumWithoutInitialCompensation();
-
-#ifdef USE_PETSC
-    // Ghost entry with global index 0 is encoded as -global_size
-    // After abs(), it appears as global_size and must be converted back to 0
-    auto const global_size = _r_neq->size();
-    for (auto& idx : selected_global_indices)
-    {
-        if (idx == global_size)
-        {
-            idx = 0;
-        }
-    }
-#endif
-
-    std::vector<double> const zero_entries(selected_global_indices.size(), 0.0);
-    _r_neq->set(selected_global_indices, zero_entries);
-    _equation_system->setReleaseNodalForces(_r_neq, process_id);
-
-    MathLib::LinAlg::finalizeAssembly(*_r_neq);
+    finalizeNonEquilibriumInitialResiduum(*_equation_system, *_r_neq,
+                                          process_id);
 }
 
 NonlinearSolverStatus NonlinearSolver<NonlinearSolverTag::Newton>::solve(
