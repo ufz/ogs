@@ -171,8 +171,7 @@
                         </property>
                         <property>
                             <name>density</name>
-                            <type>Constant</type>
-                            <value>1</value>
+                            <type>IdealGasLawBinaryMixture</type>
                         </property>
                         <property>
                             <name>viscosity</name>
@@ -544,8 +543,8 @@
         <vtkdiff>
             <regex>result_bourgeat_ts_.*.vtu</regex>
             <field>gas_density</field>
-            <absolute_tolerance>1e-10</absolute_tolerance>
-            <relative_tolerance>0</relative_tolerance>
+            <absolute_tolerance>1e-9</absolute_tolerance>
+            <relative_tolerance>1.2e-7</relative_tolerance>
         </vtkdiff>
         <vtkdiff>
             <regex>result_bourgeat_ts_.*.vtu</regex>

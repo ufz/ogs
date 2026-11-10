@@ -43,6 +43,7 @@
 # | molar mass hydrogen            | $M_\mathrm{H_2}$ | 2.0e-3   | kg mol$^{-1}$          |
 # | molar mass water               | $M_\mathrm{H_2O}$| 1.0e-2   | kg mol$^{-1}$          |
 # | density liquid                 | $\rho_\text{LR}$ | eq. (1)  | kg m$^{-3}$            |
+# | density gas                    | $\rho_\text{GR}$ | ideal gas| kg m$^{-3}$            |
 # | intrinsic permeability         | $\mathbf{k}$     | 5.0e-20  | m$^2$                  |
 # | porosity                       | $\phi$           | 0.15     | 1                      |
 #
