@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- The monolithic project with a second process tag for its only process id.
+     The project must be rejected when the time loop is created. -->
+<OpenGeoSysProjectDiff base_file="total_initial_stress_HM.prj">
+    <add sel="/*/time_loop/processes">
+        <process ref="HM" />
+    </add>
+</OpenGeoSysProjectDiff>

@@ -154,6 +154,11 @@ private:
     std::vector<BoundaryConditionConfig> _bc_configs;
     std::vector<SourceTermConfig> _source_term_configs;
 
+    /// Enables computation of the non-equilibrium initial residuum \f$ r_{\rm
+    /// neq} \f$ before the first time step. The forces are zero if the external
+    /// forces are in equilibrium with the initial state/initial conditions.
+    /// During the simulation the new residuum reads \f$ \tilde r = r - r_{\rm
+    /// neq} \f$.
     const bool _compensate_non_equilibrium_initial_residuum;
 };
 

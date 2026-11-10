@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: Copyright (c) OpenGeoSys Community (opengeosys.org)
 // SPDX-License-Identifier: BSD-3-Clause
 
+#include <range/v3/algorithm/any_of.hpp>
 #include <range/v3/algorithm/contains.hpp>
 #include <range/v3/algorithm/find_if.hpp>
 
@@ -54,17 +55,25 @@ static std::unique_ptr<ProcessData> makeProcessData(
     NumLib::NonlinearSolverBase& nonlinear_solver, int const process_id,
     std::string process_name, Process& process,
     std::unique_ptr<NumLib::TimeDiscretization>&& time_disc,
-    std::unique_ptr<NumLib::ConvergenceCriterion>&& conv_crit,
-    bool const compensate_non_equilibrium_initial_residuum)
+    std::unique_ptr<NumLib::ConvergenceCriterion>&& conv_crit)
 {
     using Tag = NumLib::NonlinearSolverTag;
+
+    // Whether this equation gets a compensation is decided by its own
+    // variables, because all process ids of a staggered coupling share one
+    // solver object.
+    if (ranges::any_of(
+            process.getProcessVariables(process_id),
+            [](auto const& pv)
+            { return pv.get().compensateNonEquilibriumInitialResiduum(); }))
+    {
+        nonlinear_solver.compensateNonEquilibriumInitialResiduum(process_id);
+    }
 
     if (auto* nonlinear_solver_picard =
             dynamic_cast<NumLib::NonlinearSolver<Tag::Picard>*>(
                 &nonlinear_solver))
     {
-        nonlinear_solver_picard->compensateNonEquilibriumInitialResiduum(
-            compensate_non_equilibrium_initial_residuum);
         return std::make_unique<ProcessData>(
             std::move(timestepper), Tag::Picard, *nonlinear_solver_picard,
             std::move(conv_crit), std::move(time_disc), process_id,
@@ -74,8 +83,6 @@ static std::unique_ptr<ProcessData> makeProcessData(
             dynamic_cast<NumLib::NonlinearSolver<Tag::Newton>*>(
                 &nonlinear_solver))
     {
-        nonlinear_solver_newton->compensateNonEquilibriumInitialResiduum(
-            compensate_non_equilibrium_initial_residuum);
         return std::make_unique<ProcessData>(
             std::move(timestepper), Tag::Newton, *nonlinear_solver_newton,
             std::move(conv_crit), std::move(time_disc), process_id,
@@ -112,7 +119,6 @@ std::vector<std::unique_ptr<ProcessData>> createPerProcessData(
     std::vector<std::unique_ptr<Process>> const& processes,
     std::map<std::string, std::unique_ptr<NumLib::NonlinearSolverBase>> const&
         nonlinear_solvers,
-    bool const compensate_non_equilibrium_initial_residuum,
     std::vector<double> const& fixed_times_for_output)
 {
     std::vector<std::unique_ptr<ProcessData>> per_process_data;
@@ -129,6 +135,18 @@ std::vector<std::unique_ptr<ProcessData>> createPerProcessData(
             [&pcs_name](std::unique_ptr<Process> const& p)
             { return p->name == pcs_name; },
             "A process with the given name has not been defined.");
+
+        if (static_cast<std::size_t>(process_id) >=
+            pcs.getProcessVariables().size())
+        {
+            OGS_FATAL(
+                "Process '{:s}' is referenced by more process tags inside tag "
+                "\"time_loop\" than it has process ids ({:d}). A process takes "
+                "one process tag for each of its process ids: a single one in "
+                "the monolithic scheme, one per equation in the staggered "
+                "scheme.",
+                pcs.name, pcs.getProcessVariables().size());
+        }
 
         auto const process_name =
             //! \ogs_file_param{prj__time_loop__processes__process__process_name}
@@ -184,8 +202,7 @@ std::vector<std::unique_ptr<ProcessData>> createPerProcessData(
 
         auto& process_data = *per_process_data.emplace_back(makeProcessData(
             std::move(timestepper), nl_slv, process_id, std::move(process_name),
-            pcs, std::move(time_disc), std::move(conv_crit),
-            compensate_non_equilibrium_initial_residuum));
+            pcs, std::move(time_disc), std::move(conv_crit)));
 
         // The processes are initialised before the time loop is created, so
         // their DOF tables, which the equation system and a per-component

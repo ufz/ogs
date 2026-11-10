@@ -41,10 +41,11 @@ public:
     virtual void preAssemble(const double t, double const dt,
                              GlobalVector const& x) = 0;
 
-    /// \return The global indices for the entries of the global residuum
+    /// \return The global indices for the entries of \c process_id's residuum
     /// vector that do not need initial non-equilibrium compensation.
     virtual std::vector<GlobalIndexType>
-    getIndicesOfResiduumWithoutInitialCompensation() const
+    getIndicesOfResiduumWithoutInitialCompensation(
+        int const /*process_id*/) const
     {
         return {};
     }

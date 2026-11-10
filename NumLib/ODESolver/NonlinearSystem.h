@@ -77,10 +77,13 @@ public:
                           std::vector<GlobalVector*> const& x_prev,
                           int const process_id) = 0;
 
-    /// \return The global indices for the entries of the global residuum
-    /// vector that do not need initial non-equilibrium compensation.
+    /// \return The global indices for the entries of \c process_id's residuum
+    /// vector that do not need initial non-equilibrium compensation. They
+    /// number that equation's own vector, so a staggered coupling must ask
+    /// each process id separately.
     virtual std::vector<GlobalIndexType>
-    getIndicesOfResiduumWithoutInitialCompensation() const = 0;
+    getIndicesOfResiduumWithoutInitialCompensation(
+        int const process_id) const = 0;
 
     virtual void setReleaseNodalForces(GlobalVector const* /*r_neq*/,
                                        int const /*process_id*/) = 0;
@@ -181,10 +184,13 @@ public:
                           std::vector<GlobalVector*> const& x_prev,
                           int const process_id) = 0;
 
-    /// \return The global indices for the entries of the global residuum
-    /// vector that do not need initial non-equilibrium compensation.
+    /// \return The global indices for the entries of \c process_id's residuum
+    /// vector that do not need initial non-equilibrium compensation. They
+    /// number that equation's own vector, so a staggered coupling must ask
+    /// each process id separately.
     virtual std::vector<GlobalIndexType>
-    getIndicesOfResiduumWithoutInitialCompensation() const = 0;
+    getIndicesOfResiduumWithoutInitialCompensation(
+        int const process_id) const = 0;
 
     virtual void setReleaseNodalForces(GlobalVector const* /*r_neq*/,
                                        int const /*process_id*/) = 0;

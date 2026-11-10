@@ -3,6 +3,8 @@
 
 #include "NonlinearSolver.h"
 
+#include <range/v3/algorithm/find.hpp>
+
 #include "AndersonAcceleration.h"
 #include "BaseLib/Error.h"
 #include "BaseLib/Logging.h"
@@ -89,9 +91,11 @@ void finalizeNonEquilibriumInitialResiduum(System& equation_system,
 {
     // Set the values of the selected entries of r_neq, which are associated
     // with the equations that do not need initial residual compensation, to
-    // zero.
+    // zero. Only this process id's equation is asked: the indices number its
+    // own residuum vector.
     auto selected_global_indices =
-        equation_system.getIndicesOfResiduumWithoutInitialCompensation();
+        equation_system.getIndicesOfResiduumWithoutInitialCompensation(
+            process_id);
 
 #ifdef USE_PETSC
     // Ghost entry with global index 0 is encoded as -global_size
@@ -119,10 +123,12 @@ void NonlinearSolver<NonlinearSolverTag::Picard>::
         std::vector<GlobalVector*> const& x,
         std::vector<GlobalVector*> const& x_prev, int const process_id)
 {
-    if (!_compensate_non_equilibrium_initial_residuum)
+    auto* const r_neq_ptr = acquireNonEquilibriumInitialResiduum(process_id);
+    if (r_neq_ptr == nullptr)
     {
         return;
     }
+    auto& r_neq = *r_neq_ptr;
 
     INFO("Calculate non-equilibrium initial residuum.");
 
@@ -133,12 +139,10 @@ void NonlinearSolver<NonlinearSolverTag::Picard>::
     _equation_system->getRhs(*x_prev[process_id], rhs);
 
     // r_neq = A * x - rhs
-    _r_neq = &NumLib::GlobalVectorProvider::provider.getVector(_r_neq_id);
-    MathLib::LinAlg::matMult(A, *x[process_id], *_r_neq);
-    MathLib::LinAlg::axpy(*_r_neq, -1.0, rhs);  // res -= rhs
+    MathLib::LinAlg::matMult(A, *x[process_id], r_neq);
+    MathLib::LinAlg::axpy(r_neq, -1.0, rhs);  // res -= rhs
 
-    finalizeNonEquilibriumInitialResiduum(*_equation_system, *_r_neq,
-                                          process_id);
+    finalizeNonEquilibriumInitialResiduum(*_equation_system, r_neq, process_id);
 
     NumLib::GlobalMatrixProvider::provider.releaseMatrix(A);
     NumLib::GlobalVectorProvider::provider.releaseVector(rhs);
@@ -233,9 +237,10 @@ NonlinearSolverStatus NonlinearSolver<NonlinearSolverTag::Picard>::solve(
         INFO("[time] Assembly took {:g} s.", time_assembly.elapsed());
 
         // Subtract non-equilibrium initial residuum if set
-        if (_r_neq != nullptr)
+        if (auto const* const r_neq = nonEquilibriumInitialResiduum(process_id);
+            r_neq != nullptr)
         {
-            LinAlg::axpy(rhs, -1, *_r_neq);
+            LinAlg::axpy(rhs, -1, *r_neq);
         }
 
         auto const solver_needs_to_compute = sys.linearSolverNeedsToCompute();
@@ -416,19 +421,19 @@ void NonlinearSolver<NonlinearSolverTag::Newton>::
         std::vector<GlobalVector*> const& x,
         std::vector<GlobalVector*> const& x_prev, int const process_id)
 {
-    if (!_compensate_non_equilibrium_initial_residuum)
+    auto* const r_neq_ptr = acquireNonEquilibriumInitialResiduum(process_id);
+    if (r_neq_ptr == nullptr)
     {
         return;
     }
+    auto& r_neq = *r_neq_ptr;
 
     INFO("Calculate non-equilibrium initial residuum.");
 
     _equation_system->assemble(x, x_prev, process_id);
-    _r_neq = &NumLib::GlobalVectorProvider::provider.getVector(_r_neq_id);
-    _equation_system->getResidual(*x[process_id], *x_prev[process_id], *_r_neq);
+    _equation_system->getResidual(*x[process_id], *x_prev[process_id], r_neq);
 
-    finalizeNonEquilibriumInitialResiduum(*_equation_system, *_r_neq,
-                                          process_id);
+    finalizeNonEquilibriumInitialResiduum(*_equation_system, r_neq, process_id);
 }
 
 NonlinearSolverStatus NonlinearSolver<NonlinearSolverTag::Newton>::solve(
@@ -454,12 +459,13 @@ NonlinearSolverStatus NonlinearSolver<NonlinearSolverTag::Newton>::solve(
 
     _convergence_criterion->preFirstIteration();
 
-    NewtonStepContext step_ctx{.sys = sys,
-                               .x = x,
-                               .x_prev = x_prev,
-                               .res = res,
-                               .process_id = process_id,
-                               .r_neq = _r_neq};
+    NewtonStepContext step_ctx{
+        .sys = sys,
+        .x = x,
+        .x_prev = x_prev,
+        .res = res,
+        .process_id = process_id,
+        .r_neq = nonEquilibriumInitialResiduum(process_id)};
 
     int iteration = 1;
 #if !defined(USE_PETSC) && !defined(USE_LIS)
@@ -499,9 +505,10 @@ NonlinearSolverStatus NonlinearSolver<NonlinearSolverTag::Newton>::solve(
         INFO("[time] Assembly took {:g} s.", time_assembly.elapsed());
 
         // Subtract non-equilibrium initial residuum if set
-        if (_r_neq != nullptr)
+        if (auto const* const r_neq = nonEquilibriumInitialResiduum(process_id);
+            r_neq != nullptr)
         {
-            LinAlg::axpy(res, -1, *_r_neq);
+            LinAlg::axpy(res, -1, *r_neq);
         }
 
         minus_delta_x.setZero();
@@ -701,19 +708,57 @@ NonlinearSolverStatus NonlinearSolver<NonlinearSolverTag::Newton>::solve(
     return {error_norms_met, iteration};
 }
 
-NonlinearSolver<NonlinearSolverTag::Picard>::~NonlinearSolver()
+namespace
 {
-    if (_r_neq != nullptr)
+//! The entry of \c process_id, or nullptr where that equation compensates
+//! none.
+template <typename Entries>
+auto* findEntry(Entries& entries, int const process_id)
+{
+    auto const entry =
+        ranges::find(entries, process_id, &Entries::value_type::process_id);
+    return entry == ranges::end(entries) ? nullptr : &*entry;
+}
+}  // namespace
+
+void NonlinearSolverBase::compensateNonEquilibriumInitialResiduum(
+    int const process_id)
+{
+    if (findEntry(_r_neq, process_id) == nullptr)
     {
-        NumLib::GlobalVectorProvider::provider.releaseVector(*_r_neq);
+        _r_neq.push_back({.process_id = process_id});
     }
 }
 
-NonlinearSolver<NonlinearSolverTag::Newton>::~NonlinearSolver()
+GlobalVector* NonlinearSolverBase::acquireNonEquilibriumInitialResiduum(
+    int const process_id)
 {
-    if (_r_neq != nullptr)
+    auto* const entry = findEntry(_r_neq, process_id);
+    if (entry == nullptr)
     {
-        NumLib::GlobalVectorProvider::provider.releaseVector(*_r_neq);
+        return nullptr;
+    }
+    std::size_t vector_id = 0u;
+    entry->r_neq = &NumLib::GlobalVectorProvider::provider.getVector(vector_id);
+    return entry->r_neq;
+}
+
+GlobalVector const* NonlinearSolverBase::nonEquilibriumInitialResiduum(
+    int const process_id) const
+{
+    auto const* const entry = findEntry(_r_neq, process_id);
+    return entry == nullptr ? nullptr : entry->r_neq;
+}
+
+NonlinearSolverBase::~NonlinearSolverBase()
+{
+    for (auto const& residuum : _r_neq)
+    {
+        if (residuum.r_neq != nullptr)
+        {
+            NumLib::GlobalVectorProvider::provider.releaseVector(
+                *residuum.r_neq);
+        }
     }
 }
 

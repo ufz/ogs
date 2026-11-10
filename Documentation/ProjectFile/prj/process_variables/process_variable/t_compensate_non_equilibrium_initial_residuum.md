@@ -1,9 +1,13 @@
-\copydoc NumLib::NonlinearSolver<NonlinearSolverTag::Newton>::_compensate_non_equilibrium_initial_residuum
+\copydoc ProcessLib::ProcessVariable::_compensate_non_equilibrium_initial_residuum
 
 If this option tag is not given or set to false for all variables, the calculation and the use of
  the initial non equilibrium initial residuum is skipped. Otherwise, the calculation of the initial
  non equilibrium initial residuum is triggered, and the portions of the calculated initial residual
  vector, which are associated with the variables without this option enabled are set to zero.
+
+Under a staggered coupling scheme this is decided per equation (process id):
+the initial residuum of an equation is computed and compensated only if at least
+one of its own variables has this option enabled.
 
 With this equation variable option, one can flexibly set which portions of the equations can
  have initial `non_equilibrium` compensation. For example, in a numerical simulation of
