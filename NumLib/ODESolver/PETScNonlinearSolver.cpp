@@ -122,24 +122,12 @@ void PETScNonlinearSolver::setEquationSystem(System& eq,
     _convergence_criterion = &conv_crit;
 }
 
-void PETScNonlinearSolver::compensateNonEquilibriumInitialResiduum(
-    bool const value)
-{
-    _compensate_non_equilibrium_initial_residuum = value;
-}
-
 void PETScNonlinearSolver::calculateNonEquilibriumInitialResiduum(
     std::vector<GlobalVector*> const& /*x*/,
     std::vector<GlobalVector*> const& /*x_prev*/, int const /*process_id*/)
 {
-    if (!_compensate_non_equilibrium_initial_residuum)
-    {
-        return;
-    }
-
-    OGS_FATAL(
-        "Non-equilibrium initial residuum is not implemented for the "
-        "PETScNonlinearSolver.");
+    // Nothing to do: makeProcessData() rejects
+    // compensate_non_equilibrium_initial_residuum for this solver.
 }
 
 NonlinearSolverStatus PETScNonlinearSolver::solve(

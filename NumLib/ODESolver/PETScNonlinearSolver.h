@@ -34,8 +34,6 @@ public:
     //! Set the nonlinear equation system that will be solved.
     void setEquationSystem(System& eq, ConvergenceCriterion& conv_crit);
 
-    void compensateNonEquilibriumInitialResiduum(bool const value);
-
     void calculateNonEquilibriumInitialResiduum(
         std::vector<GlobalVector*> const& x,
         std::vector<GlobalVector*> const& x_prev,
@@ -61,11 +59,6 @@ private:
     std::size_t _petsc_jacobian_id = 0u;
     std::size_t _petsc_residual_id = 0u;
     std::size_t _known_solutions_scratch_id = 0u;
-
-    // clang-format off
-    /// \copydoc NumLib::NonlinearSolver<NonlinearSolverTag::Newton>::_compensate_non_equilibrium_initial_residuum
-    bool _compensate_non_equilibrium_initial_residuum = false;
-    // clang-format on
 };
 
 //! @}
