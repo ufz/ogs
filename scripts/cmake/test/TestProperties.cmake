@@ -10,8 +10,8 @@ set(OGS_CTEST_OMP_THREADS 4
 )
 
 # Resolve the runtime policy shared by AddTest, OgsTest, and NotebookTest.
-# Outputs are the resolved runtime, an optional timeout, the large-test flag,
-# and the skip flag, in that order.
+# Outputs are the resolved runtime, timeout, the large-test flag, and the skip
+# flag, in that order.
 
 # cmake-lint: disable=R0913
 function(
@@ -30,9 +30,9 @@ function(
         set(runtime_value "${runtime}")
     endif()
 
-    set(timeout_value)
-    if(runtime_value GREATER 750)
-        math(EXPR timeout_value "${runtime_value} * 2")
+    math(EXPR timeout_value "${runtime_value} * 3")
+    if(timeout_value LESS 600)
+        set(timeout_value 600)
     endif()
 
     set(skip_value FALSE)
