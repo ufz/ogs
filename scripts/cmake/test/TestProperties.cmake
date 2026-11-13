@@ -30,9 +30,15 @@ function(
         set(runtime_value "${runtime}")
     endif()
 
-    math(EXPR timeout_value "${runtime_value} * 3")
-    if(timeout_value LESS 600)
+    if(runtime_value LESS_EQUAL 200)
         set(timeout_value 600)
+    else()
+        # CMake arithmetic uses integers; round fractional seconds up.
+        string(REGEX REPLACE "\\..*$" "" runtime_seconds "${runtime_value}")
+        if(runtime_value GREATER runtime_seconds)
+            math(EXPR runtime_seconds "${runtime_seconds} + 1")
+        endif()
+        math(EXPR timeout_value "${runtime_seconds} * 3")
     endif()
 
     set(skip_value FALSE)
