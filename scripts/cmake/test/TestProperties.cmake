@@ -30,15 +30,16 @@ function(
         set(runtime_value "${runtime}")
     endif()
 
-    if(runtime_value LESS_EQUAL 200)
+    if(NOT runtime_value MATCHES "^[1-9][0-9]*$")
+        message(
+            FATAL_ERROR
+                "Test RUNTIME must be a positive integer without leading zeros; got '${runtime_value}'."
+        )
+    endif()
+
+    math(EXPR timeout_value "${runtime_value} * 3")
+    if(timeout_value LESS 600)
         set(timeout_value 600)
-    else()
-        # CMake arithmetic uses integers; round fractional seconds up.
-        string(REGEX REPLACE "\\..*$" "" runtime_seconds "${runtime_value}")
-        if(runtime_value GREATER runtime_seconds)
-            math(EXPR runtime_seconds "${runtime_seconds} + 1")
-        endif()
-        math(EXPR timeout_value "${runtime_seconds} * 3")
     endif()
 
     set(skip_value FALSE)
