@@ -585,8 +585,8 @@ int main(int argc, char* argv[])
 
     TCLAP::ValueArg<std::string> original_mesh_input_arg(
         "m", "original_mesh",
-        "optional, the original unpartitioned input mesh (*.vtu)", false, "",
-        "");
+        "Input (.vtu). The original unpartitioned input mesh (optional)", false,
+        "", "ORIGINAL_MESH_FILE");
     cmd.add(original_mesh_input_arg);
 
     TCLAP::SwitchArg compress_output_arg(
