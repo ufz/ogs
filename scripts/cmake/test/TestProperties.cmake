@@ -41,6 +41,9 @@ function(
     if(timeout_value LESS 600)
         set(timeout_value 600)
     endif()
+    if(OGS_COVERAGE)
+        math(EXPR timeout_value "${timeout_value} * 2")
+    endif()
 
     set(skip_value FALSE)
     if(NOT "${max_runtime}" STREQUAL "")
