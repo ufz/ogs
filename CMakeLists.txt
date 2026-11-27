@@ -112,6 +112,19 @@ if(OGS_BUILD_WHEEL)
     endif()
 endif()
 
+# EIGEN_DONT_VECTORIZE is applied to Eigen3::Eigen in Dependencies.cmake. A
+# later change would lead to inconsistent ABI-relevant Eigen settings.
+if((EIGEN_DONT_VECTORIZE AND NOT _ogs_eigen_dont_vectorize_applied)
+   OR (_ogs_eigen_dont_vectorize_applied AND NOT EIGEN_DONT_VECTORIZE)
+)
+    message(
+        FATAL_ERROR
+            "EIGEN_DONT_VECTORIZE changed from '${_ogs_eigen_dont_vectorize_applied}' "
+            "to '${EIGEN_DONT_VECTORIZE}' after it has been applied to the "
+            "Eigen3::Eigen target. Set it before including Dependencies.cmake."
+    )
+endif()
+
 if(TARGET ogs_test_dlopen)
     # Has to come last in this top-level CMakeLists.txt to add tests for all
     # shared libraries. We pass ${Python_LIBRARIES} as additional lib(s) to

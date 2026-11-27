@@ -77,6 +77,15 @@ option(OGS_COVERAGE "Enables code coverage measurements with gcov/lcov." OFF)
 option(OGS_COVERAGE_PYTHON "Enables code coverage measurements in Python code."
        OFF
 )
+# Eigen settings for coverage builds. They have to be final before any target
+# using Eigen is created (see Dependencies.cmake), hence they are set here and
+# not in Coverage.cmake.
+if(OGS_COVERAGE AND PROJECT_IS_TOP_LEVEL)
+    set(EIGEN_NO_DEBUG ON CACHE BOOL "" FORCE)
+    set(EIGEN_DONT_VECTORIZE OFF CACHE BOOL "" FORCE)
+    set(OGS_EIGEN_INITIALIZE_MATRICES_BY_NAN OFF CACHE BOOL "" FORCE)
+    set(OGS_EIGEN_DYNAMIC_SHAPE_MATRICES "OFF" CACHE STRING "" FORCE)
+endif()
 
 # Profiling Find gnu profiler gprof. CMAKE_CXX_COMPILER_ID is available after
 # project(), whereas the COMPILER_IS_GCC helper is established later.

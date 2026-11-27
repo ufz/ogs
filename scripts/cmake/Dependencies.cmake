@@ -181,6 +181,17 @@ if(Eigen3_ADDED)
     endif()
 endif()
 
+# EIGEN_DONT_VECTORIZE changes the memory layout (alignment) of fixed-size Eigen
+# types, i.e. it is part of the ABI. It must be the same in all translation
+# units linked together, therefore it is set on the Eigen target itself and thus
+# propagated to every consumer of Eigen (OGS and dependencies like Radi).
+target_compile_definitions(
+    Eigen3::Eigen
+    INTERFACE $<$<BOOL:${EIGEN_DONT_VECTORIZE}>:EIGEN_DONT_VECTORIZE>
+)
+# Checked at the end of the top-level CMakeLists.txt.
+set(_ogs_eigen_dont_vectorize_applied ${EIGEN_DONT_VECTORIZE})
+
 if(OGS_USE_MFRONT)
     if(GUIX_BUILD OR CONDA_BUILD)
         if(CONDA_BUILD)
