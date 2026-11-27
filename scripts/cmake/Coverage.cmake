@@ -6,10 +6,7 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
     string(APPEND CMAKE_CXX_FLAGS_DEBUG
            " -g -Og --coverage -fprofile-update=atomic -U_GLIBCXX_DEBUG"
     )
-    set(EIGEN_NO_DEBUG ON CACHE BOOL "" FORCE)
-    set(EIGEN_DONT_VECTORIZE OFF CACHE BOOL "" FORCE)
-    set(OGS_EIGEN_INITIALIZE_MATRICES_BY_NAN OFF CACHE BOOL "" FORCE)
-    set(OGS_EIGEN_DYNAMIC_SHAPE_MATRICES "OFF" CACHE STRING "" FORCE)
+    # Eigen settings for coverage builds are set in Options.cmake.
     if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
         string(APPEND CMAKE_CXX_FLAGS_DEBUG " -fprofile-abs-path")
     endif()
