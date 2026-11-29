@@ -359,14 +359,12 @@ struct ThermalPropertyValues final
 struct HydraulicPropertyValues final
 {
     double drho_L_dp = std::numeric_limits<double>::quiet_NaN();
-    /* // TODO(WW): Add this second derivative in the future once the
-      computation of the secondary derivatives of the corresponding MPL
-      properties are available.
-        double d2rho_LR_dp2;
-     */
     double solid_skeleton_compressibility =
         std::numeric_limits<double>::quiet_NaN();
     double fluid_compressibility = std::numeric_limits<double>::quiet_NaN();
+    /// Fluid part of the mass-balance storage rate; see
+    /// massBalanceFluidStorageRate().
+    double fluid_storage_rate = std::numeric_limits<double>::quiet_NaN();
     double beta = std::numeric_limits<double>::quiet_NaN();
     double beta_SR = std::numeric_limits<double>::quiet_NaN();
 
