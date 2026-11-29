@@ -111,29 +111,31 @@ double massBalanceStorageRate(double const storage_p_coefficient,
 }
 
 /// Fluid part of the storage rate bracket,
-/// \f$\phi\,(c_f\,\dot p - \beta_L\,\dot T)\f$ with the fluid
-/// compressibility \f$c_f = \rho_L^{-1}\partial\rho_L/\partial p\f$ and the
-/// fluid volumetric thermal expansion coefficient
+/// \f$\phi_L\,(c_f\,\dot p - \beta_L\,\dot T)\f$ with the liquid
+/// porosity \f$\phi_L\f$ (the porosity minus the ice volume fraction), the
+/// fluid compressibility \f$c_f = \rho_L^{-1}\partial\rho_L/\partial p\f$
+/// and the fluid volumetric thermal expansion coefficient
 /// \f$\beta_L = -\rho_L^{-1}\partial\rho_L/\partial T\f$.
 /// Multiplied by \f$\rho_L\f$ it is
-/// \f$\phi\,(\partial\rho_L/\partial p\,\dot p
+/// \f$\phi_L\,(\partial\rho_L/\partial p\,\dot p
 ///    + \partial\rho_L/\partial T\,\dot T)\f$, which depends on the fluid
 /// density only through its derivatives. It must therefore be excluded from
 /// the storage rate passed to massBalanceJacobianWrtFluidDensity(). Its
 /// derivative, which needs the second fluid-density derivatives, is not
 /// assembled.
-/// \param porosity \f$\phi\f$, the porosity.
+/// \param liquid_porosity \f$\phi_L\f$, the liquid porosity.
 /// \param fluid_compressibility \f$c_f\f$, the fluid compressibility.
 /// \param fluid_volumetric_thermal_expansion_coefficient \f$\beta_L\f$.
 /// \param p_dot \f$\dot p\f$, the pressure rate.
 /// \param T_dot \f$\dot T\f$, the temperature rate.
 double massBalanceFluidStorageRate(
-    double const porosity, double const fluid_compressibility,
+    double const liquid_porosity, double const fluid_compressibility,
     double const fluid_volumetric_thermal_expansion_coefficient,
     double const p_dot, double const T_dot)
 {
-    return porosity * (fluid_compressibility * p_dot -
-                       fluid_volumetric_thermal_expansion_coefficient * T_dot);
+    return liquid_porosity *
+           (fluid_compressibility * p_dot -
+            fluid_volumetric_thermal_expansion_coefficient * T_dot);
 }
 
 /// Returns the derivative of the mass-balance residual with respect to the
@@ -953,8 +955,11 @@ HydraulicPropertyValues ThermoHydroMechanicsLocalAssembler<
         crv_p.J_pT_fr += dstorage_T_fr_dT * cpv.T_dot;
     }
 
+    // The ice volume fraction phi_fr is not liquid; storage_p_fr and
+    // storage_T_fr remove its share of the fluid storage.
     crv_p.fluid_storage_rate = massBalanceFluidStorageRate(
-        porosity, crv_p.fluid_compressibility,
+        has_frozen_liquid_phase ? porosity - ip_data.phi_fr : porosity,
+        crv_p.fluid_compressibility,
         fluid_volumetric_thermal_expansion_coefficient, cpv.p_dot, cpv.T_dot);
     return crv_p;
 }
@@ -1264,11 +1269,12 @@ void ThermoHydroMechanicsLocalAssembler<
             auto const dr_p_drho = massBalanceJacobianWrtFluidDensity(
                 ip_data, storage_rate, velocity, fpv.buoyancy_flux);
             // The derivative of the fluid part of the storage rate,
-            // N^T N phi (d2rho/dx dp p_dot + d2rho/dx dT T_dot) w, is omitted.
-            // It needs the density's d2Value (a <d2value> for every Function
-            // density) and was measured to reduce the Newton iterations by
-            // about 10 % only for strongly nonlinear densities (IAPWS-IF97 in
-            // th_decovalex), costing more per iteration than it saved.
+            // N^T N phi_L (d2rho/dx dp p_dot + d2rho/dx dT T_dot) w, is
+            // omitted. It needs the density's d2Value (a <d2value> for every
+            // Function density) and was measured to reduce the Newton
+            // iterations by about 10 % only for strongly nonlinear densities
+            // (IAPWS-IF97 in th_decovalex), costing more per iteration than it
+            // saved.
             local_Jac
                 .template block<pressure_size, pressure_size>(pressure_index,
                                                               pressure_index)
@@ -1607,7 +1613,7 @@ void ThermoHydroMechanicsLocalAssembler<
             double const storage_rate_without_fluid =
                 storage_rate - crv_p.fluid_storage_rate;
             // The derivative of the fluid part of the storage rate,
-            // N^T N phi (d2rho/dp2 p_dot + d2rho/dpdT T_dot) w, is omitted;
+            // N^T N phi_L (d2rho/dp2 p_dot + d2rho/dpdT T_dot) w, is omitted;
             // see the monolithic assembly.
             local_Jac.noalias() +=
                 massBalanceJacobianWrtFluidDensity(ip_data,
