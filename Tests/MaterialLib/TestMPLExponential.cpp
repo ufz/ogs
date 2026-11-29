@@ -122,6 +122,31 @@ TEST(MaterialPropertyLib, Exponential)
         1.e-16);
 }
 
+TEST(MaterialPropertyLib, ExponentialMixedSecondDerivativeIsZero)
+{
+    MPL::ExponentData const exp_data{MPL::Variable::temperature, 20.0,
+                                     1 / 75.0};
+    MPL::Property const& p = MPL::Exponential{"exponential", 0., 1., exp_data};
+
+    MPL::VariableArray variable_array;
+    variable_array.temperature = 30.;
+    variable_array.liquid_phase_pressure = 1e5;
+    ParameterLib::SpatialPosition const pos;
+    double const time = std::numeric_limits<double>::quiet_NaN();
+    double const dt = std::numeric_limits<double>::quiet_NaN();
+
+    // The value depends on temperature only, so any second derivative
+    // involving another variable vanishes.
+    EXPECT_EQ(p.template d2Value<double>(
+                  variable_array, MPL::Variable::temperature,
+                  MPL::Variable::liquid_phase_pressure, pos, time, dt),
+              0.0);
+    EXPECT_EQ(p.template d2Value<double>(
+                  variable_array, MPL::Variable::liquid_phase_pressure,
+                  MPL::Variable::temperature, pos, time, dt),
+              0.0);
+}
+
 TEST(MaterialPropertyLib, ExponentialTime)
 {
     double const y_offset = -1e-3;
