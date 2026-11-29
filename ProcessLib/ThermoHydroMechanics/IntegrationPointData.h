@@ -373,6 +373,9 @@ struct HydraulicPropertyValues final
     double storage_p_fr = std::numeric_limits<double>::quiet_NaN();
     double storage_T_fr = std::numeric_limits<double>::quiet_NaN();
     double J_pT_fr = std::numeric_limits<double>::quiet_NaN();
+    /// Ice part of the mass-balance storage rate; see
+    /// massBalanceIceStorageRate().
+    double ice_storage_rate = std::numeric_limits<double>::quiet_NaN();
     /// @}
 };
 
