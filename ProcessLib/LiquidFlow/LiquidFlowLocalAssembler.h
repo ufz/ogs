@@ -208,6 +208,8 @@ private:
             bool const has_gravity);
     };
 
+    GlobalDimVectorType projectedBodyForce() const;
+
     template <typename LaplacianGravityVelocityCalculator>
     void assembleMatrixAndVector(double const t, double const dt,
                                  std::vector<double> const& local_x,

@@ -112,12 +112,7 @@ Eigen::Vector3d LiquidFlowLocalAssembler<ShapeFunction, GlobalDim>::getFlux(
     GlobalDimVectorType driving_force = -shape_matrices.dNdx * local_p;
     if (_process_data.has_gravity)
     {
-        GlobalDimVectorType const projected_body_force_vector =
-            _process_data.element_rotation_matrices[_element.getID()] *
-            _process_data.element_rotation_matrices[_element.getID()]
-                .transpose() *
-            _process_data.specific_body_force;
-        driving_force += fluid_density * projected_body_force_vector;
+        driving_force += fluid_density * projectedBodyForce();
     }
 
     Eigen::Vector3d flux(0.0, 0.0, 0.0);
@@ -128,6 +123,20 @@ Eigen::Vector3d LiquidFlowLocalAssembler<ShapeFunction, GlobalDim>::getFlux(
         flux *= fluid_density;
     }
     return flux;
+}
+
+template <typename ShapeFunction, int GlobalDim>
+typename LiquidFlowLocalAssembler<ShapeFunction, GlobalDim>::GlobalDimVectorType
+LiquidFlowLocalAssembler<ShapeFunction, GlobalDim>::projectedBodyForce() const
+{
+    // specific_body_force is left uninitialised when there is no gravity.
+    if (!_process_data.has_gravity)
+    {
+        return GlobalDimVectorType::Zero();
+    }
+
+    auto const& R = _process_data.element_rotation_matrices[_element.getID()];
+    return R * R.transpose() * _process_data.specific_body_force;
 }
 
 template <typename ShapeFunction, int GlobalDim>
@@ -166,9 +175,7 @@ void LiquidFlowLocalAssembler<ShapeFunction, GlobalDim>::
                                : vars.liquid_phase_pressure;
 
     GlobalDimVectorType const projected_body_force_vector =
-        _process_data.element_rotation_matrices[_element.getID()] *
-        _process_data.element_rotation_matrices[_element.getID()].transpose() *
-        _process_data.specific_body_force;
+        projectedBodyForce();
 
     auto const& Ns = _process_data.shape_matrix_cache
                          .NsHigherOrder<typename ShapeFunction::MeshElement>();
@@ -366,9 +373,7 @@ void LiquidFlowLocalAssembler<ShapeFunction, GlobalDim>::
                                : vars.liquid_phase_pressure;
 
     GlobalDimVectorType const projected_body_force_vector =
-        _process_data.element_rotation_matrices[_element.getID()] *
-        _process_data.element_rotation_matrices[_element.getID()].transpose() *
-        _process_data.specific_body_force;
+        projectedBodyForce();
 
     auto const& Ns = _process_data.shape_matrix_cache
                          .NsHigherOrder<typename ShapeFunction::MeshElement>();
