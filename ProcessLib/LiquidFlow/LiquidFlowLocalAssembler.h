@@ -4,6 +4,7 @@
 #pragma once
 
 #include <Eigen/Core>
+#include <limits>
 #include <optional>
 #include <vector>
 
@@ -207,6 +208,25 @@ private:
             double const rho_L, GlobalDimVectorType const& specific_body_force,
             bool const has_gravity);
     };
+
+    struct MaterialPointValues
+    {
+        MaterialPropertyLib::VariableArray vars;
+        GlobalDimMatrixType permeability;
+        ParameterLib::SpatialPosition pos;
+        double fluid_density = std::numeric_limits<double>::quiet_NaN();
+        double viscosity = std::numeric_limits<double>::quiet_NaN();
+    };
+
+    /// \c dt is a NaN when called from getFlux() or getIntPtDarcyVelocity(),
+    /// neither of which has a time step, so a property model reading it must
+    /// tolerate a NaN.
+    MaterialPointValues evaluateMaterialProperties(
+        MaterialPropertyLib::Medium const& medium,
+        MaterialPropertyLib::Phase const& fluid_phase,
+        NodalRowVectorType const& N,
+        Eigen::Map<const NodalVectorType> const& nodal_pressure, double const t,
+        double const dt) const;
 
     GlobalDimVectorType projectedBodyForce() const;
 
