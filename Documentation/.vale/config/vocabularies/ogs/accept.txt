@@ -19,6 +19,7 @@ Barsch
 Bathmann
 BC[s?]
 Beier
+Berre
 BGR[a?]
 BHE[s?]
 Bieniawski
@@ -31,6 +32,7 @@ Boussinesq
 Boyan
 Brasileira
 Brato
+Brun
 Bruns
 Bure
 Butscher
@@ -86,6 +88,7 @@ Genuchten
 Geoenergy
 Geotechnica
 Gerasimov
+Ghabezloo
 Giraldo
 gml
 GML
@@ -116,6 +119,7 @@ Jacobian
 JavaScript
 Johannsen
 Jong
+Juanes
 Jupyter
 Jupytext
 Juwels
@@ -160,6 +164,7 @@ Neumann
 Neumann
 Ning
 nonassociated
+Nordbotten
 npm
 npx
 Nusselt
@@ -193,6 +198,7 @@ pvpython
 PVTU
 Quadro
 Quirijn
+Radu
 Ramey
 recondensation
 Reiche
@@ -222,12 +228,15 @@ Stauffer
 stdout
 stepping[s?]
 storativity
+Storvik
 Subsetter
 subtag
 subtag[s]
+Sulem
 Taherdangkoo
 Tarok
 Taucha
+Tchelepi
 Technische
 TESPy
 Theis
@@ -246,6 +255,7 @@ Tymofiy
 Ucar
 Unlicense
 Unstrut
+[Uu]pwinding
 uv
 Verruijt
 Vogel
