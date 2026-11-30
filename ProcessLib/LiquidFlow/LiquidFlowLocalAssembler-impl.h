@@ -109,14 +109,10 @@ Eigen::Vector3d LiquidFlowLocalAssembler<ShapeFunction, GlobalDim>::getFlux(
             medium[MaterialPropertyLib::PropertyType::permeability].value(
                 vars, pos, t, dt));
 
-    GlobalDimVectorType driving_force = -shape_matrices.dNdx * local_p;
-    if (_process_data.has_gravity)
-    {
-        driving_force += fluid_density * projectedBodyForce();
-    }
-
     Eigen::Vector3d flux(0.0, 0.0, 0.0);
-    flux.head<GlobalDim>() = intrinsic_permeability / viscosity * driving_force;
+    flux.head<GlobalDim>() = AnisotropicCalculator::calculateVelocity(
+        local_p, shape_matrices.dNdx, intrinsic_permeability, viscosity,
+        fluid_density, projectedBodyForce(), _process_data.has_gravity);
 
     if (!_process_data.is_volume_balance_equation_type)
     {
@@ -484,12 +480,12 @@ LiquidFlowLocalAssembler<ShapeFunction, GlobalDim>::AnisotropicCalculator::
                       bool const has_gravity)
 {
     // Compute the velocity
-    GlobalDimVectorType velocity = -permeability * dNdx * local_p / mu;
+    GlobalDimVectorType velocity = -permeability * (dNdx * local_p) / mu;
 
     // gravity term
     if (has_gravity)
     {
-        velocity += (rho_L / mu) * permeability * specific_body_force;
+        velocity += (rho_L / mu) * (permeability * specific_body_force);
     }
     return velocity;
 }
