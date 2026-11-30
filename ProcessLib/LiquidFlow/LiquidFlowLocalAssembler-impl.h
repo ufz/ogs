@@ -148,7 +148,7 @@ void LiquidFlowLocalAssembler<ShapeFunction, GlobalDim>::
         local_K_data, local_matrix_size, local_matrix_size);
     auto local_b = MathLib::createZeroedVector<NodalVectorType>(
         local_b_data, local_matrix_size);
-    const auto local_p_vec =
+    const auto local_p =
         MathLib::toVector<NodalVectorType>(local_x, local_matrix_size);
 
     unsigned const n_integration_points =
@@ -178,7 +178,7 @@ void LiquidFlowLocalAssembler<ShapeFunction, GlobalDim>::
         auto const& ip_data = _ip_data[ip];
         auto const& N = Ns[ip];
 
-        phase_pressure = N.dot(local_p_vec);
+        phase_pressure = N.dot(local_p);
         ParameterLib::SpatialPosition const pos{
             std::nullopt, _element.getID(),
             MathLib::Point3d(NumLib::interpolateCoordinates<ShapeFunction,
@@ -351,7 +351,7 @@ void LiquidFlowLocalAssembler<ShapeFunction, GlobalDim>::
     auto const local_matrix_size = local_x.size();
     assert(local_matrix_size == ShapeFunction::NPOINTS);
 
-    const auto local_p_vec =
+    const auto local_p =
         MathLib::toVector<NodalVectorType>(local_x, local_matrix_size);
 
     unsigned const n_integration_points =
@@ -378,7 +378,7 @@ void LiquidFlowLocalAssembler<ShapeFunction, GlobalDim>::
         auto const& ip_data = _ip_data[ip];
         auto const& N = Ns[ip];
 
-        phase_pressure = N.dot(local_p_vec);
+        phase_pressure = N.dot(local_p);
         ParameterLib::SpatialPosition const pos{
             std::nullopt, _element.getID(),
             MathLib::Point3d(NumLib::interpolateCoordinates<ShapeFunction,
@@ -399,7 +399,7 @@ void LiquidFlowLocalAssembler<ShapeFunction, GlobalDim>::
 
         darcy_velocity_at_ips.col(ip) =
             LaplacianGravityVelocityCalculator::calculateVelocity(
-                local_p_vec, ip_data, permeability, viscosity, fluid_density,
+                local_p, ip_data, permeability, viscosity, fluid_density,
                 projected_body_force_vector, _process_data.has_gravity);
     }
 }
