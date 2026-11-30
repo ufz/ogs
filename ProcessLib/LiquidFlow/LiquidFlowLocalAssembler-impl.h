@@ -399,7 +399,7 @@ void LiquidFlowLocalAssembler<ShapeFunction, GlobalDim>::
 
         darcy_velocity_at_ips.col(ip) =
             LaplacianGravityVelocityCalculator::calculateVelocity(
-                local_p, ip_data, permeability, viscosity, fluid_density,
+                local_p, ip_data.dNdx, permeability, viscosity, fluid_density,
                 projected_body_force_vector, _process_data.has_gravity);
     }
 }
@@ -428,16 +428,16 @@ void LiquidFlowLocalAssembler<ShapeFunction, GlobalDim>::IsotropicCalculator::
 template <typename ShapeFunction, int GlobalDim>
 Eigen::Matrix<double, GlobalDim, 1>
 LiquidFlowLocalAssembler<ShapeFunction, GlobalDim>::IsotropicCalculator::
-    calculateVelocity(
-        Eigen::Map<const NodalVectorType> const& local_p,
-        IntegrationPointData<GlobalDimNodalMatrixType> const& ip_data,
-        GlobalDimMatrixType const& permeability, double const mu,
-        double const rho_L, GlobalDimVectorType const& specific_body_force,
-        bool const has_gravity)
+    calculateVelocity(Eigen::Map<const NodalVectorType> const& local_p,
+                      GlobalDimNodalMatrixType const& dNdx,
+                      GlobalDimMatrixType const& permeability, double const mu,
+                      double const rho_L,
+                      GlobalDimVectorType const& specific_body_force,
+                      bool const has_gravity)
 {
     const double K = permeability(0, 0) / mu;
     // Compute the velocity
-    GlobalDimVectorType velocity = -K * ip_data.dNdx * local_p;
+    GlobalDimVectorType velocity = -K * dNdx * local_p;
     // gravity term
     if (has_gravity)
     {
@@ -471,15 +471,15 @@ void LiquidFlowLocalAssembler<ShapeFunction, GlobalDim>::AnisotropicCalculator::
 template <typename ShapeFunction, int GlobalDim>
 Eigen::Matrix<double, GlobalDim, 1>
 LiquidFlowLocalAssembler<ShapeFunction, GlobalDim>::AnisotropicCalculator::
-    calculateVelocity(
-        Eigen::Map<const NodalVectorType> const& local_p,
-        IntegrationPointData<GlobalDimNodalMatrixType> const& ip_data,
-        GlobalDimMatrixType const& permeability, double const mu,
-        double const rho_L, GlobalDimVectorType const& specific_body_force,
-        bool const has_gravity)
+    calculateVelocity(Eigen::Map<const NodalVectorType> const& local_p,
+                      GlobalDimNodalMatrixType const& dNdx,
+                      GlobalDimMatrixType const& permeability, double const mu,
+                      double const rho_L,
+                      GlobalDimVectorType const& specific_body_force,
+                      bool const has_gravity)
 {
     // Compute the velocity
-    GlobalDimVectorType velocity = -permeability * ip_data.dNdx * local_p / mu;
+    GlobalDimVectorType velocity = -permeability * dNdx * local_p / mu;
 
     // gravity term
     if (has_gravity)

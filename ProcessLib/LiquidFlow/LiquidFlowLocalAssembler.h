@@ -179,7 +179,7 @@ private:
 
         static Eigen::Matrix<double, GlobalDim, 1> calculateVelocity(
             Eigen::Map<const NodalVectorType> const& local_p,
-            IntegrationPointData<GlobalDimNodalMatrixType> const& ip_data,
+            GlobalDimNodalMatrixType const& dNdx,
             GlobalDimMatrixType const& permeability, double const mu,
             double const rho_L, GlobalDimVectorType const& specific_body_force,
             bool const has_gravity);
@@ -202,7 +202,7 @@ private:
 
         static Eigen::Matrix<double, GlobalDim, 1> calculateVelocity(
             Eigen::Map<const NodalVectorType> const& local_p,
-            IntegrationPointData<GlobalDimNodalMatrixType> const& ip_data,
+            GlobalDimNodalMatrixType const& dNdx,
             GlobalDimMatrixType const& permeability, double const mu,
             double const rho_L, GlobalDimVectorType const& specific_body_force,
             bool const has_gravity);
