@@ -808,6 +808,8 @@
         </output>
     </time_loop>
     <chemical_system chemical_solver="Phreeqc">
+        <!-- Batch the chemical systems in one PHREEQC call. -->
+        <use_stream_for_data_exchange>false</use_stream_for_data_exchange>
         <mesh>domain</mesh>
         <linear_solver>general_linear_solver</linear_solver>
         <database>llnl.dat</database>
