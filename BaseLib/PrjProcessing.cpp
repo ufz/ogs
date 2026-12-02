@@ -170,8 +170,8 @@ void replaceIncludes(std::stringstream& prj_stream,
 }
 
 // Applies a patch file to the prj content in prj_stream.
-void patchStream(std::string const& patch_file, std::stringstream& prj_stream,
-                 bool after_includes = false)
+void patchStream(std::string const& patch_file, std::string const& prj_file,
+                 std::stringstream& prj_stream, bool after_includes = false)
 {
     // xmlReadFile(patch_file.c_str(), nullptr, 0); leads to malloc errors in
     // xmlFreeDoc(doc) below
@@ -190,6 +190,7 @@ void patchStream(std::string const& patch_file, std::stringstream& prj_stream,
 
     auto node = xmlDocGetRootElement(patch);
     int rc = 0;
+    bool logged = false;
     for (node = node ? node->children : nullptr; node; node = node->next)
     {
         if (node->type != XML_ELEMENT_NODE)
@@ -216,6 +217,13 @@ void patchStream(std::string const& patch_file, std::stringstream& prj_stream,
         if (after_includes != node_after_includes)
         {
             continue;
+        }
+
+        if (!logged)
+        {
+            INFO("Patching {:s} with {:s} ({:s} resolving includes).", prj_file,
+                 patch_file, after_includes ? "after" : "before");
+            logged = true;
         }
 
         if (xmlStrEqual(node->name, xmlCharStrdup("add")))
@@ -303,9 +311,12 @@ void readAndPatchPrj(std::stringstream& prj_stream, std::string& prj_file,
                     prj_file);
             }
             chain.push_back(prj_file);
-            prj_file =
-                BaseLib::joinPaths(BaseLib::extractPath(prj_file),
-                                   reinterpret_cast<char const*>(base_file));
+            prj_file = std::filesystem::path(
+                           BaseLib::joinPaths(
+                               BaseLib::extractPath(prj_file),
+                               reinterpret_cast<char const*>(base_file)))
+                           .lexically_normal()
+                           .string();
             xmlFree(base_file);
             xmlFreeDoc(patch);
         }
@@ -330,7 +341,7 @@ void readAndPatchPrj(std::stringstream& prj_stream, std::string& prj_file,
     // apply xml patches to stream
     for (const auto& patch_file : patch_files)
     {
-        patchStream(patch_file, prj_stream);
+        patchStream(patch_file, prj_file, prj_stream);
     }
 }
 
@@ -349,7 +360,7 @@ void prepareProjectFile(std::stringstream& prj_stream,
     // re-apply xml patches to stream
     for (const auto& patch_file : patch_files_copy)
     {
-        patchStream(patch_file, prj_stream, true);
+        patchStream(patch_file, prj_file, prj_stream, true);
     }
 
     if (write_prj)
