@@ -29,9 +29,12 @@ $ ogs --help
    -o <PATH>,  --output-directory <PATH>
      the output directory to write to
 
-   --write-prj
-     Writes processed project file to output path /
-     [prj_base_name]_processed.prj.
+   --write-prj [<none|final|all>]
+     Writes the processed project file to output path /
+     [prj_base_name]_processed.prj ('final', also if given without a
+     value). 'all' additionally writes each intermediate stage (base prj,
+     after each patch, after resolving includes) to output path /
+     [prj_base_name]_stageNN_[step].prj.
 
    -p <>,  --xml-patch <>  (accepted multiple times)
      the xml patch file(s) which is (are) applied (in the given order) to

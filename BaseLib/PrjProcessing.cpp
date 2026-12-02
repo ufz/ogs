@@ -10,6 +10,7 @@
 
 #include <filesystem>
 #include <fstream>
+#include <functional>
 #include <regex>
 #include <set>
 #include <sstream>
@@ -169,8 +170,9 @@ void replaceIncludes(std::stringstream& prj_stream,
     xmlFreeDoc(doc);
 }
 
-// Applies a patch file to the prj content in prj_stream.
-void patchStream(std::string const& patch_file, std::string const& prj_file,
+// Applies a patch file to the prj content in prj_stream. Returns true if any
+// element of the patch belongs to the current phase (before/after includes).
+bool patchStream(std::string const& patch_file, std::string const& prj_file,
                  std::stringstream& prj_stream, bool after_includes = false)
 {
     // xmlReadFile(patch_file.c_str(), nullptr, 0); leads to malloc errors in
@@ -267,12 +269,32 @@ void patchStream(std::string const& patch_file, std::string const& prj_file,
     xmlFree(xmlbuff);
     xmlFreeDoc(doc);
     xmlFreeDoc(patch);
+    return logged;
+}
+
+// Writes the prj content in pretty-printed form to the given file.
+void writePrj(std::stringstream const& prj_stream, std::string const& prj_out)
+{
+    // The following two lines should set indenting to 4 spaces but it does
+    // not work. 2 spaces are default.
+    //
+    // xmlThrDefIndentTreeOutput(1);
+    // xmlThrDefTreeIndentString("    "); // 4 spaces indent
+    // XML_PARSE_NOBLANKS -> pretty-print
+    auto doc = xmlReadMemory(prj_stream.str().c_str(), prj_stream.str().size(),
+                             nullptr, nullptr, XML_PARSE_NOBLANKS);
+    xmlSaveFormatFileEnc(prj_out.c_str(), doc, "utf-8", 1);
+    INFO("Project file written to {:s}.", prj_out);
+    xmlFreeDoc(doc);
 }
 
 // Will set prj_file to the actual .prj file and returns the final prj file
-// content in prj_stream.
-void readAndPatchPrj(std::stringstream& prj_stream, std::string& prj_file,
-                     std::vector<std::string>& patch_files)
+// content in prj_stream. write_stage is called after reading the prj file and
+// after each applied patch.
+void readAndPatchPrj(
+    std::stringstream& prj_stream, std::string& prj_file,
+    std::vector<std::string>& patch_files,
+    std::function<void(std::filesystem::path const&)> const& write_stage)
 {
     // Extract base project file path if an xml (patch) file is given as prj
     // file and it contains the base_file attribute.
@@ -337,50 +359,61 @@ void readAndPatchPrj(std::stringstream& prj_stream, std::string& prj_file,
         DBUG("Stream state flags: {:s}.", iostateToString(file.rdstate()));
         OGS_FATAL("Could not open project file '{:s}' for reading.", prj_file);
     }
+    write_stage(prj_file);
 
     // apply xml patches to stream
     for (const auto& patch_file : patch_files)
     {
-        patchStream(patch_file, prj_file, prj_stream);
+        if (patchStream(patch_file, prj_file, prj_stream))
+        {
+            write_stage(patch_file);
+        }
     }
 }
 
 void prepareProjectFile(std::stringstream& prj_stream,
                         const std::string& filepath,
                         const std::vector<std::string>& patch_files,
-                        bool write_prj, const std::string& out_directory)
+                        WritePrj const write_prj,
+                        const std::string& out_directory)
 {
+    auto const out_stem = (std::filesystem::path(out_directory) /
+                           std::filesystem::path(filepath).stem())
+                              .string();
+    // With WritePrj::all, each intermediate stage is written to
+    // <out_stem>_stageNN_<step>.prj, where step names the file just applied.
+    int stage = 0;
+    auto write_stage = [&](std::filesystem::path const& file,
+                           std::string_view const suffix = "")
+    {
+        if (write_prj == WritePrj::all)
+        {
+            writePrj(prj_stream,
+                     fmt::format("{}_stage{:02}_{}{}.prj", out_stem, stage++,
+                                 file.stem().string(), suffix));
+        }
+    };
+
     std::string prj_file = filepath;
 
     std::vector<std::string> patch_files_copy = patch_files;
-    readAndPatchPrj(prj_stream, prj_file, patch_files_copy);
+    readAndPatchPrj(prj_stream, prj_file, patch_files_copy, write_stage);
     replaceIncludes(prj_stream,
                     std::filesystem::absolute(std::filesystem::path(prj_file))
                         .parent_path());
+    write_stage("includes");
     // re-apply xml patches to stream
     for (const auto& patch_file : patch_files_copy)
     {
-        patchStream(patch_file, prj_file, prj_stream, true);
+        if (patchStream(patch_file, prj_file, prj_stream, true))
+        {
+            write_stage(patch_file, "_after_includes");
+        }
     }
 
-    if (write_prj)
+    if (write_prj != WritePrj::none)
     {
-        // The following two lines should set indenting to 4 spaces but it does
-        // not work. 2 spaces are default.
-        //
-        // xmlThrDefIndentTreeOutput(1);
-        // xmlThrDefTreeIndentString("    "); // 4 spaces indent
-        // XML_PARSE_NOBLANKS -> pretty-print
-        auto doc =
-            xmlReadMemory(prj_stream.str().c_str(), prj_stream.str().size(),
-                          nullptr, nullptr, XML_PARSE_NOBLANKS);
-        auto prj_out = (std::filesystem::path(out_directory) /
-                        std::filesystem::path(filepath).stem())
-                           .string() +
-                       "_processed.prj";
-        xmlSaveFormatFileEnc(prj_out.c_str(), doc, "utf-8", 1);
-        INFO("Processed project file written to {:s}.", prj_out);
-        xmlFreeDoc(doc);
+        writePrj(prj_stream, out_stem + "_processed.prj");
     }
     xmlCleanupParser();
 }

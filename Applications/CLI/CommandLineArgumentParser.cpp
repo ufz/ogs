@@ -5,11 +5,79 @@
 
 #include <tclap/CmdLine.h>
 
+#include <filesystem>
+
 #include "BaseLib/FileTools.h"
 #include "BaseLib/TCLAPArguments.h"
 #include "BaseLib/TCLAPOutput.h"
 #include "InfoLib/CMakeInfo.h"
 #include "InfoLib/GitInfo.h"
+
+namespace
+{
+// Accepts "--write-prj VALUE" and a bare "--write-prj", which means "final" for
+// backward compatibility. TCLAP's ValueArg does not support optional values.
+class WritePrjArg final : public TCLAP::ValueArg<std::string>
+{
+public:
+    WritePrjArg(std::string const& name, std::string const& desc,
+                TCLAP::ValuesConstraint<std::string>& constraint)
+        : TCLAP::ValueArg<std::string>("", name, desc, false, "none",
+                                       &constraint)
+    {
+    }
+
+    bool processArg(int* i, std::vector<std::string>& args) override
+    {
+        std::string const flag = "--" + getName();
+        std::string const& arg = args[*i];
+        if (arg != flag)
+        {
+            return false;
+        }
+        if (_alreadySet)
+        {
+            throw TCLAP::CmdLineParseException("Argument already set!",
+                                               toString());
+        }
+        std::string const next =
+            *i + 1 < static_cast<int>(args.size()) ? args[*i + 1] : "";
+        if (_constraint->check(next))
+        {
+            _extractValue(args[++*i]);
+        }
+        // An existing file is the positional project file, not a bad value.
+        else if (!next.empty() && !next.starts_with('-') &&
+                 !std::filesystem::exists(next))
+        {
+            throw TCLAP::ArgParseException(
+                "Value '" + next + "' is neither one of " +
+                    _constraint->description() + " nor an existing file.",
+                toString());
+        }
+        else
+        {
+            _extractValue("final");
+        }
+        _alreadySet = true;
+        _setBy = flag;
+        return true;
+    }
+};
+
+BaseLib::WritePrj toWritePrj(std::string const& value)
+{
+    if (value == "all")
+    {
+        return BaseLib::WritePrj::all;
+    }
+    if (value == "final")
+    {
+        return BaseLib::WritePrj::final;
+    }
+    return BaseLib::WritePrj::none;
+}
+}  // namespace
 
 CommandLineArguments parseCommandLineArguments(int argc, char* argv[],
                                                bool const exit_on_exception)
@@ -85,10 +153,16 @@ CommandLineArguments parseCommandLineArguments(int argc, char* argv[],
         "from",
         false, "", "SCRIPT_DIR_PATH");
 
-    TCLAP::SwitchArg write_prj_arg("",
-                                   "write-prj",
-                                   "Writes processed project file to output "
-                                   "path / [prj_base_name]_processed.prj.");
+    std::vector<std::string> write_prj_values{"none", "final", "all"};
+    TCLAP::ValuesConstraint<std::string> write_prj_constraint(write_prj_values);
+    WritePrjArg write_prj_arg(
+        "write-prj",
+        "Writes the processed project file to output path / "
+        "[prj_base_name]_processed.prj ('final', also if given without a "
+        "value). 'all' additionally writes each intermediate stage (base prj, "
+        "after each patch, after resolving includes) to output path / "
+        "[prj_base_name]_stageNN_[step].prj.",
+        write_prj_constraint);
 
     TCLAP::SwitchArg nonfatal_arg("",
                                   "config-warnings-nonfatal",
@@ -129,7 +203,7 @@ CommandLineArguments parseCommandLineArguments(int argc, char* argv[],
     cli_args.nonfatal = nonfatal_arg.getValue();
     cli_args.log_parallel = log_parallel.getValue();
     cli_args.log_level = log_level_arg.getValue();
-    cli_args.write_prj = write_prj_arg.getValue();
+    cli_args.write_prj = toWritePrj(write_prj_arg.getValue());
 
     // deactivate buffer for standard output if specified
     if (unbuffered_cout_arg.isSet())

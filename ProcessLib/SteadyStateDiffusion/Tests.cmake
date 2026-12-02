@@ -1,10 +1,38 @@
 # CUBE 1x1x1 GROUNDWATER FLOW TESTS
+# Invalid --write-prj value is reported as such, not as an unknown argument.
+if(TARGET ogs AND NOT (OGS_USE_MPI OR OGS_USE_LIS))
+    if(OGS_TEST_USE_PATH)
+        set(_ogs_cmd "${CMAKE_COMMAND}" -E env ogs)
+    elseif(OGS_TEST_EXECUTABLE)
+        set(_ogs_cmd "${OGS_TEST_EXECUTABLE}")
+    else()
+        set(_ogs_cmd ogs)
+    endif()
+    add_test(
+        NAME ogs_write_prj_invalid_value
+        COMMAND
+            ${_ogs_cmd} --write-prj bogus
+            ${Data_SOURCE_DIR}/Elliptic/cube_1x1x1_SteadyStateDiffusion/cube_1e1.xml
+    )
+    set_tests_properties(
+        ogs_write_prj_invalid_value
+        PROPERTIES LABELS "default" PASS_REGULAR_EXPRESSION
+                   "Value 'bogus' is neither one of none\\|final\\|all"
+    )
+endif()
+
 foreach(mesh_size 1e0 1e1 1e2 1e3)
+    # 1e1 also writes all intermediate stages; the others use the bare flag.
+    if("${mesh_size}" STREQUAL "1e1")
+        set(_write_prj all)
+    else()
+        set(_write_prj "")
+    endif()
     if(NOT (OGS_USE_MPI OR OGS_USE_LIS))
         OgsTest(
             PROJECTFILE
                 Elliptic/cube_1x1x1_SteadyStateDiffusion/cube_${mesh_size}.xml
-            EXECUTABLE_ARGS --write-prj
+            EXECUTABLE_ARGS --write-prj ${_write_prj}
         )
     endif()
 
@@ -25,6 +53,20 @@ foreach(mesh_size 1e0 1e1 1e2 1e3)
             SteadyStateDiffusion_cube_1x1x1_${mesh_size}_prj_diff
             PROPERTIES LABELS "default" DEPENDS ${_test_name}
         )
+        if("${mesh_size}" STREQUAL "1e1")
+            # The last intermediate stage equals the final processed file.
+            add_test(
+                NAME SteadyStateDiffusion_cube_1x1x1_1e1_prj_last_stage_diff
+                COMMAND
+                    ${DIFF_TOOL_PATH}
+                    ${Data_SOURCE_DIR}/Elliptic/cube_1x1x1_SteadyStateDiffusion/cube_1e1_processed.prj
+                    ${Data_BINARY_DIR}/Elliptic/cube_1x1x1_SteadyStateDiffusion_${_short_hash}/cube_1e1_stage03_cube_1e1_after_includes.prj
+            )
+            set_tests_properties(
+                SteadyStateDiffusion_cube_1x1x1_1e1_prj_last_stage_diff
+                PROPERTIES LABELS "default" DEPENDS ${_test_name}
+            )
+        endif()
     endif()
 
     # The 1e0 project files are the bases of the other mesh sizes' patches.

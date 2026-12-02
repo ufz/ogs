@@ -38,7 +38,7 @@ void Simulation::initializeDataStructures(
     std::vector<std::string> const& xml_patch_file_names,
     bool const reference_path_is_set, std::string const& reference_path,
     bool const nonfatal, std::string const& outdir, std::string const& mesh_dir,
-    std::string const& script_dir, bool const write_prj)
+    std::string const& script_dir, BaseLib::WritePrj const write_prj)
 {
     INFO("Reading project file {}.",
          std::filesystem::relative(project).string());
