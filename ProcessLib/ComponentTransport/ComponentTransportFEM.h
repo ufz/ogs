@@ -1621,9 +1621,15 @@ public:
         std::vector<double>& local_b_data,
         int const transport_process_id) override
     {
+        // The transport processes follow the hydraulic process and, if the
+        // process is not isothermal, the thermal process.
+        int const first_transport_process_id = _process_data.isothermal ? 1 : 2;
+        auto const component_id =
+            transport_process_id - first_transport_process_id;
+        assert(component_id >= 0);
+
         auto const local_C = local_x.template segment<concentration_size>(
-            first_concentration_index +
-            (transport_process_id - 1) * concentration_size);
+            first_concentration_index + component_id * concentration_size);
 
         auto local_M = MathLib::createZeroedMatrix<LocalBlockMatrixType>(
             local_M_data, concentration_size, concentration_size);
@@ -1640,7 +1646,6 @@ public:
 
         auto const& medium =
             *_process_data.media_map.getMedium(_element.getID());
-        auto const component_id = transport_process_id - 1;
 
         auto const& Ns =
             _process_data.shape_matrix_cache

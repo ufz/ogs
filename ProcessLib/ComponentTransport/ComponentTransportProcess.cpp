@@ -361,6 +361,14 @@ void ComponentTransportProcess::solveReactionEquation(
         return;
     }
 
+    // The reaction equation is solved for the transport processes only, which
+    // follow the hydraulic process and, if the process is not isothermal, the
+    // thermal process; the thermal process has no reaction.
+    if (process_id < (_process_data.isothermal ? 1 : 2))
+    {
+        return;
+    }
+
     auto const matrix_specification = getMatrixSpecifications(process_id);
 
     std::size_t matrix_id = 0u;
