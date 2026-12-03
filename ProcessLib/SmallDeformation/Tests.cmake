@@ -211,6 +211,10 @@ if(NOT (OGS_USE_PETSC OR OGS_USE_LIS))
         NotebookTest(NOTEBOOKFILE Mechanics/Linear/DiscWithHole_convergence_study/Linear_Disc_with_hole_convergence_analysis.py RUNTIME 35)
     endif()
     if (OGS_USE_MFRONT)
+        # The notebook reads the committed results of the three
+        # GeostaticInitialisation OgsTests (run interactively, it runs the
+        # simulations itself).
+        NotebookTest(NOTEBOOKFILE Mechanics/ModifiedCamClay/GeostaticInitialisation/mcc_geostatic_ogstools.py RUNTIME 10)
         NotebookTest(NOTEBOOKFILE Mechanics/PLLC/PLLC.py RUNTIME 7)
         NotebookTest(NOTEBOOKFILE Mechanics/MohrCoulombAbboSloan/FOS_SlopeStability/FOS_SlopeStability.py RUNTIME 265)
         if(TFEL_WITH_PYTHON)
