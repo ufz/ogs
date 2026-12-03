@@ -435,14 +435,16 @@ void LiquidFlowLocalAssembler<ShapeFunction, GlobalDim>::AnisotropicCalculator::
         GlobalDimVectorType const& specific_body_force, bool const has_gravity)
 {
     const double fac = ip_data.integration_weight / mu;
-    local_K.noalias() += fac * ip_data.dNdx.transpose() *
-                         permeability_with_density_factor * ip_data.dNdx;
+    GlobalDimNodalMatrixType const K_dNdx =
+        (fac * permeability_with_density_factor) * ip_data.dNdx;
+    local_K.noalias() += ip_data.dNdx.transpose() * K_dNdx;
 
     if (has_gravity)
     {
-        local_b.noalias() += (fac * rho_L) * ip_data.dNdx.transpose() *
-                             permeability_with_density_factor *
-                             specific_body_force;
+        GlobalDimVectorType const K_b =
+            (fac * rho_L) *
+            (permeability_with_density_factor * specific_body_force);
+        local_b.noalias() += ip_data.dNdx.transpose() * K_b;
     }
 }
 
