@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<VTKFile type="UnstructuredGrid" version="0.1" byte_order="LittleEndian" header_type="UInt32" compressor="vtkZLibDataCompressor">
+  <UnstructuredGrid>
+    <Piece NumberOfPoints="49" NumberOfCells="24">
+      <PointData Scalars="bulk_node_ids">
+        <DataArray type="UInt64" Name="bulk_node_ids" format="binary" RangeMin="2" RangeMax="108">
+          AQAAAACAAACIAQAAXQAAAA==eF4txTcSggAAADBO/mXvDVAsIFix8//ZwWRJI/gL3XTLbXfcdc99Dzz0yGNPPPXMcy+8dOTYiVdeO/XGW++8d+bcBxcuffTJZ1989c2V73746Zff/vjr2j+vrg+h
+        </DataArray>
+      </PointData>
+      <CellData Scalars="bulk_element_ids">
+        <DataArray type="UInt64" Name="bulk_element_ids" format="binary" RangeMin="44" RangeMax="213">
+          AQAAAACAAADAAAAAQgAAAA==eF4txbsRQDAAAFADpTBAClPg/MOdUdKmN4+zgX0U3mveU/0ut87uXLv34NGTZ0cvXr05effrw8WNg0/f/gDq3QoD
+        </DataArray>
+      </CellData>
+      <Points>
+        <DataArray type="Float64" Name="Points" NumberOfComponents="3" format="binary" RangeMin="0" RangeMax="12">
+          AQAAAACAAACYBAAAjAAAAA==eF6V0jkOQVEYgNEbERERMT/z8Iy78Jb2L9ESlEqFQqEQtXsKX3nqL6Vv5yr91anK+xF+gO/hO3gJ38I38BV8AZ/BJ/AxfAjvw7vwNrwJr8MT/HXJ+wN+y3vgk8AngU8CnwQ+iRKOT0KfrOFL+Bw+hRfwEXwA78E78Ba8Aa/B3/jhCb/Drz/+AWDkGno=
+          <InformationKey name="L2_NORM_RANGE" location="vtkDataArray" length="2">
+            <Value index="0">
+              0
+            </Value>
+            <Value index="1">
+              12
+            </Value>
+          </InformationKey>
+        </DataArray>
+      </Points>
+      <Cells>
+        <DataArray type="Int64" IdType="1" Name="connectivity" format="binary" RangeMin="0" RangeMax="48">
+          AQAAAACAAABAAgAAbgAAAA==eF5dxzcWggAAwFCwIVixoNhFEBXb/U/nYKZk+S9B8K+Fub6NG30Ht/ou7vQ93OsjPOj7eNTHeNIneNYPsNAP8aIfYakfY6Wf4FU/xVqf4k0/w7t+jg/9Ahv9Ep/6DF/6Fb71a/zoQ/ziD1hLBcQ=
+        </DataArray>
+        <DataArray type="Int64" Name="offsets" format="binary" RangeMin="3" RangeMax="72">
+          AQAAAACAAADAAAAAQAAAAA==eF4txdEGgDAAAMAYMSIiIiIiYkTEGBHR/39RD929XKh+taMbt+7ce/DoybMXr96cvPvw6eziy7cfv/4A9IADhQ==
+        </DataArray>
+        <DataArray type="UInt8" Name="types" format="binary" RangeMin="21" RangeMax="21">
+          AQAAAACAAAAYAAAACwAAAA==eF4TFcUOABi0Afk=
+        </DataArray>
+      </Cells>
+    </Piece>
+  </UnstructuredGrid>
+</VTKFile>
