@@ -163,52 +163,6 @@ private:
     NumLib::GenericIntegrationMethod const& _integration_method;
     std::vector<IntegrationPointData<GlobalDimNodalMatrixType>> _ip_data;
 
-    /**
-     *  Calculator of the Laplacian and the gravity term for anisotropic
-     *  permeability tensor
-     */
-    struct AnisotropicCalculator
-    {
-        static void calculateLaplacianAndGravityTerm(
-            Eigen::Map<NodalMatrixType>& local_K,
-            Eigen::Map<NodalVectorType>& local_b,
-            IntegrationPointData<GlobalDimNodalMatrixType> const& ip_data,
-            GlobalDimMatrixType const& permeability_with_density_factor,
-            double const mu, double const rho_L,
-            GlobalDimVectorType const& specific_body_force,
-            bool const has_gravity);
-
-        static Eigen::Matrix<double, GlobalDim, 1> calculateVelocity(
-            Eigen::Map<const NodalVectorType> const& local_p,
-            GlobalDimNodalMatrixType const& dNdx,
-            GlobalDimMatrixType const& permeability, double const mu,
-            double const rho_L, GlobalDimVectorType const& specific_body_force,
-            bool const has_gravity);
-    };
-
-    /**
-     *  Calculator of the Laplacian and the gravity term for isotropic
-     *  permeability tensor
-     */
-    struct IsotropicCalculator
-    {
-        static void calculateLaplacianAndGravityTerm(
-            Eigen::Map<NodalMatrixType>& local_K,
-            Eigen::Map<NodalVectorType>& local_b,
-            IntegrationPointData<GlobalDimNodalMatrixType> const& ip_data,
-            GlobalDimMatrixType const& permeability_with_density_factor,
-            double const mu, double const rho_L,
-            GlobalDimVectorType const& specific_body_force,
-            bool const has_gravity);
-
-        static Eigen::Matrix<double, GlobalDim, 1> calculateVelocity(
-            Eigen::Map<const NodalVectorType> const& local_p,
-            GlobalDimNodalMatrixType const& dNdx,
-            GlobalDimMatrixType const& permeability, double const mu,
-            double const rho_L, GlobalDimVectorType const& specific_body_force,
-            bool const has_gravity);
-    };
-
     struct MaterialPointValues
     {
         MaterialPropertyLib::VariableArray vars;
@@ -230,26 +184,25 @@ private:
 
     GlobalDimVectorType projectedBodyForce() const;
 
-    template <typename LaplacianGravityVelocityCalculator>
+    /// Darcy velocity \f$ -\frac{\mathbf{k}}{\mu} (\nabla p - \rho
+    /// \mathbf{g}) \f$ with the full permeability tensor; a scalar
+    /// permeability is formed into a diagonal tensor.
+    GlobalDimVectorType darcyVelocity(
+        Eigen::Map<const NodalVectorType> const& local_p,
+        GlobalDimNodalMatrixType const& dNdx,
+        MaterialPointValues const& material_values,
+        GlobalDimVectorType const& specific_body_force) const;
+
     void assembleMatrixAndVector(double const t, double const dt,
                                  std::vector<double> const& local_x,
                                  std::vector<double>& local_M_data,
                                  std::vector<double>& local_K_data,
                                  std::vector<double>& local_b_data);
 
-    template <typename LaplacianGravityVelocityCalculator,
-              typename VelocityCacheType>
+    template <typename VelocityCacheType>
     void computeProjectedDarcyVelocity(
         const double t, const double dt, std::vector<double> const& local_x,
-        ParameterLib::SpatialPosition const& pos,
         VelocityCacheType& darcy_velocity_at_ips) const;
-
-    template <typename VelocityCacheType>
-    void computeDarcyVelocity(bool const is_scalar_permeability, const double t,
-                              const double dt,
-                              std::vector<double> const& local_x,
-                              ParameterLib::SpatialPosition const& pos,
-                              VelocityCacheType& darcy_velocity_at_ips) const;
 
     const LiquidFlowData& _process_data;
 };
