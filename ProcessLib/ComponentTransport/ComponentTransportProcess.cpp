@@ -136,7 +136,7 @@ void ComponentTransportProcess::initializeConcreteProcess(
         // are transport variables.
         for (auto const& pv :
              _process_variables |
-                 ranges::views::drop(_process_data.isothermal ? 1 : 2))
+                 ranges::views::drop(_process_data.first_transport_process_id))
         {
             transport_process_variables.push_back(pv[0]);
         }
@@ -361,10 +361,8 @@ void ComponentTransportProcess::solveReactionEquation(
         return;
     }
 
-    // The reaction equation is solved for the transport processes only, which
-    // follow the hydraulic process and, if the process is not isothermal, the
-    // thermal process; the thermal process has no reaction.
-    if (process_id < (_process_data.isothermal ? 1 : 2))
+    // The reaction equation is solved for the transport processes only.
+    if (process_id < _process_data.first_transport_process_id)
     {
         return;
     }

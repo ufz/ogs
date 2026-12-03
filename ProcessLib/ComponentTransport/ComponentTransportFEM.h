@@ -1151,7 +1151,7 @@ public:
 
         auto const local_C = local_x.template segment<concentration_size>(
             first_concentration_index +
-            (transport_process_id - (_process_data.isothermal ? 1 : 2)) *
+            _process_data.componentId(transport_process_id) *
                 concentration_size);
         auto const local_p_prev =
             local_x_prev.segment<pressure_size>(pressure_index);
@@ -1186,7 +1186,7 @@ public:
         auto const& phase =
             medium.phase(MaterialPropertyLib::PhaseName::AqueousLiquid);
         auto const component_id =
-            transport_process_id - (_process_data.isothermal ? 1 : 2);
+            _process_data.componentId(transport_process_id);
         auto const& component = phase.component(
             _transport_process_variables[component_id].get().getName());
 
@@ -1349,7 +1349,7 @@ public:
         }
         else
         {
-            int const component_id = process_id - 1;
+            int const component_id = _process_data.componentId(process_id);
             assembleWithJacobianComponentTransportEquation(
                 t, dt, local_x, local_x_prev, local_b_data, local_Jac_data,
                 component_id);
@@ -1621,11 +1621,8 @@ public:
         std::vector<double>& local_b_data,
         int const transport_process_id) override
     {
-        // The transport processes follow the hydraulic process and, if the
-        // process is not isothermal, the thermal process.
-        int const first_transport_process_id = _process_data.isothermal ? 1 : 2;
         auto const component_id =
-            transport_process_id - first_transport_process_id;
+            _process_data.componentId(transport_process_id);
         assert(component_id >= 0);
 
         auto const local_C = local_x.template segment<concentration_size>(
