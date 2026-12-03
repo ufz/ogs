@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="Padilla_NaCl1.prj">
+    <!-- Padilla_NaCl1 on a quadratic mesh with second order process
+         variables. -->
+    <replace sel="/*/mesh/text()">Padilla_NaCl1_quadratic.vtu</replace>
+    <replace sel="/*/processes/process/integration_order/text()">3</replace>
+    <replace sel="//output/prefix/text()">Padilla_NaCl1_quadratic</replace>
+    <replace sel="//process_variable[name='concentration']/order/text()">2</replace>
+    <replace sel="//process_variable[name='pressure']/order/text()">2</replace>
+    <replace sel="//test_definition/vtkdiff[1]/regex/text()">Padilla_NaCl1_quadratic_ts_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[1]/absolute_tolerance/text()">5e-8</replace>
+    <replace sel="//test_definition/vtkdiff[2]/regex/text()">Padilla_NaCl1_quadratic_ts_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/absolute_tolerance/text()">5e-7</replace>
+</OpenGeoSysProjectDiff>

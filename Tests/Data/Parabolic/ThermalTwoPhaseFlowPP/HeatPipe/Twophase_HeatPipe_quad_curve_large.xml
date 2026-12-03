@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="Twophase_HeatPipe_quad_curve_small.prj">
+    <!-- Twophase_HeatPipe_quad_curve_small run to t = 1400000 s with larger
+         time steps, compared with the corresponding reference solution. -->
+    <replace sel="/*/time_loop/processes/process/convergence_criterion/abstol/text()">1.e-4</replace>
+    <replace sel="//time_stepping/t_end/text()">1400000.0</replace>
+    <replace sel="//time_stepping/timesteps/pair/repeat/text()">10000</replace>
+    <replace sel="//time_stepping/timesteps/pair/delta_t/text()">1000</replace>
+    <replace sel="//output/prefix/text()">thermaltwophaseflow_large</replace>
+    <replace sel="//test_definition/vtkdiff[1]/file/text()">thermaltwophaseflow_large_ts_1400_t_1400000.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[1]/reference_file/text()">ref_t_1400000.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/file/text()">thermaltwophaseflow_large_ts_1400_t_1400000.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/reference_file/text()">ref_t_1400000.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[3]/file/text()">thermaltwophaseflow_large_ts_1400_t_1400000.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[3]/reference_file/text()">ref_t_1400000.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[4]/file/text()">thermaltwophaseflow_large_ts_1400_t_1400000.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[4]/reference_file/text()">ref_t_1400000.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[1]/absolute_tolerance/text()">9e-5</replace>
+    <replace sel="//test_definition/vtkdiff[1]/relative_tolerance/text()">5e-10</replace>
+    <replace sel="//test_definition/vtkdiff[2]/absolute_tolerance/text()">5e-7</replace>
+</OpenGeoSysProjectDiff>

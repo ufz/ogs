@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="../BC_BC_RECHARGE/TestSet_01.xml">
+    <!-- BC_BC_RECHARGE with a Neumann flux instead of the Dirichlet
+         condition on BC_BOTTOM and a zero volumetric recharge. -->
+    <replace sel="/*/parameters/parameter[name='p_bc1']/value/text()">4.62962e-05</replace>
+    <replace sel="/*/parameters/parameter[name='recharge']/value/text()">0.00E-10</replace>
+    <replace sel="//process_variable[name='pressure']/boundary_conditions/boundary_condition[mesh='BC_BOTTOM']/type/text()">Neumann</replace>
+    <replace sel="//test_definition/vtkdiff[1]/absolute_tolerance/text()">5e-10</replace>
+    <replace sel="//test_definition/vtkdiff[1]/relative_tolerance/text()">1.8e-11</replace>
+    <replace sel="//test_definition/vtkdiff[2]/absolute_tolerance/text()">5e-10</replace>
+    <replace sel="//test_definition/vtkdiff[2]/relative_tolerance/text()">1.8e-11</replace>
+    <replace sel="//test_definition/vtkdiff[3]/absolute_tolerance/text()">5e-10</replace>
+    <replace sel="//test_definition/vtkdiff[3]/relative_tolerance/text()">1.8e-11</replace>
+    <replace sel="//test_definition/vtkdiff[4]/absolute_tolerance/text()">5e-10</replace>
+    <replace sel="//test_definition/vtkdiff[4]/relative_tolerance/text()">1.8e-11</replace>
+    <replace sel="//test_definition/vtkdiff[5]/absolute_tolerance/text()">5e-10</replace>
+    <replace sel="//test_definition/vtkdiff[5]/relative_tolerance/text()">1.8e-11</replace>
+    <replace sel="//test_definition/vtkdiff[6]/absolute_tolerance/text()">5e-10</replace>
+    <replace sel="//test_definition/vtkdiff[6]/relative_tolerance/text()">1.8e-11</replace>
+    <replace sel="//test_definition/vtkdiff[7]/absolute_tolerance/text()">5e-10</replace>
+    <replace sel="//test_definition/vtkdiff[7]/relative_tolerance/text()">1.8e-11</replace>
+    <replace sel="//test_definition/vtkdiff[8]/absolute_tolerance/text()">5e-10</replace>
+    <replace sel="//test_definition/vtkdiff[8]/relative_tolerance/text()">1.8e-11</replace>
+    <replace sel="//test_definition/vtkdiff[9]/absolute_tolerance/text()">5e-10</replace>
+    <replace sel="//test_definition/vtkdiff[9]/relative_tolerance/text()">1.8e-11</replace>
+    <replace sel="//test_definition/vtkdiff[10]/absolute_tolerance/text()">5e-10</replace>
+    <replace sel="//test_definition/vtkdiff[10]/relative_tolerance/text()">1.8e-11</replace>
+</OpenGeoSysProjectDiff>

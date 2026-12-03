@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="HeatTransportInStationaryFlow.prj">
+    <!-- HeatTransportInStationaryFlow on the linear mesh with linear shape
+         functions and without test definition. -->
+    <replace sel="/*/meshes/mesh[1]/text()">mesh.vtu</replace>
+    <replace sel="/*/meshes/mesh[2]/text()">geometry_left_lin.vtu</replace>
+    <replace sel="/*/meshes/mesh[3]/text()">geometry_right_lin.vtu</replace>
+    <replace sel="/*/meshes/mesh[4]/text()">geometry_top_lin.vtu</replace>
+    <replace sel="/*/meshes/mesh[5]/text()">geometry_bottom_lin.vtu</replace>
+    <replace sel="/*/processes/process/integration_order/text()">2</replace>
+    <replace sel="//process_variable[name='temperature']/order/text()">1</replace>
+    <replace sel="//process_variable[name='temperature']/boundary_conditions/boundary_condition/mesh/text()">geometry_left_lin</replace>
+    <replace sel="//process_variable[name='pressure']/order/text()">1</replace>
+    <replace sel="//process_variable[name='pressure']/boundary_conditions/boundary_condition[1]/mesh/text()">geometry_left_lin</replace>
+    <replace sel="//process_variable[name='pressure']/boundary_conditions/boundary_condition[2]/mesh/text()">geometry_right_lin</replace>
+    <remove sel="/*/test_definition"/>
+</OpenGeoSysProjectDiff>

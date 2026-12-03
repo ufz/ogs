@@ -51,8 +51,8 @@ if(NOT (OGS_USE_MPI OR OGS_USE_LIS))
     # Staggered scheme
     OgsTest(PROJECTFILE Parabolic/HT/StaggeredCoupling/ADecovalexTHMCBasedHTExample/th_decovalex.prj RUNTIME 20)
     OgsTest(PROJECTFILE Parabolic/HT/SimpleSynthetics/IsothermalFluidFlowStaggered.prj)
-    OgsTest(PROJECTFILE Parabolic/HT/SimpleSynthetics/PressureDiffusionTemperatureDiffusionStaggered.prj)
-    OgsTest(PROJECTFILE Parabolic/HT/SimpleSynthetics/IsothermalFluidFlowWithGravityStaggered.prj)
+    OgsTest(PROJECTFILE Parabolic/HT/SimpleSynthetics/PressureDiffusionTemperatureDiffusionStaggered.xml)
+    OgsTest(PROJECTFILE Parabolic/HT/SimpleSynthetics/IsothermalFluidFlowWithGravityStaggered.xml)
     OgsTest(PROJECTFILE Parabolic/HT/SimpleSynthetics/PressureParabolicTemperatureParabolicStaggered.prj)
     OgsTest(PROJECTFILE Parabolic/HT/SimpleSynthetics/CoupledPressureParabolicTemperatureParabolicStaggered.prj)
     OgsTest(PROJECTFILE Parabolic/HT/FaultedCube/Ra_795_fault_bcgs_jacobi.prj

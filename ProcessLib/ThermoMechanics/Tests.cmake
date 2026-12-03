@@ -11,18 +11,18 @@ if(NOT (OGS_USE_MPI OR OGS_USE_LIS))
     OgsTest(PROJECTFILE ThermoMechanics/CreepBGRa/Verification/m2_3Dload/m2_3Dload.prj RUNTIME 9)
     OgsTest(PROJECTFILE ThermoMechanics/CreepBGRa/Verification/m2_3Dloadbt/m2_3Dloadbt.prj RUNTIME 26)
     OgsTest(PROJECTFILE ThermoMechanics/InitialStates/into_initial_state.prj)
-    OgsTest(PROJECTFILE ThermoMechanics/InitialStates/equilibrium_restart.prj)
-    OgsTest(PROJECTFILE ThermoMechanics/InitialStates/non_equilibrium_initial_state.prj)
+    OgsTest(PROJECTFILE ThermoMechanics/InitialStates/equilibrium_restart.xml)
+    OgsTest(PROJECTFILE ThermoMechanics/InitialStates/non_equilibrium_initial_state.xml)
     OgsTest(PROJECTFILE ThermoMechanics/EmbeddedAnchorSourceTerm/prism_hex.prj)
     NotebookTest(NOTEBOOKFILE ThermoMechanics/CreepBGRa/CreepAfterExcavation/creep-after-excavation.py RUNTIME 128)
     # Staggered Scheme
     OgsTest(PROJECTFILE ThermoMechanics/StaggeredScheme/TM_Quad/iglu_quarter_plane_strain_quad.prj RUNTIME 11)
     OgsTest(PROJECTFILE ThermoMechanics/StaggeredScheme/CreepAfterExcavation/CreepAfterExcavation.prj RUNTIME 7)
-    OgsTest(PROJECTFILE ThermoMechanics/tm1_1Dbeam/tm1_1Dbeam.prj RUNTIME 1)
-    OgsTest(PROJECTFILE ThermoMechanics/tm1_1Dfixa/tm1_1Dfixa.prj RUNTIME 1)
-    OgsTest(PROJECTFILE ThermoMechanics/tm1_1Dfixb/tm1_1Dfixb.prj RUNTIME 1)
-    OgsTest(PROJECTFILE ThermoMechanics/tm1_2Dbeam/tm1_2Dbeam.prj RUNTIME 1)
-    OgsTest(PROJECTFILE ThermoMechanics/tm1_2Dsquare/tm1_2Dsquare.prj RUNTIME 1)
+    OgsTest(PROJECTFILE ThermoMechanics/tm1_1Dbeam/tm1_1Dbeam.xml RUNTIME 1)
+    OgsTest(PROJECTFILE ThermoMechanics/tm1_1Dfixa/tm1_1Dfixa.xml RUNTIME 1)
+    OgsTest(PROJECTFILE ThermoMechanics/tm1_1Dfixb/tm1_1Dfixb.xml RUNTIME 1)
+    OgsTest(PROJECTFILE ThermoMechanics/tm1_2Dbeam/tm1_2Dbeam.xml RUNTIME 1)
+    OgsTest(PROJECTFILE ThermoMechanics/tm1_2Dsquare/tm1_2Dsquare.xml RUNTIME 1)
 endif()
 
 if(NOT OGS_USE_MPI)
@@ -33,18 +33,18 @@ if(NOT OGS_USE_MPI)
 endif()
 
 if(NOT (OGS_USE_MPI OR OGS_USE_LIS))
-    OgsTest(PROJECTFILE ThermoMechanics/tm1_3Dorigin/tm1_3Dorigin.prj RUNTIME 2)
-    OgsTest(PROJECTFILE ThermoMechanics/tm1_3Dsquare/tm1_3Dsquare.prj
+    OgsTest(PROJECTFILE ThermoMechanics/tm1_3Dorigin/tm1_3Dorigin.xml RUNTIME 2)
+    OgsTest(PROJECTFILE ThermoMechanics/tm1_3Dsquare/tm1_3Dsquare.xml
             RUNTIME 55
     )
     OgsTest(PROJECTFILE ThermoMechanics/tm2_1D1bt/tm2_1D1bt.prj RUNTIME 10)
     OgsTest(PROJECTFILE ThermoMechanics/tm2_1Dfixc/tm2_1Dfixc.prj RUNTIME 25)
     #--
     OgsTest(PROJECTFILE ThermoMechanics/cube_1e3.prj RUNTIME 2)
-    OgsTest(PROJECTFILE ThermoMechanics/iglu_quarter_plane_strain.prj RUNTIME 7)
+    OgsTest(PROJECTFILE ThermoMechanics/iglu_quarter_plane_strain.xml RUNTIME 7)
     OgsTest(PROJECTFILE ThermoMechanics/iglu_axisymmetric_plane_strain.prj)
-    OgsTest(PROJECTFILE ThermoMechanics/iglu_quarter_plane_strain_quad.prj RUNTIME 45)
-    OgsTest(PROJECTFILE ThermoMechanics/iglu_axisymmetric_plane_strain_quad.prj)
+    OgsTest(PROJECTFILE ThermoMechanics/iglu_quarter_plane_strain_quad.xml RUNTIME 45)
+    OgsTest(PROJECTFILE ThermoMechanics/iglu_axisymmetric_plane_strain_quad.xml)
 endif()
 
 if(NOT (OGS_USE_LIS OR OGS_USE_MPI OR ENABLE_ASAN))
@@ -60,7 +60,7 @@ endif()
 
 if(OGS_USE_MFRONT AND NOT (OGS_USE_LIS OR OGS_USE_MPI))
     OgsTest(
-        PROJECTFILE ThermoMechanics/CreepBGRa/SimpleAxisymmetricCreep/SimpleAxisymmetricCreepWithAnalyticSolutionMFront.prj
+        PROJECTFILE ThermoMechanics/CreepBGRa/SimpleAxisymmetricCreep/SimpleAxisymmetricCreepWithAnalyticSolutionMFront.xml
         RUNTIME 6
     )
 endif()

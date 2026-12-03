@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="../tm1_2Dsquare/tm1_2Dsquare.xml">
+    <!-- tm1_2Dsquare for a beam: the y-displacement is fixed on two surfaces,
+         the temperatures are prescribed at both ends, and only the
+         convergence of the first two components is checked. -->
+    <replace sel="/*/mesh/text()">tm1_1Dbeam.vtu</replace>
+    <replace sel="/*/geometry/text()">tm1_1Dbeam.gml</replace>
+    <replace sel="//property[name='thermal_expansivity']/value/text()">3e-5</replace>
+    <replace sel="//convergence_criterion/reltols/text()"> 1e-9 1e-9 1e+15 1e+15 </replace>
+    <replace sel="//output/prefix/text()">tm1_1Dbeam</replace>
+    <add sel="/*/parameters/parameter[name='T1']" pos="before">
+        <parameter>
+            <name>T0</name>
+            <type>Constant</type>
+            <value>0</value>
+        </parameter>
+    </add>
+    <replace sel="/*/parameters/parameter[name='T1']/value/text()">10</replace>
+    <replace sel="//process_variable[name='displacement']/boundary_conditions/boundary_condition[1]/geometry/text()">SURFACE1</replace>
+    <add sel="//process_variable[name='displacement']/boundary_conditions/boundary_condition[2]" pos="before">
+        <boundary_condition>
+            <geometrical_set>geometry</geometrical_set>
+            <geometry>SURFACE2</geometry>
+            <type>Dirichlet</type>
+            <component>1</component>
+            <parameter>zero</parameter>
+        </boundary_condition>
+    </add>
+    <remove sel="//process_variable[name='temperature']/boundary_conditions"/>
+    <add sel="//process_variable[name='temperature']">
+        <boundary_conditions>
+            <boundary_condition>
+                <geometrical_set>geometry</geometrical_set>
+                <geometry>SURFACE6</geometry>
+                <type>Dirichlet</type>
+                <component>0</component>
+                <parameter>T0</parameter>
+            </boundary_condition>
+            <boundary_condition>
+                <geometrical_set>geometry</geometrical_set>
+                <geometry>SURFACE7</geometry>
+                <type>Dirichlet</type>
+                <component>0</component>
+                <parameter>T1</parameter>
+            </boundary_condition>
+        </boundary_conditions>
+    </add>
+    <replace sel="//test_definition/vtkdiff[1]/file/text()">tm1_1Dbeam_ts_1_t_1.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[1]/absolute_tolerance/text()">1e-10</replace>
+    <replace sel="//test_definition/vtkdiff[2]/file/text()">tm1_1Dbeam_ts_1_t_1.000000.vtu</replace>
+</OpenGeoSysProjectDiff>

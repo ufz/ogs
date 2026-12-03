@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="square_1e2_tri.prj">
+    <!-- square_1e2_tri on a quad9 mesh, solved by SparseLU. -->
+    <replace sel="/*/mesh/text()">square_1x1_quad9_1e2.vtu</replace>
+    <replace sel="//output/prefix/text()">square_1e2_quad9</replace>
+    <replace sel="/*/linear_solvers/linear_solver/lis/text()">-i bicgstab -p ilu -tol 1e-16 -maxiter 10000</replace>
+    <remove sel="/*/linear_solvers/linear_solver/eigen"/>
+    <add sel="/*/linear_solvers/linear_solver">
+        <eigen>
+            <solver_type>SparseLU</solver_type>
+            <scaling>true</scaling>
+        </eigen>
+    </add>
+    <replace sel="//test_definition/vtkdiff[1]/regex/text()">square_.*e.*_quad.*_ts_.*_t_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/regex/text()">square_.*e.*_quad.*_ts_.*_t_.*.vtu</replace>
+</OpenGeoSysProjectDiff>

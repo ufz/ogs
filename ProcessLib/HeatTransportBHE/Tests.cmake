@@ -7,7 +7,7 @@ if(NOT (OGS_USE_MPI OR OGS_USE_LIS))
     OgsTest(PROJECTFILE Parabolic/T/3D_BHE_Sandwich/sandwich_newton.xml RUNTIME 1)
     OgsTest(PROJECTFILE Parabolic/T/3D_BHE_Sandwich/sandwich_algebraicBC.xml RUNTIME 3)
     OgsTest(PROJECTFILE Parabolic/T/3D_BHE_Sandwich/sandwich_algebraicBC_LSCG.xml RUNTIME 3)
-    OgsTest(PROJECTFILE Parabolic/T/3D_BHE_Sandwich/sandwich_fixed_power.prj
+    OgsTest(PROJECTFILE Parabolic/T/3D_BHE_Sandwich/sandwich_fixed_power.xml
             RUNTIME 1
     )
     OgsTest(PROJECTFILE Parabolic/T/3D_BHE_Sandwich/sandwich_fixed_power_algebraicBC.xml RUNTIME 3)
@@ -21,13 +21,13 @@ if(NOT (OGS_USE_MPI OR OGS_USE_LIS))
     OgsTest(PROJECTFILE Parabolic/T/3D_Beier_sandbox/beier_sandbox_binary_curve.xml RUNTIME 10)
     OgsTest(PROJECTFILE Parabolic/T/3D_Beier_sandbox/beier_sandbox_algebraicBC.xml RUNTIME 3)
     OgsTest(PROJECTFILE Parabolic/T/3D_Beier_sandbox/beier_sandbox_algebraicBC_LSCG.xml RUNTIME 3)
-    OgsTest(PROJECTFILE Parabolic/T/3D_Beier_sandbox/fixed_power_constant_flow.prj RUNTIME 125)
+    OgsTest(PROJECTFILE Parabolic/T/3D_Beier_sandbox/fixed_power_constant_flow.xml RUNTIME 125)
     OgsTest(PROJECTFILE Parabolic/T/3D_Beier_sandbox/fixed_power_constant_flow_algebraicBC.xml RUNTIME 3)
     OgsTest(PROJECTFILE Parabolic/T/3D_Beier_sandbox/fixed_power_constant_flow_algebraicBC_LSCG.xml RUNTIME 3)
     OgsTest(PROJECTFILE Parabolic/T/3D_deep_BHE/3D_deep_BHE_CXA.prj RUNTIME 19)
-    OgsTest(PROJECTFILE Parabolic/T/3D_deep_BHE/3D_deep_BHE_CXC.prj RUNTIME 19)
+    OgsTest(PROJECTFILE Parabolic/T/3D_deep_BHE/3D_deep_BHE_CXC.xml RUNTIME 19)
     OgsTest(PROJECTFILE Parabolic/T/3D_2U_BHE/3D_2U_BHE.prj RUNTIME 9)
-    OgsTest(PROJECTFILE Parabolic/T/3D_2U_BHE/3D_2U_BHE_sections.prj RUNTIME 14)
+    OgsTest(PROJECTFILE Parabolic/T/3D_2U_BHE/3D_2U_BHE_sections.xml RUNTIME 14)
     OgsTest(PROJECTFILE Parabolic/T/3D_3BHEs/3bhes.prj RUNTIME 9)
     OgsTest(PROJECTFILE Parabolic/T/3D_3BHEs/3bhes_id_1U_2U_1U.prj RUNTIME 9)
     OgsTest(
@@ -41,7 +41,7 @@ if(NOT (OGS_USE_MPI OR OGS_USE_LIS))
         PROPERTIES PASS_REGULAR_EXPRESSION "BHE with id '1' is already present in the list! Check for duplicate definitions of BHE ids."
     )
     OgsTest(PROJECTFILE Parabolic/T/3D_3BHEs/3bhes_id_1U.prj RUNTIME 9)
-    OgsTest(PROJECTFILE Parabolic/T/3D_3BHEs/3bhes_id_1U_sections.prj
+    OgsTest(PROJECTFILE Parabolic/T/3D_3BHEs/3bhes_id_1U_sections.xml
             RUNTIME 14
     )
     OgsTest(PROJECTFILE Parabolic/T/3D_BHE_GW_advection/BHE_GW_advection.prj
@@ -91,7 +91,7 @@ if(OGS_USE_PIP AND NOT (OGS_USE_MPI OR OGS_USE_LIS))
         PATH Parabolic/T/3D_3BHEs_array_python_interface
         RUNTIME 50
         EXECUTABLE ogs
-        EXECUTABLE_ARGS <SOURCE_PATH>/3bhes_1U.prj
+        EXECUTABLE_ARGS <SOURCE_PATH>/3bhes_1U.xml
         # the python BC script writes auxiliary log files there
         WORKING_DIRECTORY <BUILD_PATH>
         WRAPPER time
@@ -107,7 +107,7 @@ endif()
 
 if(NOT (OGS_USE_MPI OR OGS_USE_LIS))
     OgsTest(PROJECTFILE Parabolic/T/BHE_1P/BHE_1P.prj RUNTIME 27)
-    OgsTest(PROJECTFILE Parabolic/T/BHE_1P/BHE_1P_newton.prj RUNTIME 34)
+    OgsTest(PROJECTFILE Parabolic/T/BHE_1P/BHE_1P_newton.xml RUNTIME 34)
 endif()
 
 if(NOT (OGS_USE_PETSC OR OGS_USE_LIS))

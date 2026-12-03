@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="../m1_1Dload/m1_1Dload.prj">
+    <!-- m1_1Dload with other material parameters, the z-displacement fixed
+         at the origin, and a Neumann load rho_g_H in z-direction. -->
+    <replace sel="/*/mesh/text()">m1_3Dsquare.vtu</replace>
+    <replace sel="/*/geometry/text()">m1_3Dsquare.gml</replace>
+    <replace sel="//output/prefix/text()">m1_3Dsquare</replace>
+    <replace sel="/*/parameters/parameter[name='E']/index_values/value/text()">.81E+10</replace>
+    <replace sel="/*/parameters/parameter[name='rho']/index_values/value/text()">3.058104e+3</replace>
+    <replace sel="/*/parameters/parameter[name='sigma0']/value/text()">6.e+4</replace>
+    <replace sel="/*/parameters/parameter[name='sigma0']/name/text()">rho_g_H</replace>
+    <replace sel="//process_variable/boundary_conditions/boundary_condition[3]/geometry/text()">POINT_ORIGIN</replace>
+    <replace sel="//process_variable/boundary_conditions/boundary_condition[4]/component/text()">2</replace>
+    <replace sel="//process_variable/boundary_conditions/boundary_condition[4]/parameter/text()">rho_g_H</replace>
+    <replace sel="//linear_solver/petsc/parameters/text()">-sd_ksp_type cg -sd_pc_type bjacobi -sd_ksp_rtol 1e-10 -sd_ksp_max_it 10000</replace>
+    <replace sel="//test_definition/vtkdiff/file/text()">m1_3Dsquare_ts_1_t_1.000000.vtu</replace>
+</OpenGeoSysProjectDiff>

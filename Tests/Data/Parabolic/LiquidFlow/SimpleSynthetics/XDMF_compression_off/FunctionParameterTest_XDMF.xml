@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="../XDMF/FunctionParameterTest_XDMF.prj">
+    <!-- XDMF output without compression and with the default HDF5 chunk
+         size and file settings. -->
+    <add sel="//output/suffix" pos="after">
+        <compress_output>false</compress_output>
+    </add>
+    <remove sel="//output/hdf"/>
+    <replace sel="//test_definition/xdmfdiff[4]/reference_timestep/text()">1</replace>
+    <replace sel="//test_definition/xdmfdiff[4]/timestep/text()">1</replace>
+    <replace sel="//test_definition/xdmfdiff[6]/reference_timestep/text()">0</replace>
+    <replace sel="//test_definition/xdmfdiff[6]/timestep/text()">0</replace>
+    <replace sel="//test_definition/xdmfdiff[7]/reference_timestep/text()">1</replace>
+    <replace sel="//test_definition/xdmfdiff[7]/timestep/text()">1</replace>
+    <replace sel="//test_definition/xdmfdiff[8]/reference_timestep/text()">2</replace>
+    <replace sel="//test_definition/xdmfdiff[8]/timestep/text()">2</replace>
+    <replace sel="//test_definition/xdmfdiff[9]/reference_timestep/text()">0</replace>
+    <replace sel="//test_definition/xdmfdiff[9]/timestep/text()">0</replace>
+    <replace sel="//test_definition/xdmfdiff[10]/reference_timestep/text()">1</replace>
+    <replace sel="//test_definition/xdmfdiff[10]/timestep/text()">1</replace>
+</OpenGeoSysProjectDiff>

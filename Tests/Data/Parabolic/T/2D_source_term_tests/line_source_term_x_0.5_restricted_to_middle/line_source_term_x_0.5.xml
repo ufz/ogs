@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="../line_source_term_x_0.5/line_source_term_x_0.5.prj">
+    <!-- line_source_term_x_0.5 with the line source restricted to the middle
+         part of the line x = 0.5, the temperature prescribed on the right
+         boundary only, and unit density and heat capacity. -->
+    <replace sel="/*/meshes/mesh[2]/text()">mesh_1x1_middle_restricted.vtu</replace>
+    <remove sel="/*/meshes/mesh[3]"/>
+    <replace sel="//output/prefix/text()">source_term_middle_restricted</replace>
+    <remove sel="//medium/properties/property[name='density']"/>
+    <add sel="//medium/properties">
+        <property>
+            <name>density</name>
+            <type>Constant</type>
+            <value>1</value>
+        </property>
+    </add>
+    <replace sel="//medium/properties/property[name='specific_heat_capacity']/value/text()">1</replace>
+    <remove sel="//boundary_condition/meshes"/>
+    <add sel="//boundary_condition/type" pos="before">
+        <mesh>mesh_1x1_right</mesh>
+    </add>
+    <replace sel="//source_term/mesh/text()">mesh_1x1_middle_restricted</replace>
+    <replace sel="//test_definition/vtkdiff[1]/file/text()">source_term_middle_restricted_ts_1_t_1.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[1]/absolute_tolerance/text()">1e-15</replace>
+    <replace sel="//test_definition/vtkdiff[1]/relative_tolerance/text()">0.0</replace>
+    <replace sel="//test_definition/vtkdiff[2]/file/text()">source_term_middle_restricted_ts_1_t_1.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/absolute_tolerance/text()">3e-15</replace>
+    <replace sel="//test_definition/vtkdiff[2]/relative_tolerance/text()">4e-7</replace>
+</OpenGeoSysProjectDiff>

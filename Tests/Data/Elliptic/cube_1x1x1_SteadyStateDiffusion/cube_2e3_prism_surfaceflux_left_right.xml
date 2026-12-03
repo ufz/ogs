@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="cube_1e3_calculatesurfaceflux.prj">
+    <!-- cube_1e3_calculatesurfaceflux on a prism mesh. -->
+    <replace sel="/*/meshes/mesh[1]/text()">cube_1x1x1_prism_2e3.vtu</replace>
+    <replace sel="/*/meshes/mesh[2]/text()">cube_1x1x1_prism_2e3_complete_surface.vtu</replace>
+    <replace sel="/*/meshes/mesh[3]/text()">cube_1x1x1_prism_2e3_left.vtu</replace>
+    <replace sel="/*/meshes/mesh[4]/text()">cube_1x1x1_prism_2e3_right.vtu</replace>
+    <replace sel="/*/processes/process/calculatesurfaceflux/mesh/text()">cube_1x1x1_prism_2e3_complete_surface</replace>
+    <replace sel="/*/time_loop/output/prefix/text()">cube_2e3_surface_flux_left_right_{:meshname}</replace>
+    <replace sel="/*/time_loop/output/meshes/mesh[1]/text()">cube_1x1x1_prism_2e3</replace>
+    <replace sel="/*/time_loop/output/meshes/mesh[2]/text()">cube_1x1x1_prism_2e3_complete_surface</replace>
+    <replace sel="/*/process_variables/process_variable/boundary_conditions/boundary_condition[1]/mesh/text()">cube_1x1x1_prism_2e3_left</replace>
+    <replace sel="/*/process_variables/process_variable/boundary_conditions/boundary_condition[2]/mesh/text()">cube_1x1x1_prism_2e3_right</replace>
+    <replace sel="/*/test_definition/vtkdiff/file/text()">cube_2e3_surface_flux_left_right_cube_1x1x1_prism_2e3_complete_surface_ts_1_t_1.000000.vtu</replace>
+    <replace sel="/*/test_definition/vtkdiff/reference_file/text()">cube_1x1x1_prism_2e3_complete_surface_left_right_dirichlet_specific_flux_t_1.000000.vtu</replace>
+    <replace sel="/*/test_definition/vtkdiff/absolute_tolerance/text()">1e-14</replace>
+    <replace sel="/*/test_definition/vtkdiff/relative_tolerance/text()">1e-14</replace>
+</OpenGeoSysProjectDiff>

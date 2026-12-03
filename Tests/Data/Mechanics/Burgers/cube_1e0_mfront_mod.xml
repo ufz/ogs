@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="cube_1e0_mfront.prj">
+    <!-- cube_1e0_mfront.prj with the modified Lubby2 MFront behaviour. -->
+    <replace sel="//constitutive_relation/behaviour/text()">Lubby2mod</replace>
+    <replace sel="//output/prefix/text()">cube_1e0_mfront_mod</replace>
+    <replace sel="//test_definition/vtkdiff[1]/file/text()">cube_1e0_mfront_mod_ts_1_t_0.000100.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[1]/absolute_tolerance/text()">5e-16</replace>
+    <replace sel="//test_definition/vtkdiff[2]/file/text()">cube_1e0_mfront_mod_ts_101_t_1.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/absolute_tolerance/text()">6e-16</replace>
+</OpenGeoSysProjectDiff>

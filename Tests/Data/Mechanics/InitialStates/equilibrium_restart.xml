@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="into_initial_state.prj">
+    <!-- into_initial_state.prj started at t = 1 on the mesh
+         soil_column_q8_with_ic.vtu carrying the initial state. -->
+    <replace sel="/*/meshes/mesh[1]/text()">soil_column_q8_with_ic.vtu</replace>
+    <replace sel="//time_stepping/t_initial/text()">1</replace>
+    <replace sel="//output/prefix/text()">equilibrium_restart</replace>
+    <replace sel="//test_definition/vtkdiff[1]/file/text()">equilibrium_restart_ts_1_t_2.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/file/text()">equilibrium_restart_ts_1_t_2.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/absolute_tolerance/text()">1e-7</replace>
+</OpenGeoSysProjectDiff>

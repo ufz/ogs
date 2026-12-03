@@ -1,14 +1,14 @@
 if(OGS_USE_MPI)
     OgsTest(PROJECTFILE PhaseField/beam/AT1_iso_tensile.prj WRAPPER mpirun -np 1 RUNTIME 18)
-    OgsTest(PROJECTFILE PhaseField/beam/AT2_iso_tensile.prj WRAPPER mpirun -np 1 RUNTIME 260)
-    OgsTest(PROJECTFILE PhaseField/beam/AT1_vd_tensile.prj WRAPPER mpirun -np 1 RUNTIME 18)
-    OgsTest(PROJECTFILE PhaseField/beam/AT1_sp_tensile.prj WRAPPER mpirun -np 1 RUNTIME 260)
-    OgsTest(PROJECTFILE PhaseField/beam/AT1_vd_tensile_2core.prj WRAPPER mpirun -np 2 RUNTIME 140)
+    OgsTest(PROJECTFILE PhaseField/beam/AT2_iso_tensile.xml WRAPPER mpirun -np 1 RUNTIME 260)
+    OgsTest(PROJECTFILE PhaseField/beam/AT1_vd_tensile.xml WRAPPER mpirun -np 1 RUNTIME 18)
+    OgsTest(PROJECTFILE PhaseField/beam/AT1_sp_tensile.xml WRAPPER mpirun -np 1 RUNTIME 260)
+    OgsTest(PROJECTFILE PhaseField/beam/AT1_vd_tensile_2core.xml WRAPPER mpirun -np 2 RUNTIME 140)
     OgsTest(PROJECTFILE PhaseField/beam/bar_COHESIVE_linear.prj
         RUNTIME 300
         WRAPPER mpirun -np 1
     )
-    OgsTest(PROJECTFILE PhaseField/beam/bar_COHESIVE_exponential.prj WRAPPER mpirun -np 1 RUNTIME 300)
+    OgsTest(PROJECTFILE PhaseField/beam/bar_COHESIVE_exponential.xml WRAPPER mpirun -np 1 RUNTIME 300)
     OgsTest(PROJECTFILE PhaseField/surfing/surfing.prj WRAPPER mpirun -np 1 RUNTIME 18)
     OgsTest(PROJECTFILE PhaseField/surfing/surfing_restart.xml WRAPPER mpirun -np 1 RUNTIME 18)
     OgsTest(PROJECTFILE PhaseField/k_regime_HF/2D_bm_0p01.prj WRAPPER mpirun -np 2 RUNTIME 18)

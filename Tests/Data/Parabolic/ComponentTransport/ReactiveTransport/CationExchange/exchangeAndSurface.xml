@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="exchange.prj">
+    <!-- exchange with an additional surface complexation site Hfo_sOH. -->
+    <add sel="//phase[type='Solid']/components">
+        <component>
+            <name>Hfo_sOH</name>
+            <properties>
+                <property>
+                    <name>molality</name>
+                    <type>Constant</type>
+                    <value>0</value>
+                </property>
+            </properties>
+        </component>
+    </add>
+    <replace sel="//output/prefix/text()">ExchangeAndSurface</replace>
+    <add sel="/*/chemical_system/exchangers" pos="after">
+        <surface site_unit="mole">
+            <site>
+                <name>Hfo_sOH</name>
+            </site>
+        </surface>
+    </add>
+    <replace sel="//test_definition/vtkdiff[1]/regex/text()">ExchangeAndSurface_ts_[0-9]*_t_[0-9]*.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/regex/text()">ExchangeAndSurface_ts_[0-9]*_t_[0-9]*.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[3]/regex/text()">ExchangeAndSurface_ts_[0-9]*_t_[0-9]*.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[4]/regex/text()">ExchangeAndSurface_ts_[0-9]*_t_[0-9]*.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[5]/regex/text()">ExchangeAndSurface_ts_[0-9]*_t_[0-9]*.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[6]/regex/text()">ExchangeAndSurface_ts_[0-9]*_t_[0-9]*.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[7]/regex/text()">ExchangeAndSurface_ts_[0-9]*_t_[0-9]*.000000.vtu</replace>
+</OpenGeoSysProjectDiff>

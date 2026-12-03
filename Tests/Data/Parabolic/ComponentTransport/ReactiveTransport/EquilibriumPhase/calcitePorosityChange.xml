@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="calcite.prj">
+    <!-- calcite with the porosity changing due to the dissolution and
+         precipitation of the minerals, which are given by volume fractions
+         and molar volumes instead of molalities. -->
+    <add sel="/*/processes/process/specific_body_force" pos="after">
+        <chemically_induced_porosity_change>true</chemically_induced_porosity_change>
+    </add>
+    <remove sel="//component[name='Calcite']/properties/property[name='molality']"/>
+    <add sel="//component[name='Calcite']/properties">
+        <property>
+            <name>volume_fraction</name>
+            <type>Constant</type>
+            <value>2.446e-6</value>
+        </property>
+        <property>
+            <name>molar_volume</name>
+            <type>Constant</type>
+            <value>3.6934e-5</value>
+        </property>
+    </add>
+    <remove sel="//component[name='Dolomite(dis)']/properties/property[name='molality']"/>
+    <add sel="//component[name='Dolomite(dis)']/properties">
+        <property>
+            <name>volume_fraction</name>
+            <type>Constant</type>
+            <value>0</value>
+        </property>
+        <property>
+            <name>molar_volume</name>
+            <type>Constant</type>
+            <value>6.439e-5</value>
+        </property>
+    </add>
+    <replace sel="//output/prefix/text()">calcitePorosityChange</replace>
+    <remove sel="//output/variables/variable[text()='Dolomite(dis)_avg']"/>
+    <add sel="//output/variables">
+        <variable>Dolomite(dis)_avg</variable>
+        <variable>porosity_avg</variable>
+    </add>
+    <replace sel="//test_definition/vtkdiff[1]/regex/text()">calcitePorosityChange_ts_[0-9]*_t_[0-9]*.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/regex/text()">calcitePorosityChange_ts_[0-9]*_t_[0-9]*.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[3]/regex/text()">calcitePorosityChange_ts_[0-9]*_t_[0-9]*.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[4]/regex/text()">calcitePorosityChange_ts_[0-9]*_t_[0-9]*.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[5]/regex/text()">calcitePorosityChange_ts_[0-9]*_t_[0-9]*.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[6]/regex/text()">calcitePorosityChange_ts_[0-9]*_t_[0-9]*.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[7]/regex/text()">calcitePorosityChange_ts_[0-9]*_t_[0-9]*.000000.vtu</replace>
+    <add sel="/*/test_definition">
+        <vtkdiff>
+            <regex>calcitePorosityChange_ts_[0-9]*_t_[0-9]*.000000.vtu</regex>
+            <field>porosity_avg</field>
+            <absolute_tolerance>1e-10</absolute_tolerance>
+            <relative_tolerance>1e-16</relative_tolerance>
+        </vtkdiff>
+    </add>
+</OpenGeoSysProjectDiff>

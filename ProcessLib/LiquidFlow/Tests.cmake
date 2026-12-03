@@ -15,7 +15,7 @@ if(NOT (OGS_USE_MPI OR OGS_USE_LIS))
 endif()
 
 if(NOT (OGS_USE_MPI OR OGS_USE_LIS))
-    OgsTest(PROJECTFILE Parabolic/LiquidFlow/GravityDriven/gravity_driven_XZ.prj RUNTIME 1)
+    OgsTest(PROJECTFILE Parabolic/LiquidFlow/GravityDriven/gravity_driven_XZ.xml RUNTIME 1)
     OgsTest(
         PROJECTFILE Parabolic/LiquidFlow/GravityDriven/gravity_driven_XZ_mechanics_dependent_permeability.xml
         PROPERTIES
@@ -32,7 +32,7 @@ endif()
 if(NOT (OGS_USE_MPI OR OGS_USE_LIS))
     OgsTest(PROJECTFILE Parabolic/LiquidFlow/BuildupTest/buildup_test.prj)
     OgsTest(PROJECTFILE Parabolic/LiquidFlow/GravityDriven3D/anisotropic_gravity_driven3D.prj RUNTIME 53)
-    OgsTest(PROJECTFILE Parabolic/LiquidFlow/GravityDriven3D/isotropic_gravity_driven3D.prj RUNTIME 51)
+    OgsTest(PROJECTFILE Parabolic/LiquidFlow/GravityDriven3D/isotropic_gravity_driven3D.xml RUNTIME 51)
     OgsTest(PROJECTFILE Parabolic/LiquidFlow/TimeIntervalDirichletBC/TimeIntervalDirichletBC.prj)
     OgsTest(PROJECTFILE Parabolic/LiquidFlow/Verification/h1_1Dsource/h1_1Dsource.prj)
     OgsTest(PROJECTFILE Parabolic/LiquidFlow/Verification/h1_1Dsteady/h1_1Dsteady.prj)
@@ -71,7 +71,7 @@ if(OGS_USE_MPI)
         RUNTIME 115
     )
     OgsTest(
-        PROJECTFILE Parabolic/LiquidFlow/GravityDriven3D/isotropic_gravity_driven3D.prj
+        PROJECTFILE Parabolic/LiquidFlow/GravityDriven3D/isotropic_gravity_driven3D.xml
         WRAPPER mpirun -np 1
         RUNTIME 130
     )
@@ -81,8 +81,8 @@ endif()
 # Dupuit
 if(NOT (OGS_USE_MPI OR OGS_USE_LIS))
     OgsTest(PROJECTFILE Parabolic/LiquidFlow/Unconfined_Aquifer/BC_BC/TestSet_01.prj)
-    OgsTest(PROJECTFILE Parabolic/LiquidFlow/Unconfined_Aquifer/BC_BC_RECHARGE/TestSet_01.prj)
-    OgsTest(PROJECTFILE Parabolic/LiquidFlow/Unconfined_Aquifer/BC_BC_RECHARGE2/TestSet_01.prj)
+    OgsTest(PROJECTFILE Parabolic/LiquidFlow/Unconfined_Aquifer/BC_BC_RECHARGE/TestSet_01.xml)
+    OgsTest(PROJECTFILE Parabolic/LiquidFlow/Unconfined_Aquifer/BC_BC_RECHARGE2/TestSet_01.xml)
     OgsTest(PROJECTFILE Parabolic/LiquidFlow/Unconfined_Aquifer/BC_BC_STORAGE/TestSet_01.prj)
     OgsTest(
         PROJECTFILE
@@ -95,7 +95,7 @@ if(NOT (OGS_USE_MPI OR OGS_USE_LIS))
     OgsTest(PROJECTFILE Parabolic/LiquidFlow/Flux/cube_1e3_calculatesurfaceflux.prj)
     OgsTest(PROJECTFILE Parabolic/LiquidFlow/Flux/3D/Pyramid/cuboid_1x1x1_pyramid_6000_calculatesurfaceflux.prj)
     OgsTest(PROJECTFILE Parabolic/LiquidFlow/Flux/2D/square_1e1_calculatesurfaceflux.prj)
-    OgsTest(PROJECTFILE Parabolic/LiquidFlow/Flux/2D/square_1.8e1_calculatesurfaceflux.prj)
+    OgsTest(PROJECTFILE Parabolic/LiquidFlow/Flux/2D/square_1.8e1_calculatesurfaceflux.xml)
     OgsTest(PROJECTFILE Parabolic/LiquidFlow/Flux/2D/square_1e1_calculatesurfaceflux_gravity.xml)
     OgsTest(PROJECTFILE Parabolic/LiquidFlow/Flux/2D/square_1e1_calculatesurfaceflux_gravity_inclined.xml)
     OgsTest(PROJECTFILE Parabolic/LiquidFlow/Flux/2D/square_1e1_calculatesurfaceflux_gravity_mass.xml)
@@ -164,7 +164,7 @@ if(TARGET xdmfdiff AND NOT (OGS_USE_MPI OR OGS_USE_LIS))
 
     OgsTest(
         PROJECTFILE
-            Parabolic/LiquidFlow/SimpleSynthetics/XDMF_compression_off/FunctionParameterTest_XDMF.prj
+            Parabolic/LiquidFlow/SimpleSynthetics/XDMF_compression_off/FunctionParameterTest_XDMF.xml
     )
 endif()
 
@@ -224,8 +224,8 @@ endif()
 
 if(NOT (OGS_USE_MPI OR OGS_USE_LIS))
     OgsTest(PROJECTFILE Parabolic/LiquidFlow/SimpleSynthetics/PrimaryVariableConstraintDirichletBC/cuboid_1x1x1_hex_1000_Dirichlet_Dirichlet_1.prj)
-    OgsTest(PROJECTFILE Parabolic/LiquidFlow/SimpleSynthetics/PrimaryVariableConstraintDirichletBC/cuboid_1x1x1_hex_1000_Dirichlet_Dirichlet_2.prj)
-    OgsTest(PROJECTFILE Parabolic/LiquidFlow/SimpleSynthetics/PrimaryVariableConstraintDirichletBC/cuboid_1x1x1_hex_1000_Dirichlet_Dirichlet_3.prj)
+    OgsTest(PROJECTFILE Parabolic/LiquidFlow/SimpleSynthetics/PrimaryVariableConstraintDirichletBC/cuboid_1x1x1_hex_1000_Dirichlet_Dirichlet_2.xml)
+    OgsTest(PROJECTFILE Parabolic/LiquidFlow/SimpleSynthetics/PrimaryVariableConstraintDirichletBC/cuboid_1x1x1_hex_1000_Dirichlet_Dirichlet_3.xml)
     OgsTest(PROJECTFILE Parabolic/LiquidFlow/SimpleSynthetics/FunctionParameterTest.prj)
     OgsTest(PROJECTFILE Parabolic/LiquidFlow/BlockingConductingFracture/block_conduct_frac.prj)
     NotebookTest(NOTEBOOKFILE Parabolic/LiquidFlow/Selke2D/selke2ddirichlet.py RUNTIME 268)

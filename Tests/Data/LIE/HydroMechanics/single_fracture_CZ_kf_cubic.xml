@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="single_fracture_LE_kf_cubic.prj">
+    <!-- single_fracture_LE_kf_cubic with the Mode I cohesive zone fracture
+         model instead of the linear elastic one. -->
+    <replace sel="//fracture_model/type/text()">CohesiveZoneModeI</replace>
+    <add sel="//fracture_model/shear_stiffness" pos="after">
+        <fracture_toughness>Gc</fracture_toughness>
+        <peak_normal_traction>t_np</peak_normal_traction>
+    </add>
+    <replace sel="//output/prefix/text()">out_single_fracture_CZ_kf_cubic</replace>
+    <add sel="/*/parameters/parameter[name='Ks']" pos="after">
+        <parameter>
+            <name>Gc</name>
+            <type>Constant</type>
+            <value>4</value>
+        </parameter>
+        <parameter>
+            <name>t_np</name>
+            <type>Constant</type>
+            <value>5.0e4</value>
+        </parameter>
+    </add>
+    <replace sel="//nonlinear_solver/max_iter/text()">100</replace>
+    <replace sel="//test_definition/vtkdiff[1]/regex/text()">out_single_fracture_CZ_kf_cubic_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/regex/text()">out_single_fracture_CZ_kf_cubic_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[3]/regex/text()">out_single_fracture_CZ_kf_cubic_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[4]/regex/text()">out_single_fracture_CZ_kf_cubic_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[5]/regex/text()">out_single_fracture_CZ_kf_cubic_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[6]/regex/text()">out_single_fracture_CZ_kf_cubic_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[7]/regex/text()">out_single_fracture_CZ_kf_cubic_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[8]/regex/text()">out_single_fracture_CZ_kf_cubic_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[9]/regex/text()">out_single_fracture_CZ_kf_cubic_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[10]/regex/text()">out_single_fracture_CZ_kf_cubic_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[11]/regex/text()">out_single_fracture_CZ_kf_cubic_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[12]/regex/text()">out_single_fracture_CZ_kf_cubic_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[13]/regex/text()">out_single_fracture_CZ_kf_cubic_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[14]/regex/text()">out_single_fracture_CZ_kf_cubic_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[15]/regex/text()">out_single_fracture_CZ_kf_cubic_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[16]/regex/text()">out_single_fracture_CZ_kf_cubic_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[17]/regex/text()">out_single_fracture_CZ_kf_cubic_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[field='fracture_stress']/absolute_tolerance/text()">1.e-10</replace>
+    <replace sel="//test_definition/vtkdiff[field='fracture_stress_avg']/absolute_tolerance/text()">1.e-10</replace>
+</OpenGeoSysProjectDiff>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="square_1e0_orthotropic_xyz.prj">
+    <!-- square_1e0_orthotropic_xyz.prj in the local coordinate system with
+         the basis (y, -x), with another second Young's modulus. -->
+    <replace sel="//output/prefix/text()">square_1e0_orthotropic_y-xz</replace>
+    <replace sel="/*/local_coordinate_system/basis_vector_0/text()">e1</replace>
+    <replace sel="/*/local_coordinate_system/basis_vector_1/text()">e0_negative</replace>
+    <replace sel="/*/parameters/parameter[name='e0']/values/text()">-1 0</replace>
+    <replace sel="/*/parameters/parameter[name='e0']/name/text()">e0_negative</replace>
+    <replace sel="/*/parameters/parameter[name='E2']/values/text()">0.75</replace>
+    <replace sel="//test_definition/vtkdiff[1]/file/text()">square_1e0_orthotropic_y-xz_ts_4_t_1.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/file/text()">square_1e0_orthotropic_y-xz_ts_4_t_1.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[3]/file/text()">square_1e0_orthotropic_y-xz_ts_4_t_1.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[4]/file/text()">square_1e0_orthotropic_y-xz_ts_4_t_1.000000.vtu</replace>
+</OpenGeoSysProjectDiff>

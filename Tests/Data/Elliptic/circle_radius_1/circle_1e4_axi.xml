@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="circle_1e1_axi.prj">
+    <!-- circle_1e1_axi on the 1e4 mesh. -->
+    <replace sel="/*/mesh/text()">line_1_lines_1e4.vtu</replace>
+    <replace sel="/*/time_loop/output/prefix/text()">circle_1e4_axi</replace>
+    <replace sel="/*/linear_solvers/linear_solver/eigen/max_iteration_step/text()">20000</replace>
+    <replace sel="/*/linear_solvers/linear_solver/eigen/error_tolerance/text()">1e-14</replace>
+    <replace sel="/*/test_definition/vtkdiff/file/text()">circle_1e4_axi_ts_1_t_1.000000.vtu</replace>
+    <replace sel="/*/test_definition/vtkdiff/reference_file/text()">line_1_lines_1e4_expected.vtu</replace>
+    <replace sel="/*/test_definition/vtkdiff/absolute_tolerance/text()">1.8</replace>
+</OpenGeoSysProjectDiff>

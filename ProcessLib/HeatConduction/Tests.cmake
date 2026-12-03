@@ -45,7 +45,7 @@ if(NOT (OGS_USE_MPI OR OGS_USE_LIS))
     # solutions). The vtkdiff comparison is against the numerical solution.
     OgsTest(PROJECTFILE Parabolic/T/2D_axially_symmetric/square_1e2_axi.prj)
     # WEDGE 1x1 HEAT CONDUCTION TEST -- same setup as above test but in cartesian coordinates
-    OgsTest(PROJECTFILE Parabolic/T/2D_axially_symmetric/wedge_1e2_axi_ang_0.02.prj)
+    OgsTest(PROJECTFILE Parabolic/T/2D_axially_symmetric/wedge_1e2_axi_ang_0.02.xml)
     # The 25 BHE array benchmark
     # test results are compared to 2D simulation result
     OgsTest(PROJECTFILE Parabolic/T/2D_BHE_array/bhe2d.prj RUNTIME 47)
@@ -58,21 +58,21 @@ if(NOT (OGS_USE_MPI OR OGS_USE_LIS))
     # tests for line source term implementation
     OgsTest(PROJECTFILE Parabolic/T/2D_source_term_tests/line_source_term_left/source_term_left.prj)
     # tests for line source term implementation with inclined elements
-    OgsTest(PROJECTFILE Parabolic/T/2D_source_term_tests/line_source_term_left/source_term_left_r.prj)
+    OgsTest(PROJECTFILE Parabolic/T/2D_source_term_tests/line_source_term_left/source_term_left_r.xml)
     # For the special setup with a 'dirac' line source term at x=0.5 the
     # analytical solution in 2 dimensions is valid:
     # u(x,y) = -ln(sqrt((x-0.5)^2))/(2 * Pi)
     OgsTest(PROJECTFILE Parabolic/T/2D_source_term_tests/line_source_term_x_0.5/line_source_term_x_0.5.prj)
-    OgsTest(PROJECTFILE Parabolic/T/2D_source_term_tests/line_source_term_x_0.5_restricted_to_middle/line_source_term_x_0.5.prj)
+    OgsTest(PROJECTFILE Parabolic/T/2D_source_term_tests/line_source_term_x_0.5_restricted_to_middle/line_source_term_x_0.5.xml)
     # tests for line source term implementation on a cubic domain
     OgsTest(PROJECTFILE Parabolic/T/3D_line_source_term_tests/3D_line_source_term_middle/line_source_term_x_0.5_y_0.5.prj)
     # tests for line source term implementation on a cubic domain
-    OgsTest(PROJECTFILE Parabolic/T/3D_line_source_term_tests/3D_line_source_term_middle_restricted/line_source_term_x_0.5_y_0.5_restricted.prj)
+    OgsTest(PROJECTFILE Parabolic/T/3D_line_source_term_tests/3D_line_source_term_middle_restricted/line_source_term_x_0.5_y_0.5_restricted.xml)
     # tests for line source term implementation on a cylindrical domain
     # For the special setup with a line source term at position (xi, eta) the
     # analytical solution in 2 dimensions is valid:
     # u(x,y) = -ln(sqrt((x-xi)^2+(y-eta)^2))/(2 * Pi)
-    OgsTest(PROJECTFILE Parabolic/T/3D_line_source_term_tests/3D_line_source_term_in_cylinder/49k_prisms/line_source_term_in_cylinder.prj)
+    OgsTest(PROJECTFILE Parabolic/T/3D_line_source_term_tests/3D_line_source_term_in_cylinder/49k_prisms/line_source_term_in_cylinder.xml)
     OgsTest(
         PROJECTFILE Parabolic/T/3D_line_source_term_tests/3D_line_source_term_in_cylinder/286k_prisms/line_source_term_in_cylinder.prj
         RUNTIME 10
@@ -100,7 +100,7 @@ endif()
 
 if(NOT (OGS_USE_MPI OR OGS_USE_LIS) AND NOT ${CMAKE_HOST_SYSTEM_PROCESSOR} STREQUAL "arm64")
     OgsTest(PROJECTFILE Parabolic/T/1D_neumann/newton.prj)
-    OgsTest(PROJECTFILE Parabolic/T/1D_neumann/newton_masslumping.prj)
+    OgsTest(PROJECTFILE Parabolic/T/1D_neumann/newton_masslumping.xml)
 endif()
 
 # test the source term on a subdomain

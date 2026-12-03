@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="two_joints.xml">
+    <!-- two_joints with a crack branching off another one, pulled instead of
+         pushed; the stresses are compared, too. -->
+    <replace sel="/*/mesh/text()">two_cracks_branch.vtu</replace>
+    <replace sel="//output/prefix/text()">two_cracks_branch_pull</replace>
+    <replace sel="/*/parameters/parameter[name='load']/value/text()">7e+3</replace>
+    <replace sel="//nonlinear_solver/max_iter/text()">10</replace>
+    <replace sel="//test_definition/vtkdiff[1]/regex/text()">two_cracks_branch_pull_ts_.*_t_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/regex/text()">two_cracks_branch_pull_ts_.*_t_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[3]/regex/text()">two_cracks_branch_pull_ts_.*_t_.*.vtu</replace>
+    <add sel="/*/test_definition">
+        <vtkdiff>
+            <regex>two_cracks_branch_pull_ts_.*_t_.*.vtu</regex>
+            <field>sigma</field>
+            <absolute_tolerance>1e-6</absolute_tolerance>
+            <relative_tolerance>1e-6</relative_tolerance>
+        </vtkdiff>
+        <vtkdiff>
+            <regex>two_cracks_branch_pull_ts_.*_t_.*.vtu</regex>
+            <field>sigma_avg</field>
+            <absolute_tolerance>1e-6</absolute_tolerance>
+            <relative_tolerance>1e-6</relative_tolerance>
+        </vtkdiff>
+        <vtkdiff>
+            <regex>two_cracks_branch_pull_ts_.*_t_.*.vtu</regex>
+            <field>fracture_stress</field>
+            <absolute_tolerance>1e-6</absolute_tolerance>
+            <relative_tolerance>5e-6</relative_tolerance>
+        </vtkdiff>
+        <vtkdiff>
+            <regex>two_cracks_branch_pull_ts_.*_t_.*.vtu</regex>
+            <field>fracture_stress_avg</field>
+            <absolute_tolerance>1e-6</absolute_tolerance>
+            <relative_tolerance>5e-6</relative_tolerance>
+        </vtkdiff>
+    </add>
+</OpenGeoSysProjectDiff>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="calcite.prj">
+    <!-- calcite with irreversible reactions: calcite may only dissolve and
+         dolomite may only precipitate. -->
+    <replace sel="//output/prefix/text()">calciteDissolvePrecipitateOnly</replace>
+    <add sel="//equilibrium_reactants/phase_component[name='Calcite']">
+        <reaction_irreversibility>dissolve_only</reaction_irreversibility>
+    </add>
+    <add sel="//equilibrium_reactants/phase_component[name='Dolomite(dis)']">
+        <reaction_irreversibility>precipitate_only</reaction_irreversibility>
+    </add>
+    <replace sel="//test_definition/vtkdiff[1]/regex/text()">calciteDissolvePrecipitateOnly_ts_[0-9]*_t_[0-9]*.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/regex/text()">calciteDissolvePrecipitateOnly_ts_[0-9]*_t_[0-9]*.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[3]/regex/text()">calciteDissolvePrecipitateOnly_ts_[0-9]*_t_[0-9]*.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[4]/regex/text()">calciteDissolvePrecipitateOnly_ts_[0-9]*_t_[0-9]*.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[5]/regex/text()">calciteDissolvePrecipitateOnly_ts_[0-9]*_t_[0-9]*.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[6]/regex/text()">calciteDissolvePrecipitateOnly_ts_[0-9]*_t_[0-9]*.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[7]/regex/text()">calciteDissolvePrecipitateOnly_ts_[0-9]*_t_[0-9]*.000000.vtu</replace>
+</OpenGeoSysProjectDiff>

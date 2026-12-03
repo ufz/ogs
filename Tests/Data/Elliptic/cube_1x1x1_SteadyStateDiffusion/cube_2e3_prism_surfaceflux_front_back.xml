@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="cube_2e3_prism_surfaceflux_left_right.xml">
+    <!-- cube_2e3_prism_surfaceflux_left_right with the Dirichlet conditions on
+         the front and back instead of the left and right. -->
+    <replace sel="/*/meshes/mesh[3]/text()">cube_1x1x1_prism_2e3_front.vtu</replace>
+    <replace sel="/*/meshes/mesh[4]/text()">cube_1x1x1_prism_2e3_back.vtu</replace>
+    <replace sel="/*/time_loop/output/prefix/text()">cube_2e3_surface_flux_front_back_{:meshname}</replace>
+    <replace sel="/*/parameters/parameter[name='p_Dirichlet_left']/name/text()">p_Dirichlet_front</replace>
+    <replace sel="/*/parameters/parameter[name='p_Dirichlet_right']/name/text()">p_Dirichlet_back</replace>
+    <replace sel="/*/process_variables/process_variable/boundary_conditions/boundary_condition[1]/mesh/text()">cube_1x1x1_prism_2e3_front</replace>
+    <replace sel="/*/process_variables/process_variable/boundary_conditions/boundary_condition[1]/parameter/text()">p_Dirichlet_front</replace>
+    <replace sel="/*/process_variables/process_variable/boundary_conditions/boundary_condition[2]/mesh/text()">cube_1x1x1_prism_2e3_back</replace>
+    <replace sel="/*/process_variables/process_variable/boundary_conditions/boundary_condition[2]/parameter/text()">p_Dirichlet_back</replace>
+    <replace sel="/*/test_definition/vtkdiff/file/text()">cube_2e3_surface_flux_front_back_cube_1x1x1_prism_2e3_complete_surface_ts_1_t_1.000000.vtu</replace>
+    <replace sel="/*/test_definition/vtkdiff/reference_file/text()">cube_1x1x1_prism_2e3_complete_surface_front_back_dirichlet_specific_flux_t_1.000000.vtu</replace>
+</OpenGeoSysProjectDiff>

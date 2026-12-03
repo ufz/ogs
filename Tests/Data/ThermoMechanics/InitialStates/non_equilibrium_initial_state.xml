@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="into_initial_state.prj">
+    <!-- Starts at t = 1 from a prescribed initial stress that is not in
+         equilibrium with the loads; the non-equilibrium initial residuum is
+         compensated. Without gravity and thermal expansion. -->
+    <replace sel="/*/processes/process/specific_body_force/text()">0 0</replace>
+    <add sel="/*/processes/process">
+        <initial_stress>nonequilibrium_stress</initial_stress>
+    </add>
+    <replace sel="//time_stepping/t_initial/text()">1</replace>
+    <replace sel="//output/prefix/text()">non_equilibrium_initial_state</replace>
+    <remove sel="//output/variables/variable[text()='displacement']"/>
+    <add sel="//output/variables/variable[text()='temperature']" pos="after">
+        <variable>displacement</variable>
+    </add>
+    <replace sel="//phase[type='Solid']/properties/property[name='thermal_expansivity']/value/text()">0</replace>
+    <add sel="/*/parameters/parameter[1]" pos="before">
+        <parameter>
+            <mesh>soil_column_q8</mesh>
+            <name>nonequilibrium_stress</name>
+            <type>Function</type>
+            <expression>2200*9.81*0.8*(y-100)</expression>
+            <expression>-0.5*1e6+2200*9.81*(y-100)</expression>
+            <expression>0</expression>
+            <expression>0</expression>
+        </parameter>
+    </add>
+    <replace sel="/*/curves/curve[name='top_load_ramp']/values/text()">0.0 0.0 0.5</replace>
+    <add sel="//process_variable[name='displacement']/initial_condition" pos="before">
+        <compensate_non_equilibrium_initial_residuum>
+            true</compensate_non_equilibrium_initial_residuum>
+    </add>
+    <replace sel="//process_variable[name='displacement']/boundary_conditions/boundary_condition[mesh='soil_column_right']/parameter/text()">Zero</replace>
+    <remove sel="/*/parameters/parameter[name='side_load']"/>
+    <replace sel="//test_definition/vtkdiff[1]/file/text()">non_equilibrium_initial_state_ts_1_t_2.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/file/text()">non_equilibrium_initial_state_ts_1_t_2.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/absolute_tolerance/text()">1e-7</replace>
+</OpenGeoSysProjectDiff>

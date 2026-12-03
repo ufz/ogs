@@ -4,6 +4,8 @@
 #include <string>
 #include <vector>
 
+#include "BaseLib/PrjProcessing.h"
+
 #pragma once
 
 struct CommandLineArguments final
@@ -16,7 +18,7 @@ struct CommandLineArguments final
     std::string script_dir;
     std::string log_level;
     bool log_parallel = false;
-    bool write_prj = false;
+    BaseLib::WritePrj write_prj = BaseLib::WritePrj::none;
     bool nonfatal = false;
     bool reference_path_is_set = false;
 #ifndef _WIN32

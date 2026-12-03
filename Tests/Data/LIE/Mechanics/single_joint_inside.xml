@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="single_joint.prj">
+    <!-- single_joint with the joint inside the domain, pulled instead of
+         pushed. -->
+    <replace sel="/*/mesh/text()">single_joint_0_10_inside.vtu</replace>
+    <replace sel="//output/prefix/text()">single_joint_inside</replace>
+    <replace sel="/*/parameters/parameter[name='load']/value/text()">7e+3</replace>
+    <replace sel="//test_definition/vtkdiff[1]/regex/text()">single_joint_inside_ts_.*_t_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/regex/text()">single_joint_inside_ts_.*_t_.*.vtu</replace>
+</OpenGeoSysProjectDiff>

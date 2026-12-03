@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="../Unconfined_Compression_early/square_1e2_UC_early.prj">
+    <!-- square_1e2_UC_early run until t = 1000 s, i.e. until the material is
+         drained. The mesh and the geometry are read from this directory. -->
+    <replace sel="//time_stepping/t_end/text()">1000</replace>
+    <replace sel="//time_stepping/timesteps/pair/delta_t/text()">100</replace>
+    <replace sel="//output/prefix/text()">square_1e2_UC_late</replace>
+    <replace sel="//test_definition/vtkdiff[1]/regex/text()">square_.*e.*_UC_late_ts_.*_t_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[1]/absolute_tolerance/text()">1e-13</replace>
+    <replace sel="//test_definition/vtkdiff[2]/regex/text()">square_.*e.*_UC_late_ts_.*_t_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/absolute_tolerance/text()">2e-13</replace>
+</OpenGeoSysProjectDiff>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="simHM_ground.prj">
+    <!-- simHM_ground with an indentation: a quadratic vertical displacement
+         profile prescribed on the surface, applied in ten time steps. -->
+    <add sel="/*/parameters/parameter[name='ZeroDisplacement']" pos="before">
+        <parameter>
+            <name>DisplacementProfile</name>
+            <type>Function</type>
+            <expression>-1.0*(t/1e6)*(x/10)^2</expression>
+        </parameter>
+    </add>
+    <add sel="//process_variable[name='displacement']/boundary_conditions">
+        <boundary_condition>
+            <mesh>mesh_boundary_surf</mesh>
+            <type>Dirichlet</type>
+            <component>1</component>
+            <parameter>DisplacementProfile</parameter>
+        </boundary_condition>
+    </add>
+    <replace sel="//time_stepping/timesteps/pair/repeat/text()">10</replace>
+    <replace sel="//time_stepping/timesteps/pair/delta_t/text()">1e5</replace>
+    <replace sel="//output/prefix/text()">simHM_ground_quadBCu</replace>
+    <replace sel="//test_definition/vtkdiff[1]/regex/text()">simHM_ground_quadBCu_ts_.*_t_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[1]/absolute_tolerance/text()">1.1e-10</replace>
+    <replace sel="//test_definition/vtkdiff[2]/regex/text()">simHM_ground_quadBCu_ts_.*_t_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[3]/regex/text()">simHM_ground_quadBCu_ts_.*_t_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[4]/regex/text()">simHM_ground_quadBCu_ts_.*_t_.*.vtu</replace>
+</OpenGeoSysProjectDiff>

@@ -183,7 +183,7 @@ if(NOT (OGS_USE_MPI OR OGS_USE_LIS))
     )
     OgsTest(
         PROJECTFILE
-            ThermoHydroMechanics/Linear/TH_ClassicalTransportExample/classical_transport_example.prj
+            ThermoHydroMechanics/Linear/TH_ClassicalTransportExample/classical_transport_example.xml
         RUNTIME 1
     )
     OgsTest(

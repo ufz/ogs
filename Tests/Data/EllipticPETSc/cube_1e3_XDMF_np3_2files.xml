@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="cube_1e3_XDMF_np3.prj">
+    <!-- cube_1e3_XDMF_np3 with the output written to 2 HDF5 files. -->
+    <replace sel="/*/time_loop/output/hdf/number_of_files/text()">2</replace>
+    <replace sel="/*/test_definition/xdmfdiff[1]/reference_file/text()">XDMF_NP3_2/cube_1e3_np3_2files_0.xdmf</replace>
+    <replace sel="/*/test_definition/xdmfdiff[2]/reference_file/text()">XDMF_NP3_2/cube_1e3_np3_2files_0.xdmf</replace>
+</OpenGeoSysProjectDiff>

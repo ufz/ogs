@@ -11,7 +11,7 @@ def test_HM_ground_equil_TaylorHood_Python():
     srcdir = Path(__file__).parent.parent.parent
     prjpath = (
         srcdir
-        / "Tests/Data/HydroMechanics/GroundEquilibrium/simHM_ground_quadBCu_python.prj"
+        / "Tests/Data/HydroMechanics/GroundEquilibrium/simHM_ground_quadBCu_python.xml"
     )
 
     with tempfile.TemporaryDirectory() as tmpdirname:

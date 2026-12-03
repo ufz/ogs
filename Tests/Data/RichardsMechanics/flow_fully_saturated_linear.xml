@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="flow_fully_saturated.prj">
+    <!-- flow_fully_saturated on the linear quad mesh with linear
+         displacement shape functions. -->
+    <replace sel="/*/mesh/text()">square_1x1_quad_1e2.vtu</replace>
+    <replace sel="//convergence_criterion/abstols/text()">1e-15 1e-16 1e-16</replace>
+    <replace sel="//output/prefix/text()">flow_fully_saturated_linear</replace>
+    <replace sel="//process_variable[name='displacement']/order/text()">1</replace>
+    <replace sel="//test_definition/vtkdiff[1]/regex/text()">flow_fully_saturated_linear_ts_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/regex/text()">flow_fully_saturated_linear_ts_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[3]/regex/text()">flow_fully_saturated_linear_ts_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[4]/regex/text()">flow_fully_saturated_linear_ts_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[5]/regex/text()">flow_fully_saturated_linear_ts_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[6]/regex/text()">flow_fully_saturated_linear_ts_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[7]/regex/text()">flow_fully_saturated_linear_ts_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/absolute_tolerance/text()">6e-2</replace>
+    <replace sel="//test_definition/vtkdiff[3]/absolute_tolerance/text()">5e-12</replace>
+    <replace sel="//test_definition/vtkdiff[4]/absolute_tolerance/text()">2e-15</replace>
+    <replace sel="//test_definition/vtkdiff[4]/relative_tolerance/text()">2e-15</replace>
+    <replace sel="//test_definition/vtkdiff[6]/absolute_tolerance/text()">1e-14</replace>
+    <replace sel="//test_definition/vtkdiff[7]/absolute_tolerance/text()">5e-2</replace>
+</OpenGeoSysProjectDiff>

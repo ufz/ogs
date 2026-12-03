@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="cuboid_1x1x1_hex_27_Dirichlet_Dirichlet.prj">
+    <!-- The top boundary Dirichlet values are read from a mesh field set
+         from Python via the simulator interface. -->
+    <add sel="/*/parameters/parameter[name='top_boundary_Dirichlet']" pos="before">
+        <parameter>
+            <name>top_boundary_Dirichlet_mesh</name>
+            <type>MeshNode</type>
+            <mesh>cuboid_1x1x1_hex_27_top_boundary</mesh>
+            <field_name>values_set_from_python</field_name>
+        </parameter>
+    </add>
+    <remove sel="/*/parameters/parameter[name='top_boundary_Dirichlet']"/>
+    <replace sel="//process_variable[name='pressure']/boundary_conditions/boundary_condition[mesh='cuboid_1x1x1_hex_27_top_boundary']/parameter/text()">top_boundary_Dirichlet_mesh</replace>
+</OpenGeoSysProjectDiff>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="disc_with_hole_anisotropic.prj">
+    <!-- disc_with_hole_anisotropic with a random fracture orientation per
+         element, which makes the medium quasi-isotropic. -->
+    <replace sel="//output/prefix/text()">disc_with_hole_quasiisotropic</replace>
+    <remove sel="/*/parameters/parameter[name='phi']/value"/>
+    <replace sel="/*/parameters/parameter[name='phi']/type/text()">RandomFieldMeshElement</replace>
+    <add sel="/*/parameters/parameter[name='phi']">
+        <field_name>phi_xy</field_name>
+        <range>0 3.1415926535</range>
+        <seed>20210422</seed>
+    </add>
+    <replace sel="//test_definition/vtkdiff[1]/regex/text()">disc_with_hole_quasiisotropic_ts_.*_t_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/regex/text()">disc_with_hole_quasiisotropic_ts_.*_t_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[3]/regex/text()">disc_with_hole_quasiisotropic_ts_.*_t_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[4]/regex/text()">disc_with_hole_quasiisotropic_ts_.*_t_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[field='permeability']/relative_tolerance/text()">1e-11</replace>
+    <replace sel="//test_definition/vtkdiff[field='velocity']/relative_tolerance/text()">1e-10</replace>
+</OpenGeoSysProjectDiff>

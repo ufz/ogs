@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="RadionuclideSorption.prj">
+    <!-- RadionuclideSorption with the pe of the solution fixed. -->
+    <replace sel="//output/prefix/text()">RadionuclideSorption_Fixed_pe</replace>
+    <add sel="/*/chemical_system/solution" type="@fixing_pe">true</add>
+    <replace sel="//test_definition/vtkdiff[1]/regex/text()">RadionuclideSorption_Fixed_pe_ts_[0-9]*_t_[0-9]*.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/regex/text()">RadionuclideSorption_Fixed_pe_ts_[0-9]*_t_[0-9]*.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[3]/regex/text()">RadionuclideSorption_Fixed_pe_ts_[0-9]*_t_[0-9]*.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[4]/regex/text()">RadionuclideSorption_Fixed_pe_ts_[0-9]*_t_[0-9]*.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[5]/regex/text()">RadionuclideSorption_Fixed_pe_ts_[0-9]*_t_[0-9]*.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[6]/regex/text()">RadionuclideSorption_Fixed_pe_ts_[0-9]*_t_[0-9]*.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[7]/regex/text()">RadionuclideSorption_Fixed_pe_ts_[0-9]*_t_[0-9]*.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[8]/regex/text()">RadionuclideSorption_Fixed_pe_ts_[0-9]*_t_[0-9]*.000000.vtu</replace>
+</OpenGeoSysProjectDiff>

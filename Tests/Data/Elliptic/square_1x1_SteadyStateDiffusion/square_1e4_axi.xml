@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="square_1e2_axi.prj">
+    <!-- square_1e2_axi on the 1e4 mesh. -->
+    <replace sel="/*/mesh/text()">square_1x1_quad_1e4.vtu</replace>
+    <replace sel="/*/time_loop/output/prefix/text()">square_1e4_axi</replace>
+    <replace sel="/*/process_variables/process_variable/source_terms/source_term/mesh/text()">square_1x1_quad_1e4</replace>
+    <replace sel="/*/test_definition/vtkdiff/file/text()">square_1e4_axi_ts_1_t_1.000000.vtu</replace>
+    <replace sel="/*/test_definition/vtkdiff/absolute_tolerance/text()">2e-14</replace>
+</OpenGeoSysProjectDiff>

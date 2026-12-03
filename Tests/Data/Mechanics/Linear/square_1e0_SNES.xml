@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="square_1e0.prj">
+    <!-- square_1e0.prj solved by PETSc's SNES nonlinear solver. -->
+    <replace sel="//time_loop/processes/process/nonlinear_solver/text()">petsc</replace>
+    <replace sel="/*/nonlinear_solvers/nonlinear_solver/name/text()">petsc</replace>
+    <replace sel="/*/nonlinear_solvers/nonlinear_solver/type/text()">PETScSNES</replace>
+    <remove sel="//linear_solver/lis"/>
+    <remove sel="//linear_solver/eigen"/>
+    <remove sel="//linear_solver/petsc/prefix"/>
+    <replace sel="//linear_solver/petsc/parameters/text()">-snes_type newtonls -ksp_type cg -pc_type bjacobi -ksp_rtol 1e-16 -ksp_max_it 10000</replace>
+</OpenGeoSysProjectDiff>

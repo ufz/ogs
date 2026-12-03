@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="IsothermalFluidFlowStaggered.prj">
+    <!-- IsothermalFluidFlowStaggered with gravity and a non-zero fluid
+         specific heat capacity. -->
+    <replace sel="/*/processes/process/name/text()">IsothermalFluidFlowWithGravity</replace>
+    <replace sel="/*/processes/process/specific_body_force/text()">0 -9.81</replace>
+    <replace sel="//phase[type='AqueousLiquid']/properties/property[name='specific_heat_capacity']/value/text()">4200</replace>
+    <replace sel="/*/time_loop/global_process_coupling/max_iter/text()"> 8 </replace>
+    <replace sel="/*/time_loop/global_process_coupling/convergence_criteria/convergence_criterion[1]/reltol/text()">1.e-15</replace>
+    <replace sel="/*/time_loop/global_process_coupling/convergence_criteria/convergence_criterion[2]/reltol/text()">1.e-15</replace>
+    <replace sel="/*/time_loop/processes/process[1]/@ref">IsothermalFluidFlowWithGravity</replace>
+    <replace sel="/*/time_loop/processes/process[2]/@ref">IsothermalFluidFlowWithGravity</replace>
+    <replace sel="//output/prefix/text()">IsothermalFluidFlowWithGravityStaggered</replace>
+    <add sel="//output/variables">
+        <variable>T</variable>
+        <variable>p</variable>
+        <variable>darcy_velocity</variable>
+    </add>
+    <replace sel="//test_definition/vtkdiff[1]/file/text()">IsothermalFluidFlowWithGravityStaggered_ts_1_t_1.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[1]/reference_file/text()">IsothermalFluidFlowWithGravity_expected.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/file/text()">IsothermalFluidFlowWithGravityStaggered_ts_1_t_1.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/reference_file/text()">IsothermalFluidFlowWithGravity_expected.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[3]/file/text()">IsothermalFluidFlowWithGravityStaggered_ts_1_t_1.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[3]/reference_file/text()">IsothermalFluidFlowWithGravity_expected.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/absolute_tolerance/text()">0.04</replace>
+</OpenGeoSysProjectDiff>

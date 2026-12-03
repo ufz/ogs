@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="3bhes_id_1U.prj">
+    <!-- 3bhes_id_1U with a borehole diameter varying in sections along the
+         depth, compared with its own reference results. -->
+    <replace sel="//borehole_heat_exchanger/borehole/diameter/text()">borehole_diameter</replace>
+    <replace sel="//output/prefix/text()">3bhes_1U_id_sections</replace>
+    <add sel="/*/parameters/parameter[name='Curve_Scale']" pos="before">
+        <parameter>
+            <name>borehole_diameter</name>
+            <type>Function</type>
+            <expression>if(z > -17, 0.14, if(z > -34, 0.126, 0.11))</expression>
+        </parameter>
+    </add>
+    <replace sel="//test_definition/vtkdiff[1]/file/text()">3bhes_1U_id_sections_ts_10_t_600.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/file/text()">3bhes_1U_id_sections_ts_10_t_600.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[3]/file/text()">3bhes_1U_id_sections_ts_10_t_600.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[4]/file/text()">3bhes_1U_id_sections_ts_10_t_600.000000.vtu</replace>
+    <remove sel="//test_definition/vtkdiff[1]/reference_file"/>
+    <remove sel="//test_definition/vtkdiff[2]/reference_file"/>
+    <remove sel="//test_definition/vtkdiff[3]/reference_file"/>
+    <remove sel="//test_definition/vtkdiff[4]/reference_file"/>
+</OpenGeoSysProjectDiff>

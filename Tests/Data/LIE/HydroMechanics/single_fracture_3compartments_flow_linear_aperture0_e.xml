@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="single_fracture_3compartments_flow_linear_aperture0.prj">
+    <!-- single_fracture_3compartments_flow_linear_aperture0 with aperture0
+         defined on the elements (and discontinuous on the nodes). -->
+    <replace sel="/*/mesh/text()">single_fracture_linear_aperture_e.vtu</replace>
+    <replace sel="//output/prefix/text()">single_fracture_3compartments_flow_linear_aperture0_e</replace>
+    <replace sel="/*/parameters/parameter[name='aperture0']/type/text()">MeshElement</replace>
+    <replace sel="//test_definition/vtkdiff[1]/file/text()">single_fracture_3compartments_flow_linear_aperture0_e_ts_1108_t_10000.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/file/text()">single_fracture_3compartments_flow_linear_aperture0_e_ts_1108_t_10000.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[3]/file/text()">single_fracture_3compartments_flow_linear_aperture0_e_ts_1108_t_10000.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[4]/file/text()">single_fracture_3compartments_flow_linear_aperture0_e_ts_1108_t_10000.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[5]/file/text()">single_fracture_3compartments_flow_linear_aperture0_e_ts_1108_t_10000.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[6]/file/text()">single_fracture_3compartments_flow_linear_aperture0_e_ts_1108_t_10000.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[7]/file/text()">single_fracture_3compartments_flow_linear_aperture0_e_ts_1108_t_10000.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[8]/file/text()">single_fracture_3compartments_flow_linear_aperture0_e_ts_1108_t_10000.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[9]/file/text()">single_fracture_3compartments_flow_linear_aperture0_e_ts_1108_t_10000.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[10]/file/text()">single_fracture_3compartments_flow_linear_aperture0_e_ts_1108_t_10000.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[11]/file/text()">single_fracture_3compartments_flow_linear_aperture0_e_ts_1108_t_10000.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[12]/file/text()">single_fracture_3compartments_flow_linear_aperture0_e_ts_1108_t_10000.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[13]/file/text()">single_fracture_3compartments_flow_linear_aperture0_e_ts_1108_t_10000.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[14]/file/text()">single_fracture_3compartments_flow_linear_aperture0_e_ts_1108_t_10000.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[15]/file/text()">single_fracture_3compartments_flow_linear_aperture0_e_ts_1108_t_10000.000000.vtu</replace>
+</OpenGeoSysProjectDiff>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="square_1e0_orthotropic_xyz.prj">
+    <!-- square_1e0_orthotropic_xyz.prj in the local coordinate system
+         rotated by 45 degrees about the z-axis, with another second Young's
+         modulus. -->
+    <replace sel="//output/prefix/text()">square_1e0_orthotropic_45xy_z</replace>
+    <replace sel="/*/parameters/parameter[name='e0']/values/text()">0.7071067811865475244 0.7071067811865475244</replace>
+    <replace sel="/*/parameters/parameter[name='e1']/values/text()">-0.7071067811865475244 0.7071067811865475244</replace>
+    <replace sel="/*/parameters/parameter[name='E2']/values/text()">0.75</replace>
+    <replace sel="//test_definition/vtkdiff[1]/file/text()">square_1e0_orthotropic_45xy_z_ts_4_t_1.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/file/text()">square_1e0_orthotropic_45xy_z_ts_4_t_1.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[3]/file/text()">square_1e0_orthotropic_45xy_z_ts_4_t_1.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[4]/file/text()">square_1e0_orthotropic_45xy_z_ts_4_t_1.000000.vtu</replace>
+</OpenGeoSysProjectDiff>

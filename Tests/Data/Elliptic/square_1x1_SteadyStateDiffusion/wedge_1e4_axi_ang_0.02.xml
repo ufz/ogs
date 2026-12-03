@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="wedge_1e2_axi_ang_0.02.xml">
+    <!-- wedge_1e2_axi_ang_0.02 on the 1e4 mesh. -->
+    <replace sel="/*/mesh/text()">wedge-1e4-ang-0.02.vtu</replace>
+    <replace sel="/*/time_loop/output/prefix/text()">wedge_1e4_axi_ang_0.02</replace>
+    <replace sel="/*/process_variables/process_variable/source_terms/source_term/mesh/text()">wedge-1e4-ang-0.02</replace>
+    <replace sel="/*/test_definition/vtkdiff/file/text()">wedge_1e4_axi_ang_0.02_ts_1_t_1.000000.vtu</replace>
+    <replace sel="/*/test_definition/vtkdiff/absolute_tolerance/text()">2e-14</replace>
+</OpenGeoSysProjectDiff>

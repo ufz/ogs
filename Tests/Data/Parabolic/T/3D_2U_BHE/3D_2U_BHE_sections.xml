@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="3D_2U_BHE.prj">
+    <!-- 3D_2U_BHE with a borehole diameter varying in sections along the
+         depth. -->
+    <replace sel="//borehole_heat_exchanger/borehole/diameter/text()">borehole_diameter</replace>
+    <replace sel="//output/prefix/text()">3D_2U_BHE_sections</replace>
+    <add sel="/*/parameters/parameter[name='Curve_Scale']" pos="before">
+        <parameter>
+            <name>borehole_diameter</name>
+            <type>Function</type>
+            <expression>if(z > -6, 0.16, if(z > -12, 0.14, 0.13))</expression>
+        </parameter>
+    </add>
+    <replace sel="//test_definition/vtkdiff[1]/file/text()">3D_2U_BHE_sections_ts_10_t_600.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/file/text()">3D_2U_BHE_sections_ts_10_t_600.000000.vtu</replace>
+</OpenGeoSysProjectDiff>

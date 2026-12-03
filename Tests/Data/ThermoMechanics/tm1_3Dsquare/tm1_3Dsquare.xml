@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="../tm1_3Dorigin/tm1_3Dorigin.xml">
+    <!-- tm1_3Dorigin with swapped temperatures, the z-displacement fixed at
+         the origin instead of the y-displacement, and a tighter linear
+         solver tolerance. -->
+    <replace sel="/*/mesh/text()">tm1_3Dsquare.vtu</replace>
+    <replace sel="/*/geometry/text()">tm1_3Dsquare.gml</replace>
+    <replace sel="//output/prefix/text()">tm1_3Dsquare</replace>
+    <replace sel="/*/parameters/parameter[name='T0']/value/text()">10</replace>
+    <replace sel="/*/parameters/parameter[name='T1']/value/text()">-10</replace>
+    <replace sel="//process_variable[name='displacement']/boundary_conditions/boundary_condition[2]/geometry/text()">SURFACE2</replace>
+    <replace sel="//process_variable[name='displacement']/boundary_conditions/boundary_condition[3]/geometry/text()">POINT_ORIGIN</replace>
+    <replace sel="//eigen/precon_type/text()">ILUT</replace>
+    <replace sel="//eigen/error_tolerance/text()">1e-10</replace>
+    <replace sel="//test_definition/vtkdiff[1]/file/text()">tm1_3Dsquare_ts_1_t_1.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/file/text()">tm1_3Dsquare_ts_1_t_1.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/absolute_tolerance/text()">1e-10</replace>
+</OpenGeoSysProjectDiff>

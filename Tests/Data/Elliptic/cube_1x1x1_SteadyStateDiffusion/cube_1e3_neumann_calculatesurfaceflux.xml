@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="cube_1e3_calculatesurfaceflux.prj">
+    <!-- cube_1e3_calculatesurfaceflux with Dirichlet conditions on the left and
+         front and a Neumann condition on the right. -->
+    <add sel="/*/meshes/mesh[3]" pos="after">
+        <mesh>cube_1x1x1_hex_1e3_front.vtu</mesh>
+    </add>
+    <replace sel="/*/time_loop/output/prefix/text()">cube_1e3_neumann_balance_{:meshname}</replace>
+    <replace sel="/*/parameters/parameter[name='p_Dirichlet_left']/name/text()">p_neumann</replace>
+    <replace sel="/*/parameters/parameter[name='p_Dirichlet_right']/value/text()">1</replace>
+    <replace sel="/*/parameters/parameter[name='p_Dirichlet_right']/name/text()">p_Dirichlet</replace>
+    <replace sel="/*/process_variables/process_variable/boundary_conditions/boundary_condition[1]/parameter/text()">p_Dirichlet</replace>
+    <replace sel="/*/process_variables/process_variable/boundary_conditions/boundary_condition[2]/mesh/text()">cube_1x1x1_hex_1e3_front</replace>
+    <replace sel="/*/process_variables/process_variable/boundary_conditions/boundary_condition[2]/parameter/text()">p_Dirichlet</replace>
+    <add sel="/*/process_variables/process_variable/boundary_conditions">
+        <boundary_condition>
+            <mesh>cube_1x1x1_hex_1e3_right</mesh>
+            <type>Neumann</type>
+            <parameter>p_neumann</parameter>
+        </boundary_condition>
+    </add>
+    <replace sel="/*/test_definition/vtkdiff/file/text()">cube_1e3_neumann_balance_cube_1x1x1_hex_1e3_complete_surface_ts_1_t_1.000000.vtu</replace>
+    <replace sel="/*/test_definition/vtkdiff/reference_file/text()">cube_1x1x1_hex_1e3_complete_surface_neumann_specific_flux_t_1.000000.vtu</replace>
+    <replace sel="/*/test_definition/vtkdiff/absolute_tolerance/text()">2e-14</replace>
+    <replace sel="/*/test_definition/vtkdiff/relative_tolerance/text()">2e-14</replace>
+</OpenGeoSysProjectDiff>

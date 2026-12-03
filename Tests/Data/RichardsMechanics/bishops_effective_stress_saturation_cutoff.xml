@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="bishops_effective_stress_power_law.prj">
+    <!-- bishops_effective_stress_power_law with Bishop's saturation cutoff
+         model instead of the power law. -->
+    <remove sel="//medium/properties/property[name='bishops_effective_stress']/exponent"/>
+    <replace sel="//medium/properties/property[name='bishops_effective_stress']/type/text()">BishopsSaturationCutoff</replace>
+    <add sel="//medium/properties/property[name='bishops_effective_stress']">
+        <cutoff_value>0.95</cutoff_value>
+    </add>
+    <replace sel="//output/prefix/text()">bishops_effective_stress_saturation_cutoff</replace>
+    <replace sel="//test_definition/vtkdiff[1]/regex/text()">bishops_effective_stress_saturation_cutoff_ts_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/regex/text()">bishops_effective_stress_saturation_cutoff_ts_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[3]/regex/text()">bishops_effective_stress_saturation_cutoff_ts_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[4]/regex/text()">bishops_effective_stress_saturation_cutoff_ts_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[5]/regex/text()">bishops_effective_stress_saturation_cutoff_ts_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[6]/regex/text()">bishops_effective_stress_saturation_cutoff_ts_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[7]/regex/text()">bishops_effective_stress_saturation_cutoff_ts_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[8]/regex/text()">bishops_effective_stress_saturation_cutoff_ts_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[4]/absolute_tolerance/text()">2e-15</replace>
+    <replace sel="//test_definition/vtkdiff[5]/absolute_tolerance/text()">1e-15</replace>
+</OpenGeoSysProjectDiff>

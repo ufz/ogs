@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="AT1_iso_tensile.prj">
+    <!-- AT1_iso_tensile.prj with the spectral energy split, smaller first
+         time steps, and a looser tolerance for the deformation process. -->
+    <replace sel="//process/energy_split_model/text()">Spectral</replace>
+    <replace sel="/*/time_loop/processes/process[1]/convergence_criterion/reltol/text()">1.e-8</replace>
+    <add sel="/*/time_loop/processes/process[1]/time_stepping/timesteps/pair[1]" pos="before">
+        <pair>
+            <repeat>1</repeat>
+            <delta_t>1.e-2</delta_t>
+        </pair>
+        <pair>
+            <repeat>1</repeat>
+            <delta_t>9.e-2</delta_t>
+        </pair>
+    </add>
+    <add sel="/*/time_loop/processes/process[2]/time_stepping/timesteps/pair[1]" pos="before">
+        <pair>
+            <repeat>1</repeat>
+            <delta_t>1.e-2</delta_t>
+        </pair>
+        <pair>
+            <repeat>1</repeat>
+            <delta_t>9.e-2</delta_t>
+        </pair>
+    </add>
+    <replace sel="//output/prefix/text()">AT1_sp_tension</replace>
+    <replace sel="//test_definition/vtkdiff[1]/file/text()">AT1_sp_tension_ts_11_t_1.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[1]/reference_file/text()">expected_AT1_sp_tension_ts_11_t_1.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/file/text()">AT1_sp_tension_ts_11_t_1.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/reference_file/text()">expected_AT1_sp_tension_ts_11_t_1.000000.vtu</replace>
+</OpenGeoSysProjectDiff>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="square_1e3_poisson_sin_x_sin_y.prj">
+    <!-- square_1e3_poisson_sin_x_sin_y on the 1e5 mesh. -->
+    <replace sel="/*/meshes/mesh[1]/text()">square_1x1_quad_1e5.vtu</replace>
+    <replace sel="/*/meshes/mesh[2]/text()">square_1x1_quad_1e5_geometry_ll.vtu</replace>
+    <replace sel="/*/meshes/mesh[3]/text()">square_1x1_quad_1e5_geometry_lr.vtu</replace>
+    <replace sel="/*/meshes/mesh[4]/text()">square_1x1_quad_1e5_geometry_ul.vtu</replace>
+    <replace sel="/*/meshes/mesh[5]/text()">square_1x1_quad_1e5_geometry_ur.vtu</replace>
+    <replace sel="/*/meshes/mesh[6]/text()">square_1x1_quad_1e5_entire_domain.vtu</replace>
+    <replace sel="/*/time_loop/output/prefix/text()">square_1e5_volumetricsourceterm</replace>
+    <replace sel="/*/process_variables/process_variable/boundary_conditions/boundary_condition[1]/mesh/text()">square_1x1_quad_1e5_geometry_ll</replace>
+    <replace sel="/*/process_variables/process_variable/boundary_conditions/boundary_condition[2]/mesh/text()">square_1x1_quad_1e5_geometry_lr</replace>
+    <replace sel="/*/process_variables/process_variable/boundary_conditions/boundary_condition[3]/mesh/text()">square_1x1_quad_1e5_geometry_ul</replace>
+    <replace sel="/*/process_variables/process_variable/boundary_conditions/boundary_condition[4]/mesh/text()">square_1x1_quad_1e5_geometry_ur</replace>
+    <replace sel="/*/process_variables/process_variable/source_terms/source_term/mesh/text()">square_1x1_quad_1e5_entire_domain</replace>
+    <replace sel="/*/test_definition/vtkdiff/file/text()">square_1e5_volumetricsourceterm_ts_1_t_1.000000.vtu</replace>
+    <replace sel="/*/test_definition/vtkdiff/reference_file/text()">square_1x1_quad_1e5.vtu</replace>
+    <replace sel="/*/test_definition/vtkdiff/absolute_tolerance/text()">0.75e-4</replace>
+</OpenGeoSysProjectDiff>

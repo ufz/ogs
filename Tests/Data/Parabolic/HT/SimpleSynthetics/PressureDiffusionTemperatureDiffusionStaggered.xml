@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="IsothermalFluidFlowStaggered.prj">
+    <!-- IsothermalFluidFlowStaggered with non-zero temperature boundary
+         conditions, compared to linear reference fields. -->
+    <replace sel="/*/processes/process/name/text()">PressureDiffusionTemperatureDiffusion</replace>
+    <replace sel="/*/parameters/parameter[name='t_Dirichlet_bottom']/value/text()">2</replace>
+    <replace sel="/*/parameters/parameter[name='t_Dirichlet_top']/value/text()">1</replace>
+    <replace sel="/*/time_loop/processes/process[1]/@ref">PressureDiffusionTemperatureDiffusion</replace>
+    <replace sel="/*/time_loop/processes/process[2]/@ref">PressureDiffusionTemperatureDiffusion</replace>
+    <replace sel="//output/prefix/text()">PressureDiffusionTemperatureDiffusionStaggered</replace>
+    <add sel="//output/variables">
+        <variable>T</variable>
+        <variable>p</variable>
+        <variable>darcy_velocity</variable>
+    </add>
+    <replace sel="//test_definition/vtkdiff[1]/file/text()">PressureDiffusionTemperatureDiffusionStaggered_ts_1_t_1.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[1]/reference_file/text()">PressureDiffusionTemperatureDiffusion_expected.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/file/text()">PressureDiffusionTemperatureDiffusionStaggered_ts_1_t_1.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/reference_file/text()">PressureDiffusionTemperatureDiffusion_expected.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[3]/file/text()">PressureDiffusionTemperatureDiffusionStaggered_ts_1_t_1.000000.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[3]/reference_file/text()">PressureDiffusionTemperatureDiffusion_expected.vtu</replace>
+    <add sel="//test_definition/vtkdiff[1]/field" pos="after">
+        <reference_field>linear_top2_to_bottom1</reference_field>
+    </add>
+    <add sel="//test_definition/vtkdiff[2]/field" pos="after">
+        <reference_field>Linear_1_to_minus1</reference_field>
+    </add>
+</OpenGeoSysProjectDiff>

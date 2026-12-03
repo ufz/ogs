@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="square_1e1_2_matIDs.prj">
+    <!-- Restart version of square_1e1_2_matIDs.prj testing reading of
+         integration point data into the solid materials internal state.
+         Both MFront and OGS own materials are tested. -->
+    <replace sel="/*/mesh/text()">square_1e1_2_matIDs_t_0.7000.vtu</replace>
+    <replace sel="//convergence_criterion/abstol/text()">1e-16</replace>
+    <replace sel="//time_stepping/t_initial/text()">0.7</replace>
+    <replace sel="//output/prefix/text()">square_1e1_2_matIDs_restart</replace>
+    <remove sel="/*/parameters/parameter[name='displacement0']/values"/>
+    <replace sel="/*/parameters/parameter[name='displacement0']/type/text()">MeshNode</replace>
+    <add sel="/*/parameters/parameter[name='displacement0']">
+        <field_name>displacement</field_name>
+    </add>
+    <replace sel="//test_definition/vtkdiff[1]/regex/text()">square_1e1_2_matIDs_restart_t_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/regex/text()">square_1e1_2_matIDs_restart_t_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[3]/regex/text()">square_1e1_2_matIDs_restart_t_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[4]/regex/text()">square_1e1_2_matIDs_restart_t_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[5]/regex/text()">square_1e1_2_matIDs_restart_t_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[6]/regex/text()">square_1e1_2_matIDs_restart_t_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[7]/regex/text()">square_1e1_2_matIDs_restart_t_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[8]/regex/text()">square_1e1_2_matIDs_restart_t_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[9]/regex/text()">square_1e1_2_matIDs_restart_t_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/absolute_tolerance/text()">6.5e-15</replace>
+    <replace sel="//test_definition/vtkdiff[3]/absolute_tolerance/text()">1e-15</replace>
+    <replace sel="//test_definition/vtkdiff[4]/absolute_tolerance/text()">1e-15</replace>
+</OpenGeoSysProjectDiff>

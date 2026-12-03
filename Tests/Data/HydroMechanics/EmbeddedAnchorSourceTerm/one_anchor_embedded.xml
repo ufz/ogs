@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="../AnchorSourceTerm/one_anchor.prj">
+    <!-- one_anchor with an embedded anchor (one_anchor_embedded.vtu, created
+         from one_anchor_embedded.json) and without output variables. -->
+    <replace sel="/*/meshes/mesh[2]/text()">one_anchor_embedded.vtu</replace>
+    <replace sel="//output/prefix/text()">one_anchor_embedded</replace>
+    <replace sel="//output/output_iteration_results/text()">false</replace>
+    <remove sel="//output/variables"/>
+    <add sel="//output/timesteps" pos="after">
+        <variables/>
+    </add>
+    <remove sel="/*/parameters/parameter[name='spring_constant']"/>
+    <replace sel="//source_term/mesh/text()">one_anchor_embedded</replace>
+    <replace sel="//source_term/type/text()">EmbeddedAnchor</replace>
+    <remove sel="//source_term/anchor_force_constant"/>
+    <replace sel="//test_definition/vtkdiff[1]/regex/text()">one_anchor_embedded_ts_.*_t_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[2]/regex/text()">one_anchor_embedded_ts_.*_t_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[3]/regex/text()">one_anchor_embedded_ts_.*_t_.*.vtu</replace>
+    <replace sel="//test_definition/vtkdiff[4]/regex/text()">one_anchor_embedded_ts_.*_t_.*.vtu</replace>
+</OpenGeoSysProjectDiff>

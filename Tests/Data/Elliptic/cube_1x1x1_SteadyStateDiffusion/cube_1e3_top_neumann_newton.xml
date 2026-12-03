@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="cube_1e3_bottom_neumann_newton.xml">
+    <!-- cube_1e3_bottom_neumann_newton with the Neumann condition on the top
+         and the Dirichlet condition on the bottom. -->
+    <replace sel="/*/time_loop/output/prefix/text()">cube_1e3_top_neumann_newton</replace>
+    <replace sel="/*/process_variables/process_variable/boundary_conditions/boundary_condition[1]/geometry/text()">top</replace>
+    <replace sel="/*/process_variables/process_variable/boundary_conditions/boundary_condition[2]/geometry/text()">bottom</replace>
+    <replace sel="/*/test_definition/vtkdiff/file/text()">cube_1e3_top_neumann_newton_ts_1_t_1.000000.vtu</replace>
+    <replace sel="/*/test_definition/vtkdiff/reference_file/text()">cube_1e3_top_neumann.vtu</replace>
+</OpenGeoSysProjectDiff>
