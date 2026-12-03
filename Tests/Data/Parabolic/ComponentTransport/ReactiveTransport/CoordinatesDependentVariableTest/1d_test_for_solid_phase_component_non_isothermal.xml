@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff base_file="1d_test_for_solid_phase_component.prj">
+    <!-- 1d_test_for_solid_phase_component with an additional temperature
+         process variable, which is constant in time and space. The process
+         order becomes hydraulic, thermal, components (I, H); the reaction
+         equation must be solved for the components only.
+         The temperature affects neither the hydraulic nor the transport
+         processes, therefore the results equal those of the isothermal base
+         test case. -->
+
+    <!-- temperature process variable -->
+    <add sel="/*/processes/process/process_variables/pressure" pos="after">
+        <temperature>T</temperature>
+    </add>
+    <add sel="/*/process_variables/process_variable[1]" pos="after">
+        <process_variable>
+            <name>T</name>
+            <components>1</components>
+            <order>1</order>
+            <initial_condition>T0</initial_condition>
+            <boundary_conditions>
+                <boundary_condition>
+                    <mesh>1d_test_bc_top</mesh>
+                    <type>Dirichlet</type>
+                    <parameter>T0</parameter>
+                </boundary_condition>
+                <boundary_condition>
+                    <mesh>1d_test_bc_bot</mesh>
+                    <type>Dirichlet</type>
+                    <parameter>T0</parameter>
+                </boundary_condition>
+            </boundary_conditions>
+        </process_variable>
+    </add>
+    <add sel="/*/parameters">
+        <parameter>
+            <name>T0</name>
+            <type>Constant</type>
+            <value>287.15</value>
+        </parameter>
+    </add>
+
+    <!-- thermal properties -->
+    <add sel="/*/media/medium/properties">
+        <property>
+            <name>thermal_conductivity</name>
+            <type>Constant</type>
+            <value>2</value>
+        </property>
+        <property>
+            <name>thermal_longitudinal_dispersivity</name>
+            <type>Constant</type>
+            <value>0</value>
+        </property>
+        <property>
+            <name>thermal_transversal_dispersivity</name>
+            <type>Constant</type>
+            <value>0</value>
+        </property>
+    </add>
+    <add sel="/*/media/medium/phases/phase[type='AqueousLiquid']/properties">
+        <property>
+            <name>specific_heat_capacity</name>
+            <type>Constant</type>
+            <value>4200</value>
+        </property>
+        <property>
+            <name>thermal_conductivity</name>
+            <type>Constant</type>
+            <value>0.6</value>
+        </property>
+    </add>
+    <add sel="/*/media/medium/phases/phase[type='Solid']">
+        <properties>
+            <property>
+                <name>density</name>
+                <type>Constant</type>
+                <value>2500</value>
+            </property>
+            <property>
+                <name>specific_heat_capacity</name>
+                <type>Constant</type>
+                <value>800</value>
+            </property>
+            <property>
+                <name>thermal_conductivity</name>
+                <type>Constant</type>
+                <value>2.2</value>
+            </property>
+        </properties>
+    </add>
+
+    <!-- staggered coupling of the thermal process (second process) -->
+    <add sel="/*/time_loop/global_process_coupling/convergence_criteria/convergence_criterion[1]" pos="after">
+        <!-- convergence criterion for the thermal process (T) -->
+        <convergence_criterion>
+            <type>DeltaX</type>
+            <norm_type>NORM2</norm_type>
+            <reltol>1e-13</reltol>
+        </convergence_criterion>
+    </add>
+    <add sel="/*/time_loop/processes/process[1]" pos="after">
+        <!-- thermal process -->
+        <process ref="hc">
+            <nonlinear_solver>basic_picard</nonlinear_solver>
+            <convergence_criterion>
+                <type>DeltaX</type>
+                <norm_type>NORM2</norm_type>
+                <reltol>1e-13</reltol>
+            </convergence_criterion>
+            <time_discretization>
+                <type>BackwardEuler</type>
+            </time_discretization>
+            <time_stepping>
+                <type>FixedTimeStepping</type>
+                <t_initial>0.0</t_initial>
+                <t_end>5e11</t_end>
+                <timesteps>
+                    <pair>
+                        <repeat>100000</repeat>
+                        <delta_t>5e11</delta_t>
+                    </pair>
+                </timesteps>
+            </time_stepping>
+        </process>
+    </add>
+
+    <replace sel="/*/time_loop/output/prefix/text()">1d_test_for_solid_phase_component_non_isothermal</replace>
+    <remove sel="/*/test_definition"/>
+    <add sel="/*">
+        <test_definition>
+            <vtkdiff>
+                <file>1d_test_for_solid_phase_component_non_isothermal_ts_0_t_0.vtu</file>
+                <field>I</field>
+                <absolute_tolerance>9e-25</absolute_tolerance>
+                <relative_tolerance>0</relative_tolerance>
+            </vtkdiff>
+            <vtkdiff>
+                <file>1d_test_for_solid_phase_component_non_isothermal_ts_0_t_0.vtu</file>
+                <field>H</field>
+                <absolute_tolerance>2e-22</absolute_tolerance>
+                <relative_tolerance>0</relative_tolerance>
+            </vtkdiff>
+            <vtkdiff>
+                <file>1d_test_for_solid_phase_component_non_isothermal_ts_0_t_0.vtu</file>
+                <field>pressure</field>
+                <absolute_tolerance>2e-9</absolute_tolerance>
+                <relative_tolerance>0</relative_tolerance>
+            </vtkdiff>
+            <vtkdiff>
+                <file>1d_test_for_solid_phase_component_non_isothermal_ts_0_t_0.vtu</file>
+                <field>T</field>
+                <absolute_tolerance>1e-10</absolute_tolerance>
+                <relative_tolerance>0</relative_tolerance>
+            </vtkdiff>
+            <vtkdiff>
+                <file>1d_test_for_solid_phase_component_non_isothermal_ts_1_t_5e+11.vtu</file>
+                <field>Decay_UO2</field>
+                <absolute_tolerance>2e-17</absolute_tolerance>
+                <relative_tolerance>0</relative_tolerance>
+            </vtkdiff>
+            <vtkdiff>
+                <file>1d_test_for_solid_phase_component_non_isothermal_ts_1_t_5e+11.vtu</file>
+                <field>I</field>
+                <absolute_tolerance>9e-25</absolute_tolerance>
+                <relative_tolerance>0</relative_tolerance>
+            </vtkdiff>
+            <vtkdiff>
+                <file>1d_test_for_solid_phase_component_non_isothermal_ts_1_t_5e+11.vtu</file>
+                <field>H</field>
+                <absolute_tolerance>2e-22</absolute_tolerance>
+                <relative_tolerance>0</relative_tolerance>
+            </vtkdiff>
+            <vtkdiff>
+                <file>1d_test_for_solid_phase_component_non_isothermal_ts_1_t_5e+11.vtu</file>
+                <field>pressure</field>
+                <absolute_tolerance>2e-9</absolute_tolerance>
+                <relative_tolerance>0</relative_tolerance>
+            </vtkdiff>
+            <vtkdiff>
+                <file>1d_test_for_solid_phase_component_non_isothermal_ts_1_t_5e+11.vtu</file>
+                <field>T</field>
+                <absolute_tolerance>1e-10</absolute_tolerance>
+                <relative_tolerance>0</relative_tolerance>
+            </vtkdiff>
+        </test_definition>
+    </add>
+</OpenGeoSysProjectDiff>
