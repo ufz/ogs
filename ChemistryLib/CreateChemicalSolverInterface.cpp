@@ -9,6 +9,7 @@
 #include "BaseLib/Error.h"
 #include "BaseLib/FileTools.h"
 #include "BaseLib/OgsChemThreads.h"
+#include "Common/CheckChemistryMesh.h"
 #include "Common/CreateReactionRate.h"
 #include "MathLib/LinAlg/Eigen/EigenMapTools.h"
 #include "MeshLib/Mesh.h"
@@ -73,7 +74,7 @@ createChemicalSolverInterface<ChemicalSolver::Phreeqc>(
     // Find and extract mesh from the list of meshes.
     auto const& mesh = MeshLib::findMeshByName(meshes, mesh_name);
 
-    assert(mesh.getID() != 0);
+    checkChemistryMesh(mesh);
     DBUG("Found mesh '{:s}' with id {:d}.", mesh.getName(), mesh.getID());
 
     auto const ls_name =
@@ -243,7 +244,7 @@ createChemicalSolverInterface<ChemicalSolver::SelfContained>(
     // Find and extract mesh from the list of meshes.
     auto const& mesh = MeshLib::findMeshByName(meshes, mesh_name);
 
-    assert(mesh.getID() != 0);
+    checkChemistryMesh(mesh);
     DBUG("Found mesh '{:s}' with id {:d}.", mesh.getName(), mesh.getID());
 
     auto const ls_name =

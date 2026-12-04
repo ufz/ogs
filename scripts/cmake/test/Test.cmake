@@ -88,6 +88,8 @@ add_custom_target(
             Tests/ctest.log -L default ${_test_label_exclude_argument}
     DEPENDS ctest-cleanup
     USES_TERMINAL
+    # Proper escaping of regexes in OGS_CTEST_LABEL_EXCLUDE, e.g. '^omp$'.
+    VERBATIM
 )
 
 add_custom_target(
