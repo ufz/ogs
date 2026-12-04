@@ -215,7 +215,7 @@ def parse_ogs_log_files(path, *, decend_dirs=False):
             return
         if not vtkdiff_recs:
             return
-        yield (path.name, prj_file, pd.DataFrame.from_dict(vtkdiff_recs))
+        yield (path.name, prj_file, pd.DataFrame(vtkdiff_recs))
     elif decend_dirs and path.is_dir():
         logger.debug("looking for OGS log files in dir '%s'.", path)
         for path_ in path.iterdir():

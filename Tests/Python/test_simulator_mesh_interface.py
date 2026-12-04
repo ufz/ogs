@@ -97,9 +97,8 @@ def test_simulator():
     sim = OGSSimulation(arguments)
     top_boundary_grid: OGSMesh = sim.mesh("cuboid_1x1x1_hex_27_top_boundary")
     # compare grid point coordinates with expected point coordinates
-    points = np.array(top_boundary_grid.points())
-    number_of_points = int(len(points) / 3)
-    points.shape = (number_of_points, 3)
+    points = np.array(top_boundary_grid.points()).reshape(-1, 3)
+    number_of_points = len(points)
     comparePointCoordinates(points)
     # set top boundary conditions values for first time step
     bc_values_for_first_time_step = top_boundary_grid.data_array(
