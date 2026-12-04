@@ -6,6 +6,7 @@
 #include <boost/algorithm/string/predicate.hpp>
 
 #include "BaseLib/ConfigTree.h"
+#include "BaseLib/Error.h"
 #include "ChemicalReaction.h"
 
 namespace ChemistryLib
@@ -38,6 +39,13 @@ std::vector<std::unique_ptr<ChemicalReaction>> createChemicalReactionData(
                 //! \ogs_file_param{prj__chemical_system__chemical_reactions__chemical_reaction__first_order_rate_constant}
                 reaction_config.getConfigParameter<double>(
                     "first_order_rate_constant")));
+        }
+        else
+        {
+            OGS_FATAL(
+                "Unknown chemical reaction type '{}'. Supported type is "
+                "'FirstOrderReaction'.",
+                reaction_type);
         }
     }
 
