@@ -170,7 +170,13 @@ for file in map(Path, file_path):
         file.unlink()
 
 # %%
-mfront_behaviour_lib = os.environ["VIRTUAL_ENV"] + "/../lib/libOgsMFrontBehaviour.so"
+# The library directory is lib or lib64, depending on the platform.
+build_dir = Path(os.environ["VIRTUAL_ENV"]).parent
+mfront_behaviour_lib = next(
+    lib
+    for libdir in ["lib", "lib64"]
+    if (lib := build_dir / libdir / "libOgsMFrontBehaviour.so").exists()
+)
 print(mfront_behaviour_lib)
 
 # %%
@@ -295,7 +301,7 @@ def run_pi_plane(theta, material_set, data, calFile):
     s = sin(theta)
     m = mtest.MTest()
     m.setMaximumNumberOfSubSteps(10)
-    m.setBehaviour("generic", mfront_behaviour_lib, "HoekBrownC2")
+    m.setBehaviour("generic", str(mfront_behaviour_lib), "HoekBrownC2")
     m.setExternalStateVariable("Temperature", 293.15)
     m.setImposedStrain("EXX", {0: 0, tmax: material_set["em"] * c})
     m.setImposedStrain("EYY", {0: 0, tmax: material_set["em"] * s})
@@ -543,7 +549,7 @@ def runTest(material_set, data, calFile):
     tmax = 1
     m = mtest.MTest()
     m.setMaximumNumberOfSubSteps(10)
-    m.setBehaviour("generic", mfront_behaviour_lib, "HoekBrownC2")
+    m.setBehaviour("generic", str(mfront_behaviour_lib), "HoekBrownC2")
     m.setExternalStateVariable("Temperature", 293.15)
     m.setMaterialProperty("YoungModulus", Ec)
     m.setMaterialProperty("PoissonRatio", material_set["nu"])
