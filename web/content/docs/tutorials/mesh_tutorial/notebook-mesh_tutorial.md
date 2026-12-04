@@ -88,7 +88,7 @@ def show_mesh(mesh):
     plotter.add_mesh(mesh, show_edges=True)
     plotter.view_xy()
     plotter.add_axes()
-    plotter.show_bounds(mesh, xtitle="x", ytitle="y")
+    plotter.show_bounds(mesh=mesh, xtitle="x", ytitle="y")
     plotter.window_size = [800, 400]
     plotter.show()
 

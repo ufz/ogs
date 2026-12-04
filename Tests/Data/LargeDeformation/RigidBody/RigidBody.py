@@ -169,7 +169,7 @@ def ploteps(time, angle, quantity="epsilon"):
         colormap="RdBu_r",
         scalar_bar_args=sargs,
     )
-    # p.show_bounds(ticks="outside", xlabel="", ylabel="")
+    # p.show_bounds(ticks="outside", xtitle="", ytitle="")
     # p.add_axes()
     p.view_xy()
     p.camera.zoom(1.2)
@@ -194,7 +194,7 @@ def ploteps(time, angle, quantity="epsilon"):
         colormap="RdBu_r",
         scalar_bar_args=sargs1,
     )
-    # p.show_bounds(ticks="outside", xlabel="", ylabel="")
+    # p.show_bounds(ticks="outside", xtitle="", ytitle="")
     # p.add_axes()
     p.view_xy()
     p.camera.zoom(1.2)

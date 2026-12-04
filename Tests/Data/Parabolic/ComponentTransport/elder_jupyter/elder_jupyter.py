@@ -119,7 +119,7 @@ plt.show()
 
 
 # %%
-ms_2D = mesh_series.transform(lambda mesh: mesh.slice("y", [0, 0, 0]))
+ms_2D = mesh_series.transform(lambda mesh: mesh.slice("y", origin=[0, 0, 0]))
 fig = ot.plot.contourf(ms_2D[0], ot.variables.saturation, vmin=0, vmax=100, dpi=50)
 fig.axes[0].set_title(f"{0} yrs", fontsize=32)
 

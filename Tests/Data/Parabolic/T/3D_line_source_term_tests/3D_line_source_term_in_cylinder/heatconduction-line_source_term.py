@@ -315,7 +315,7 @@ line = pv.Line(start_point, end_point)
 plotter.add_mesh(line, show_edges=True, color="white", line_width=1)
 
 plotter.add_axes()
-plotter.show_bounds(mesh, ticks="both")
+plotter.show_bounds(mesh=mesh, ticks="both")
 plotter.window_size = [1500, 1000]
 plotter.view_xy()
 

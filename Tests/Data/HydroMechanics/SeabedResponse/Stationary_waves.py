@@ -497,7 +497,7 @@ mesh = pv.read(f"{out_dir}/square_200x100_domain.vtu")
 plotter = pv.Plotter(window_size=[1000, 800])
 plotter.add_mesh(mesh, show_edges=True, show_scalar_bar=False, color=None, scalars=None)
 
-plotter.show_bounds(ticks="outside", xlabel="x / m", ylabel="y / m")
+plotter.show_bounds(ticks="outside", xtitle="x / m", ytitle="y / m")
 plotter.view_xy()
 plotter.show()
 
@@ -660,7 +660,7 @@ plotter.add_mesh(
     label="p",
     scalar_bar_args=sargs,
 )
-plotter.show_bounds(ticks="outside", xlabel="x / m", ylabel="y / m")
+plotter.show_bounds(ticks="outside", xtitle="x / m", ytitle="y / m")
 plotter.add_axes()
 plotter.view_xy()
 plotter.show()

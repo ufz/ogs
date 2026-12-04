@@ -284,13 +284,13 @@ p = pv.Plotter(shape=(1, 2), border=False)
 p.subplot(0, 0)
 p.add_mesh(domain_8, show_edges=True, show_scalar_bar=False, color=None, scalars=None)
 p.view_xy()
-p.show_bounds(ticks="outside", xlabel="x / m", ylabel="y / m")
+p.show_bounds(ticks="outside", xtitle="x / m", ytitle="y / m")
 p.camera.zoom(1.3)
 
 p.subplot(0, 1)
 p.add_mesh(domain_80, show_edges=True, show_scalar_bar=False, color=None, scalars=None)
 p.view_xy()
-p.show_bounds(ticks="outside", xlabel="x / m", ylabel="y / m")
+p.show_bounds(ticks="outside", xtitle="x / m", ytitle="y / m")
 p.camera.zoom(1.3)
 p.window_size = [1000, 500]
 
