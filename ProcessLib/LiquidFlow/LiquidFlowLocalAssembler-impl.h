@@ -3,6 +3,8 @@
 
 #pragma once
 
+#include <limits>
+
 #include "LiquidFlowLocalAssembler.h"
 #include "MaterialLib/MPL/MaterialSpatialDistributionMap.h"
 #include "MaterialLib/MPL/Phase.h"
@@ -21,44 +23,8 @@ void LiquidFlowLocalAssembler<ShapeFunction, GlobalDim>::assemble(
     std::vector<double>& local_M_data, std::vector<double>& local_K_data,
     std::vector<double>& local_b_data)
 {
-    // Dummy integration point
-    unsigned const ip = 0;
-    // auto const& ip_data = _ip_data[ip];
-    auto const& Ns = _process_data.shape_matrix_cache
-                         .NsHigherOrder<typename ShapeFunction::MeshElement>();
-    auto const& N = Ns[ip];
-
-    ParameterLib::SpatialPosition const pos{
-        std::nullopt, _element.getID(),
-        MathLib::Point3d(
-            NumLib::interpolateCoordinates<ShapeFunction, ShapeMatricesType>(
-                _element, N))};
-
-    auto const& medium = *_process_data.media_map.getMedium(_element.getID());
-    MaterialPropertyLib::VariableArray vars;
-    vars.temperature =
-        medium[MaterialPropertyLib::PropertyType::reference_temperature]
-            .template value<double>(vars, pos, t, dt);
-    vars.liquid_phase_pressure = std::numeric_limits<double>::quiet_NaN();
-    GlobalDimMatrixType const permeability =
-        MaterialPropertyLib::formEigenTensor<GlobalDim>(
-            medium[MaterialPropertyLib::PropertyType::permeability].value(
-                vars, pos, t, dt));
-    // Note: For Inclined 1D in 2D/3D or 2D element in 3D, the first item in
-    //  the assert must be changed to permeability.rows() ==
-    //  _element->getDimension()
-    assert(permeability.rows() == GlobalDim || permeability.rows() == 1);
-
-    if (permeability.size() == 1)
-    {  // isotropic or 1D problem.
-        assembleMatrixAndVector<IsotropicCalculator>(
-            t, dt, local_x, local_M_data, local_K_data, local_b_data);
-    }
-    else
-    {
-        assembleMatrixAndVector<AnisotropicCalculator>(
-            t, dt, local_x, local_M_data, local_K_data, local_b_data);
-    }
+    assembleMatrixAndVector(t, dt, local_x, local_M_data, local_K_data,
+                            local_b_data);
 }
 
 template <typename ShapeFunction, int GlobalDim>
@@ -78,23 +44,43 @@ Eigen::Vector3d LiquidFlowLocalAssembler<ShapeFunction, GlobalDim>::getFlux(
                                                 false /*is_axially_symmetric*/,
                                                 std::array{p_local_coords})[0];
 
+    auto const& medium = *_process_data.media_map.getMedium(_element.getID());
+    auto const local_p =
+        MathLib::toVector<NodalVectorType>(local_x, local_x.size());
+
+    auto const material_values = evaluateMaterialProperties(
+        medium, fluidPhase(medium), shape_matrices.N, local_p, t, dt);
+
+    Eigen::Vector3d flux(0.0, 0.0, 0.0);
+    flux.head<GlobalDim>() = darcyVelocity(
+        local_p, shape_matrices.dNdx, material_values, projectedBodyForce());
+
+    if (!_process_data.is_volume_balance_equation_type)
+    {
+        flux *= material_values.fluid_density;
+    }
+    return flux;
+}
+
+template <typename ShapeFunction, int GlobalDim>
+typename LiquidFlowLocalAssembler<ShapeFunction, GlobalDim>::MaterialPointValues
+LiquidFlowLocalAssembler<ShapeFunction, GlobalDim>::evaluateMaterialProperties(
+    MaterialPropertyLib::Medium const& medium,
+    MaterialPropertyLib::Phase const& fluid_phase, NodalRowVectorType const& N,
+    Eigen::Map<const NodalVectorType> const& nodal_pressure, double const t,
+    double const dt) const
+{
     ParameterLib::SpatialPosition const pos{
         std::nullopt, _element.getID(),
         MathLib::Point3d(
             NumLib::interpolateCoordinates<ShapeFunction, ShapeMatricesType>(
-                _element, shape_matrices.N))};
-
-    auto const& medium = *_process_data.media_map.getMedium(_element.getID());
-    auto const& fluid_phase = fluidPhase(medium);
+                _element, N))};
 
     MaterialPropertyLib::VariableArray vars;
     auto& phase_pressure = medium.hasPhase(MaterialPropertyLib::PhaseName::Gas)
                                ? vars.gas_phase_pressure
                                : vars.liquid_phase_pressure;
-
-    auto const local_p =
-        MathLib::toVector<NodalVectorType>(local_x, local_x.size());
-    phase_pressure = shape_matrices.N.dot(local_p);
+    phase_pressure = N.dot(nodal_pressure);
 
     vars.temperature =
         medium[MaterialPropertyLib::PropertyType::reference_temperature]
@@ -104,34 +90,32 @@ Eigen::Vector3d LiquidFlowLocalAssembler<ShapeFunction, GlobalDim>::getFlux(
         MaterialPropertyLib::getFluidDensityAndViscosity(t, dt, pos,
                                                          fluid_phase, vars);
 
-    GlobalDimMatrixType const intrinsic_permeability =
-        MaterialPropertyLib::formEigenTensor<GlobalDim>(
-            medium[MaterialPropertyLib::PropertyType::permeability].value(
-                vars, pos, t, dt));
+    auto const permeability = MaterialPropertyLib::formEigenTensor<GlobalDim>(
+        medium[MaterialPropertyLib::PropertyType::permeability].value(vars, pos,
+                                                                      t, dt));
 
-    GlobalDimVectorType driving_force = -shape_matrices.dNdx * local_p;
-    if (_process_data.has_gravity)
-    {
-        GlobalDimVectorType const projected_body_force_vector =
-            _process_data.element_rotation_matrices[_element.getID()] *
-            _process_data.element_rotation_matrices[_element.getID()]
-                .transpose() *
-            _process_data.specific_body_force;
-        driving_force += fluid_density * projected_body_force_vector;
-    }
-
-    Eigen::Vector3d flux(0.0, 0.0, 0.0);
-    flux.head<GlobalDim>() = intrinsic_permeability / viscosity * driving_force;
-
-    if (!_process_data.is_volume_balance_equation_type)
-    {
-        flux *= fluid_density;
-    }
-    return flux;
+    return {.vars = std::move(vars),
+            .permeability = permeability,
+            .pos = pos,
+            .fluid_density = fluid_density,
+            .viscosity = viscosity};
 }
 
 template <typename ShapeFunction, int GlobalDim>
-template <typename LaplacianGravityVelocityCalculator>
+typename LiquidFlowLocalAssembler<ShapeFunction, GlobalDim>::GlobalDimVectorType
+LiquidFlowLocalAssembler<ShapeFunction, GlobalDim>::projectedBodyForce() const
+{
+    // specific_body_force is left uninitialised when there is no gravity.
+    if (!_process_data.has_gravity)
+    {
+        return GlobalDimVectorType::Zero();
+    }
+
+    auto const& R = _process_data.element_rotation_matrices[_element.getID()];
+    return R * R.transpose() * _process_data.specific_body_force;
+}
+
+template <typename ShapeFunction, int GlobalDim>
 void LiquidFlowLocalAssembler<ShapeFunction, GlobalDim>::
     assembleMatrixAndVector(double const t, double const dt,
                             std::vector<double> const& local_x,
@@ -148,27 +132,17 @@ void LiquidFlowLocalAssembler<ShapeFunction, GlobalDim>::
         local_K_data, local_matrix_size, local_matrix_size);
     auto local_b = MathLib::createZeroedVector<NodalVectorType>(
         local_b_data, local_matrix_size);
-    const auto local_p_vec =
+    const auto local_p =
         MathLib::toVector<NodalVectorType>(local_x, local_matrix_size);
 
     unsigned const n_integration_points =
         _integration_method.getNumberOfPoints();
 
-    ParameterLib::SpatialPosition pos;
-    pos.setElementID(_element.getID());
-
     auto const& medium = *_process_data.media_map.getMedium(_element.getID());
     auto const& fluid_phase = fluidPhase(medium);
 
-    MaterialPropertyLib::VariableArray vars;
-    auto& phase_pressure = medium.hasPhase(MaterialPropertyLib::PhaseName::Gas)
-                               ? vars.gas_phase_pressure
-                               : vars.liquid_phase_pressure;
-
     GlobalDimVectorType const projected_body_force_vector =
-        _process_data.element_rotation_matrices[_element.getID()] *
-        _process_data.element_rotation_matrices[_element.getID()].transpose() *
-        _process_data.specific_body_force;
+        projectedBodyForce();
 
     auto const& Ns = _process_data.shape_matrix_cache
                          .NsHigherOrder<typename ShapeFunction::MeshElement>();
@@ -178,55 +152,56 @@ void LiquidFlowLocalAssembler<ShapeFunction, GlobalDim>::
         auto const& ip_data = _ip_data[ip];
         auto const& N = Ns[ip];
 
-        phase_pressure = N.dot(local_p_vec);
-        ParameterLib::SpatialPosition const pos{
-            std::nullopt, _element.getID(),
-            MathLib::Point3d(NumLib::interpolateCoordinates<ShapeFunction,
-                                                            ShapeMatricesType>(
-                _element, N))};
-
-        vars.temperature =
-            medium[MaterialPropertyLib::PropertyType::reference_temperature]
-                .template value<double>(vars, pos, t, dt);
-
-        auto const [fluid_density, viscosity] =
-            MaterialPropertyLib::getFluidDensityAndViscosity(t, dt, pos,
-                                                             fluid_phase, vars);
+        auto const material_values =
+            evaluateMaterialProperties(medium, fluid_phase, N, local_p, t, dt);
 
         auto const porosity =
             medium[MaterialPropertyLib::PropertyType::porosity]
-                .template value<double>(vars, pos, t, dt);
+                .template value<double>(material_values.vars,
+                                        material_values.pos, t, dt);
         auto const specific_storage =
             medium[MaterialPropertyLib::PropertyType::storage]
-                .template value<double>(vars, pos, t, dt);
+                .template value<double>(material_values.vars,
+                                        material_values.pos, t, dt);
 
         auto const get_drho_dp = [&]()
         {
             return fluid_phase[MaterialPropertyLib::PropertyType::density]
-                .template dValue<double>(vars, _process_data.phase_variable,
-                                         pos, t, dt);
+                .template dValue<double>(material_values.vars,
+                                         _process_data.phase_variable,
+                                         material_values.pos, t, dt);
         };
         auto const storage =
             _process_data.is_volume_balance_equation_type
                 ? specific_storage
-                : specific_storage + porosity * get_drho_dp() / fluid_density;
+                : specific_storage +
+                      porosity * get_drho_dp() / material_values.fluid_density;
 
         double const scaling_factor =
-            _process_data.is_volume_balance_equation_type ? 1.0 : fluid_density;
+            _process_data.is_volume_balance_equation_type
+                ? 1.0
+                : material_values.fluid_density;
         // Assemble mass matrix, M
         local_M.noalias() += scaling_factor * storage * N.transpose() * N *
                              ip_data.integration_weight;
 
-        GlobalDimMatrixType const permeability =
-            MaterialPropertyLib::formEigenTensor<GlobalDim>(
-                medium[MaterialPropertyLib::PropertyType::permeability].value(
-                    vars, pos, t, dt));
-
         // Assemble Laplacian, K, and RHS by the gravitational term
-        LaplacianGravityVelocityCalculator::calculateLaplacianAndGravityTerm(
-            local_K, local_b, ip_data, scaling_factor * permeability, viscosity,
-            fluid_density, projected_body_force_vector,
-            _process_data.has_gravity);
+        GlobalDimMatrixType const permeability_with_density_factor =
+            scaling_factor * material_values.permeability;
+        double const fac =
+            ip_data.integration_weight / material_values.viscosity;
+        GlobalDimNodalMatrixType const K_dNdx =
+            (fac * permeability_with_density_factor) * ip_data.dNdx;
+        local_K.noalias() += ip_data.dNdx.transpose() * K_dNdx;
+
+        if (_process_data.has_gravity)
+        {
+            GlobalDimVectorType const K_b =
+                (fac * material_values.fluid_density) *
+                (permeability_with_density_factor *
+                 projected_body_force_vector);
+            local_b.noalias() += ip_data.dNdx.transpose() * K_b;
+        }
     }
 
     if (_process_data.apply_mass_lumping)
@@ -262,26 +237,6 @@ void LiquidFlowLocalAssembler<ShapeFunction, GlobalDim>::
 }
 
 template <typename ShapeFunction, int GlobalDim>
-template <typename VelocityCacheType>
-void LiquidFlowLocalAssembler<ShapeFunction, GlobalDim>::computeDarcyVelocity(
-    bool const is_scalar_permeability, const double t, const double dt,
-    std::vector<double> const& local_x,
-    ParameterLib::SpatialPosition const& pos,
-    VelocityCacheType& darcy_velocity_at_ips) const
-{
-    if (is_scalar_permeability)
-    {  // isotropic or 1D problem.
-        computeProjectedDarcyVelocity<IsotropicCalculator>(
-            t, dt, local_x, pos, darcy_velocity_at_ips);
-    }
-    else
-    {
-        computeProjectedDarcyVelocity<AnisotropicCalculator>(
-            t, dt, local_x, pos, darcy_velocity_at_ips);
-    }
-}
-
-template <typename ShapeFunction, int GlobalDim>
 std::vector<double> const&
 LiquidFlowLocalAssembler<ShapeFunction, GlobalDim>::getIntPtDarcyVelocity(
     const double t,
@@ -300,58 +255,26 @@ LiquidFlowLocalAssembler<ShapeFunction, GlobalDim>::getIntPtDarcyVelocity(
     auto const n_integration_points = _integration_method.getNumberOfPoints();
     velocity_cache.clear();
 
-    // Dummy integration point
-    unsigned const ip = 0;
-    // auto const& ip_data = _ip_data[ip];
-    auto const& Ns = _process_data.shape_matrix_cache
-                         .NsHigherOrder<typename ShapeFunction::MeshElement>();
-    auto const& N = Ns[ip];
-
-    ParameterLib::SpatialPosition const pos{
-        std::nullopt, _element.getID(),
-        MathLib::Point3d(
-            NumLib::interpolateCoordinates<ShapeFunction, ShapeMatricesType>(
-                _element, N))};
-
-    auto const& medium = *_process_data.media_map.getMedium(_element.getID());
-    MaterialPropertyLib::VariableArray vars;
-    vars.temperature =
-        medium[MaterialPropertyLib::PropertyType::reference_temperature]
-            .template value<double>(vars, pos, t, dt);
-    vars.liquid_phase_pressure = std::numeric_limits<double>::quiet_NaN();
-
-    GlobalDimMatrixType const permeability =
-        MaterialPropertyLib::formEigenTensor<GlobalDim>(
-            medium[MaterialPropertyLib::PropertyType::permeability].value(
-                vars, pos, t, dt));
-
-    assert(permeability.rows() == GlobalDim || permeability.rows() == 1);
-
-    bool const is_scalar_permeability = (permeability.size() == 1);
-
     auto velocity_cache_vectors = MathLib::createZeroedMatrix<
         Eigen::Matrix<double, GlobalDim, Eigen::Dynamic, Eigen::RowMajor>>(
         velocity_cache, GlobalDim, n_integration_points);
 
-    computeDarcyVelocity(is_scalar_permeability, t, dt, local_x, pos,
-                         velocity_cache_vectors);
+    computeProjectedDarcyVelocity(t, dt, local_x, velocity_cache_vectors);
 
     return velocity_cache;
 }
 
 template <typename ShapeFunction, int GlobalDim>
-template <typename LaplacianGravityVelocityCalculator,
-          typename VelocityCacheType>
+template <typename VelocityCacheType>
 void LiquidFlowLocalAssembler<ShapeFunction, GlobalDim>::
     computeProjectedDarcyVelocity(
         const double t, const double dt, std::vector<double> const& local_x,
-        ParameterLib::SpatialPosition const& /* TODO{naumov) delete */,
         VelocityCacheType& darcy_velocity_at_ips) const
 {
     auto const local_matrix_size = local_x.size();
     assert(local_matrix_size == ShapeFunction::NPOINTS);
 
-    const auto local_p_vec =
+    const auto local_p =
         MathLib::toVector<NodalVectorType>(local_x, local_matrix_size);
 
     unsigned const n_integration_points =
@@ -360,131 +283,40 @@ void LiquidFlowLocalAssembler<ShapeFunction, GlobalDim>::
     auto const& medium = *_process_data.media_map.getMedium(_element.getID());
     auto const& fluid_phase = fluidPhase(medium);
 
-    MaterialPropertyLib::VariableArray vars;
-    auto& phase_pressure = medium.hasPhase(MaterialPropertyLib::PhaseName::Gas)
-                               ? vars.gas_phase_pressure
-                               : vars.liquid_phase_pressure;
-
     GlobalDimVectorType const projected_body_force_vector =
-        _process_data.element_rotation_matrices[_element.getID()] *
-        _process_data.element_rotation_matrices[_element.getID()].transpose() *
-        _process_data.specific_body_force;
+        projectedBodyForce();
 
     auto const& Ns = _process_data.shape_matrix_cache
                          .NsHigherOrder<typename ShapeFunction::MeshElement>();
 
     for (unsigned ip = 0; ip < n_integration_points; ip++)
     {
-        auto const& ip_data = _ip_data[ip];
-        auto const& N = Ns[ip];
-
-        phase_pressure = N.dot(local_p_vec);
-        ParameterLib::SpatialPosition const pos{
-            std::nullopt, _element.getID(),
-            MathLib::Point3d(NumLib::interpolateCoordinates<ShapeFunction,
-                                                            ShapeMatricesType>(
-                _element, N))};
-
-        vars.temperature =
-            medium[MaterialPropertyLib::PropertyType::reference_temperature]
-                .template value<double>(vars, pos, t, dt);
-        auto const [fluid_density, viscosity] =
-            MaterialPropertyLib::getFluidDensityAndViscosity(t, dt, pos,
-                                                             fluid_phase, vars);
-
-        GlobalDimMatrixType const permeability =
-            MaterialPropertyLib::formEigenTensor<GlobalDim>(
-                medium[MaterialPropertyLib::PropertyType::permeability].value(
-                    vars, pos, t, dt));
+        auto const material_values = evaluateMaterialProperties(
+            medium, fluid_phase, Ns[ip], local_p, t, dt);
 
         darcy_velocity_at_ips.col(ip) =
-            LaplacianGravityVelocityCalculator::calculateVelocity(
-                local_p_vec, ip_data, permeability, viscosity, fluid_density,
-                projected_body_force_vector, _process_data.has_gravity);
+            darcyVelocity(local_p, _ip_data[ip].dNdx, material_values,
+                          projected_body_force_vector);
     }
 }
 
 template <typename ShapeFunction, int GlobalDim>
-void LiquidFlowLocalAssembler<ShapeFunction, GlobalDim>::IsotropicCalculator::
-    calculateLaplacianAndGravityTerm(
-        Eigen::Map<NodalMatrixType>& local_K,
-        Eigen::Map<NodalVectorType>& local_b,
-        IntegrationPointData<GlobalDimNodalMatrixType> const& ip_data,
-        GlobalDimMatrixType const& permeability_with_density_factor,
-        double const mu, double const rho_L,
-        GlobalDimVectorType const& specific_body_force, bool const has_gravity)
+typename LiquidFlowLocalAssembler<ShapeFunction, GlobalDim>::GlobalDimVectorType
+LiquidFlowLocalAssembler<ShapeFunction, GlobalDim>::darcyVelocity(
+    Eigen::Map<const NodalVectorType> const& local_p,
+    GlobalDimNodalMatrixType const& dNdx,
+    MaterialPointValues const& material_values,
+    GlobalDimVectorType const& specific_body_force) const
 {
-    const double K = permeability_with_density_factor(0, 0) / mu;
-    const double fac = K * ip_data.integration_weight;
-    local_K.noalias() += fac * ip_data.dNdx.transpose() * ip_data.dNdx;
+    auto const& permeability = material_values.permeability;
+    double const mu = material_values.viscosity;
 
-    if (has_gravity)
+    GlobalDimVectorType velocity = -permeability * (dNdx * local_p) / mu;
+
+    if (_process_data.has_gravity)
     {
-        local_b.noalias() +=
-            (fac * rho_L) * ip_data.dNdx.transpose() * specific_body_force;
-    }
-}
-
-template <typename ShapeFunction, int GlobalDim>
-Eigen::Matrix<double, GlobalDim, 1>
-LiquidFlowLocalAssembler<ShapeFunction, GlobalDim>::IsotropicCalculator::
-    calculateVelocity(
-        Eigen::Map<const NodalVectorType> const& local_p,
-        IntegrationPointData<GlobalDimNodalMatrixType> const& ip_data,
-        GlobalDimMatrixType const& permeability, double const mu,
-        double const rho_L, GlobalDimVectorType const& specific_body_force,
-        bool const has_gravity)
-{
-    const double K = permeability(0, 0) / mu;
-    // Compute the velocity
-    GlobalDimVectorType velocity = -K * ip_data.dNdx * local_p;
-    // gravity term
-    if (has_gravity)
-    {
-        velocity += (K * rho_L) * specific_body_force;
-    }
-    return velocity;
-}
-
-template <typename ShapeFunction, int GlobalDim>
-void LiquidFlowLocalAssembler<ShapeFunction, GlobalDim>::AnisotropicCalculator::
-    calculateLaplacianAndGravityTerm(
-        Eigen::Map<NodalMatrixType>& local_K,
-        Eigen::Map<NodalVectorType>& local_b,
-        IntegrationPointData<GlobalDimNodalMatrixType> const& ip_data,
-        GlobalDimMatrixType const& permeability_with_density_factor,
-        double const mu, double const rho_L,
-        GlobalDimVectorType const& specific_body_force, bool const has_gravity)
-{
-    const double fac = ip_data.integration_weight / mu;
-    local_K.noalias() += fac * ip_data.dNdx.transpose() *
-                         permeability_with_density_factor * ip_data.dNdx;
-
-    if (has_gravity)
-    {
-        local_b.noalias() += (fac * rho_L) * ip_data.dNdx.transpose() *
-                             permeability_with_density_factor *
-                             specific_body_force;
-    }
-}
-
-template <typename ShapeFunction, int GlobalDim>
-Eigen::Matrix<double, GlobalDim, 1>
-LiquidFlowLocalAssembler<ShapeFunction, GlobalDim>::AnisotropicCalculator::
-    calculateVelocity(
-        Eigen::Map<const NodalVectorType> const& local_p,
-        IntegrationPointData<GlobalDimNodalMatrixType> const& ip_data,
-        GlobalDimMatrixType const& permeability, double const mu,
-        double const rho_L, GlobalDimVectorType const& specific_body_force,
-        bool const has_gravity)
-{
-    // Compute the velocity
-    GlobalDimVectorType velocity = -permeability * ip_data.dNdx * local_p / mu;
-
-    // gravity term
-    if (has_gravity)
-    {
-        velocity += (rho_L / mu) * permeability * specific_body_force;
+        velocity += (material_values.fluid_density / mu) *
+                    (permeability * specific_body_force);
     }
     return velocity;
 }
