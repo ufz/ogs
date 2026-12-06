@@ -96,7 +96,7 @@ PropertyDataType Exponential::d2Value(
     {
         return 0.;
     }
-    if (*independent_variable != pv1 && *independent_variable != pv2)
+    if (*independent_variable != pv1 || *independent_variable != pv2)
     {
         return 0.;
     }

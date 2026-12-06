@@ -90,8 +90,8 @@ double massBalanceTemperatureStorageCoefficient(
 /// Rate bracket of the mass-balance accumulation term,
 /// \f$S_p\,\dot p - S_T\,\dot T + \dot e\f$. Charged by the mass-balance
 /// residual (via storage_p, storage_T and the volumetric strain rate term)
-/// and reused for the fluid-density derivative of the residual, so the two
-/// cannot diverge.
+/// and, without its fluid part (massBalanceFluidStorageRate()), reused for
+/// the fluid-density derivative of the residual.
 /// \param storage_p_coefficient \f$S_p\f$, the pressure storage coefficient.
 /// \param p_dot \f$\dot p\f$, the pressure rate.
 /// \param temperature_storage_coefficient \f$S_T\f$, the temperature storage
@@ -110,6 +110,66 @@ double massBalanceStorageRate(double const storage_p_coefficient,
            volumetric_strain_rate_term;
 }
 
+/// Fluid part of the storage rate bracket,
+/// \f$\phi_L\,(c_f\,\dot p - \beta_L\,\dot T)\f$ with the liquid
+/// porosity \f$\phi_L\f$ (the porosity minus the ice volume fraction), the
+/// fluid compressibility \f$c_f = \rho_L^{-1}\partial\rho_L/\partial p\f$
+/// and the fluid volumetric thermal expansion coefficient
+/// \f$\beta_L = -\rho_L^{-1}\partial\rho_L/\partial T\f$.
+/// Multiplied by \f$\rho_L\f$ it is
+/// \f$\phi_L\,(\partial\rho_L/\partial p\,\dot p
+///    + \partial\rho_L/\partial T\,\dot T)\f$, which depends on the fluid
+/// density only through its derivatives. It must therefore be excluded from
+/// the storage rate passed to massBalanceJacobianWrtFluidDensity(). Its
+/// derivative, which needs the second fluid-density derivatives, is not
+/// assembled.
+/// \param liquid_porosity \f$\phi_L\f$, the liquid porosity.
+/// \param fluid_compressibility \f$c_f\f$, the fluid compressibility.
+/// \param fluid_volumetric_thermal_expansion_coefficient \f$\beta_L\f$.
+/// \param p_dot \f$\dot p\f$, the pressure rate.
+/// \param T_dot \f$\dot T\f$, the temperature rate.
+double massBalanceFluidStorageRate(
+    double const liquid_porosity, double const fluid_compressibility,
+    double const fluid_volumetric_thermal_expansion_coefficient,
+    double const p_dot, double const T_dot)
+{
+    return liquid_porosity *
+           (fluid_compressibility * p_dot -
+            fluid_volumetric_thermal_expansion_coefficient * T_dot);
+}
+
+/// Ice part of the storage rate bracket, the terms of the frozen-liquid
+/// storage and of the mass exchange proportional to
+/// \f$\rho_{\mathrm{fr}}/\rho_{\mathrm L}\f$,
+/// \f[
+/// \frac{\rho_{\mathrm{fr}}}{\rho_{\mathrm L}}\left(
+///   \frac{\phi_{\mathrm{fr}}}{\phi}\,
+///       (\phi\,\beta_{\mathrm{IR}} + (\alpha - \phi)\,\beta_{\mathrm{SR}})\,
+///       \dot p
+///   - \left(\frac{\phi_{\mathrm{fr}}}{\phi}\,\beta_{T,\mathrm{SI}}
+///       - \phi\,\frac{\partial\phi_{\mathrm{fr}}}{\partial T}\right)
+///       \dot T\right).
+/// \f]
+/// Multiplied by \f$\rho_{\mathrm L}\f$ it is proportional to the ice
+/// density \f$\rho_{\mathrm{fr}}\f$ and independent of the fluid density. It
+/// must therefore be excluded from the storage rate passed to
+/// massBalanceJacobianWrtFluidDensity().
+/// \param ice_density_ratio \f$\rho_{\mathrm{fr}}/\rho_{\mathrm L}\f$.
+/// \param ice_pressure_storage \f$\phi_{\mathrm{fr}}/\phi\,
+/// (\phi\,\beta_{\mathrm{IR}} + (\alpha - \phi)\,\beta_{\mathrm{SR}})\f$.
+/// \param ice_temperature_storage \f$\phi_{\mathrm{fr}}/\phi\,
+/// \beta_{T,\mathrm{SI}} - \phi\,\partial\phi_{\mathrm{fr}}/\partial T\f$.
+/// \param p_dot \f$\dot p\f$, the pressure rate.
+/// \param T_dot \f$\dot T\f$, the temperature rate.
+double massBalanceIceStorageRate(double const ice_density_ratio,
+                                 double const ice_pressure_storage,
+                                 double const ice_temperature_storage,
+                                 double const p_dot, double const T_dot)
+{
+    return ice_density_ratio *
+           (ice_pressure_storage * p_dot - ice_temperature_storage * T_dot);
+}
+
 /// Returns the derivative of the mass-balance residual with respect to the
 /// fluid density, \f$\partial r_p/\partial\rho_{\mathrm L}\f$: the
 /// derivative of the storage rate bracket and the derivative of the viscous
@@ -119,13 +179,11 @@ double massBalanceStorageRate(double const storage_p_coefficient,
 /// density. The caller multiplies it by
 /// \f$\partial\rho_{\mathrm L}/\partial x\f$ for each differentiation
 /// direction \f$x\f$ (pressure or temperature).
-///
-/// (TODO (WW): the contributions of the second fluid-density derivatives,
-/// \f$\partial^2\rho_{\mathrm L}/\partial x\,\partial x'\f$, are currently
-/// not assembled.)
 /// \param ip_data the integration point data (shape functions and weight).
 /// \param storage_rate the storage rate bracket (see
-/// massBalanceStorageRate()).
+/// massBalanceStorageRate()) without its fluid part (see
+/// massBalanceFluidStorageRate()) and its ice part (see
+/// massBalanceIceStorageRate()).
 /// \param velocity the Darcy velocity.
 /// \param buoyancy_flux the buoyancy flux term.
 template <typename IpData, typename Velocity, typename BuoyancyFlux>
@@ -908,27 +966,35 @@ HydraulicPropertyValues ThermoHydroMechanicsLocalAssembler<
                 (beta_T_SI * rho_fr / fluid_density - crv_p.beta) -
             mass_exchange;
 
-        double const dstorage_p_fr_coeff_dT =
-            (porosity * beta_IR + alpha_minus_porosity * crv_p.beta_SR) *
-            cpv.drho_LR_dT / (fluid_density * fluid_density);
-
+        // Temperature derivatives at fixed fluid density. The fluid-density
+        // dependence is assembled via massBalanceJacobianWrtFluidDensity(),
+        // which excludes crv_p.ice_storage_rate: multiplied by the fluid
+        // density, the rho_fr/rho_L terms do not depend on it.
         double const dmass_exchange_dT =
-            -cpv.d2phi_fr_dT2 * porosity * (1. - rho_fr / fluid_density) +
-            dphi_fr_dT * porosity * rho_fr * cpv.drho_LR_dT /
-                (fluid_density * fluid_density);
+            -cpv.d2phi_fr_dT2 * porosity * (1. - rho_fr / fluid_density);
 
         double const dstorage_T_fr_dT =
             dphi_fr_dT / porosity *
-                (beta_T_SI * rho_fr / fluid_density - crv_p.beta) +
-            phi_fr / porosity * beta_T_SI * rho_fr * cpv.drho_LR_dT /
-                (fluid_density * fluid_density) -
+                (beta_T_SI * rho_fr / fluid_density - crv_p.beta) -
             dmass_exchange_dT;
 
-        crv_p.J_pT_fr = (dphi_fr_dT * storage_p_fr_coeff +
-                         phi_fr * dstorage_p_fr_coeff_dT) /
-                        porosity * cpv.p_dot;
+        crv_p.J_pT_fr = dphi_fr_dT * storage_p_fr_coeff / porosity * cpv.p_dot;
         crv_p.J_pT_fr += dstorage_T_fr_dT * cpv.T_dot;
+
+        crv_p.ice_storage_rate = massBalanceIceStorageRate(
+            rho_fr / fluid_density,
+            phi_fr / porosity *
+                (porosity * beta_IR + alpha_minus_porosity * crv_p.beta_SR),
+            phi_fr / porosity * beta_T_SI - porosity * dphi_fr_dT, cpv.p_dot,
+            cpv.T_dot);
     }
+
+    // The ice volume fraction phi_fr is not liquid; storage_p_fr and
+    // storage_T_fr remove its share of the fluid storage.
+    crv_p.fluid_storage_rate = massBalanceFluidStorageRate(
+        has_frozen_liquid_phase ? porosity - ip_data.phi_fr : porosity,
+        crv_p.fluid_compressibility,
+        fluid_volumetric_thermal_expansion_coefficient, cpv.p_dot, cpv.T_dot);
     return crv_p;
 }
 
@@ -1228,12 +1294,22 @@ void ThermoHydroMechanicsLocalAssembler<
             // The contribution to Jacobian from d()/ drho
             // drho/dp, d()/ drho drho/dT:
             //
-            double const storage_rate = massBalanceStorageRate(
-                storage_p_coeff, cpv.p_dot, storage_T_coeff, cpv.T_dot,
-                up_eps_v_dot);
+            double const storage_rate =
+                massBalanceStorageRate(storage_p_coeff, cpv.p_dot,
+                                       storage_T_coeff, cpv.T_dot,
+                                       up_eps_v_dot) -
+                crv_p.fluid_storage_rate -
+                (has_frozen_liquid_phase ? crv_p.ice_storage_rate : 0.0);
 
             auto const dr_p_drho = massBalanceJacobianWrtFluidDensity(
                 ip_data, storage_rate, velocity, fpv.buoyancy_flux);
+            // The derivative of the fluid part of the storage rate,
+            // N^T N phi_L (d2rho/dx dp p_dot + d2rho/dx dT T_dot) w, is
+            // omitted. It needs the density's d2Value (a <d2value> for every
+            // Function density) and was measured to reduce the Newton
+            // iterations by about 10 % only for strongly nonlinear densities
+            // (IAPWS-IF97 in th_decovalex), costing more per iteration than it
+            // saved.
             local_Jac
                 .template block<pressure_size, pressure_size>(pressure_index,
                                                               pressure_index)
@@ -1569,10 +1645,18 @@ void ThermoHydroMechanicsLocalAssembler<
 
         if (!_process_data.is_volume_balance_equation_type)
         {
-            local_Jac.noalias() +=
-                massBalanceJacobianWrtFluidDensity(
-                    ip_data, storage_rate, velocity, fpv.buoyancy_flux) *
-                crv_p.drho_L_dp;
+            double const storage_rate_without_fluid_and_ice =
+                storage_rate - crv_p.fluid_storage_rate -
+                (has_frozen_liquid_phase ? crv_p.ice_storage_rate : 0.0);
+            // The derivative of the fluid part of the storage rate,
+            // N^T N phi_L (d2rho/dp2 p_dot + d2rho/dpdT T_dot) w, is omitted;
+            // see the monolithic assembly.
+            local_Jac.noalias() += massBalanceJacobianWrtFluidDensity(
+                                       ip_data,
+                                       storage_rate_without_fluid_and_ice,
+                                       velocity,
+                                       fpv.buoyancy_flux) *
+                                   crv_p.drho_L_dp;
         }
     }
 
