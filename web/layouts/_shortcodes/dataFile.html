@@ -1,6 +1,9 @@
 {{- with .Get 0 -}}
   {{- $map := split . "." }}
-  {{- $url := index $.Site.Data $map -}}
+  {{- $data := dict -}}
+  {{- /* hugo.Data replaces .Site.Data, which was removed in newer Hugo */ -}}
+  {{- if ge hugo.Version "0.156.0" }}{{ $data = hugo.Data }}{{ else }}{{ $data = site.Data }}{{ end -}}
+  {{- $url := index $data $map -}}
   {{- if $url -}}
     {{/*% Second parameter allows to get a version component, starting with index 1 % */}}
     {{- with $.Get 1 -}}
