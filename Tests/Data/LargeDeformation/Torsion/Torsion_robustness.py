@@ -51,7 +51,9 @@ mesh = ot.MeshSeries(out_dir / "bar1to6_torsion.pvd")[-1]
 
 # %% jupyter={"source_hidden": true}
 top_pts = mesh.points[:, 2] == mesh.bounds[5]
-top_surf = mesh.extract_points(top_pts, False, False).delaunay_2d()
+top_surf = mesh.extract_points(
+    top_pts, adjacent_cells=False, include_cells=False
+).delaunay_2d()
 fig = ot.plot.contourf(top_surf, ot.variables.displacement, figsize=(8, 6), fontsize=14)
 
 # %% [markdown]

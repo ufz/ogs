@@ -284,13 +284,13 @@ p = pv.Plotter(shape=(1, 2), border=False)
 p.subplot(0, 0)
 p.add_mesh(domain_8, show_edges=True, show_scalar_bar=False, color=None, scalars=None)
 p.view_xy()
-p.show_bounds(ticks="outside", xlabel="x / m", ylabel="y / m")
+p.show_bounds(ticks="outside", xtitle="x / m", ytitle="y / m")
 p.camera.zoom(1.3)
 
 p.subplot(0, 1)
 p.add_mesh(domain_80, show_edges=True, show_scalar_bar=False, color=None, scalars=None)
 p.view_xy()
-p.show_bounds(ticks="outside", xlabel="x / m", ylabel="y / m")
+p.show_bounds(ticks="outside", xtitle="x / m", ytitle="y / m")
 p.camera.zoom(1.3)
 p.window_size = [1000, 500]
 
@@ -381,7 +381,7 @@ def vec4_to_mat3x3cart(vec4):
     m[0, 1] = vec4[3]
     m[1, 0] = vec4[3]
 
-    return np.matrix(m)
+    return m
 
 
 def vec4_to_mat3x3cart_multi(vec4):
@@ -404,13 +404,13 @@ def vec4_to_mat3x3polar_single(vec4, xs, ys):
 
     theta = np.arctan2(ys, xs)
 
-    rot = np.matrix(np.eye(3))
+    rot = np.eye(3)
     rot[0, 0] = np.cos(theta)
     rot[0, 1] = -np.sin(theta)
     rot[1, 0] = np.sin(theta)
     rot[1, 1] = np.cos(theta)
 
-    return rot.T * m_cart * rot
+    return rot.T @ m_cart @ rot
 
 
 def vec4_to_mat3x3polar_multi(vecs4, xs, ys):

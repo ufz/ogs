@@ -289,7 +289,7 @@ def vec4_to_mat3x3cart(vec4):
     m[0, 1] = vec4[3]
     m[1, 0] = vec4[3]
 
-    return np.matrix(m)
+    return m
 
 
 def vec4_to_mat3x3polar(
@@ -299,13 +299,13 @@ def vec4_to_mat3x3polar(
 
     theta = np.arctan2(ys, xs)
 
-    rot = np.matrix(np.eye(3))  # 3x3 Einheitsmatrix
+    rot = np.eye(3)  # 3x3 Einheitsmatrix
     rot[0, 0] = np.cos(theta)
     rot[0, 1] = -np.sin(theta)
     rot[1, 0] = np.sin(theta)
     rot[1, 1] = np.cos(theta)  # rot = Drehmatrix, Drehung um z-Achse
 
-    return rot.T * m_cart * rot
+    return rot.T @ m_cart @ rot
 
 
 # %% [markdown]
@@ -784,7 +784,7 @@ fig.tight_layout()
 plotter = pv.Plotter(window_size=[1024, 500])
 
 plotter.add_mesh(mesh, show_edges=True, show_scalar_bar=False, color=None, scalars=None)
-plotter.show_bounds(ticks="outside", xlabel="x / cm", ylabel="y / cm")
+plotter.show_bounds(ticks="outside", xtitle="x / cm", ytitle="y / cm")
 # plotter.add_axes()
 plotter.view_xy()
 plotter.show()
@@ -848,7 +848,7 @@ p.add_mesh(
     clim=clim,
     scalar_bar_args=sargs,
 )
-# p.show_bounds(ticks="outside", xlabel="", ylabel="")
+# p.show_bounds(ticks="outside", xtitle="", ytitle="")
 # p.add_axes()
 p.view_xy()
 p.camera.zoom(2)
@@ -875,7 +875,7 @@ p.add_mesh(
     clim=clim,
     scalar_bar_args=sargs1,
 )
-# p.show_bounds(ticks="outside", xlabel="", ylabel="")
+# p.show_bounds(ticks="outside", xtitle="", ytitle="")
 # p.add_axes()
 p.view_xy()
 p.camera.zoom(2)
@@ -902,7 +902,7 @@ p.add_mesh(
     clim=clim,
     scalar_bar_args=sargs2,
 )
-# p.show_bounds(ticks="outside", xlabel="", ylabel="")
+# p.show_bounds(ticks="outside", xtitle="", ytitle="")
 # p.add_axes()
 p.view_xy()
 p.camera.zoom(2)

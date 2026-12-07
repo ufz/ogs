@@ -23,11 +23,11 @@ assert len(ts) == len(Ts)
 E = 5e9
 nu = 0.2
 alpha = 1e-5
-I = np.matrix([1, 1, 1, 0, 0, 0]).T  # noqa: E741
+I = np.array([[1, 1, 1, 0, 0, 0]]).T  # noqa: E741
 
 D = 0.0  # just a dummy value because that part of C is not needed!
 
-C = np.matrix(
+C = np.array(
     [
         [1 - nu, nu, nu, 0, 0, 0],
         [nu, 1 - nu, nu, 0, 0, 0],
@@ -44,7 +44,7 @@ def eps_T(T):
 
 
 def sigma(T):
-    return -C * eps_T(T)
+    return -C @ eps_T(T)
 
 
 for t, T in zip(ts, Ts, strict=True):

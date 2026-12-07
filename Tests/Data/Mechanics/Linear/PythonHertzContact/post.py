@@ -27,7 +27,7 @@ G_12 = mu
 kappa = 0.5 * G_12 / R / (1 - nu_12)
 print("kappa:", kappa)
 
-C = lambda_ * np.matrix([1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0]).reshape(
+C = lambda_ * np.array([1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0]).reshape(
     4, 4
 ) + 2 * mu * np.identity(4)
 
