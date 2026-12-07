@@ -51,6 +51,8 @@ test linux wheel via notebooks:
     # Run on master
     - if: '$CI_COMMIT_BRANCH == "master"'
   script:
+    - export UV_INDEX_OGS_GITLAB_USERNAME=gitlab-ci-token
+    - export UV_INDEX_OGS_GITLAB_PASSWORD="$CI_JOB_TOKEN"
     - |
       if [[ "$OGS_GROUP" == "ogs-pypi" ]]; then
         git checkout $OGS_LAST_TAG
