@@ -228,8 +228,6 @@ MeshLib::Mesh const& Output::prepareSubmesh(
                          _output_data_specification);
 
     auto const& bulk_mesh = process.getMesh();
-    auto const& property_names =
-        bulk_mesh.getProperties().getPropertyVectorNames();
 
     // TODO Once all processes have been refactored to use the new residuum
     // assembly logic, the functionality of this lambda should be refactored.
@@ -248,8 +246,20 @@ MeshLib::Mesh const& Output::prepareSubmesh(
                             ends_with) != std::end(endings);
     };
 
-    for (auto const& name : property_names)
+    for (auto const& [name, property] : bulk_mesh.getProperties())
     {
+        // Properties not of type double (e.g. MaterialIDs, OGS_VERSION) and
+        // integration point data are never projected. They are common, so
+        // skip them here instead of letting addBulkMeshPropertyToSubMesh()
+        // warn about each of them in every output step.
+        if (dynamic_cast<MeshLib::PropertyVector<double> const*>(property) ==
+                nullptr ||
+            property->getMeshItemType() ==
+                MeshLib::MeshItemType::IntegrationPoint)
+        {
+            continue;
+        }
+
         if (_do_not_project_from_bulk_mesh_to_submeshes.contains(
                 {name, MeshLib::MeshItemType::Node}))
         {
