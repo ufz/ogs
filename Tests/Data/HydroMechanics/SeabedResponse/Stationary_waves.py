@@ -811,7 +811,7 @@ for idx_1 in (0, 1):
 # The FEniCSx script used for the numerical simulation is based on the hydro-mechanical model described in [4] and provided as the attached Python script (Seabed_response_fenicsx.py). The model is applicable for finite deformations due to the chosen kinematic approach and is formulated within a total Lagrangian framework. In contrast to [4], a simplified permeability approach was chosen, while still a compressible fluid and the same stress-strain approach were used (hyperelastic compressible Neo-Hookean approach), but without a tension cut-off. Apart from that, the simulations in [4] were performed using FEniCS (version 2019.2.0.13.dev0), whereas this benchmark uses FEniCSx (version 0.10.0).
 
 # %%
-with (out_dir / "seabed_response_dolfinx.log").open("w") as log_file:
+with (out_dir / "seabed_response_dolfinx_out.txt").open("w") as log_file:
     subprocess.run(
         [
             "podman",
