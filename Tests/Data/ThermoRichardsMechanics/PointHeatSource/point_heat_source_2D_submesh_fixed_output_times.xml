@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- A fixed output time of the submesh residuum output only, between two of
+     FixedTimeStepping's steps: the stepper has to split its schedule there, so
+     the 3rd step ends at t = 12500 and is written by the submesh output, and
+     the 10th step ends at t = 45000. Without these times in the schedule the
+     loop only clamps one step to 12500 and the schedule shifts by 2500 s. -->
+<OpenGeoSysProjectDiff base_file="point_heat_source_2D.prj">
+    <add sel="/*/time_loop/submesh_residuum_output">
+        <fixed_output_times>12500</fixed_output_times>
+    </add>
+    <remove sel="/*/test_definition" />
+    <add sel="/*">
+        <test_definition>
+            <vtkdiff>
+                <file>PointHeatSource_quarter_002_2nd_r_gt_2_ts_3_t_12500.000000.vtu</file>
+                <field>displacement</field>
+                <absolute_tolerance>1e-15</absolute_tolerance>
+                <relative_tolerance>0</relative_tolerance>
+            </vtkdiff>
+            <vtkdiff>
+                <file>PointHeatSource_quarter_002_2nd_r_gt_2_ts_3_t_12500.000000.vtu</file>
+                <field>pressure</field>
+                <absolute_tolerance>8.2e-8</absolute_tolerance>
+                <relative_tolerance>2.2e-10</relative_tolerance>
+            </vtkdiff>
+            <vtkdiff>
+                <file>PointHeatSource_quarter_002_2nd_r_gt_2_ts_3_t_12500.000000.vtu</file>
+                <field>temperature</field>
+                <absolute_tolerance>1.2e-13</absolute_tolerance>
+                <relative_tolerance>0</relative_tolerance>
+            </vtkdiff>
+            <vtkdiff>
+                <file>PointHeatSource_quarter_002_2nd_r_gt_2_ts_3_t_12500.000000.vtu</file>
+                <field>HeatFlowRate</field>
+                <absolute_tolerance>4e-11</absolute_tolerance>
+                <relative_tolerance>0</relative_tolerance>
+            </vtkdiff>
+            <vtkdiff>
+                <file>PointHeatSource_quarter_002_2nd_r_gt_2_ts_10_t_45000.000000.vtu</file>
+                <field>displacement</field>
+                <absolute_tolerance>1e-15</absolute_tolerance>
+                <relative_tolerance>0</relative_tolerance>
+            </vtkdiff>
+            <vtkdiff>
+                <file>PointHeatSource_quarter_002_2nd_r_gt_2_ts_10_t_45000.000000.vtu</file>
+                <field>pressure</field>
+                <absolute_tolerance>8.2e-8</absolute_tolerance>
+                <relative_tolerance>2.2e-10</relative_tolerance>
+            </vtkdiff>
+            <vtkdiff>
+                <file>PointHeatSource_quarter_002_2nd_r_gt_2_ts_10_t_45000.000000.vtu</file>
+                <field>temperature</field>
+                <absolute_tolerance>1.2e-13</absolute_tolerance>
+                <relative_tolerance>0</relative_tolerance>
+            </vtkdiff>
+            <vtkdiff>
+                <file>PointHeatSource_quarter_002_2nd_r_gt_2_ts_10_t_45000.000000.vtu</file>
+                <field>HeatFlowRate</field>
+                <absolute_tolerance>4e-11</absolute_tolerance>
+                <relative_tolerance>0</relative_tolerance>
+            </vtkdiff>
+        </test_definition>
+    </add>
+</OpenGeoSysProjectDiff>

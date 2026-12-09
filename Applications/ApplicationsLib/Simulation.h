@@ -32,8 +32,18 @@ public:
 
     OGS_EXPORT_SYMBOL double currentTime() const;
     OGS_EXPORT_SYMBOL double endTime() const;
+    /// Executes one time step unless isFinished().
+    /// \returns false both when the time loop is already finished (no step
+    /// was taken) and when a step was taken but failed to converge; true
+    /// only for a step that was taken and converged. Use isFinished() to
+    /// tell the two false cases apart, rather than comparing currentTime()
+    /// to endTime().
     OGS_EXPORT_SYMBOL bool executeTimeStep();
+    /// Whether no further time step is to be executed, see
+    /// ProcessLib::TimeLoop::isFinished().
+    OGS_EXPORT_SYMBOL bool isFinished() const;
     OGS_EXPORT_SYMBOL bool executeSimulation();
+    /// Writes the last time step's output and logs the step statistics.
     OGS_EXPORT_SYMBOL void outputLastTimeStep() const;
     OGS_EXPORT_SYMBOL MeshLib::Mesh& getMesh(std::string const& name);
     OGS_EXPORT_SYMBOL std::vector<std::string> getMeshNames() const;

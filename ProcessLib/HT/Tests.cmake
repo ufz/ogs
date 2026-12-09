@@ -69,6 +69,18 @@ if(NOT (OGS_USE_MPI OR OGS_USE_LIS))
         PROJECTFILE Parabolic/HT/StaggeredCoupling/HeatTransportInStationaryFlow/HeatTransportInStationaryFlow_via_sub-coupling.xml
         RUNTIME 1
     )
+    # Pins the staggered scheme's failure exit: one process' own nonlinear
+    # solver cannot converge, so the step is rejected and FixedTimeStepping
+    # proposes the same step size again; TimeLoop::computeTimeStepping then
+    # stops with its stabilised-step fatal. The pass expression matches across
+    # lines and pins the whole chain, including the error exit that ctest
+    # ignores otherwise when a pass expression is given.
+    OgsTest(
+        PROJECTFILE Parabolic/HT/StaggeredCoupling/HeatTransportInStationaryFlow/HeatTransportInStationaryFlow_fail_staggered.xml
+        RUNTIME 1
+        PROPERTIES
+            PASS_REGULAR_EXPRESSION "The nonlinear solver failed in time step #1 at t = 1000 s for process T[.].*Time step will be rejected due to nonlinear solver divergence[.].*The new step size of 1000 is the same as that of the previous rejected time step[.].*OGS terminated with error"
+    )
     OgsTest(PROJECTFILE Parabolic/HT/ClassicalTransportExample/classical_transport_example.prj RUNTIME 1)
     OgsTest(PROJECTFILE Parabolic/HT/ClassicalTransportExample/classical_transport_example_full_upwind.prj RUNTIME 1)
     OgsTest(

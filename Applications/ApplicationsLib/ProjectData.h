@@ -63,27 +63,10 @@ public:
 
     ProjectData(ProjectData&) = delete;
 
-    //
-    // Process interface
-    //
-
-    /// Provides read access to the process container.
-    std::vector<std::unique_ptr<ProcessLib::Process>> const& getProcesses()
-        const
-    {
-        return _processes;
-    }
-
     ProcessLib::TimeLoop& getTimeLoop() { return *_time_loop; }
 
     MeshLib::Mesh& getMesh(std::string const& mesh_name) const;
     std::vector<std::string> getMeshNames() const;
-
-    std::map<int, std::shared_ptr<MaterialPropertyLib::Medium>> const&
-    getMedia() const
-    {
-        return _media;
-    }
 
 private:
     /// Parses the process variables configuration and creates new variables for

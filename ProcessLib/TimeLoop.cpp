@@ -6,13 +6,10 @@
 #include <algorithm>
 #include <range/v3/algorithm/any_of.hpp>
 #include <range/v3/algorithm/contains.hpp>
-#include <range/v3/algorithm/find_if.hpp>
 
 #include "BaseLib/Error.h"
 #include "BaseLib/RunTime.h"
 #include "MathLib/LinAlg/LinAlg.h"
-#include "NumLib/ODESolver/ConvergenceCriterionPerComponent.h"
-#include "NumLib/ODESolver/TimeDiscretizedODESystem.h"
 #include "NumLib/StaggeredCoupling/StaggeredCoupling.h"
 #include "NumLib/TimeStepping/Time.h"
 #include "ProcessData.h"
@@ -418,60 +415,24 @@ TimeLoop::generateOutputTimeStepConstraints(
     return time_step_constraints;
 }
 
-/// Finds an equation, among those that already have a time-discretized ODE
-/// system, whose global matrices and vectors \c process_data can assemble
-/// into, and returns nullptr if there is none.
-///
-/// In the staggered scheme the equations are assembled and solved one after
-/// the other, and each one overwrites the matrices and vectors in assemble()
-/// and has consumed them before the next one assembles. Equations of the same
-/// process with the same matrix specifications and the same type of nonlinear
-/// solver therefore need only one set of them.
-static ProcessData const* findAssemblyStorageOwner(
-    ProcessData const& process_data,
-    std::vector<std::unique_ptr<ProcessData>> const& per_process_data)
+void TimeLoop::updateFinished()
 {
-    auto const specifications =
-        process_data.process.getMatrixSpecifications(process_data.process_id);
-
-    auto const can_share_storage =
-        [&](std::unique_ptr<ProcessData> const& other)
-    {
-        if (other->tdisc_ode_sys == nullptr ||
-            &other->process != &process_data.process ||
-            other->nonlinear_solver_tag != process_data.nonlinear_solver_tag)
-        {
-            return false;
-        }
-        return other->process.getMatrixSpecifications(other->process_id) ==
-               specifications;
-    };
-
-    auto const it = ranges::find_if(per_process_data, can_share_storage);
-    return it == per_process_data.end() ? nullptr : it->get();
+    finished_ = _current_time >= _end_time || _current_time + _dt() > _end_time;
 }
 
-/// initialize output, convergence criterion, etc.
 void TimeLoop::initialize()
 {
+    INFO("Time step #0 started. Time: {}. Step size: 0.", _current_time());
+
+    BaseLib::RunTime init_timer;
+    init_timer.start();
+
     for (auto const& process_data : _per_process_data)
     {
         auto& pcs = process_data->process;
         for (auto& output : _outputs)
         {
             output.addProcess(pcs);
-        }
-
-        setTimeDiscretizedODESystem(
-            *process_data,
-            findAssemblyStorageOwner(*process_data, _per_process_data));
-
-        if (auto* conv_crit =
-                dynamic_cast<NumLib::ConvergenceCriterionPerComponent*>(
-                    process_data->conv_crit.get()))
-        {
-            int const process_id = process_data->process_id;
-            conv_crit->setDOFTable(pcs.getDOFTable(process_id), pcs.getMesh());
         }
     }
 
@@ -492,6 +453,7 @@ void TimeLoop::initialize()
     std::tie(_dt, _previous_step_rejected) =
         computeTimeStepping(0.0, _current_time, _accepted_steps,
                             _rejected_steps, time_step_constraints);
+    updateFinished();
 
     // Output initial conditions
     {
@@ -501,9 +463,29 @@ void TimeLoop::initialize()
 
     calculateNonEquilibriumInitialResiduum(
         _per_process_data, _process_solutions, _process_solutions_prev);
+
+    INFO("Time step #0 took {:g} s.", init_timer.elapsed());
 }
 
 bool TimeLoop::executeTimeStep()
+{
+    try
+    {
+        return executeTimeStepUnguarded();
+    }
+    catch (...)
+    {
+        // The time has advanced but the step is not done; a driver that
+        // catches the exception must see the loop as finished, and
+        // outputLastTimeStep() must not write the half-solved step as the
+        // last one.
+        finished_ = true;
+        last_step_converged_ = false;
+        throw;
+    }
+}
+
+bool TimeLoop::executeTimeStepUnguarded()
 {
     BaseLib::RunTime time_timestep;
     time_timestep.start();
@@ -521,16 +503,10 @@ bool TimeLoop::executeTimeStep()
         preTsNonlinearSolvePostTs(_current_time, _dt(), timesteps);
     INFO("[time] Time step #{:d} took {:g} s.", timesteps,
          time_timestep.elapsed());
-    return last_step_converged_;
-}
 
-bool TimeLoop::calculateNextTimeStep()
-{
     const double prev_dt = _dt();
     // keep a copy of _current_time to check if a new point in time is computed
     auto const current_time = _current_time;
-
-    const std::size_t timesteps = _accepted_steps + 1;
 
     auto const time_step_constraints = generateOutputTimeStepConstraints(
         calculateUniqueFixedTimesForAllOutputs(_outputs));
@@ -556,15 +532,12 @@ bool TimeLoop::calculateNextTimeStep()
             "previous rejected time step.\n"
             "Time stepping stops at time step {:d} and time {}.",
             _dt, current_time, timesteps, _current_time);
-        return false;
+        finished_ = true;
+        return last_step_converged_;
     }
 
-    if (_current_time >= _end_time || _current_time + _dt() > _end_time)
-    {
-        return false;
-    }
-
-    return true;
+    updateFinished();
+    return last_step_converged_;
 }
 
 void TimeLoop::outputLastTimeStep() const
@@ -662,8 +635,8 @@ NumLib::NonlinearSolverStatus TimeLoop::solveUncoupledEquationSystems(
                 timestep_id, t, process_id);
 
             if (!process_data->timestep_algorithm->canReduceTimestepSize(
-                    process_data->timestep_current,
-                    process_data->timestep_previous))
+                    process_data->timestep_previous,
+                    process_data->timestep_current))
             {
                 // save unsuccessful solution
                 for (auto const& output : _outputs)

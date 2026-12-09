@@ -14,7 +14,6 @@
 #include "BaseLib/FileTools.h"
 #include "BaseLib/MPI.h"
 #include "BaseLib/PrjProcessing.h"
-#include "BaseLib/RunTime.h"
 #include "MeshLib/Mesh.h"
 #include "NumLib/NumericsConfig.h"
 #include "ProcessLib/TimeLoop.h"
@@ -88,24 +87,12 @@ void Simulation::initializeDataStructures(
     project_data = std::make_unique<ProjectData>(project_config, outdir,
                                                  mesh_dir, script_dir);
 
-    INFO("Initialize processes.");
-    for (auto& p : project_data->getProcesses())
-    {
-        p->initialize(project_data->getMedia());
-    }
-
     // Check intermediately that config parsing went fine.
     checkAndInvalidate(project_config);
     BaseLib::ConfigTree::assertNoSwallowedErrors();
 
     auto& time_loop = project_data->getTimeLoop();
-    auto time_value = time_loop.currentTime()();
-    INFO("Time step #0 started. Time: {}. Step size: 0.", time_value);
-
-    BaseLib::RunTime init_timer;
-    init_timer.start();
     time_loop.initialize();
-    INFO("Time step #0 took {:g} s.", init_timer.elapsed());
 }
 
 double Simulation::currentTime() const
@@ -123,13 +110,16 @@ double Simulation::endTime() const
 bool Simulation::executeTimeStep()
 {
     auto& time_loop = project_data->getTimeLoop();
-    if (time_loop.currentTime() < time_loop.endTime())
+    if (time_loop.isFinished())
     {
-        auto const result = time_loop.executeTimeStep();
-        time_loop.calculateNextTimeStep();
-        return result;
+        return false;
     }
-    return false;
+    return time_loop.executeTimeStep();
+}
+
+bool Simulation::isFinished() const
+{
+    return project_data->getTimeLoop().isFinished();
 }
 
 MeshLib::Mesh& Simulation::getMesh(std::string const& name)
@@ -153,13 +143,9 @@ bool Simulation::executeSimulation()
 {
     INFO("Solve processes.");
     auto& time_loop = project_data->getTimeLoop();
-    while (time_loop.currentTime() < time_loop.endTime())
+    while (!time_loop.isFinished())
     {
         time_loop.executeTimeStep();
-        if (!time_loop.calculateNextTimeStep())
-        {
-            break;
-        }
     }
 
     return time_loop.lastStepConverged();

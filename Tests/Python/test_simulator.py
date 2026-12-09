@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: BSD-3-Clause
 
 import multiprocessing as mp
+import shutil
 
 import ogs
 import pytest
@@ -46,6 +47,20 @@ def run_ogs_after_close(*arguments):
     run_ogs(sim)
     close_ogs(sim)
     run_ogs(sim)
+
+
+def failing_step_finishes_loop(*arguments, output_dir):
+    sim = init_ogs(*arguments, expect_initialized=True)
+    # execute_time_step() returns non-zero without a step on a finished
+    # simulation, too; that must not pass for the failing step here.
+    assert not sim.is_finished()
+    # Writing the output of the step fails, which throws out of the time step.
+    shutil.rmtree(output_dir)
+    assert sim.execute_time_step() != 0
+    # A driver looping on is_finished() must not be left spinning on a failed
+    # step.
+    assert sim.is_finished()
+    sim.close()
 
 
 def maybe_run_in_separate_process(fct, *args, **kwargs):
@@ -117,3 +132,22 @@ def test_run_after_close(tmp_path, ogs_src_dir):
     ]
 
     maybe_run_in_separate_process(run_ogs_after_close, *arguments)
+
+
+def test_failing_time_step_finishes_loop(tmp_path, ogs_src_dir):
+    output_dir = tmp_path / "out"
+    output_dir.mkdir()
+    arguments = [
+        ogs_src_dir
+        / "Tests/Data/Parabolic/LiquidFlow/Flux/cube_1e3_calculatesurfaceflux.prj",
+        "-o",
+        output_dir,
+    ]
+
+    # The step fails only because its output cannot be written: the same
+    # project runs successfully in test_simulation(). The log message is not
+    # checked; on Windows non-wheel builds the in-process OGS logger caches
+    # the stdout handle and bypasses capfd (see BaseLib/Logging.cpp).
+    maybe_run_in_separate_process(
+        failing_step_finishes_loop, *arguments, output_dir=output_dir
+    )

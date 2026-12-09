@@ -35,6 +35,5 @@ parseIterationNumberBasedTimeStepping(BaseLib::ConfigTree const& config);
 /// Create a IterationNumberBasedTimeStepping time stepper from the given
 /// configuration.
 std::unique_ptr<TimeStepAlgorithm> createIterationNumberBasedTimeStepping(
-    IterationNumberBasedTimeSteppingParameters&& parameters,
-    std::vector<double> const& fixed_times_for_output);
+    IterationNumberBasedTimeSteppingParameters&& parameters);
 }  // namespace NumLib
