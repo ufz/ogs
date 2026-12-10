@@ -4,7 +4,7 @@ build docs:
   tags: [shell, envinf, podman]
   timeout: 30 minutes
   variables:
-    DOX_WARNINGS_THRESHOLD: 8
+    DOX_WARNINGS_THRESHOLD: 0
   rules:
     - if: $CI_COMMIT_TAG
       variables:
@@ -41,7 +41,7 @@ build docs:
     - cmake .
     - cmake --build . --target doc 2>&1 | tee make-docs.output
     - npx -y pagefind --site docs # pagefind index
-    - cat make-docs.output DoxygenWarnings.log | grep 'warning:' | grep -v 'too many nodes\|perl:' > DoxygenWarnings-filtered.log
+    - cat make-docs.output DoxygenWarnings.log | grep 'warning:' | grep -v 'too many nodes\|perl:' > DoxygenWarnings-filtered.log || true # grep fails if there are no warnings
     - NUM_DOX_WARNINGS="`cat DoxygenWarnings-filtered.log | wc -l`"
     - echo "doxygen_warnings $NUM_DOX_WARNINGS" >> metrics.txt
     - |
@@ -49,6 +49,11 @@ build docs:
         echo "Error: Number of Doxygen warnings exceeded threshold –> $NUM_DOX_WARNINGS > $DOX_WARNINGS_THRESHOLD"
         echo "----------------------------------------------------"
         cat DoxygenWarnings-filtered.log
+        exit 1
+      elif [ "$NUM_DOX_WARNINGS" -lt "$DOX_WARNINGS_THRESHOLD" ]; then
+        echo "Error: Number of Doxygen warnings is below threshold –> $NUM_DOX_WARNINGS < $DOX_WARNINGS_THRESHOLD"
+        echo "Please reduce DOX_WARNINGS_THRESHOLD in scripts/ci/jobs/build-docs.yml to $NUM_DOX_WARNINGS,"
+        echo "so that no new warnings can be introduced later."
         exit 1
       fi
     - echo "Number of Doxygen warnings is $NUM_DOX_WARNINGS (threshold is $DOX_WARNINGS_THRESHOLD)."

@@ -68,8 +68,12 @@ public:
     double getSupportMax() const;
 
 private:
-    /// \param sorted_points Supporting points sorted in ascending order and
-    /// the values at them, as returned by sortAndCheckSupportingPoints().
+    /// Same as
+    /// PchipInterpolation(std::string_view, std::vector<double>,
+    /// std::vector<double>, std::optional<double>, std::optional<double>),
+    /// except that the supporting points and the values at them are passed as
+    /// one pair, already sorted in ascending order and checked by
+    /// sortAndCheckSupportingPoints().
     PchipInterpolation(std::string_view curve_name,
                        std::pair<std::vector<double>, std::vector<double>>
                            sorted_points,
