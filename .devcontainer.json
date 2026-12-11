@@ -25,7 +25,7 @@
   },
   "postCreateCommand": {
     "fixVolumePerms": "sudo chown -R $(whoami): /opt/cpm /opt/ccache",
-    "installGmshRuntime": "sudo apt-get update && sudo apt-get install -y --no-install-recommends libglu1-mesa libgl1",
+    "installGmshRuntime": "sudo apt-get update && sudo apt-get install -y --no-install-recommends libglu1-mesa libgl1 libxcursor1 libxfixes3 libxinerama1",
     "installTools": "uv tool install pre-commit && uv tool install ruff",
     "setupDirenv": "grep -qxF 'eval \"$(direnv hook zsh)\"' ~/.zshrc || echo 'eval \"$(direnv hook zsh)\"' >> ~/.zshrc"
   },
