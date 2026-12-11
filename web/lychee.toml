@@ -2,6 +2,7 @@ accept = ["100..=103", "200..=299", "302", "403"]
 
 exclude = [
   '^https?://(www\.)?gmsh\.info(/|$)',
+  '^https://zenodo\.org/account/settings/github/repository/ufz/ogs#?$',
   "gitlab\\.opengeosys\\.org",
   "discourse\\.opengeosys\\.org",
   "vip\\.s3\\.ufz\\.de/ogs/public/binaries/ogs6",
