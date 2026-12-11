@@ -22,23 +22,13 @@ changelog = "https://gitlab.opengeosys.org/ogs/ogs/-/blob/master/CHANGELOG.md"
 dev = ["pytest", "numpy", "lxml", "typing_extensions", "pandas"]
 dev-all = [
   { include-group = "dev" },
-  # Use no-X11 version on Linux:
-  "gmsh==4.13.1.dev1; platform_system == 'Linux'",
-  "gmsh>=4.12.0; platform_system != 'Linux'",
+  "gmsh>=4.12.0,<5",
   "ogstools",
   "glaciationBCs @ git+https://github.com/cbsilver/glaciationBCs.git@1a7feb2ce1e019e242fecd8d94d8633474042e97",
 ]
 
 [tool.uv]
 cache-keys = [{ file = "pyproject.toml" }, { git = { commit = true } }]
-
-[tool.uv.sources]
-gmsh = { index = "gmsh-nox", marker = "platform_system == 'Linux'" }
-
-[[tool.uv.index]]
-name = "gmsh-nox"
-url = "https://gmsh.info/python-packages-dev-nox"
-explicit = true
 
 [tool.scikit-build]
 build-dir = "../build/_skbuild/{wheel_tag}"
@@ -91,10 +81,7 @@ build-verbosity = 1
 build-frontend = "build[uv]"
 
 [tool.cibuildwheel.linux]
-# On Linux there is no X11 which requires gmsh-nox which comes from a custom
-# source which is not respected during cibuildwheel testing. Therefore test
-# without ogstools. See
-# https://github.com/astral-sh/uv/issues/11989#issuecomment-2702122011
+# Keep wheel tests limited to the basic development dependencies on Linux.
 test-groups = "dev"
 manylinux-x86_64-image = "quay.io/pypa/manylinux_2_28_x86_64"
 before-all = "dnf install -y epel-release && dnf install -y ccache"
