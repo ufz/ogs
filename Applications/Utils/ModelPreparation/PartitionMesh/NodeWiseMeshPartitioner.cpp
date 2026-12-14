@@ -378,7 +378,7 @@ bool copyPropertyVector(
     };
 
     std::size_t position_offset(0);
-    for (auto p : partitions)
+    for (auto const& p : partitions)
     {
         position_offset += copy_property_vector_values(p, position_offset);
     }

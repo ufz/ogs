@@ -35,7 +35,7 @@ std::vector<std::string> Properties::getPropertyVectorNames(
     MeshLib::MeshItemType t) const
 {
     std::vector<std::string> names;
-    for (auto p : _properties)
+    for (auto const& p : _properties)
     {
         if (p.second->getMeshItemType() == t)
         {
@@ -50,7 +50,7 @@ Properties Properties::excludeCopyProperties(
     std::vector<std::size_t> const& exclude_node_ids) const
 {
     Properties exclude_copy;
-    for (auto name_vector_pair : _properties)
+    for (auto const& name_vector_pair : _properties)
     {
         if (name_vector_pair.second->getMeshItemType() == MeshItemType::Cell)
         {
@@ -73,7 +73,7 @@ Properties Properties::excludeCopyProperties(
     std::vector<MeshItemType> const& exclude_mesh_item_types) const
 {
     Properties new_properties;
-    for (auto name_vector_pair : _properties)
+    for (auto const& name_vector_pair : _properties)
     {
         if (std::find(exclude_mesh_item_types.begin(),
                       exclude_mesh_item_types.end(),
@@ -122,7 +122,7 @@ Properties& Properties::operator=(Properties const& properties)
 
 Properties::~Properties()
 {
-    for (auto name_vector_pair : _properties)
+    for (auto const& name_vector_pair : _properties)
     {
         delete name_vector_pair.second;
     }
