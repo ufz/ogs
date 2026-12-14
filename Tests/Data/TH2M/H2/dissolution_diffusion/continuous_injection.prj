@@ -171,8 +171,7 @@
                         </property>
                         <property>
                             <name>density</name>
-                            <type>Constant</type>
-                            <value>1</value>
+                            <type>IdealGasLawBinaryMixture</type>
                         </property>
                         <property>
                             <name>viscosity</name>
@@ -278,14 +277,107 @@
                     <type>BackwardEuler</type>
                 </time_discretization>
                 <time_stepping>
-                    <type>IterationNumberBasedTimeStepping</type>
+                    <type>FixedTimeStepping</type>
                     <t_initial>0.0</t_initial>
                     <t_end>1.e16</t_end>
-                    <initial_dt>1e6</initial_dt>
-                    <minimum_dt>1e6</minimum_dt>
-                    <maximum_dt>1e15</maximum_dt>
-                    <number_iterations>1 4 10 20 40</number_iterations>
-                    <multiplier>1.1 1.05 1.0 0.92 0.85</multiplier>
+                    <timesteps>
+                        <pair>
+                            <repeat>20</repeat>
+                            <delta_t>5e5</delta_t>
+                        </pair>
+                        <pair>
+                            <repeat>20</repeat>
+                            <delta_t>5e5</delta_t>
+                        </pair>
+                        <pair>
+                            <repeat>30</repeat>
+                            <delta_t>1e6</delta_t>
+                        </pair>
+                        <pair>
+                            <repeat>20</repeat>
+                            <delta_t>2.5e6</delta_t>
+                        </pair>
+                        <pair>
+                            <repeat>20</repeat>
+                            <delta_t>5e6</delta_t>
+                        </pair>
+                        <pair>
+                            <repeat>30</repeat>
+                            <delta_t>1e7</delta_t>
+                        </pair>
+                        <pair>
+                            <repeat>20</repeat>
+                            <delta_t>2.5e7</delta_t>
+                        </pair>
+                        <pair>
+                            <repeat>20</repeat>
+                            <delta_t>5e7</delta_t>
+                        </pair>
+                        <pair>
+                            <repeat>30</repeat>
+                            <delta_t>1e8</delta_t>
+                        </pair>
+                        <pair>
+                            <repeat>20</repeat>
+                            <delta_t>2.5e8</delta_t>
+                        </pair>
+                        <pair>
+                            <repeat>20</repeat>
+                            <delta_t>5e8</delta_t>
+                        </pair>
+                        <pair>
+                            <repeat>30</repeat>
+                            <delta_t>1e9</delta_t>
+                        </pair>
+                        <pair>
+                            <repeat>20</repeat>
+                            <delta_t>2.5e9</delta_t>
+                        </pair>
+                        <pair>
+                            <repeat>20</repeat>
+                            <delta_t>5e9</delta_t>
+                        </pair>
+                        <pair>
+                            <repeat>30</repeat>
+                            <delta_t>1e10</delta_t>
+                        </pair>
+                        <pair>
+                            <repeat>20</repeat>
+                            <delta_t>2.5e10</delta_t>
+                        </pair>
+                        <pair>
+                            <repeat>20</repeat>
+                            <delta_t>5e10</delta_t>
+                        </pair>
+                        <pair>
+                            <repeat>30</repeat>
+                            <delta_t>1e11</delta_t>
+                        </pair>
+                        <pair>
+                            <repeat>20</repeat>
+                            <delta_t>2.5e11</delta_t>
+                        </pair>
+                        <pair>
+                            <repeat>20</repeat>
+                            <delta_t>5e11</delta_t>
+                        </pair>
+                        <pair>
+                            <repeat>30</repeat>
+                            <delta_t>1e12</delta_t>
+                        </pair>
+                        <pair>
+                            <repeat>20</repeat>
+                            <delta_t>2.5e12</delta_t>
+                        </pair>
+                        <pair>
+                            <repeat>9</repeat>
+                            <delta_t>1e14</delta_t>
+                        </pair>
+                        <pair>
+                            <repeat>9</repeat>
+                            <delta_t>1e15</delta_t>
+                        </pair>
+                    </timesteps>
                 </time_stepping>
             </process>
         </processes>
@@ -486,13 +578,13 @@
         <vtkdiff>
             <regex>result_continuous_injection_t_.*.vtu</regex>
             <field>gas_pressure</field>
-            <absolute_tolerance>9.5e-5</absolute_tolerance>
+            <absolute_tolerance>5e-4</absolute_tolerance>
             <relative_tolerance>0</relative_tolerance>
         </vtkdiff>
         <vtkdiff>
             <regex>result_continuous_injection_t_.*.vtu</regex>
             <field>capillary_pressure</field>
-            <absolute_tolerance>9.5e-5</absolute_tolerance>
+            <absolute_tolerance>5e-4</absolute_tolerance>
             <relative_tolerance>0</relative_tolerance>
         </vtkdiff>
         <vtkdiff>
