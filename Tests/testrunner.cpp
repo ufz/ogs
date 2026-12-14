@@ -41,7 +41,7 @@ int main(int argc, char* argv[])
     QCoreApplication app(argc, argv, false);
 #endif
 
-    BaseLib::MPI::Setup mpi_setup(argc, argv);
+    BaseLib::MPI::Setup const mpi_setup(argc, argv);
     BaseLib::initOGSLogger(logLevel);
 
     auto const linear_solver_library_setup =

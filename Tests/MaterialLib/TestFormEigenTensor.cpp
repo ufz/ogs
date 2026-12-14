@@ -23,7 +23,7 @@ TEST(FormEigenTensor, ConstexprCapableVector2D)
 {
     // Test that the operator is constexpr-capable (can be used in constexpr
     // context)
-    auto tensor = testConstexprCapability<2>();
+    auto const tensor = testConstexprCapability<2>();
     auto result = tensor(Eigen::Vector2d{1.0, 2.0});
 
     // Verify correct diagonal matrix creation
@@ -33,7 +33,7 @@ TEST(FormEigenTensor, ConstexprCapableVector2D)
     EXPECT_EQ(result(1, 1), 2.0);
 
     // Verify it's actually diagonal
-    Eigen::Matrix<double, 2, 2> expected =
+    Eigen::Matrix<double, 2, 2> const expected =
         Eigen::Vector2d{1.0, 2.0}.asDiagonal();
     EXPECT_EQ(result, expected);
 }
@@ -42,7 +42,7 @@ TEST(FormEigenTensor, ConstexprCapableVector3D)
 {
     // Test that the operator is constexpr-capable (can be used in constexpr
     // context)
-    auto tensor = testConstexprCapability<3>();
+    auto const tensor = testConstexprCapability<3>();
     auto result = tensor(Eigen::Vector3d{1.0, 2.0, 3.0});
 
     // Verify correct diagonal matrix creation
@@ -59,7 +59,7 @@ TEST(FormEigenTensor, ConstexprCapableVector3D)
     EXPECT_EQ(result(2, 1), 0.0);
 
     // Verify it's actually diagonal
-    Eigen::Matrix<double, 3, 3> expected =
+    Eigen::Matrix<double, 3, 3> const expected =
         Eigen::Vector3d{1.0, 2.0, 3.0}.asDiagonal();
     EXPECT_EQ(result, expected);
 }
@@ -87,7 +87,7 @@ TEST(FormEigenTensor, RuntimeErrorHandling)
 // Test scalar multiplication (already constexpr)
 TEST(FormEigenTensor, ConstexprCapableScalar)
 {
-    auto tensor = testConstexprCapability<2>();
+    auto const tensor = testConstexprCapability<2>();
     auto result = tensor(5.0);
 
     EXPECT_EQ(result(0, 0), 5.0);
@@ -96,7 +96,7 @@ TEST(FormEigenTensor, ConstexprCapableScalar)
     EXPECT_EQ(result(1, 1), 5.0);
 
     // Verify it's identity * scalar
-    Eigen::Matrix<double, 2, 2> expected =
+    Eigen::Matrix<double, 2, 2> const expected =
         Eigen::Matrix<double, 2, 2>::Identity() * 5.0;
     EXPECT_EQ(result, expected);
 }
@@ -107,7 +107,7 @@ TEST(FormEigenTensor, ConstexprCapableMatrix2x2)
     Eigen::Matrix<double, 2, 2> input;
     input << 1.0, 0.5, 0.5, 2.0;
 
-    auto tensor = testConstexprCapability<2>();
+    auto const tensor = testConstexprCapability<2>();
     auto result = tensor(input);
 
     EXPECT_EQ(result(0, 0), 1.0);
@@ -124,7 +124,7 @@ TEST(FormEigenTensor, ConstexprCapableMatrix3x3)
     Eigen::Matrix<double, 3, 3> input;
     input << 1.0, 0.1, 0.2, 0.1, 2.0, 0.3, 0.2, 0.3, 3.0;
 
-    auto tensor = testConstexprCapability<3>();
+    auto const tensor = testConstexprCapability<3>();
     auto result = tensor(input);
 
     EXPECT_EQ(result(0, 0), 1.0);
@@ -144,7 +144,7 @@ TEST(FormEigenTensor, ConstexprCapableVector6to3)
     Eigen::Matrix<double, 6, 1> voigt;
     voigt << 1.0, 2.0, 3.0, 0.5, 0.3, 0.1;  // [xx, yy, zz, xy, yz, xz]
 
-    auto tensor = testConstexprCapability<3>();
+    auto const tensor = testConstexprCapability<3>();
     auto result = tensor(voigt);
 
     // Test diagonal elements

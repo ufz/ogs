@@ -95,7 +95,7 @@ static std::unordered_map<std::type_index, unsigned> initMapTypeToMaxOrder()
 
     std::unordered_map<std::type_index, unsigned> map_type_to_max_order;
 
-    auto add = [&](std::type_info const& info, unsigned order)
+    auto const add = [&](std::type_info const& info, unsigned order)
     {
         auto const [it, inserted] =
             map_type_to_max_order.emplace(std::type_index(info), order);
@@ -182,7 +182,7 @@ TYPED_TEST(NumLibIntegrationMethodRegistryTest, HasRightIntegrationPoints)
         using NonGenericIntegrationMethod =
             typename IntegrationPolicy::IntegrationMethod;
 
-        NonGenericIntegrationMethod int_meth{order};
+        NonGenericIntegrationMethod const int_meth{order};
 
         auto const num_int_pts = generic_int_meth.getNumberOfPoints();
         auto const num_int_pts_expected = int_meth.getNumberOfPoints();

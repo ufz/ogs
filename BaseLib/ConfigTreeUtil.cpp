@@ -36,7 +36,7 @@ ConfigTree makeConfigTree(const std::string& filepath, const bool be_ruthless,
 
     DBUG("Project configuration from file '{:s}' read.", filepath);
 
-    if (auto opt_child = ptree.get_child_optional(toplevel_tag))
+    if (auto const opt_child = ptree.get_child_optional(toplevel_tag))
     {
         auto const callback =
             be_ruthless ? ConfigTree::onerror : ConfigTree::onwarning;
@@ -51,7 +51,7 @@ ConfigTree makeConfigTreeFromFile(const std::string& filepath,
                                   const bool be_ruthless,
                                   const std::string& toplevel_tag)
 {
-    std::ifstream file(filepath);
+    std::ifstream const file(filepath);
     if (file)
     {
         std::stringstream buffer;

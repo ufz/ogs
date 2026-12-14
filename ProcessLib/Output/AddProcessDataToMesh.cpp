@@ -281,7 +281,7 @@ static std::set<std::string> addPrimaryVariablesToMesh(
 
         // increase global component offset even if we do not add anything in
         // this iteration
-        int global_component_offset = global_component_offset_next;
+        int const global_component_offset = global_component_offset_next;
         global_component_offset_next += n_components;
 
         if (!output_variables.empty() &&

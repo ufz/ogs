@@ -39,7 +39,7 @@ int main(int argc, char* argv[])
 
     cmd.parse(argc, argv);
 
-    BaseLib::MPI::Setup mpi_setup(argc, argv);
+    BaseLib::MPI::Setup const mpi_setup(argc, argv);
     BaseLib::initOGSLogger(log_level_arg.getValue());
 
     std::unique_ptr<MeshLib::Mesh> mesh(
@@ -55,7 +55,7 @@ int main(int argc, char* argv[])
     }
 
     INFO("Converting to a linear order mesh");
-    std::unique_ptr<MeshLib::Mesh> new_mesh(
+    std::unique_ptr<MeshLib::Mesh> const new_mesh(
         MeshToolsLib::convertToLinearMesh(*mesh, mesh->getName() + "_linear"));
 
     INFO("Save the new mesh into a file");

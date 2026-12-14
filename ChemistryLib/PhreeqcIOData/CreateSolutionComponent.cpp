@@ -15,7 +15,7 @@ std::vector<Component> createSolutionComponents(
 {
     std::vector<Component> components;
     //! \ogs_file_param{prj__chemical_system__solution__components}
-    auto components_config = config.getConfigSubtree("components");
+    auto const components_config = config.getConfigSubtree("components");
 
     for (
         auto const& component_config :

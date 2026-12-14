@@ -18,7 +18,7 @@ TEST(FileIO, TestFEFLOWMeshInterface)
                                 "/FileIO/small_cube_hex.fem");
 
     FileIO::FEFLOWMeshInterface feflowIO;
-    std::unique_ptr<MeshLib::Mesh const> mesh(
+    std::unique_ptr<MeshLib::Mesh const> const mesh(
         feflowIO.readFEFLOWFile(file_name));
 
     ASSERT_TRUE(static_cast<bool>(mesh));
@@ -41,7 +41,8 @@ TEST(FileIO, TestFEFLOWReadHexMesh)
     std::string const fname(TestInfoLib::TestInfo::data_path +
                             "/FileIO/FEFLOW/hex.fem");
     FileIO::FEFLOWMeshInterface feflowIO;
-    std::unique_ptr<MeshLib::Mesh const> mesh(feflowIO.readFEFLOWFile(fname));
+    std::unique_ptr<MeshLib::Mesh const> const mesh(
+        feflowIO.readFEFLOWFile(fname));
 
     EXPECT_EQ(12, mesh->getNumberOfNodes());
     EXPECT_EQ(2, mesh->getNumberOfElements());
@@ -57,7 +58,8 @@ TEST(FileIO, TestFEFLOWReadPrismMesh)
     std::string const fname(TestInfoLib::TestInfo::data_path +
                             "/FileIO/FEFLOW/prism.fem");
     FileIO::FEFLOWMeshInterface feflowIO;
-    std::unique_ptr<MeshLib::Mesh const> mesh(feflowIO.readFEFLOWFile(fname));
+    std::unique_ptr<MeshLib::Mesh const> const mesh(
+        feflowIO.readFEFLOWFile(fname));
 
     EXPECT_EQ(12, mesh->getNumberOfNodes());
     EXPECT_EQ(4, mesh->getNumberOfElements());
@@ -73,7 +75,8 @@ TEST(FileIO, TestFEFLOWReadHexPrismMesh)
     std::string const fname(TestInfoLib::TestInfo::data_path +
                             "/FileIO/FEFLOW/hex_prism.fem");
     FileIO::FEFLOWMeshInterface feflowIO;
-    std::unique_ptr<MeshLib::Mesh const> mesh(feflowIO.readFEFLOWFile(fname));
+    std::unique_ptr<MeshLib::Mesh const> const mesh(
+        feflowIO.readFEFLOWFile(fname));
 
     EXPECT_EQ(12, mesh->getNumberOfNodes());
     EXPECT_EQ(3, mesh->getNumberOfElements());
@@ -91,7 +94,8 @@ TEST(FileIO, TestFEFLOWReadTetMesh)
     std::string const fname(TestInfoLib::TestInfo::data_path +
                             "/FileIO/FEFLOW/tet.fem");
     FileIO::FEFLOWMeshInterface feflowIO;
-    std::unique_ptr<MeshLib::Mesh const> mesh(feflowIO.readFEFLOWFile(fname));
+    std::unique_ptr<MeshLib::Mesh const> const mesh(
+        feflowIO.readFEFLOWFile(fname));
 
     EXPECT_EQ(13, mesh->getNumberOfNodes());
     EXPECT_EQ(22, mesh->getNumberOfElements());
@@ -107,7 +111,8 @@ TEST(FileIO, TestFEFLOWReadPrismTetMesh)
     std::string const fname(TestInfoLib::TestInfo::data_path +
                             "/FileIO/FEFLOW/prism_tet.fem");
     FileIO::FEFLOWMeshInterface feflowIO;
-    std::unique_ptr<MeshLib::Mesh const> mesh(feflowIO.readFEFLOWFile(fname));
+    std::unique_ptr<MeshLib::Mesh const> const mesh(
+        feflowIO.readFEFLOWFile(fname));
 
     EXPECT_EQ(16, mesh->getNumberOfNodes());
     EXPECT_EQ(20, mesh->getNumberOfElements());
@@ -129,7 +134,8 @@ TEST(FileIO, TestFEFLOWReadMeshWithMaterialProperties)
         TestInfoLib::TestInfo::data_path +
         "/FileIO/FEFLOW/prism_with_material_properties.fem");
     FileIO::FEFLOWMeshInterface feflowIO;
-    std::unique_ptr<MeshLib::Mesh const> mesh(feflowIO.readFEFLOWFile(fname));
+    std::unique_ptr<MeshLib::Mesh const> const mesh(
+        feflowIO.readFEFLOWFile(fname));
 
     EXPECT_EQ(294u, mesh->getNumberOfNodes());
     EXPECT_EQ(380u, mesh->getNumberOfElements());

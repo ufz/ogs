@@ -219,7 +219,7 @@ TEST_F(ConvertToLinearMesh, GeneratedHexMeshRandomizedNodes)
             << "Quadratic mesh nodes permutation test failed: " << *result;
     }
 
-    auto clone_element_using_permuted_nodes = [&](Element* const e)
+    auto const clone_element_using_permuted_nodes = [&](Element* const e)
     {
         Node** nodes = new Node*[e->getNumberOfNodes()];
         for (std::size_t i = 0; i < e->getNumberOfNodes(); ++i)
@@ -238,9 +238,9 @@ TEST_F(ConvertToLinearMesh, GeneratedHexMeshRandomizedNodes)
                    back_inserter(new_quadratic_elements),
                    clone_element_using_permuted_nodes);
 
-    Mesh permuted_nodes_quadratic_mesh{"permuted_quadratic_mesh",
-                                       permuted_quadratic_nodes,
-                                       new_quadratic_elements};
+    Mesh const permuted_nodes_quadratic_mesh{"permuted_quadratic_mesh",
+                                             permuted_quadratic_nodes,
+                                             new_quadratic_elements};
     //
     // Test the quadratic meshes first.
     //

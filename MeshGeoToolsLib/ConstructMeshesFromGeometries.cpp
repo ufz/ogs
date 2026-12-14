@@ -43,7 +43,7 @@ constructAdditionalMeshesFromGeometries(
     auto const* bulk_mesh = dynamic_cast<MeshLib::NodePartitionedMesh const*>(
         &boundary_element_searcher.mesh);
 #endif
-    for (GeometryVec* const geometry_vec : geometries)
+    for (GeometryVec const* const geometry_vec : geometries)
     {
         // Each geometry_vec has a name, this is the first part of the full
         // name.

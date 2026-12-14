@@ -41,8 +41,8 @@ void LocalToGlobalIndexMap::findGlobalIndicesWithElementID(
             {
                 continue;
             }
-            MeshLib::Location l(mesh_id, MeshLib::MeshItemType::Node,
-                                (*n)->getID());
+            MeshLib::Location const l(mesh_id, MeshLib::MeshItemType::Node,
+                                      (*n)->getID());
             indices.push_back(_mesh_component_map.getGlobalIndex(l, comp_id));
         }
 
@@ -79,8 +79,8 @@ void LocalToGlobalIndexMap::findGlobalIndices(
             {
                 continue;
             }
-            MeshLib::Location l(mesh_id, MeshLib::MeshItemType::Node,
-                                (*n)->getID());
+            MeshLib::Location const l(mesh_id, MeshLib::MeshItemType::Node,
+                                      (*n)->getID());
             auto const global_index =
                 _mesh_component_map.getGlobalIndex(l, comp_id);
             if (global_index == std::numeric_limits<GlobalIndexType>::max())
@@ -366,7 +366,7 @@ std::vector<int> LocalToGlobalIndexMap::getElementVariableIDs(
     {
         for (int j = 0; j < getNumberOfVariableComponents(i); j++)
         {
-            auto comp_id = getGlobalComponent(i, j);
+            auto const comp_id = getGlobalComponent(i, j);
             if (!_rows(mesh_item_id, comp_id).empty())
             {
                 vec.push_back(i);

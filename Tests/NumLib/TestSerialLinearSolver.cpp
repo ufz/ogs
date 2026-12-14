@@ -56,7 +56,7 @@ TEST(NumLibSerialLinearSolver, Steady2DdiffusionQuadElem)
     // Construct a linear system
     //--------------------------------------------------------------------------
     // allocate a vector and matrix
-    MathLib::MatrixSpecifications ms{
+    MathLib::MatrixSpecifications const ms{
         local_to_global_index_map.dofSizeWithoutGhosts(),
         local_to_global_index_map.dofSizeWithoutGhosts(),
         &local_to_global_index_map.getGhostIndices(), nullptr};
@@ -72,7 +72,7 @@ TEST(NumLibSerialLinearSolver, Steady2DdiffusionQuadElem)
     std::vector<LocalAssembler*> local_assemblers;
     local_assemblers.resize(ex1.msh->getNumberOfElements());
 
-    auto local_asm_builder =
+    auto const local_asm_builder =
         [&](std::size_t const id,
             MeshLib::Element const& item) -> LocalAssembler*
     {
@@ -89,7 +89,8 @@ TEST(NumLibSerialLinearSolver, Steady2DdiffusionQuadElem)
         local_asm_builder, ex1.msh->getElements(), local_assemblers);
 
     // Call global assembler for each mesh element.
-    auto M_dummy = MathLib::MatrixVectorTraits<GlobalMatrix>::newInstance(ms);
+    auto const M_dummy =
+        MathLib::MatrixVectorTraits<GlobalMatrix>::newInstance(ms);
     A->setZero();
     auto const t = 0.0;
     GlobalExecutor::executeMemberOnDereferenced(
@@ -124,9 +125,9 @@ TEST(NumLibSerialLinearSolver, Steady2DdiffusionQuadElem)
         t_root.put_child("eigen", t_solver);
     }
     t_root.put("lis", "-i cg -p none -tol 1e-16 -maxiter 1000");
-    BaseLib::ConfigTree conf(std::move(t_root), "",
-                             BaseLib::ConfigTree::onerror,
-                             BaseLib::ConfigTree::onwarning);
+    BaseLib::ConfigTree const conf(std::move(t_root), "",
+                                   BaseLib::ConfigTree::onerror,
+                                   BaseLib::ConfigTree::onwarning);
 
     auto const linear_solver_parser =
         MathLib::LinearSolverOptionsParser<GlobalLinearSolver>{};

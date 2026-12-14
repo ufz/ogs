@@ -39,7 +39,7 @@ public:
     }
 };
 
-void pythonBindBoundaryCondition(pybind11::module& m)
+void pythonBindBoundaryCondition(pybind11::module const& m)
 {
     namespace py = pybind11;
 

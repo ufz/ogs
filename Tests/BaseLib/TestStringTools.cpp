@@ -78,7 +78,7 @@ TEST(BaseLibStringTools, TryParseVector_OnlyWhitespaceYieldsEmptyVector)
 TEST(BaseLibStringTools, TryParseVector_TrailingGarbageFailsAndReportsIndex)
 {
     std::size_t bad = 0;
-    auto v = BaseLib::tryParseVector<double>("1 2 3 xyz", &bad);
+    auto const v = BaseLib::tryParseVector<double>("1 2 3 xyz", &bad);
     EXPECT_FALSE(v.has_value());
     EXPECT_EQ(bad, 4u);  // error at token 4
 }
@@ -86,7 +86,7 @@ TEST(BaseLibStringTools, TryParseVector_TrailingGarbageFailsAndReportsIndex)
 TEST(BaseLibStringTools, TryParseVector_LeadingGarbageFailsAtToken1)
 {
     std::size_t bad = 0;
-    auto v = BaseLib::tryParseVector<double>("foo 1 2", &bad);
+    auto const v = BaseLib::tryParseVector<double>("foo 1 2", &bad);
     EXPECT_FALSE(v.has_value());
     EXPECT_EQ(bad, 1u);  // error at token 1
 }
@@ -94,7 +94,7 @@ TEST(BaseLibStringTools, TryParseVector_LeadingGarbageFailsAtToken1)
 TEST(BaseLibStringTools, TryParseVector_MixedNumberThenGarbageFailsAt2)
 {
     std::size_t bad = 0;
-    auto v = BaseLib::tryParseVector<double>("1 foo 3", &bad);
+    auto const v = BaseLib::tryParseVector<double>("1 foo 3", &bad);
     EXPECT_FALSE(v.has_value());
     EXPECT_EQ(bad, 2u);  // error at token 2
 }
@@ -102,7 +102,7 @@ TEST(BaseLibStringTools, TryParseVector_MixedNumberThenGarbageFailsAt2)
 TEST(BaseLibStringTools, TryParseVector_CommaSeparatedFailsAt2)
 {
     std::size_t bad = 0;
-    auto v = BaseLib::tryParseVector<double>("1,2 3", &bad);
+    auto const v = BaseLib::tryParseVector<double>("1,2 3", &bad);
     EXPECT_FALSE(v.has_value());
     EXPECT_EQ(bad, 2u);  // error at token 2
 }

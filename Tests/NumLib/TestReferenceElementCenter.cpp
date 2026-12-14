@@ -77,7 +77,7 @@ TYPED_TEST(ReferenceElementCenterTest, ReferenceElementCenter)
 
     using ShapeMatricesType = ShapeMatrixPolicyType<ShapeFunction, dim>;
 
-    NumLib::ReferenceElement<MeshElementType> reference_element;
+    NumLib::ReferenceElement<MeshElementType> const reference_element;
     auto const& element = reference_element.element;
 
     auto const N_centre =

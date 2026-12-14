@@ -28,10 +28,10 @@ class SolverByElementTypeRegistry final
     {
         std::unordered_map<std::type_index, SolverIntfPtr> solvers;
 
-        auto at_least_1D = []<typename ET>(ET*)
+        auto const at_least_1D = []<typename ET>(ET*)
         { return ET::Element::dimension >= 1; };
 
-        auto create_and_insert_solver = [&solvers]<typename ET>(ET*)
+        auto const create_and_insert_solver = [&solvers]<typename ET>(ET*)
         {
             using SolverImplementation =
                 SolverImplementationTplTpl<typename ET::ShapeFunction>;

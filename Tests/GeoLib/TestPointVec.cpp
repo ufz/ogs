@@ -182,7 +182,7 @@ TEST_F(PointVecTest, TestPointVecCtorRandomPoints)
     VectorOfPoints points;
     generateRandomPoints(points, 10000);
 
-    auto point_vec =
+    auto const point_vec =
         std::make_unique<GeoLib::PointVec>(name, std::move(points));
 }
 
@@ -191,6 +191,6 @@ TEST_F(PointVecTest, TestPointVecCtorRandomPointsLargeEps)
     VectorOfPoints points;
     generateRandomPoints(points, 10000);
 
-    auto point_vec = std::make_unique<GeoLib::PointVec>(
+    auto const point_vec = std::make_unique<GeoLib::PointVec>(
         name, std::move(points), GeoLib::PointVec::PointType::POINT, 1e-2);
 }

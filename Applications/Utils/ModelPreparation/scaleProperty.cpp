@@ -51,7 +51,7 @@ int main(int argc, char* argv[])
         true, "", "INPUT_FILE");
     cmd.add(mesh_arg);
 
-    std::vector<std::string> allowed_units{"mm/a", "mm/month", "m/s"};
+    std::vector<std::string> const allowed_units{"mm/a", "mm/month", "m/s"};
     TCLAP::ValuesConstraint<std::string> allowed_units_constraints{
         allowed_units};
     TCLAP::ValueArg<std::string> unit_arg("u",
@@ -66,7 +66,7 @@ int main(int argc, char* argv[])
     cmd.add(log_level_arg);
     cmd.parse(argc, argv);
 
-    BaseLib::MPI::Setup mpi_setup(argc, argv);
+    BaseLib::MPI::Setup const mpi_setup(argc, argv);
     BaseLib::initOGSLogger(log_level_arg.getValue());
 
     std::unique_ptr<MeshLib::Mesh> mesh(

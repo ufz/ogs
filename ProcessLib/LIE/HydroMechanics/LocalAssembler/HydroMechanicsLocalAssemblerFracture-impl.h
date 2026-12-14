@@ -70,13 +70,13 @@ HydroMechanicsLocalAssemblerFracture<ShapeFunctionDisplacement,
                                   ShapeMatricesTypePressure, DisplacementDim>(
             e, is_axially_symmetric, integration_method);
 
-    auto mat_id = (*_process_data.mesh_prop_materialIDs)[e.getID()];
-    auto frac_id = _process_data.map_materialID_to_fractureID[mat_id];
+    auto const mat_id = (*_process_data.mesh_prop_materialIDs)[e.getID()];
+    auto const frac_id = _process_data.map_materialID_to_fractureID[mat_id];
     _fracture_property = &_process_data.fracture_properties[frac_id];
 
     // Get element nodes for aperture0 interpolation from nodes to integration
     // point. The aperture0 parameter is time-independent.
-    typename ShapeMatricesTypeDisplacement::NodalVectorType
+    typename ShapeMatricesTypeDisplacement::NodalVectorType const
         aperture0_node_values =
             _fracture_property->aperture0.getNodalValuesOnElement(
                 e, /*time independent*/ 0);
@@ -86,7 +86,7 @@ HydroMechanicsLocalAssemblerFracture<ShapeFunctionDisplacement,
         _ip_data.emplace_back(*_process_data.fracture_model);
         auto const& sm_u = shape_matrices_u[ip];
         auto const& sm_p = shape_matrices_p[ip];
-        ParameterLib::SpatialPosition x_position = {
+        ParameterLib::SpatialPosition const x_position = {
             std::nullopt, _element.getID(),
             MathLib::Point3d(
                 NumLib::interpolateCoordinates<ShapeFunctionDisplacement,
@@ -149,16 +149,16 @@ void HydroMechanicsLocalAssemblerFracture<
     auto const g_prev =
         local_x_prev.segment(displacement_index, displacement_size);
 
-    auto rhs_p = local_b.segment(pressure_index, pressure_size);
-    auto rhs_g = local_b.segment(displacement_index, displacement_size);
-    auto J_pp = local_J.block(pressure_index, pressure_index, pressure_size,
-                              pressure_size);
-    auto J_pg = local_J.block(pressure_index, displacement_index, pressure_size,
-                              displacement_size);
-    auto J_gp = local_J.block(displacement_index, pressure_index,
-                              displacement_size, pressure_size);
-    auto J_gg = local_J.block(displacement_index, displacement_index,
-                              displacement_size, displacement_size);
+    auto const rhs_p = local_b.segment(pressure_index, pressure_size);
+    auto const rhs_g = local_b.segment(displacement_index, displacement_size);
+    auto const J_pp = local_J.block(pressure_index, pressure_index,
+                                    pressure_size, pressure_size);
+    auto const J_pg = local_J.block(pressure_index, displacement_index,
+                                    pressure_size, displacement_size);
+    auto const J_gp = local_J.block(displacement_index, pressure_index,
+                                    displacement_size, pressure_size);
+    auto const J_gg = local_J.block(displacement_index, displacement_index,
+                                    displacement_size, displacement_size);
 
     assembleBlockMatricesWithJacobian(t, dt, p, p_prev, g, g_prev, rhs_p, rhs_g,
                                       J_pp, J_pg, J_gg, J_gp);

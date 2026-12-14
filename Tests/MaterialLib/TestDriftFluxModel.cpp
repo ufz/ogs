@@ -88,7 +88,7 @@ TEST(MaterialLibDriftFluxModel, UpflowRootExistsAndIsAdmissible)
         double const C_0 =
             MaterialPropertyLib::driftFluxProfileParameter(dryness);
 
-        for (double v_mix : {1e-4, 1e-2, 0.5, 1.7, 12., 150.})
+        for (double const v_mix : {1e-4, 1e-2, 0.5, 1.7, 12., 150.})
         {
             auto const state = saturatedState(dryness, v_mix, C_0, u_gu);
             auto const alpha = computeVapourVoidFraction(state);
@@ -162,7 +162,7 @@ TEST(MaterialLibDriftFluxModel, NonPositiveDensityAbortsAssembly)
 {
     using namespace MaterialPropertyLib;
 
-    for (double vapour_density : {-25.8, 0.})
+    for (double const vapour_density : {-25.8, 0.})
     {
         EXPECT_THROW(
             computeVapourVoidFraction({.dryness = 0.3,
@@ -174,7 +174,7 @@ TEST(MaterialLibDriftFluxModel, NonPositiveDensityAbortsAssembly)
             NumLib::AssemblyException)
             << "vapour density = " << vapour_density;
     }
-    for (double liquid_density : {-502.5, 0.})
+    for (double const liquid_density : {-502.5, 0.})
     {
         EXPECT_THROW(
             computeVapourVoidFraction({.dryness = 0.3,
@@ -199,7 +199,7 @@ TEST(MaterialLibDriftFluxModel, NonFiniteDensityAbortsAssembly)
     double const nan = std::numeric_limits<double>::quiet_NaN();
     double const inf = std::numeric_limits<double>::infinity();
 
-    for (double vapour_density : {nan, -inf})
+    for (double const vapour_density : {nan, -inf})
     {
         EXPECT_THROW(
             computeVapourVoidFraction({.dryness = 0.3,
@@ -229,7 +229,7 @@ TEST(MaterialLibDriftFluxModel, SinglePhaseIgnoresAbsentPhaseDensity)
 
     double const nan = std::numeric_limits<double>::quiet_NaN();
 
-    for (double vapour_density : {-25.8, nan})
+    for (double const vapour_density : {-25.8, nan})
     {
         EXPECT_EQ(0., computeVapourVoidFraction(
                           {.dryness = 0.,
@@ -239,7 +239,7 @@ TEST(MaterialLibDriftFluxModel, SinglePhaseIgnoresAbsentPhaseDensity)
                            .C_0 = 1.12,
                            .u_gu = 0.21}));
     }
-    for (double liquid_density : {-502.5, nan})
+    for (double const liquid_density : {-502.5, nan})
     {
         EXPECT_EQ(1., computeVapourVoidFraction(
                           {.dryness = 1.,
@@ -274,7 +274,7 @@ TEST(MaterialLibDriftFluxModel, DriftReducesVoidFraction)
     double const C_0 = MaterialPropertyLib::driftFluxProfileParameter(dryness);
 
     double previous = homogeneousVoidFraction(dryness);
-    for (double u_gu : {0., 0.05, 0.21, 0.8, 3.})
+    for (double const u_gu : {0., 0.05, 0.21, 0.8, 3.})
     {
         auto const alpha =
             computeVapourVoidFraction(saturatedState(dryness, 1.7, C_0, u_gu));
@@ -424,7 +424,7 @@ TEST(MaterialLibDriftFluxModel, RestWithoutDriftIsTheProfileSlipLimit)
     // mixture velocity, and it is approached from both flow directions. At
     // rest the value is x / S itself, whereas for a moving mixture it is a
     // root of the quadratic, so the two agree only up to round-off.
-    for (double v_mix : {-25., -1.33, -1e-6, 1e-6, 1.33, 25.})
+    for (double const v_mix : {-25., -1.33, -1e-6, 1e-6, 1.33, 25.})
     {
         auto const moving =
             computeVapourVoidFraction(saturatedState(dryness, v_mix, C_0, 0.));
@@ -455,7 +455,7 @@ TEST(MaterialLibDriftFluxModel, SmallDrynessIsAccurate)
     double const u_gu = 0.21;
     double const v_mix = 1.7;
 
-    for (double dryness : {1e-3, 1e-6, 1e-9, 1e-12})
+    for (double const dryness : {1e-3, 1e-6, 1e-9, 1e-12})
     {
         double const C_0 =
             MaterialPropertyLib::driftFluxProfileParameter(dryness);
@@ -498,7 +498,7 @@ TEST(MaterialLibDriftFluxModel, BackflowMirrorsUpflow)
         double const C_0 =
             MaterialPropertyLib::driftFluxProfileParameter(dryness);
 
-        for (double v_mix : {1e-3, 0.1, 1.33, 25.})
+        for (double const v_mix : {1e-3, 0.1, 1.33, 25.})
         {
             auto const upflow = computeVapourVoidFraction(
                 saturatedState(dryness, v_mix, C_0, u_gu));
@@ -524,7 +524,7 @@ TEST(MaterialLibDriftFluxModel, DriftAlignmentIsIdempotent)
 
     double const u_gu = 0.21;
 
-    for (double v_mix : {-25., -1.33, -1e-3, 0., 1e-3, 1.33, 25.})
+    for (double const v_mix : {-25., -1.33, -1e-3, 0., 1e-3, 1.33, 25.})
     {
         double const aligned = alignedDriftFluxVelocity(u_gu, v_mix);
 
@@ -550,7 +550,7 @@ TEST(MaterialLibDriftFluxModel, SlipBracketMirrorsUnderFlowReversal)
     auto const slipBracket = [&](double const v)
     { return (C_0 - 1) * v + alignedDriftFluxVelocity(u_gu, v); };
 
-    for (double v_mix : {1e-3, 0.1, 1.33, 25.})
+    for (double const v_mix : {1e-3, 0.1, 1.33, 25.})
     {
         EXPECT_DOUBLE_EQ(slipBracket(v_mix), -slipBracket(-v_mix))
             << "v = " << v_mix;
@@ -570,7 +570,7 @@ TEST(MaterialLibDriftFluxModel, ContinuousAtFlowReversal)
     double const u_gu = 0.21;
 
     double previous = std::numeric_limits<double>::max();
-    for (double v_mix : {1e-2, 1e-4, 1e-6, 1e-8, 1e-10})
+    for (double const v_mix : {1e-2, 1e-4, 1e-6, 1e-8, 1e-10})
     {
         auto const alpha = computeVapourVoidFraction(
             saturatedState(dryness, v_mix, C_0, u_gu));
@@ -803,9 +803,9 @@ TEST(MaterialLibDriftFluxModel, ProfileParameterBelowOneStaysBelowFullVoid)
     double const v_mix = 1.7;
     double const u_gu = 0.21;
 
-    for (double C_0 : {0.5, 0.8, 0.95})
+    for (double const C_0 : {0.5, 0.8, 0.95})
     {
-        for (double dryness : {0.3, 0.6, 0.9, 0.99})
+        for (double const dryness : {0.3, 0.6, 0.9, 0.99})
         {
             auto const state = saturatedState(dryness, v_mix, C_0, u_gu);
             auto const alpha = computeVapourVoidFraction(state);
@@ -882,7 +882,7 @@ TEST(MaterialLibDriftFluxModel, MixtureSlipVanishesLinearlyAtFullVoidFraction)
 
     double previous_gamma = std::numeric_limits<double>::max();
     double previous_slope = 0.;
-    for (double liquid_fraction : {1e-2, 1e-3, 1e-4, 1e-5})
+    for (double const liquid_fraction : {1e-2, 1e-3, 1e-4, 1e-5})
     {
         double const dryness = 1 - liquid_fraction;
         double const C_0 =
@@ -923,7 +923,7 @@ TEST(MaterialLibDriftFluxModel, StateFactoryComposesTheClosureInputs)
     double const dryness = 0.3;
     double const temperature = 453.03;
 
-    for (double v_mix : {-25., -1.33, 0., 1.33, 25.})
+    for (double const v_mix : {-25., -1.33, 0., 1.33, 25.})
     {
         DriftFluxState const state =
             driftFluxState(dryness, temperature, rho_v, rho_l, v_mix);

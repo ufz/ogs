@@ -142,9 +142,9 @@ void GEOObjects::addPolylineVec(std::vector<Polyline*>&& lines,
                                 std::string const& name,
                                 PolylineVec::NameIdMap&& ply_names)
 {
-    auto lines_end = std::remove_if(
-        lines.begin(), lines.end(),
-        [](auto const* polyline) { return polyline->getNumberOfPoints() < 2; });
+    auto const lines_end =
+        std::remove_if(lines.begin(), lines.end(), [](auto const* polyline)
+                       { return polyline->getNumberOfPoints() < 2; });
     lines.erase(lines_end, lines.end());
 
     if (lines.empty())
@@ -162,7 +162,7 @@ bool GEOObjects::appendPolylineVec(const std::vector<Polyline*>& polylines,
 {
     // find an already existing PolylineVec object the given polylines will be
     // appended to
-    auto polyline_vec_it = findVectorByName(_ply_vecs, name);
+    auto const polyline_vec_it = findVectorByName(_ply_vecs, name);
     if (polyline_vec_it == _ply_vecs.end())
     {
         return false;
@@ -178,7 +178,7 @@ bool GEOObjects::appendPolylineVec(const std::vector<Polyline*>& polylines,
 const std::vector<Polyline*>* GEOObjects::getPolylineVec(
     const std::string& name) const
 {
-    std::size_t size(_ply_vecs.size());
+    std::size_t const size(_ply_vecs.size());
     for (std::size_t i = 0; i < size; i++)
     {
         if (_ply_vecs[i]->getName() == name)
@@ -194,7 +194,7 @@ const std::vector<Polyline*>* GEOObjects::getPolylineVec(
 
 const PolylineVec* GEOObjects::getPolylineVecObj(const std::string& name) const
 {
-    std::size_t size(_ply_vecs.size());
+    std::size_t const size(_ply_vecs.size());
     for (std::size_t i = 0; i < size; i++)
     {
         if (_ply_vecs[i]->getName() == name)
@@ -211,9 +211,9 @@ const PolylineVec* GEOObjects::getPolylineVecObj(const std::string& name) const
 bool GEOObjects::removePolylineVec(std::string const& name)
 {
     _callbacks->removePolylineVec(name);
-    auto it = std::find_if(_ply_vecs.begin(), _ply_vecs.end(),
-                           [&name](PolylineVec const* const v)
-                           { return v->getName() == name; });
+    auto const it = std::find_if(_ply_vecs.begin(), _ply_vecs.end(),
+                                 [&name](PolylineVec const* const v)
+                                 { return v->getName() == name; });
     if (it != _ply_vecs.end())
     {
         delete *it;
@@ -238,7 +238,7 @@ void GEOObjects::addSurfaceVec(std::vector<Surface*>&& sfc,
 bool GEOObjects::appendSurfaceVec(const std::vector<Surface*>& surfaces,
                                   const std::string& name)
 {
-    auto surface_vec_to_append_it = findVectorByName(_sfc_vecs, name);
+    auto const surface_vec_to_append_it = findVectorByName(_sfc_vecs, name);
     if (surface_vec_to_append_it != _sfc_vecs.end())
     {
         for (auto& surface : surfaces)
@@ -259,7 +259,7 @@ bool GEOObjects::appendSurfaceVec(const std::vector<Surface*>& surfaces,
 const std::vector<Surface*>* GEOObjects::getSurfaceVec(
     const std::string& name) const
 {
-    auto surface_vec_it = findVectorByName(_sfc_vecs, name);
+    auto const surface_vec_it = findVectorByName(_sfc_vecs, name);
     if (surface_vec_it != _sfc_vecs.end())
     {
         return &(*surface_vec_it)->getVector();
@@ -287,7 +287,7 @@ bool GEOObjects::removeSurfaceVec(const std::string& name)
 
 const SurfaceVec* GEOObjects::getSurfaceVecObj(const std::string& name) const
 {
-    auto surface_vec_it = findVectorByName(_sfc_vecs, name);
+    auto const surface_vec_it = findVectorByName(_sfc_vecs, name);
     if (surface_vec_it != _sfc_vecs.end())
     {
         return *surface_vec_it;
@@ -545,9 +545,9 @@ void GEOObjects::renameGeometry(std::string const& old_name,
 {
     _callbacks->renameGeometry(old_name, new_name);
 
-    auto rename = [&old_name, &new_name](auto const& container)
+    auto const rename = [&old_name, &new_name](auto const& container)
     {
-        auto it = findVectorByName(container, old_name);
+        auto const it = findVectorByName(container, old_name);
         if (it != container.end())
         {
             (*it)->setName(new_name);
@@ -568,7 +568,7 @@ void markUnusedPoints(GEOObjects const& geo_objects,
     if (ply_obj)
     {
         std::vector<GeoLib::Polyline*> const& lines(ply_obj->getVector());
-        for (auto* line : lines)
+        for (auto const* line : lines)
         {
             std::size_t const n_pnts(line->getNumberOfPoints());
             for (std::size_t i = 0; i < n_pnts; ++i)
@@ -583,7 +583,7 @@ void markUnusedPoints(GEOObjects const& geo_objects,
     if (sfc_obj)
     {
         std::vector<GeoLib::Surface*> const& surfaces = sfc_obj->getVector();
-        for (auto* sfc : surfaces)
+        for (auto const* sfc : surfaces)
         {
             std::size_t const n_tri(sfc->getNumberOfTriangles());
             for (std::size_t i = 0; i < n_tri; ++i)
@@ -650,7 +650,7 @@ const GeoLib::GeoObject* GEOObjects::getGeoObject(
     GeoLib::GEOTYPE type,
     const std::string& geo_obj_name) const
 {
-    GeoLib::GeoObject* geo_obj(nullptr);
+    GeoLib::GeoObject const* geo_obj(nullptr);
     switch (type)
     {
         case GeoLib::GEOTYPE::POINT:

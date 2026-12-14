@@ -142,9 +142,9 @@ void ThermoMechanicsProcess<DisplacementDim>::initializeConcreteProcess(
         NumLib::IntegrationOrder{integration_order}, mesh.isAxiallySymmetric(),
         _process_data);
 
-    auto add_secondary_variable = [&](std::string const& name,
-                                      int const num_components,
-                                      auto get_ip_values_function)
+    auto const add_secondary_variable = [&](std::string const& name,
+                                            int const num_components,
+                                            auto get_ip_values_function)
     {
         _secondary_variables.addSecondaryVariable(
             name,
@@ -222,7 +222,7 @@ void ThermoMechanicsProcess<DisplacementDim>::assembleConcreteProcess(
 {
     DBUG("Assemble ThermoMechanicsProcess.");
 
-    std::vector<NumLib::LocalToGlobalIndexMap const*> dof_table = {
+    std::vector<NumLib::LocalToGlobalIndexMap const*> const dof_table = {
         _local_to_global_index_map.get()};
 
     // Call global assembler for each local assembly item.
@@ -288,7 +288,7 @@ void ThermoMechanicsProcess<DisplacementDim>::
         process_id, &b, &Jac);
 
     // TODO (naumov): Refactor the copy rhs part. This is copy from HM.
-    auto copyRhs = [&](int const variable_id, auto& output_vector)
+    auto const copyRhs = [&](int const variable_id, auto& output_vector)
     {
         if (_use_monolithic_scheme)
         {

@@ -84,7 +84,7 @@ void GeoMapper::mapOnMesh(MeshLib::Mesh const* const mesh)
     }
 
     // init grid
-    MathLib::Point3d origin(std::array<double, 3>{{0, 0, 0}});
+    MathLib::Point3d const origin(std::array<double, 3>{{0, 0, 0}});
     std::vector<MeshLib::Node> flat_nodes;
     flat_nodes.reserve(_surface_mesh->getNumberOfNodes());
     // copy nodes and project the copied nodes to the x-y-plane, i.e. set
@@ -128,15 +128,15 @@ void GeoMapper::mapStationData(std::vector<GeoLib::Point*> const& points)
     double max_val(0);
     if (_surface_mesh)
     {
-        GeoLib::AABB bounding_box(_surface_mesh->getNodes().begin(),
-                                  _surface_mesh->getNodes().end());
+        GeoLib::AABB const bounding_box(_surface_mesh->getNodes().begin(),
+                                        _surface_mesh->getNodes().end());
         min_val = bounding_box.getMinPoint()[2];
         max_val = bounding_box.getMaxPoint()[2];
     }
 
     for (auto* pnt : points)
     {
-        double offset =
+        double const offset =
             (_grid)
                 ? (getMeshElevation((*pnt)[0], (*pnt)[1], min_val, max_val) -
                    (*pnt)[2])
@@ -289,7 +289,7 @@ static std::vector<MathLib::Point3d> computeElementSegmentIntersections(
     {
         auto const edge =
             std::unique_ptr<MeshLib::Element const>(elem.getEdge(k));
-        GeoLib::LineSegment elem_segment{
+        GeoLib::LineSegment const elem_segment{
             new GeoLib::Point(*dynamic_cast<MathLib::Point3d*>(
                                   const_cast<MeshLib::Node*>(edge->getNode(0))),
                               0),
@@ -402,7 +402,7 @@ static std::vector<GeoLib::LineSegment> mapLineSegment(
     // segment
     if (beg_elem == nullptr)
     {
-        auto min_dist_segment = std::min_element(
+        auto const min_dist_segment = std::min_element(
             sub_segments.begin(), sub_segments.end(),
             [&beg_pnt](GeoLib::LineSegment const& seg0,
                        GeoLib::LineSegment const& seg1)
@@ -464,12 +464,11 @@ getCandidateElementsForLineSegmentIntersection(
     seg_deep_copy.getEndPoint()[2] = mesh_element_grid.getMaxPoint()[2];
     std::array<MathLib::Point3d, 2> const pnts{
         {seg_deep_copy.getBeginPoint(), seg_deep_copy.getEndPoint()}};
-    GeoLib::AABB aabb(pnts.cbegin(), pnts.cend());
+    GeoLib::AABB const aabb(pnts.cbegin(), pnts.cend());
 
     // TODO TF: remove after getElementsInVolume interface change
-    auto convert_to_Point3d = [](Eigen::Vector3d const& v) {
-        return MathLib::Point3d{std::array{v[0], v[1], v[2]}};
-    };
+    auto const convert_to_Point3d = [](Eigen::Vector3d const& v)
+    { return MathLib::Point3d{std::array{v[0], v[1], v[2]}}; };
 
     auto const min = convert_to_Point3d(aabb.getMinPoint());
     auto const max = convert_to_Point3d(aabb.getMaxPoint());
@@ -546,7 +545,7 @@ static void mapPolylineOnSurfaceMesh(
         auto candidate_elements(getCandidateElementsForLineSegmentIntersection(
             mesh_element_grid, *segment_it));
 
-        auto mapPoint = [&candidate_elements](MathLib::Point3d& p)
+        auto const mapPoint = [&candidate_elements](MathLib::Point3d& p)
         {
             auto const* elem(
                 findElementContainingPointXY(candidate_elements, p));
@@ -583,7 +582,7 @@ static void mapPolylineOnSurfaceMesh(
         }
 
         // map the line segment (and if necessary for the mapping partition it)
-        std::vector<GeoLib::LineSegment> sub_segments(mapLineSegment(
+        std::vector<GeoLib::LineSegment> const sub_segments(mapLineSegment(
             *segment_it, candidate_elements, beg_elem, end_elem));
 
         if (sub_segments.empty())

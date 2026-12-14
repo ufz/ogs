@@ -22,8 +22,8 @@ TEST(MathLibSupportingPoints, SortsValuesAlong)
 
 TEST(MathLibSupportingPoints, InvalidInputIsRejected)
 {
-    auto check = [](std::vector<double> x, std::vector<double> y,
-                    std::size_t const min_size, bool const sorted)
+    auto const check = [](std::vector<double> x, std::vector<double> y,
+                          std::size_t const min_size, bool const sorted)
     { MathLib::sortAndCheckSupportingPoints(x, y, min_size, "test", sorted); };
 
     EXPECT_NO_THROW(check({1}, {10}, 1, false));

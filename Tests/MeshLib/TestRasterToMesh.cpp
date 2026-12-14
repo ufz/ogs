@@ -112,7 +112,7 @@ TEST_F(RasterToMeshTest, convertRasterToTriMeshValue)
 
     ASSERT_EQ(1, mesh->getProperties().size());
 
-    MeshLib::PropertyVector<double>* const prop =
+    MeshLib::PropertyVector<double> const* const prop =
         mesh->getProperties().getPropertyVector<double>("test");
     ASSERT_TRUE(prop != nullptr);
     ASSERT_EQ(2 * _n_pix, prop->size());
@@ -143,7 +143,7 @@ TEST_F(RasterToMeshTest, convertRasterToQuadMeshValue)
 
     ASSERT_EQ(1, mesh->getProperties().size());
 
-    MeshLib::PropertyVector<double>* const prop =
+    MeshLib::PropertyVector<double> const* const prop =
         mesh->getProperties().getPropertyVector<double>("test");
     ASSERT_TRUE(prop != nullptr);
     ASSERT_EQ(_n_pix, prop->size());
@@ -174,7 +174,7 @@ TEST_F(RasterToMeshTest, convertRasterToPrismMeshValue)
 
     ASSERT_EQ(1, mesh->getProperties().size());
 
-    MeshLib::PropertyVector<double>* const prop =
+    MeshLib::PropertyVector<double> const* const prop =
         mesh->getProperties().getPropertyVector<double>("test");
     ASSERT_TRUE(prop != nullptr);
     ASSERT_EQ(2 * _n_pix, prop->size());
@@ -205,7 +205,7 @@ TEST_F(RasterToMeshTest, convertRasterToHexMeshValue)
 
     ASSERT_EQ(1, mesh->getProperties().size());
 
-    MeshLib::PropertyVector<int>* const prop =
+    MeshLib::PropertyVector<int> const* const prop =
         mesh->getProperties().getPropertyVector<int>("MaterialIDs");
     ASSERT_TRUE(prop != nullptr);
     ASSERT_EQ(_n_pix, prop->size());

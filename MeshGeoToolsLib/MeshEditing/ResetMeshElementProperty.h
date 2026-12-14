@@ -73,7 +73,7 @@ void resetMeshElementProperty(MeshLib::Mesh& mesh,
                has_element_required_material_id(e.getID());
     };
 
-    auto compute_value = [&](MeshLib::Element const* const e) -> PT
+    auto const compute_value = [&](MeshLib::Element const* const e) -> PT
     { return is_valid_element(*e) ? new_property_value : (*pv)[e->getID()]; };
 
     pv->assign(mesh.getElements() | ranges::views::transform(compute_value));

@@ -97,7 +97,7 @@ public:
         unsigned const n_integration_points =
             _integration_method.getNumberOfPoints();
 
-        NodalVectorType pressure =
+        NodalVectorType const pressure =
             _pressure.getNodalValuesOnElement(_element, t);
 
         for (unsigned ip = 0; ip < n_integration_points; ip++)

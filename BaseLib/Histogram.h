@@ -78,8 +78,8 @@ public:
         auto it = data_.begin();
         for (unsigned int bin = 0; bin < nr_bins_; bin++)
         {
-            auto itEnd = std::upper_bound(it, data_.end(),
-                                          min_ + (bin + 1) * bin_width_);
+            auto const itEnd = std::upper_bound(it, data_.end(),
+                                                min_ + (bin + 1) * bin_width_);
             histogram_[bin] = std::distance(it, itEnd);
             it = itEnd;
         }

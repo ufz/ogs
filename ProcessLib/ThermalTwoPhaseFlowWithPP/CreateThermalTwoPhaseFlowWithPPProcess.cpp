@@ -138,7 +138,7 @@ std::unique_ptr<Process> createThermalTwoPhaseFlowWithPPProcess(
     }
 
     //! \ogs_file_param{prj__processes__process__THERMAL_TWOPHASE_WITH_PP__mass_lumping}
-    auto mass_lumping = config.getConfigParameter<bool>("mass_lumping");
+    auto const mass_lumping = config.getConfigParameter<bool>("mass_lumping");
 
     auto media_map =
         MaterialPropertyLib::createMaterialSpatialDistributionMap(media, mesh);

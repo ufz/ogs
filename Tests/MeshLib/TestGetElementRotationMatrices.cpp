@@ -54,7 +54,7 @@ TEST(MeshLib, GetElementRotationMatrices3DMesh)
     elements.push_back(new MeshLib::Tri(tri_element_nodes));
 
     // One inclined line element:
-    std::array<MeshLib::Node*, 2> line_element_nodes{nodes[6], nodes[8]};
+    std::array<MeshLib::Node*, 2> const line_element_nodes{nodes[6], nodes[8]};
     elements.push_back(new MeshLib::Line(line_element_nodes));
 
     std::vector<std::unique_ptr<MeshLib::Mesh>> meshes;
@@ -148,7 +148,7 @@ TEST(MeshLib, GetElementRotationMatrices2DMesh)
     elements.push_back(new MeshLib::Tri(tri_element_nodes));
 
     // One inclined line element:
-    std::array<MeshLib::Node*, 2> line_element_nodes{nodes[0], nodes[2]};
+    std::array<MeshLib::Node*, 2> const line_element_nodes{nodes[0], nodes[2]};
     elements.push_back(new MeshLib::Line(line_element_nodes));
 
     std::vector<std::unique_ptr<MeshLib::Mesh>> meshes;

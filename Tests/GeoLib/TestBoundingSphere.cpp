@@ -48,7 +48,7 @@ TEST(GeoLib, TestBoundingSphere)
          * Tests if a smaller number of points than available is used if the
          * resulting sphere is smaller. Expected result is C=(1,0,0), r=1
          */
-        GeoLib::MinimalBoundingSphere s(pnts);
+        GeoLib::MinimalBoundingSphere const s(pnts);
         MathLib::Point3d center = s.getCenter();
         ASSERT_NEAR(1.0, center[0], std::numeric_limits<double>::epsilon());
         ASSERT_NEAR(0.0, center[1], std::numeric_limits<double>::epsilon());
@@ -71,7 +71,7 @@ TEST(GeoLib, TestBoundingSphere)
          * r=1.058
          */
         (*pnts[2])[2] -= 1.4;
-        GeoLib::MinimalBoundingSphere s(pnts);
+        GeoLib::MinimalBoundingSphere const s(pnts);
         MathLib::Point3d center = s.getCenter();
         ASSERT_NEAR(1.0, center[0], 0.0001);
         ASSERT_NEAR(0.0246, center[1], 0.0001);
@@ -101,7 +101,7 @@ TEST(GeoLib, TestBoundingSphere)
          * A "cube" where one node is pushed slightly towards the centre (and
          * should be ignored). Expected result is C=(0.5,0.5,0.5), r=0.866
          */
-        GeoLib::MinimalBoundingSphere s(pnts);
+        GeoLib::MinimalBoundingSphere const s(pnts);
         MathLib::Point3d center = s.getCenter();
         ASSERT_NEAR(0.5, center[0], std::numeric_limits<double>::epsilon());
         ASSERT_NEAR(0.5, center[1], std::numeric_limits<double>::epsilon());
@@ -114,7 +114,7 @@ TEST(GeoLib, TestBoundingSphere)
      * resulting sphere larger). Expected result is C=(0.5,0.5,0.6), r=0.9273
      */
     (*pnts[7])[2] += 0.3;
-    GeoLib::MinimalBoundingSphere s(pnts);
+    GeoLib::MinimalBoundingSphere const s(pnts);
     {
         MathLib::Point3d center = s.getCenter();
         ASSERT_NEAR(0.5, center[0], std::numeric_limits<double>::epsilon());
@@ -124,9 +124,9 @@ TEST(GeoLib, TestBoundingSphere)
     }
 
     /// Calculates the bounding sphere of points on a bounding sphere
-    auto sphere_points = std::unique_ptr<std::vector<MathLib::Point3d*>>(
+    auto const sphere_points = std::unique_ptr<std::vector<MathLib::Point3d*>>(
         getRandomSpherePoints(s.getCenter(), s.getRadius(), 1000));
-    GeoLib::MinimalBoundingSphere t(*sphere_points);
+    GeoLib::MinimalBoundingSphere const t(*sphere_points);
     for (auto p : *sphere_points)
     {
         delete p;

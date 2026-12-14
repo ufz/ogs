@@ -30,7 +30,7 @@ static bool checkCompression()
 {
     // Check if gzip compression is available and can be used for both
     // compression and decompression.
-    if (htri_t avail = H5Zfilter_avail(H5Z_FILTER_DEFLATE); !avail)
+    if (htri_t const avail = H5Zfilter_avail(H5Z_FILTER_DEFLATE); !avail)
     {
         WARN("gzip filter not available.\n");
         return false;

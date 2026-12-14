@@ -26,7 +26,7 @@ TEST(MathLib, Point3dConstructors)
     ASSERT_EQ(p0[2], p0_copy[2]);
 
     // *** test constructor taking std::array
-    std::array array = {0.0, 1.0, 2.0};
+    std::array const array = {0.0, 1.0, 2.0};
     Point3d p3(array);
     ASSERT_EQ(0.0, p3[0]);
     ASSERT_EQ(1.0, p3[1]);

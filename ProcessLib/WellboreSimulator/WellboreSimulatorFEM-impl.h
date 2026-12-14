@@ -101,13 +101,13 @@ void WellboreSimulatorFEM<ShapeFunction, GlobalDim>::assemble(
     auto const r_i = r_o - t_p;
 
     // get reservoir properties
-    NodalVectorType T_r =
+    NodalVectorType const T_r =
         _process_data.reservoir_properties.temperature.getNodalValuesOnElement(
             _element, t);
-    NodalVectorType p_r =
+    NodalVectorType const p_r =
         _process_data.reservoir_properties.pressure.getNodalValuesOnElement(
             _element, t);
-    NodalVectorType PI =
+    NodalVectorType const PI =
         _process_data.productivity_index.getNodalValuesOnElement(_element, t);
     auto const k_r =
         _process_data.reservoir_properties.thermal_conductivity(t, pos)[0];
@@ -148,7 +148,7 @@ void WellboreSimulatorFEM<ShapeFunction, GlobalDim>::assemble(
         NumLib::shapeFunctionInterpolate(local_x_prev, N, p_prev_int_pt,
                                          v_prev_int_pt, h_prev_int_pt);
 
-        double vdot_int_pt = (v_int_pt - v_prev_int_pt) / dt;
+        double const vdot_int_pt = (v_int_pt - v_prev_int_pt) / dt;
 
         // calculate fluid properties
 
@@ -281,7 +281,7 @@ void WellboreSimulatorFEM<ShapeFunction, GlobalDim>::assemble(
         mix_density =
             vapour_water_density * alpha + liquid_water_density * (1 - alpha);
 
-        auto& mix_density_prev = ip_data.mix_density_prev;
+        auto const& mix_density_prev = ip_data.mix_density_prev;
         vars.density = mix_density;
 
         auto const rho_dot = (mix_density - mix_density_prev) / dt;
@@ -362,7 +362,7 @@ void WellboreSimulatorFEM<ShapeFunction, GlobalDim>::assemble(
         // mass exchange with reservoir
         double const p_r_int_pt = N.dot(p_r);
         double const PI_int_pt = N.dot(PI);
-        double Q_mx = PI_int_pt * (p_int_pt - p_r_int_pt);
+        double const Q_mx = PI_int_pt * (p_int_pt - p_r_int_pt);
 
         // advective momentum and energy exchange with reservoir due to the mass
         // exchange
@@ -416,7 +416,7 @@ void WellboreSimulatorFEM<ShapeFunction, GlobalDim>::assemble(
 
         if (_process_data.has_gravity)
         {
-            NodalVectorType gravity_operator =
+            NodalVectorType const gravity_operator =
                 N.transpose() * b * w * _element_direction[2];
 
             Bv.noalias() += gravity_operator * mix_density;

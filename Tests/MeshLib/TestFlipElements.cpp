@@ -82,7 +82,7 @@ TEST(MeshLib, FlipHexMesh)
 {
     std::unique_ptr<MeshLib::Mesh> mesh(
         MeshToolsLib::MeshGenerator::generateRegularHexMesh(2, 2));
-    std::unique_ptr<MeshLib::Mesh> result(
+    std::unique_ptr<MeshLib::Mesh> const result(
         MeshToolsLib::createFlippedMesh(*mesh));
 
     ASSERT_EQ(nullptr, result);
@@ -91,10 +91,10 @@ TEST(MeshLib, FlipHexMesh)
     {
         nodes.push_back(new MeshLib::Node(*mesh->getNode(i)));
     }
-    std::unique_ptr<MeshLib::Element> elem(
+    std::unique_ptr<MeshLib::Element> const elem(
         MeshToolsLib::createFlippedElement(*mesh->getElement(0), nodes));
     ASSERT_EQ(nullptr, elem);
-    for (MeshLib::Node* n : nodes)
+    for (MeshLib::Node const* n : nodes)
     {
         delete n;
     }
@@ -104,7 +104,7 @@ TEST(MeshLib, DoubleFlipQuadMesh)
 {
     std::unique_ptr<MeshLib::Mesh> mesh(
         MeshToolsLib::MeshGenerator::generateRegularQuadMesh(5, 5));
-    std::unique_ptr<MeshLib::Mesh> result(
+    std::unique_ptr<MeshLib::Mesh> const result(
         MeshToolsLib::createFlippedMesh(*mesh));
     std::unique_ptr<MeshLib::Mesh> result2(
         MeshToolsLib::createFlippedMesh(*result));

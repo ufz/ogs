@@ -56,8 +56,8 @@ TYPED_TEST(MaterialLib_TangentOperatorBlocksView, Test1)
 
     MSM::OGSMFrontTangentOperatorBlocksView<
         dim,
-        MSM::ForcesGradsCombinations<Gradients, TDynForces, ExtStateVars>::type>
-        view(to_blocks);
+        MSM::ForcesGradsCombinations<Gradients, TDynForces, ExtStateVars>::
+            type> const view(to_blocks);
 
     MSM::OGSMFrontTangentOperatorData data{};
     data.data.resize(total_data_size);
@@ -160,8 +160,8 @@ TYPED_TEST(MaterialLib_TangentOperatorBlocksView, Test2)
 
     MSM::OGSMFrontTangentOperatorBlocksView<
         dim,
-        MSM::ForcesGradsCombinations<Gradients, TDynForces, ExtStateVars>::type>
-        view(to_blocks);
+        MSM::ForcesGradsCombinations<Gradients, TDynForces, ExtStateVars>::
+            type> const view(to_blocks);
 
     MSM::OGSMFrontTangentOperatorData data{};
     data.data.resize(total_data_size);
@@ -258,7 +258,7 @@ TYPED_TEST(MaterialLib_TangentOperatorBlocksView, UnusedMFrontBlock)
         dim,
         MSM::ForcesGradsCombinations<Gradients, TDynForces, ExtStateVars>::
             type>;
-    ASSERT_ANY_THROW({ View view(to_blocks); });
+    ASSERT_ANY_THROW({ View const view(to_blocks); });
     // The constructor of View calls OGS_FATAL if MFront provides a tangent
     // operator block for which there is no entry in ForcesGradsCombinations,
     // i.e., that cannot be accessed in OGS through the view.

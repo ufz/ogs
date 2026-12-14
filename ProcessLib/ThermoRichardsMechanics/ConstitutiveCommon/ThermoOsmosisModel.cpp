@@ -19,7 +19,7 @@ void ThermoOsmosisModel<DisplacementDim>::eval(
     namespace MPL = MaterialPropertyLib;
     // Holds no primary variables: the properties read below are evaluated by
     // the models this one takes its data from, not here.
-    MPL::VariableArray variables;
+    MPL::VariableArray const variables;
 
     // Ki is row-major, the helper takes the default column-major layout.
     Eigen::Matrix<double, DisplacementDim, DisplacementDim> const

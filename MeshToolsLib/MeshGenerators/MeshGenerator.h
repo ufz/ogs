@@ -50,8 +50,8 @@ std::vector<MeshLib::Node*> generateRegularNodes(
  * \return a vector of created mesh nodes
  */
 std::vector<MeshLib::Node*> generateRegularNodes(
-    std::vector<double>& vec_x_coords,
-    std::vector<double>& vec_y_coords,
+    std::vector<double> const& vec_x_coords,
+    std::vector<double> const& vec_y_coords,
     const MathLib::Point3d& origin = MathLib::ORIGIN);
 
 /**
@@ -63,9 +63,9 @@ std::vector<MeshLib::Node*> generateRegularNodes(
  * \return a vector of created mesh nodes
  */
 std::vector<MeshLib::Node*> generateRegularNodes(
-    std::vector<double>& vec_x_coords,
-    std::vector<double>& vec_y_coords,
-    std::vector<double>& vec_z_coords,
+    std::vector<double> const& vec_x_coords,
+    std::vector<double> const& vec_y_coords,
+    std::vector<double> const& vec_z_coords,
     const MathLib::Point3d& origin = MathLib::ORIGIN);
 
 /**

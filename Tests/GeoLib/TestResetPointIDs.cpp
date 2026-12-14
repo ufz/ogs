@@ -28,8 +28,8 @@ struct GeoLibResetPolylinePointIDs : public testing::Test
 
 TEST_F(GeoLibResetPolylinePointIDs, Empty)
 {
-    auto polyline = GeoLib::createPolyline(*point_vec, {});
-    std::vector<std::size_t> empty_mapping{};
+    auto const polyline = GeoLib::createPolyline(*point_vec, {});
+    std::vector<std::size_t> const empty_mapping{};
     ASSERT_THROW(GeoLib::resetPointIDs(*(polyline.get()), empty_mapping),
                  std::runtime_error);
 }

@@ -361,7 +361,7 @@ struct ProcessLibForwardDifferencesJacobianAssembler : public ::testing::Test
         fillRandomlyConstrainedAbsoluteValues(x, 0.5, 1.5);
         fillRandomlyConstrainedAbsoluteValues(xdot, 0.5, 1.5);
 
-        double dt = randomReal();
+        double const dt = randomReal();
 
         testInner(x, xdot, dt);
     }
@@ -424,7 +424,7 @@ struct ProcessLibCentralDifferencesJacobianAssembler : public ::testing::Test
         fillRandomlyConstrainedAbsoluteValues(x, 0.5, 1.5);
         fillRandomlyConstrainedAbsoluteValues(xdot, 0.5, 1.5);
 
-        double dt = randomReal();
+        double const dt = randomReal();
 
         testInner(x, xdot, dt);
     }

@@ -74,7 +74,7 @@ void calculateFluxCorrectedTransportSerial(
         }
     }
 
-    auto& M_raw = M.getRawMatrix();
+    auto const& M_raw = M.getRawMatrix();
     for (int k = 0; k < M_raw.outerSize(); ++k)
     {
         for (RawMatrixType::InnerIterator it(M_raw, k); it; ++it)
@@ -98,7 +98,7 @@ void calculateFluxCorrectedTransportSerial(
     auto R_plus = newZeroedInstance<GlobalVector>(matrix_specification);
     auto R_minus = newZeroedInstance<GlobalVector>(matrix_specification);
 
-    auto& F_raw = F->getRawMatrix();
+    auto const& F_raw = F->getRawMatrix();
     for (int k = 0; k < F_raw.outerSize(); ++k)
     {
         for (RawMatrixType::InnerIterator it(F_raw, k); it; ++it)
@@ -113,12 +113,12 @@ void calculateFluxCorrectedTransportSerial(
                 double const x_prev_j = x_prev[process_id]->get(it.col());
 
                 double const Q_plus_i = Q_plus->get(it.row());
-                double Q_plus_i_tmp =
+                double const Q_plus_i_tmp =
                     std::max({Q_plus_i, 0., x_prev_j - x_prev_i});
                 Q_plus->set(it.row(), Q_plus_i_tmp);
 
                 double const Q_minus_i = Q_minus->get(it.row());
-                double Q_minus_i_tmp =
+                double const Q_minus_i_tmp =
                     std::min({Q_minus_i, 0., x_prev_j - x_prev_i});
                 Q_minus->set(it.row(), Q_minus_i_tmp);
             }

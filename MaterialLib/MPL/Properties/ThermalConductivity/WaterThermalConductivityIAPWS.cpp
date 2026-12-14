@@ -81,7 +81,7 @@ double computeBarLambda0Factor(const double barT)
 {
     double sum_val = 0.;
     double barT_i = 1.;
-    for (double value : Li)
+    for (double const value : Li)
     {
         sum_val += (value / barT_i);
         barT_i *= barT;

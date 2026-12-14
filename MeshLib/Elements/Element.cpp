@@ -112,7 +112,7 @@ std::ostream& operator<<(std::ostream& os, Element const& e)
 
 bool areNeighbors(Element const* const element, Element const* const other)
 {
-    unsigned nNeighbors(element->getNumberOfNeighbors());
+    unsigned const nNeighbors(element->getNumberOfNeighbors());
     for (unsigned i = 0; i < nNeighbors; i++)
     {
         if (element->getNeighbor(i) == other)

@@ -41,7 +41,7 @@ int main(int argc, char* argv[])
     cmd.add(log_level_arg);
     cmd.parse(argc, argv);
 
-    BaseLib::MPI::Setup mpi_setup(argc, argv);
+    BaseLib::MPI::Setup const mpi_setup(argc, argv);
     BaseLib::initOGSLogger(log_level_arg.getValue());
 
     WARN(
@@ -50,19 +50,19 @@ int main(int argc, char* argv[])
         "you use this tool, please make sure that the field data of the VTU "
         "file are not used in an OGS simulation.");
 
-    vtkSmartPointer<vtkXMLPUnstructuredGridReader> reader =
+    vtkSmartPointer<vtkXMLPUnstructuredGridReader> const reader =
         vtkSmartPointer<vtkXMLPUnstructuredGridReader>::New();
     reader->SetFileName(input_arg.getValue().c_str());
 
-    vtkSmartPointer<vtkRemoveGhosts> ghosts =
+    vtkSmartPointer<vtkRemoveGhosts> const ghosts =
         vtkSmartPointer<vtkRemoveGhosts>::New();
     ghosts->SetInputConnection(reader->GetOutputPort());
 
-    vtkSmartPointer<vtkCleanUnstructuredGrid> clean =
+    vtkSmartPointer<vtkCleanUnstructuredGrid> const clean =
         vtkSmartPointer<vtkCleanUnstructuredGrid>::New();
     clean->SetInputConnection(ghosts->GetOutputPort());
 
-    vtkSmartPointer<vtkXMLUnstructuredGridWriter> writer =
+    vtkSmartPointer<vtkXMLUnstructuredGridWriter> const writer =
         vtkSmartPointer<vtkXMLUnstructuredGridWriter>::New();
     writer->SetInputConnection(clean->GetOutputPort());
     writer->SetFileName(output_arg.getValue().c_str());

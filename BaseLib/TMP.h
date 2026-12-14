@@ -165,7 +165,7 @@ void foreach (Function&& f)
 template <typename List, typename Type>
 constexpr bool contains()
 {
-    auto pred_is_same = []<typename OtherType>(OtherType*)
+    auto const pred_is_same = []<typename OtherType>(OtherType*)
     { return std::is_same_v<Type, OtherType>; };
 
     return any_of(map_to_array<List>(pred_is_same));

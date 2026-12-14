@@ -31,8 +31,9 @@ createTestSaturationWeightedThermalConductivityProperty(
         createProperty)
 {
     auto ptree = Tests::readXml(xml);
-    BaseLib::ConfigTree conf(std::move(ptree), "", BaseLib::ConfigTree::onerror,
-                             BaseLib::ConfigTree::onwarning);
+    BaseLib::ConfigTree const conf(std::move(ptree), "",
+                                   BaseLib::ConfigTree::onerror,
+                                   BaseLib::ConfigTree::onwarning);
     auto const& sub_config = conf.getConfigSubtree("property");
     // Parsing the property name:
     auto const property_name =
@@ -63,7 +64,7 @@ void run_test_SaturationWeightedThermalConductivity1Darithmetic_squareroot(
     // For S <= 0.0
     {
         double const S_less_than_zero[] = {-1, 0.0};
-        for (double S_L : S_less_than_zero)
+        for (double const S_L : S_less_than_zero)
         {
             variable_array.liquid_saturation = S_L;
 
@@ -166,8 +167,8 @@ TEST(
         "   <wet_thermal_conductivity>k_T_wet</wet_thermal_conductivity>"
         "</property>";
 
-    double k_T_dry(0.1);
-    double k_T_wet(0.3);
+    double const k_T_dry(0.1);
+    double const k_T_wet(0.3);
 
     std::vector<std::unique_ptr<ParameterLib::ParameterBase>> parameters;
     parameters.push_back(
@@ -185,8 +186,8 @@ TEST(
     MaterialPropertyLib,
     SaturationWeightedThermalConductivity1Darithmetic_squareroot_inline_version)
 {
-    double k_T_dry(0.1);
-    double k_T_wet(0.3);
+    double const k_T_dry(0.1);
+    double const k_T_wet(0.3);
 
     std::ostringstream oss;
     oss << "<property>" << "   <name>thermal_conductivity</name>"
@@ -195,7 +196,7 @@ TEST(
         << "   <dry_thermal_conductivity>" << k_T_dry
         << "</dry_thermal_conductivity>" << "   <wet_thermal_conductivity>"
         << k_T_wet << "</wet_thermal_conductivity>" << "</property>";
-    std::string xml = oss.str();
+    std::string const xml = oss.str();
 
     std::vector<std::unique_ptr<ParameterLib::ParameterBase>> parameters;
 
@@ -225,7 +226,7 @@ void run_test_SaturationWeightedThermalConductivity3D(
     // For S <= 0.0
     {
         double const S_less_than_zero[] = {-1, 0.0};
-        for (double S_L : S_less_than_zero)
+        for (double const S_L : S_less_than_zero)
         {
             variable_array.liquid_saturation = S_L;
 
@@ -353,8 +354,8 @@ TEST(MaterialPropertyLib,
         "   <wet_thermal_conductivity>k_T_wet</wet_thermal_conductivity>"
         "</property>";
 
-    std::vector<double> k_T_dry{0.1, 0.1, 0.1};
-    std::vector<double> k_T_wet{0.3, 0.3, 0.3};
+    std::vector<double> const k_T_dry{0.1, 0.1, 0.1};
+    std::vector<double> const k_T_wet{0.3, 0.3, 0.3};
 
     std::vector<std::unique_ptr<ParameterLib::ParameterBase>> parameters;
     parameters.push_back(
@@ -383,7 +384,7 @@ TEST(MaterialPropertyLib,
         << "   <wet_thermal_conductivity>" << k_T_wet[0] << " " << k_T_wet[1]
         << " " << k_T_wet[2] << "</wet_thermal_conductivity>" << "</property>";
 
-    std::string xml = oss.str();
+    std::string const xml = oss.str();
 
     std::vector<std::unique_ptr<ParameterLib::ParameterBase>> parameters;
 

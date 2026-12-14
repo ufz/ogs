@@ -35,7 +35,7 @@ void processPropertyVector(MeshLib::PropertyVector<T> const& property,
         sfc_mesh, property.getPropertyName(), property.getMeshItemType(),
         number_of_components);
 
-    auto get_components = [&](std::size_t const bulk_id)
+    auto const get_components = [&](std::size_t const bulk_id)
     {
         return std::span(&property.getComponent(bulk_id, 0 /*component_id*/),
                          number_of_components);
@@ -265,7 +265,7 @@ MeshLib::Mesh* MeshSurfaceExtraction::getMeshSurface(
 
     // create new elements vector with newly created nodes (and delete
     // temp-elements)
-    auto new_elements =
+    auto const new_elements =
         MeshLib::copyElementVector(sfc_elements, sfc_nodes, &node_id_map);
     std::for_each(sfc_elements.begin(), sfc_elements.end(),
                   [](MeshLib::Element* e) { delete e; });
@@ -485,9 +485,9 @@ std::unique_ptr<MeshLib::Mesh> getBoundaryElementsAsMesh(
         boundary_elements, bulk_mesh.getNumberOfNodes());
 
     // create new elements using newly created nodes and delete temp-elements
-    auto new_elements = MeshLib::copyElementVector(
+    auto const new_elements = MeshLib::copyElementVector(
         boundary_elements, boundary_nodes, &node_id_map);
-    for (auto* e : boundary_elements)
+    for (auto const* e : boundary_elements)
     {
         delete e;
     }

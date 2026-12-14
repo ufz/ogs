@@ -218,10 +218,10 @@ void HeatTransportBHELocalAssemblerBHE<ShapeFunction, BHEType>::
 {
     auto const local_matrix_size = local_x.size();
     // initialize x and x_prev
-    auto x =
+    auto const x =
         Eigen::Map<BheLocalVectorType const>(local_x.data(), local_matrix_size);
-    auto x_prev = Eigen::Map<BheLocalVectorType const>(local_x_prev.data(),
-                                                       local_matrix_size);
+    auto const x_prev = Eigen::Map<BheLocalVectorType const>(
+        local_x_prev.data(), local_matrix_size);
     // initialize local_Jac and local_rhs
     auto local_Jac = MathLib::createZeroedMatrix<BheLocalMatrixType>(
         local_Jac_data, local_matrix_size, local_matrix_size);

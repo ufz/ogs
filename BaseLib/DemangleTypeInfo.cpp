@@ -31,7 +31,7 @@ std::string demangle(const char* mangled_name)
 #else
     // GCC/Clang demangling using __cxa_demangle
     int status = 0;
-    std::unique_ptr<char, decltype(&std::free)> demangled(
+    std::unique_ptr<char, decltype(&std::free)> const demangled(
         abi::__cxa_demangle(mangled_name, nullptr, nullptr, &status),
         &std::free);
 

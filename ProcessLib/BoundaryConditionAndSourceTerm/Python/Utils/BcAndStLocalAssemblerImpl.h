@@ -91,7 +91,7 @@ public:
         auto const num_comp_total =
             dof_table_boundary.getNumberOfGlobalComponents();
         std::vector<double> prim_vars_data(num_comp_total);
-        auto prim_vars = MathLib::toVector(prim_vars_data);
+        auto const prim_vars = MathLib::toVector(prim_vars_data);
 
         // Variables for the integration loop
         unsigned const num_integration_points =
@@ -150,7 +150,7 @@ public:
 
         if (Jac)
         {
-            MathLib::RowColumnIndices<GlobalIndexType> rci{
+            MathLib::RowColumnIndices<GlobalIndexType> const rci{
                 indices_this_component, indices_all_components_for_Jac};
             Jac->add(rci, local_Jac);
         }
@@ -210,7 +210,7 @@ private:
         Eigen::Index left = 0;
         std::size_t global_comp = 0;
 
-        for (auto pv_ref : pv_refs)
+        for (auto const pv_ref : pv_refs)
         {
             auto const& pv = pv_ref.get();
             auto const other_num_comp = pv.getNumberOfGlobalComponents();

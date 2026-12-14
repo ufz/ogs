@@ -28,7 +28,7 @@ std::vector<int> const& getMaterialIdsForNode(
         vec_nodeID_matIDs,
     std::size_t nodeID)
 {
-    auto itr =
+    auto const itr =
         std::find_if(vec_nodeID_matIDs.begin(), vec_nodeID_matIDs.end(),
                      [&](std::pair<std::size_t, std::vector<int>> const& entry)
                      { return entry.first == nodeID; });
@@ -122,7 +122,7 @@ PostProcessTool::PostProcessTool(
                 }
 
                 // list of duplicated node IDs
-                auto itr = _map_dup_newNodeIDs.find(node_id);
+                auto const itr = _map_dup_newNodeIDs.find(node_id);
                 if (itr == _map_dup_newNodeIDs.end())
                 {
                     continue;

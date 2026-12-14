@@ -266,7 +266,7 @@ TEST_F(OverwriteCellDataTest, OverwriteMultiComponentProperty)
     ASSERT_EQ(5u, element_ids.size());
 
     // Create a multi-component property (3 components)
-    std::string multi_prop_name = "MultiComponentProperty";
+    std::string const multi_prop_name = "MultiComponentProperty";
     auto* prop = MeshLib::getOrCreateMeshProperty<double>(
         *mesh, multi_prop_name, MeshLib::MeshItemType::Cell, 3);
 
@@ -377,11 +377,11 @@ void setupIntegrationPointMetaData(MeshLib::Mesh& mesh,
                                    int integration_order = 2)
 {
     // Create the IntegrationPointMetaData as a JSON string
-    MeshLib::IntegrationPointMetaDataSingleField single_field{
+    MeshLib::IntegrationPointMetaDataSingleField const single_field{
         property_name, n_components, integration_order};
     std::vector<MeshLib::IntegrationPointMetaDataSingleField> fields{
         single_field};
-    MeshLib::IntegrationPointMetaData ip_meta_data{fields};
+    MeshLib::IntegrationPointMetaData const ip_meta_data{fields};
 
     // Store it as a char property vector
     auto& dictionary = *MeshLib::getOrCreateMeshProperty<char>(
@@ -541,7 +541,7 @@ TEST(MeshToolsLib, OverwriteMeshFieldDataByMaterialIDsOrchestration)
     }
 
     // Get element IDs for material 0
-    std::vector<std::size_t> element_ids_0 = {0, 1, 2, 3, 4};
+    std::vector<std::size_t> const element_ids_0 = {0, 1, 2, 3, 4};
 
     // Create a cell property
     std::string const prop_name = "TestProperty";

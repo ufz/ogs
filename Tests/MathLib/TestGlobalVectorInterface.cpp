@@ -59,7 +59,7 @@ void checkGlobalVectorInterface()
     copy(x, y);
     ASSERT_EQ(2.0, y.get(0));
 
-    std::vector<double> local_vec(2, 1.0);
+    std::vector<double> const local_vec(2, 1.0);
     std::vector<GlobalIndexType> vec_pos(2);
     vec_pos[0] = 0;
     vec_pos[1] = 3;

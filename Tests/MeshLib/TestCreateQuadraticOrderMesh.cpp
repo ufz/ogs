@@ -88,7 +88,7 @@ TEST(MeshLib, createQuadraticOrderMesh)
     // triangle, quadrilateral, tetrahedron, hexahedron, prism and pyramid:
     std::string const file_name =
         TestInfoLib::TestInfo::data_path + "/Utils/GMSH2OGS/linear_mesh.vtu";
-    auto mesh = std::unique_ptr<MeshLib::Mesh>(
+    auto const mesh = std::unique_ptr<MeshLib::Mesh>(
         MeshLib::IO::readMeshFromFile(file_name));
     if (!mesh)
     {
@@ -112,8 +112,8 @@ TEST(MeshLib, createQuadraticOrderMesh_Quad9)
         new MeshLib::Node(0.0, 0.0, 0.0), new MeshLib::Node(1.0, 0.0, 0.0),
         new MeshLib::Node(1.0, 0.0, 0.0), new MeshLib::Node(0.0, 1.0, 0.0)};
 
-    std::vector<MeshLib::Element*> elements{new MeshLib::Quad(nodes)};
-    MeshLib::Mesh mesh(
+    std::vector<MeshLib::Element*> const elements{new MeshLib::Quad(nodes)};
+    MeshLib::Mesh const mesh(
         "test_mesh", std::vector(begin(nodes), end(nodes)), elements);
 
     auto const quadratic_mesh =

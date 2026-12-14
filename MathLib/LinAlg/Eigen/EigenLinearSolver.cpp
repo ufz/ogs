@@ -283,7 +283,7 @@ public:
             T_SOLVER>::setResidualUpdate(opt.residualupdate);
 #endif
 
-        auto compute = [this](Matrix& m)
+        auto const compute = [this](Matrix& m)
         {
             if (!m.isCompressed())
             {

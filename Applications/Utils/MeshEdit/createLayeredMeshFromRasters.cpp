@@ -115,7 +115,7 @@ int main(int argc, char* argv[])
 
     cmd.parse(argc, argv);
 
-    BaseLib::MPI::Setup mpi_setup(argc, argv);
+    BaseLib::MPI::Setup const mpi_setup(argc, argv);
     BaseLib::initOGSLogger(log_level_arg.getValue());
 
     if (min_thickness_arg.isSet())

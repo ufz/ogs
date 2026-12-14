@@ -103,7 +103,7 @@ TEST(GeoLib, GEOObjectsMergePointsAndPolylines)
     names.push_back(geometry_0);
 
     // *** insert set of points number
-    GeoLib::Point shift(0.0, 0.0, 0.0);
+    GeoLib::Point const shift(0.0, 0.0, 0.0);
     names.emplace_back("PointSet0");
     int const points_per_edge = 8;
     createSetOfTestPointsAndAssociatedNames(geo_objs, names[1], points_per_edge,

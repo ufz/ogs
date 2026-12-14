@@ -29,8 +29,8 @@ TEST(MathLibInterpolationAlgorithms, PiecewiseLinearInterpolation)
         }
     }
 
-    MathLib::PiecewiseLinearInterpolation interpolation{std::move(supp_pnts),
-                                                        std::move(values)};
+    MathLib::PiecewiseLinearInterpolation const interpolation{
+        std::move(supp_pnts), std::move(values)};
     // Interpolation
     for (std::size_t k(0); k < size - 1; ++k)
     {
@@ -83,8 +83,8 @@ TEST(MathLibInterpolationAlgorithms,
         }
     }
 
-    MathLib::PiecewiseLinearInterpolation interpolation{std::move(supp_pnts),
-                                                        std::move(values)};
+    MathLib::PiecewiseLinearInterpolation const interpolation{
+        std::move(supp_pnts), std::move(values)};
     // Interpolation
     for (std::size_t k(0); k < size - 1; ++k)
     {
@@ -129,8 +129,8 @@ TEST(MathLibInterpolationAlgorithms, PiecewiseLinearInterpolationDerivative)
         values.push_back(static_cast<double>(k * k));
     }
 
-    MathLib::PiecewiseLinearInterpolation interpolation{std::move(supp_pnts),
-                                                        std::move(values)};
+    MathLib::PiecewiseLinearInterpolation const interpolation{
+        std::move(supp_pnts), std::move(values)};
     // Interpolation
     for (std::size_t k(0); k < size - 1; ++k)
     {

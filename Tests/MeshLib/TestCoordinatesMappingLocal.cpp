@@ -143,13 +143,13 @@ void debugOutput(MeshLib::Element *ele, MeshLib::ElementCoordinatesMappingLocal 
 TEST(MeshLib, CoordinatesMappingLocalLowerDimLineY)
 {
     auto ele = TestLine2::createY();
-    MeshLib::ElementCoordinatesMappingLocal mapping(
+    MeshLib::ElementCoordinatesMappingLocal const mapping(
         *ele, MeshLib::CoordinateSystem(MeshLib::CoordinateSystemType::Y)
                   .getDimension());
     auto matR(mapping.getRotationMatrixToGlobal());
     // debugOutput(ele, mapping);
 
-    double exp_R[3 * 3] = {0, -1, 0, 1, 0, 0, 0, 0, 1};
+    double const exp_R[3 * 3] = {0, -1, 0, 1, 0, 0, 0, 0, 1};
     const double eps(std::numeric_limits<double>::epsilon());
     ASSERT_ARRAY_NEAR(exp_R, matR.data(), matR.size(), eps);
     CHECK_COORDS(ele, mapping);
@@ -163,14 +163,14 @@ TEST(MeshLib, CoordinatesMappingLocalLowerDimLineY)
 TEST(MeshLib, CoordinatesMappingLocalLowerDimLineZ)
 {
     auto ele = TestLine2::createZ();
-    MeshLib::ElementCoordinatesMappingLocal mapping(
+    MeshLib::ElementCoordinatesMappingLocal const mapping(
         *ele,
         MeshLib::CoordinateSystem(MeshLib::CoordinateSystemType::Z)
             .getDimension());
     auto matR(mapping.getRotationMatrixToGlobal());
     // debugOutput(ele, mapping);
 
-    double exp_R[3 * 3] = {0, 0, -1, 0, 1, 0, 1, 0, 0};
+    double const exp_R[3 * 3] = {0, 0, -1, 0, 1, 0, 1, 0, 0};
     const double eps(std::numeric_limits<double>::epsilon());
     ASSERT_ARRAY_NEAR(exp_R, matR.data(), matR.size(), eps);
     CHECK_COORDS(ele, mapping);
@@ -184,20 +184,20 @@ TEST(MeshLib, CoordinatesMappingLocalLowerDimLineZ)
 TEST(MeshLib, CoordinatesMappingLocalLowerDimLineXY)
 {
     auto ele = TestLine2::createXY();
-    MeshLib::ElementCoordinatesMappingLocal mapping(
+    MeshLib::ElementCoordinatesMappingLocal const mapping(
         *ele, MeshLib::CoordinateSystem(*ele).getDimension());
     auto matR(mapping.getRotationMatrixToGlobal());
     // debugOutput(ele, mapping);
 
-    double exp_R[3 * 3] = {0.70710678118654757,
-                           -0.70710678118654757,
-                           0,
-                           0.70710678118654757,
-                           0.70710678118654757,
-                           0,
-                           0,
-                           0,
-                           1};
+    double const exp_R[3 * 3] = {0.70710678118654757,
+                                 -0.70710678118654757,
+                                 0,
+                                 0.70710678118654757,
+                                 0.70710678118654757,
+                                 0,
+                                 0,
+                                 0,
+                                 1};
     const double eps(std::numeric_limits<double>::epsilon());
     ASSERT_ARRAY_NEAR(exp_R, matR.data(), matR.size(), eps);
     CHECK_COORDS(ele, mapping);
@@ -211,12 +211,12 @@ TEST(MeshLib, CoordinatesMappingLocalLowerDimLineXY)
 TEST(MeshLib, CoordinatesMappingLocalLowerDimLineXYZ)
 {
     auto ele = TestLine2::createXYZ();
-    MeshLib::ElementCoordinatesMappingLocal mapping(
+    MeshLib::ElementCoordinatesMappingLocal const mapping(
         *ele, MeshLib::CoordinateSystem(*ele).getDimension());
     auto matR(mapping.getRotationMatrixToGlobal());
     // debugOutput(ele, mapping);
 
-    double exp_R[3 * 3] = {
+    double const exp_R[3 * 3] = {
         0.57735026918962584, -0.81649658092772626, 0,
         0.57735026918962584, 0.40824829046386313,  -0.70710678118654757,
         0.57735026918962584, 0.40824829046386313,  0.70710678118654757};
@@ -233,13 +233,13 @@ TEST(MeshLib, CoordinatesMappingLocalLowerDimLineXYZ)
 TEST(MeshLib, CoordinatesMappingLocalLowerDimQuadXZ)
 {
     auto ele = TestQuad4::createXZ();
-    MeshLib::ElementCoordinatesMappingLocal mapping(
+    MeshLib::ElementCoordinatesMappingLocal const mapping(
         *ele, MeshLib::CoordinateSystem(*ele).getDimension());
     auto matR(mapping.getRotationMatrixToGlobal());
     // debugOutput(ele, mapping);
 
     // results when using GeoLib::ComputeRotationMatrixToXY()
-    double exp_R[3 * 3] = {1, 0, 0, 0, 0, -1, 0, 1, 0};
+    double const exp_R[3 * 3] = {1, 0, 0, 0, 0, -1, 0, 1, 0};
 
     const double eps(std::numeric_limits<double>::epsilon());
     ASSERT_ARRAY_NEAR(exp_R, matR.data(), matR.size(), eps);
@@ -254,13 +254,13 @@ TEST(MeshLib, CoordinatesMappingLocalLowerDimQuadXZ)
 TEST(MeshLib, CoordinatesMappingLocalLowerDimQuadYZ)
 {
     auto ele = TestQuad4::createYZ();
-    MeshLib::ElementCoordinatesMappingLocal mapping(
+    MeshLib::ElementCoordinatesMappingLocal const mapping(
         *ele, MeshLib::CoordinateSystem(*ele).getDimension());
     auto matR(mapping.getRotationMatrixToGlobal());
     // debugOutput(ele, mapping);
 
     // results when using GeoLib::ComputeRotationMatrixToXY()
-    double exp_R[3 * 3] = {0, 0, 1, 0, 1, 0, -1, 0, 0};
+    double const exp_R[3 * 3] = {0, 0, 1, 0, 1, 0, -1, 0, 0};
 
     const double eps(std::numeric_limits<double>::epsilon());
     ASSERT_ARRAY_NEAR(exp_R, matR.data(), matR.size(), eps);
@@ -275,21 +275,21 @@ TEST(MeshLib, CoordinatesMappingLocalLowerDimQuadYZ)
 TEST(MeshLib, CoordinatesMappingLocalLowerDimQuadXYZ)
 {
     auto ele = TestQuad4::createXYZ();
-    MeshLib::ElementCoordinatesMappingLocal mapping(
+    MeshLib::ElementCoordinatesMappingLocal const mapping(
         *ele, MeshLib::CoordinateSystem(*ele).getDimension());
     auto matR(mapping.getRotationMatrixToGlobal());
     // debugOutput(ele, mapping);
 
     // results when using GeoLib::ComputeRotationMatrixToXY()
-    double exp_R[3 * 3] = {1,
-                           0,
-                           0,
-                           0,
-                           0.70710678118654757,
-                           -0.70710678118654757,
-                           0,
-                           0.70710678118654757,
-                           0.70710678118654757};
+    double const exp_R[3 * 3] = {1,
+                                 0,
+                                 0,
+                                 0,
+                                 0.70710678118654757,
+                                 -0.70710678118654757,
+                                 0,
+                                 0.70710678118654757,
+                                 0.70710678118654757};
 
     const double eps(std::numeric_limits<double>::epsilon());
     ASSERT_ARRAY_NEAR(exp_R, matR.data(), matR.size(), eps);

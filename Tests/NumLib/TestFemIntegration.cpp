@@ -172,10 +172,10 @@ TEST(NumLib, FemIntegrationGaussLegendreRegular)
     q1.setIntegrationOrder(3u);
     ASSERT_EQ(3u, q1.getIntegrationOrder());
     ASSERT_EQ(3u, q1.getNumberOfPoints());
-    IntegrationGaussLegendreRegular<2> q2;
+    IntegrationGaussLegendreRegular<2> const q2;
     ASSERT_EQ(2u, q2.getIntegrationOrder());
     ASSERT_EQ(4u, q2.getNumberOfPoints());
-    IntegrationGaussLegendreRegular<3> q3;
+    IntegrationGaussLegendreRegular<3> const q3;
     ASSERT_EQ(2u, q3.getIntegrationOrder());
     ASSERT_EQ(8u, q3.getNumberOfPoints());
 }

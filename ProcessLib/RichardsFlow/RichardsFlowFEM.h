@@ -236,7 +236,7 @@ public:
             {
                 auto const& body_force = _process_data.specific_body_force;
                 assert(body_force.size() == GlobalDim);
-                NodalVectorType gravity_operator =
+                NodalVectorType const gravity_operator =
                     _ip_data[ip].dNdx.transpose() * permeability * body_force *
                     _ip_data[ip].integration_weight;
                 local_b.noalias() += (k_rel / mu) * rho_w * gravity_operator;

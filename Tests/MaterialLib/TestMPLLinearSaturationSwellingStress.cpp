@@ -12,8 +12,9 @@ std::unique_ptr<MaterialPropertyLib::Property>
 createLinearSaturationSwellingStressModel(const char xml[])
 {
     auto ptree = Tests::readXml(xml);
-    BaseLib::ConfigTree conf(std::move(ptree), "", BaseLib::ConfigTree::onerror,
-                             BaseLib::ConfigTree::onwarning);
+    BaseLib::ConfigTree const conf(std::move(ptree), "",
+                                   BaseLib::ConfigTree::onerror,
+                                   BaseLib::ConfigTree::onwarning);
     auto const& sub_config = conf.getConfigSubtree("property");
     return MaterialPropertyLib::createLinearSaturationSwellingStress(
         sub_config);

@@ -56,7 +56,7 @@ std::vector<MeshLib::Node*> MeshGenerator::generateRegularNodes(
 {
     std::vector<const std::vector<double>*> vec_xyz_coords;
     vec_xyz_coords.push_back(&vec_x_coords);
-    std::vector<double> dummy(1, 0.0);
+    std::vector<double> const dummy(1, 0.0);
     for (unsigned i = vec_xyz_coords.size() - 1; i < 3u; i++)
     {
         vec_xyz_coords.push_back(&dummy);
@@ -65,14 +65,14 @@ std::vector<MeshLib::Node*> MeshGenerator::generateRegularNodes(
 }
 
 std::vector<MeshLib::Node*> MeshGenerator::generateRegularNodes(
-    std::vector<double>& vec_x_coords,
-    std::vector<double>& vec_y_coords,
+    std::vector<double> const& vec_x_coords,
+    std::vector<double> const& vec_y_coords,
     const MathLib::Point3d& origin)
 {
     std::vector<const std::vector<double>*> vec_xyz_coords;
     vec_xyz_coords.push_back(&vec_x_coords);
     vec_xyz_coords.push_back(&vec_y_coords);
-    std::vector<double> dummy(1, 0.0);
+    std::vector<double> const dummy(1, 0.0);
     for (unsigned i = vec_xyz_coords.size() - 1; i < 3u; i++)
     {
         vec_xyz_coords.push_back(&dummy);
@@ -81,9 +81,9 @@ std::vector<MeshLib::Node*> MeshGenerator::generateRegularNodes(
 }
 
 std::vector<MeshLib::Node*> MeshGenerator::generateRegularNodes(
-    std::vector<double>& vec_x_coords,
-    std::vector<double>& vec_y_coords,
-    std::vector<double>& vec_z_coords,
+    std::vector<double> const& vec_x_coords,
+    std::vector<double> const& vec_y_coords,
+    std::vector<double> const& vec_z_coords,
     const MathLib::Point3d& origin)
 {
     std::vector<const std::vector<double>*> vec_xyz_coords;
@@ -245,8 +245,8 @@ MeshLib::Mesh* MeshGenerator::generateRegularQuadMesh(
     MathLib::Point3d const& origin,
     std::string const& mesh_name)
 {
-    std::vector<double> vec_x(div_x());
-    std::vector<double> vec_y(div_y());
+    std::vector<double> const vec_x(div_x());
+    std::vector<double> const vec_y(div_y());
     std::vector<MeshLib::Node*> nodes(
         generateRegularNodes(vec_x, vec_y, origin));
     const unsigned n_x_nodes(vec_x.size());
@@ -336,9 +336,9 @@ MeshLib::Mesh* MeshGenerator::generateRegularHexMesh(
     MathLib::Point3d const& origin,
     std::string const& mesh_name)
 {
-    std::vector<double> vec_x(div_x());
-    std::vector<double> vec_y(div_y());
-    std::vector<double> vec_z(div_z());
+    std::vector<double> const vec_x(div_x());
+    std::vector<double> const vec_y(div_y());
+    std::vector<double> const vec_z(div_z());
     std::vector<MeshLib::Node*> nodes(
         generateRegularNodes(vec_x, vec_y, vec_z, origin));
 
@@ -388,9 +388,9 @@ MeshLib::Mesh* MeshGenerator::generateRegularPyramidMesh(
     MathLib::Point3d const& origin,
     std::string const& mesh_name)
 {
-    std::vector<double> vec_x(div_x());
-    std::vector<double> vec_y(div_y());
-    std::vector<double> vec_z(div_z());
+    std::vector<double> const vec_x(div_x());
+    std::vector<double> const vec_y(div_y());
+    std::vector<double> const vec_z(div_z());
     std::vector<MeshLib::Node*> nodes(
         generateRegularNodes(vec_x, vec_y, vec_z, origin));
     std::vector<MeshLib::Node*> const top_nodes(
@@ -533,8 +533,8 @@ MeshLib::Mesh* MeshGenerator::generateRegularTriMesh(
     MathLib::Point3d const& origin,
     std::string const& mesh_name)
 {
-    std::vector<double> vec_x(div_x());
-    std::vector<double> vec_y(div_y());
+    std::vector<double> const vec_x(div_x());
+    std::vector<double> const vec_y(div_y());
     std::vector<MeshLib::Node*> nodes(
         generateRegularNodes(vec_x, vec_y, origin));
     const unsigned n_x_nodes(vec_x.size());
@@ -656,9 +656,9 @@ MeshLib::Mesh* MeshGenerator::generateRegularTetMesh(
     MathLib::Point3d const& origin,
     std::string const& mesh_name)
 {
-    std::vector<double> vec_x(div_x());
-    std::vector<double> vec_y(div_y());
-    std::vector<double> vec_z(div_z());
+    std::vector<double> const vec_x(div_x());
+    std::vector<double> const vec_y(div_y());
+    std::vector<double> const vec_z(div_z());
     std::vector<MeshLib::Node*> nodes(
         generateRegularNodes(vec_x, vec_y, vec_z, origin));
 
@@ -764,10 +764,10 @@ MeshLib::Mesh* MeshGenerator::createSurfaceMesh(
     {
         for (std::size_t i(0); i < n_steps[0] - 1; ++i)
         {
-            std::size_t id_ll(i + j * n_steps[0]);
-            std::size_t id_lr(i + 1 + j * n_steps[0]);
-            std::size_t id_ul(i + (j + 1) * n_steps[0]);
-            std::size_t id_ur(i + 1 + (j + 1) * n_steps[0]);
+            std::size_t const id_ll(i + j * n_steps[0]);
+            std::size_t const id_lr(i + 1 + j * n_steps[0]);
+            std::size_t const id_ul(i + (j + 1) * n_steps[0]);
+            std::size_t const id_ur(i + 1 + (j + 1) * n_steps[0]);
             sfc_eles.push_back(
                 new MeshLib::Tri({nodes[id_ll], nodes[id_lr], nodes[id_ur]}));
             sfc_eles.push_back(

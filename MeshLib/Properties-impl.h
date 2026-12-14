@@ -10,14 +10,14 @@ PropertyVector<T>* Properties::createNewPropertyVector(
     std::string_view name, MeshItemType mesh_item_type,
     std::size_t n_components)
 {
-    auto it(_properties.find(std::string(name)));
+    auto const it(_properties.find(std::string(name)));
     if (it != _properties.end())
     {
         ERR("A property of the name '{:s}' is already assigned to the mesh.",
             name);
         return nullptr;
     }
-    auto entry_info(_properties.insert(
+    auto const entry_info(_properties.insert(
         std::make_pair(std::string(name),
                        new PropertyVector<T>(std::string(name), mesh_item_type,
                                              n_components))));
@@ -29,14 +29,14 @@ PropertyVector<T>* Properties::createNewPropertyVector(
     std::string_view name, MeshItemType mesh_item_type,
     std::size_t n_property_values, std::size_t n_components)
 {
-    auto it(_properties.find(std::string(name)));
+    auto const it(_properties.find(std::string(name)));
     if (it != _properties.end())
     {
         ERR("A property of the name '{:s}' is already assigned to the mesh.",
             name);
         return nullptr;
     }
-    auto entry_info(_properties.insert(std::make_pair(
+    auto const entry_info(_properties.insert(std::make_pair(
         std::string(name),
         new PropertyVector<T>(n_property_values, std::string(name),
                               mesh_item_type, n_components))));
@@ -46,7 +46,7 @@ PropertyVector<T>* Properties::createNewPropertyVector(
 template <typename T>
 bool Properties::existsPropertyVector(std::string_view name) const
 {
-    auto it(_properties.find(std::string(name)));
+    auto const it(_properties.find(std::string(name)));
     // Check that a PropertyVector with the appropriate name exists.
     if (it == _properties.end())
     {
@@ -111,7 +111,7 @@ PropertyVector<T> const* Properties::getPropertyVector(
 template <typename T>
 PropertyVector<T>* Properties::getPropertyVector(std::string_view name)
 {
-    auto it(_properties.find(std::string(name)));
+    auto const it(_properties.find(std::string(name)));
     if (it == _properties.end())
     {
         OGS_FATAL(
@@ -232,12 +232,12 @@ void applyToPropertyVectors(Properties const& properties, Function f)
         // with clang-7, and "error C4576: a parenthesized type followed by an
         // initializer list is a non-standard explicit type conversion syntax"
         // with MSVC-15.
-        bool success = f(double{}, property) || f(float{}, property) ||
-                       f(int{}, property) || f(unsigned{}, property) ||
-                       f(long{}, property) ||
-                       f(static_cast<unsigned long>(0), property) ||
-                       f(std::size_t{}, property) || f(char{}, property) ||
-                       f(static_cast<unsigned char>(0), property);
+        bool const success =
+            f(double{}, property) || f(float{}, property) ||
+            f(int{}, property) || f(unsigned{}, property) ||
+            f(long{}, property) || f(static_cast<unsigned long>(0), property) ||
+            f(std::size_t{}, property) || f(char{}, property) ||
+            f(static_cast<unsigned char>(0), property);
         if (!success)
         {
             OGS_FATAL("Could not apply function to PropertyVector '{:s}'.",

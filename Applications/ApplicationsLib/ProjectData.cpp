@@ -540,16 +540,17 @@ ProjectData::ProjectData(BaseLib::ConfigTree const& project_config,
         namespace py = pybind11;
 
         // Append to python's module search path
-        auto py_path = py::module::import("sys").attr("path");
+        auto const py_path = py::module::import("sys").attr("path");
         py_path.attr("append")(script_directory);  // .prj or -s directory
 
         auto const script_path =
             BaseLib::joinPaths(script_directory, *python_script);
 
         // Evaluate in scope of main module
-        py::object scope = py::module::import("__main__").attr("__dict__");
+        py::object const scope =
+            py::module::import("__main__").attr("__dict__");
         // add (global) variables
-        auto globals = py::dict(scope);
+        auto const globals = py::dict(scope);
         globals["ogs_prj_directory"] =
             project_config.projectDirectory().string();
         globals["ogs_mesh_directory"] = mesh_directory;
@@ -654,7 +655,7 @@ void ProjectData::parseProcessVariables(
 
     std::set<std::string> names;
 
-    for (auto var_config
+    for (auto const var_config
          //! \ogs_file_param{prj__process_variables__process_variable}
          : process_variables_config.getConfigSubtreeList("process_variable"))
     {
@@ -688,7 +689,7 @@ std::vector<std::string> ProjectData::parseParameters(
     std::vector<std::string> parameter_names_for_transformation;
 
     DBUG("Reading parameters:");
-    for (auto parameter_config :
+    for (auto const parameter_config :
          //! \ogs_file_param{prj__parameters__parameter}
          parameters_config.getConfigSubtreeList("parameter"))
     {
@@ -741,8 +742,8 @@ void ProjectData::parseMedia(
          //! \ogs_file_param{prj__media__medium}
          media_config->getConfigSubtreeList("medium"))
     {
-        auto create_medium = [dim = _mesh_vec[0]->getDimension(),
-                              &medium_config, this](int const id)
+        auto const create_medium = [dim = _mesh_vec[0]->getDimension(),
+                                    &medium_config, this](int const id)
         {
             return MaterialPropertyLib::createMedium(
                 id, _mesh_vec[0]->getDimension(), medium_config, _parameters,
@@ -848,7 +849,8 @@ void ProjectData::parseProcesses(
 
     DBUG("Reading processes:");
     //! \ogs_file_param{prj__processes__process}
-    for (auto process_config : processes_config.getConfigSubtreeList("process"))
+    for (auto const process_config :
+         processes_config.getConfigSubtreeList("process"))
     {
         auto const type =
             //! \ogs_file_param{prj__processes__process__type}
@@ -1459,7 +1461,7 @@ void ProjectData::parseLinearSolvers(BaseLib::ConfigTree const& config)
     DBUG("Reading linear solver configuration.");
 
     //! \ogs_file_param{prj__linear_solvers__linear_solver}
-    for (auto conf : config.getConfigSubtreeList("linear_solver"))
+    for (auto const conf : config.getConfigSubtreeList("linear_solver"))
     {
         //! \ogs_file_param{prj__linear_solvers__linear_solver__name}
         auto const name = conf.getConfigParameter<std::string>("name");
@@ -1482,7 +1484,7 @@ void ProjectData::parseNonlinearSolvers(BaseLib::ConfigTree const& config)
     DBUG("Reading non-linear solver configuration.");
 
     //! \ogs_file_param{prj__nonlinear_solvers__nonlinear_solver}
-    for (auto conf : config.getConfigSubtreeList("nonlinear_solver"))
+    for (auto const conf : config.getConfigSubtreeList("nonlinear_solver"))
     {
         auto const ls_name =
             //! \ogs_file_param{prj__nonlinear_solvers__nonlinear_solver__linear_solver}
@@ -1511,7 +1513,7 @@ void ProjectData::parseCurves(std::optional<BaseLib::ConfigTree> const& config)
     DBUG("Reading curves configuration.");
 
     //! \ogs_file_param{prj__curves__curve}
-    for (auto conf : config->getConfigSubtreeList("curve"))
+    for (auto const conf : config->getConfigSubtreeList("curve"))
     {
         //! \ogs_file_param{prj__curves__curve__name}
         auto const name = conf.getConfigParameter<std::string>("name");

@@ -43,7 +43,7 @@ public:
                            pipes,    use_python_bcs}
     {
         // Initialize thermal resistances.
-        auto values = visit(
+        auto const values = visit(
             [&](auto const& control)
             {
                 return control(refrigerant.reference_temperature,

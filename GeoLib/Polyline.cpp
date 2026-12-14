@@ -77,7 +77,7 @@ bool Polyline::insertPoint(std::size_t pos, std::size_t pnt_id)
 
     auto const pos_dt(
         static_cast<std::vector<std::size_t>::difference_type>(pos));
-    auto it(_ply_pnt_ids.begin() + pos_dt);
+    auto const it(_ply_pnt_ids.begin() + pos_dt);
     _ply_pnt_ids.insert(it, pnt_id);
 
     return true;
@@ -179,10 +179,10 @@ std::vector<Point*> const& Polyline::getPointsVec() const
 Polyline* Polyline::constructPolylineFromSegments(
     const std::vector<Polyline*>& ply_vec, double prox)
 {
-    std::size_t nLines = ply_vec.size();
+    std::size_t const nLines = ply_vec.size();
 
     auto* new_ply = new Polyline(*ply_vec[0]);
-    std::vector<GeoLib::Point*> pnt_vec(new_ply->getPointsVec());
+    std::vector<GeoLib::Point*> const pnt_vec(new_ply->getPointsVec());
 
     std::vector<Polyline*> local_ply_vec;
     for (std::size_t i = 1; i < nLines; i++)
@@ -198,7 +198,7 @@ Polyline* Polyline::constructPolylineFromSegments(
         {
             if (pnt_vec == (*it)->getPointsVec())
             {
-                std::size_t nPoints((*it)->getNumberOfPoints());
+                std::size_t const nPoints((*it)->getNumberOfPoints());
 
                 // if (new_ply->getPointID(0) == (*it)->getPointID(0))
                 if (pointsAreIdentical(pnt_vec, new_ply->getPointID(0),
@@ -210,7 +210,8 @@ Polyline* Polyline::constructPolylineFromSegments(
                         tmp->addPoint((*it)->getPointID(nPoints - k - 1));
                     }
 
-                    std::size_t new_ply_size(new_ply->getNumberOfPoints());
+                    std::size_t const new_ply_size(
+                        new_ply->getNumberOfPoints());
                     for (std::size_t k = 1; k < new_ply_size; k++)
                     {
                         tmp->addPoint(new_ply->getPointID(k));
@@ -226,7 +227,8 @@ Polyline* Polyline::constructPolylineFromSegments(
                                             prox))
                 {
                     auto* tmp = new Polyline(**it);
-                    std::size_t new_ply_size(new_ply->getNumberOfPoints());
+                    std::size_t const new_ply_size(
+                        new_ply->getNumberOfPoints());
                     for (std::size_t k = 1; k < new_ply_size; k++)
                     {
                         tmp->addPoint(new_ply->getPointID(k));

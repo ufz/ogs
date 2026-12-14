@@ -162,7 +162,7 @@ Lubby2<DisplacementDim>::integrateStress(
             local_lubby2_properties.update(sig_eff);
         };
 
-        auto newton_solver = NumLib::NewtonRaphson(
+        auto const newton_solver = NumLib::NewtonRaphson(
             linear_solver, update_jacobian, update_residual, update_solution,
             _nonlinear_solver_parameters);
 
@@ -182,7 +182,7 @@ Lubby2<DisplacementDim>::integrateStress(
         }
     }
 
-    KelvinMatrix C =
+    KelvinMatrix const C =
         tangentStiffnessA<DisplacementDim>(local_lubby2_properties.GM0,
                                            local_lubby2_properties.KM0,
                                            linear_solver);

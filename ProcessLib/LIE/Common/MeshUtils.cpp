@@ -29,7 +29,7 @@ public:
 
         MeshLib::NodeSearch nodeSearch(mesh);
         nodeSearch.searchBoundaryNodes();
-        for (auto i : nodeSearch.getSearchedNodeIDs())
+        for (auto const i : nodeSearch.getSearchedNodeIDs())
         {
             _is_internal_node[i] = false;
         }
@@ -89,7 +89,7 @@ void findFracutreIntersections(
     std::map<std::size_t, std::vector<std::size_t>> frac_nodeID_to_matIDs;
     for (unsigned i = 0; i < n_fractures; i++)
     {
-        for (auto* node : vec_fracture_nodes[i])
+        for (auto const* node : vec_fracture_nodes[i])
         {
             frac_nodeID_to_matIDs[node->getID()].push_back(
                 vec_fracture_mat_IDs[i]);
@@ -100,9 +100,9 @@ void findFracutreIntersections(
 
     // find branch/junction nodes which connect to multiple fractures
     intersected_fracture_elements.resize(n_fractures);
-    for (auto frac_nodeID_to_matID : frac_nodeID_to_matIDs)
+    for (auto const& frac_nodeID_to_matID : frac_nodeID_to_matIDs)
     {
-        auto nodeID = frac_nodeID_to_matID.first;
+        auto const nodeID = frac_nodeID_to_matID.first;
         auto const* node = mesh.getNode(frac_nodeID_to_matID.first);
         auto const& matIDs = frac_nodeID_to_matID.second;
         if (matIDs.size() < 2)
@@ -133,14 +133,14 @@ void findFracutreIntersections(
 
             for (auto const* e : conn_fracture_elements)
             {
-                auto matid = (*opt_material_ids)[e->getID()];
+                auto const matid = (*opt_material_ids)[e->getID()];
                 vec_matID_counts[matid]++;
             }
         }
 
         for (auto matid : matIDs)
         {
-            auto fid = matID_to_fid[matid];
+            auto const fid = matID_to_fid[matid];
             for (auto* e : conn_fracture_elements)
             {
                 auto e_matid = (*opt_material_ids)[e->getID()];
@@ -153,9 +153,9 @@ void findFracutreIntersections(
 
         bool isBranch = false;
         {
-            for (auto vec_matID_count : vec_matID_counts)
+            for (auto const vec_matID_count : vec_matID_counts)
             {
-                auto count = vec_matID_count.second;
+                auto const count = vec_matID_count.second;
                 if (count % 2 == 1)
                 {
                     isBranch = true;
@@ -167,10 +167,10 @@ void findFracutreIntersections(
         if (isBranch)
         {
             std::vector<int> branch_matIDs(2);
-            for (auto vec_matID_count : vec_matID_counts)
+            for (auto const vec_matID_count : vec_matID_counts)
             {
-                auto matid = vec_matID_count.first;
-                auto count = vec_matID_count.second;
+                auto const matid = vec_matID_count.first;
+                auto const count = vec_matID_count.second;
                 if (count % 2 == 0)
                 {
                     branch_matIDs[0] = matid;  // master
@@ -216,7 +216,7 @@ void getFractureMatrixDataInMesh(
     std::vector<std::pair<std::size_t, std::vector<int>>>&
         vec_junction_nodeID_matIDs)
 {
-    IsCrackTip isCrackTip(mesh);
+    IsCrackTip const isCrackTip(mesh);
 
     // get vectors of matrix elements and fracture elements
     vec_matrix_elements.reserve(mesh.getNumberOfElements());

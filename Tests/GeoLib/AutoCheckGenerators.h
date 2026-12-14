@@ -85,8 +85,8 @@ struct PairSegmentGeneratorXY
 
     result_type operator()(std::size_t /*size*/ = 0)
     {
-        auto first = segment_generator();
-        auto second = function(first);
+        auto const first = segment_generator();
+        auto const second = function(first);
         return result_type{first, second};
     }
 

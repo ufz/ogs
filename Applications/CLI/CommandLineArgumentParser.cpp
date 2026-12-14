@@ -156,7 +156,7 @@ CommandLineArguments parseCommandLineArguments(int argc, char* argv[],
         "from",
         false, "", "SCRIPT_DIR_PATH");
 
-    std::vector<std::string> write_prj_values{"none", "final", "all"};
+    std::vector<std::string> const write_prj_values{"none", "final", "all"};
     TCLAP::ValuesConstraint<std::string> write_prj_constraint(write_prj_values);
     WritePrjArg write_prj_arg(
         "write-prj",

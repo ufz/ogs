@@ -53,7 +53,7 @@ std::vector<int> assignCellIds(vtkSmartPointer<vtkUnstructuredGrid> const& mesh,
                                std::array<std::size_t, 3> const& dims,
                                std::array<double, 3> const& cellsize)
 {
-    vtkSmartPointer<vtkCellLocator> locator =
+    vtkSmartPointer<vtkCellLocator> const locator =
         vtkSmartPointer<vtkCellLocator>::New();
     locator->SetDataSet(mesh);
     locator->Update();

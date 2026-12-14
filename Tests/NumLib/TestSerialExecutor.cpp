@@ -75,8 +75,9 @@ TYPED_TEST(NumLibSerialExecutor, ContainerArgument)
     TestFixture::test(
         [](PtrContainer const& ctnr, Container& ref)
         {
-            auto cb_static = [](Elem const value, std::size_t const index,
-                                Container& ref_inner) {
+            auto const cb_static = [](Elem const value, std::size_t const index,
+                                      Container& ref_inner)
+            {
                 TestFixture::subtractFromReferenceStatic(value, index,
                                                          ref_inner);
             };

@@ -187,7 +187,7 @@ TEST_F(MaterialLib_ParseMaterialIdStringTest, WildcardWithMaterialIds)
     (*material_ids_vector)[0] = 1;
     (*material_ids_vector)[1] = 2;
 
-    auto result = parseMaterialIdString("*", material_ids_vector);
+    auto const result = parseMaterialIdString("*", material_ids_vector);
 
     // Should return unique, sorted material IDs
     EXPECT_THAT(result, ContainerEq(std::vector<int>{0, 1, 2}));
@@ -204,7 +204,7 @@ TEST_F(MaterialLib_ParseMaterialIdStringTest, WildcardWithDuplicatesAndUnsorted)
         (*material_ids_vector)[i] = pattern[i % pattern.size()];
     }
 
-    auto result = parseMaterialIdString("*", material_ids_vector);
+    auto const result = parseMaterialIdString("*", material_ids_vector);
 
     // Should return unique, sorted material IDs
     EXPECT_THAT(result, ContainerEq(std::vector<int>{0, 1, 2, 3}));
@@ -221,7 +221,7 @@ TEST_F(MaterialLib_ParseMaterialIdStringTest, WildcardWithNegativeIds)
         (*material_ids_vector)[i] = pattern[i % pattern.size()];
     }
 
-    auto result = parseMaterialIdString("*", material_ids_vector);
+    auto const result = parseMaterialIdString("*", material_ids_vector);
 
     // Should return unique, sorted material IDs including negatives
     EXPECT_THAT(result, ContainerEq(std::vector<int>{-2, -1, 0, 1}));
@@ -232,7 +232,7 @@ TEST_F(MaterialLib_ParseMaterialIdStringTest, RegularIdPassthrough)
     using namespace testing;
 
     // Single ID should work without PropertyVector
-    auto result = parseMaterialIdString("5", nullptr);
+    auto const result = parseMaterialIdString("5", nullptr);
     EXPECT_THAT(result, ContainerEq(std::vector<int>{5}));
 }
 
@@ -241,7 +241,7 @@ TEST_F(MaterialLib_ParseMaterialIdStringTest, RangePassthrough)
     using namespace testing;
 
     // Range should work without PropertyVector
-    auto result = parseMaterialIdString("1:3", nullptr);
+    auto const result = parseMaterialIdString("1:3", nullptr);
     EXPECT_THAT(result, ContainerEq(std::vector<int>{1, 2, 3}));
 }
 
@@ -250,7 +250,7 @@ TEST_F(MaterialLib_ParseMaterialIdStringTest, MixedListPassthrough)
     using namespace testing;
 
     // Mixed list of IDs and ranges should work without PropertyVector
-    auto result = parseMaterialIdString("1:2,5,7:9", nullptr);
+    auto const result = parseMaterialIdString("1:2,5,7:9", nullptr);
     EXPECT_THAT(result, ContainerEq(std::vector<int>{1, 2, 5, 7, 8, 9}));
 }
 
@@ -267,7 +267,7 @@ TEST_F(MaterialLib_ParseMaterialIdStringTest, WildcardWithMultipleElements)
     (*material_ids_vector)[4] = 2;
 
     // When using "*", return unique, sorted material IDs from PropertyVector
-    auto result = parseMaterialIdString("*", material_ids_vector);
+    auto const result = parseMaterialIdString("*", material_ids_vector);
     EXPECT_THAT(result, ContainerEq(std::vector<int>{1, 2, 3}));
 }
 
@@ -334,8 +334,8 @@ TEST_F(MaterialLib_ParseMaterialIdStringTest,
     (*material_ids_vector)[2] = 3;
 
     // Valid material IDs should work, also with validation enabled.
-    auto result = parseMaterialIdString("1,2,3", material_ids_vector, ',',
-                                        /*validate=*/true);
+    auto const result = parseMaterialIdString("1,2,3", material_ids_vector, ',',
+                                              /*validate=*/true);
     EXPECT_THAT(result, ContainerEq(std::vector<int>{1, 2, 3}));
 }
 
@@ -351,7 +351,7 @@ TEST_F(MaterialLib_ParseMaterialIdStringTest,
     (*material_ids_vector)[2] = 3;
 
     // Valid range should work, also with validation enabled.
-    auto result = parseMaterialIdString("1:3", material_ids_vector, ',',
-                                        /*validate=*/true);
+    auto const result = parseMaterialIdString("1:3", material_ids_vector, ',',
+                                              /*validate=*/true);
     EXPECT_THAT(result, ContainerEq(std::vector<int>{1, 2, 3}));
 }

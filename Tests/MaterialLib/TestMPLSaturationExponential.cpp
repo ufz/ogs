@@ -42,7 +42,7 @@ TEST(MaterialPropertyLib, SaturationExponential)
             1. -
             std::pow(std::clamp(p_cap, 0., p_cap_max) / p_cap_max, exponent);
 
-        double s_ref = s_eff * (s_max - s_res) + s_res;
+        double const s_ref = s_eff * (s_max - s_res) + s_res;
 
         double const S =
             saturation.template value<double>(variable_array, pos, t, dt);

@@ -74,7 +74,7 @@ bool convertMeshToGeo(const MeshLib::Mesh& mesh,
     }
 
     // Special handling of the bounds in case there are no materialIDs present.
-    auto get_material_ids_and_bounds = [&]()
+    auto const get_material_ids_and_bounds = [&]()
         -> std::tuple<MeshLib::PropertyVector<int> const*, std::pair<int, int>>
     {
         auto const materialIds = materialIDs(mesh);
@@ -115,7 +115,8 @@ bool convertMeshToGeo(const MeshLib::Mesh& mesh,
 
     for (unsigned i = 0; i < nElems; ++i)
     {
-        auto surfaceId = !materialIds ? 0 : ((*materialIds)[i] - bounds.first);
+        auto const surfaceId =
+            !materialIds ? 0 : ((*materialIds)[i] - bounds.first);
         addElementToSurface(*elements[i], id_map, *sfcs[surfaceId]);
     }
 
@@ -128,7 +129,7 @@ bool convertMeshToGeo(const MeshLib::Mesh& mesh,
                           sfc = nullptr;
                       }
                   });
-    auto sfcs_end = std::remove(sfcs.begin(), sfcs.end(), nullptr);
+    auto const sfcs_end = std::remove(sfcs.begin(), sfcs.end(), nullptr);
     sfcs.erase(sfcs_end, sfcs.end());
 
     geo_objects.addSurfaceVec(std::move(sfcs), geoobject_name,
@@ -163,7 +164,7 @@ MeshLib::Mesh* convertSurfaceToMesh(const GeoLib::Surface& sfc,
         mesh_name, nodes, elements, true /* compute_element_neighbors */);
 
     // remove duplicated nodes
-    MeshToolsLib::MeshRevision rev(mesh_with_duplicated_nodes);
+    MeshToolsLib::MeshRevision const rev(mesh_with_duplicated_nodes);
     return rev.simplifyMesh(mesh_with_duplicated_nodes.getName(), eps);
 }
 

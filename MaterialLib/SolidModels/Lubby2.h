@@ -186,8 +186,9 @@ public:
     {
         assert(dynamic_cast<MaterialStateVariables const*>(
                    &material_state_variables) != nullptr);
-        MaterialStateVariables state(static_cast<MaterialStateVariables const&>(
-            material_state_variables));
+        MaterialStateVariables const state(
+            static_cast<MaterialStateVariables const&>(
+                material_state_variables));
 
         auto const& eps_K = state.eps_K_j;
         auto const& eps_K_prev = state.eps_K_t;
@@ -203,10 +204,11 @@ public:
         KelvinVector const epsd_i = P_dev * eps;
 
         // initial guess as elastic predictor
-        KelvinVector sigd_j = 2.0 * (epsd_i - state.eps_M_t - state.eps_K_t);
+        KelvinVector const sigd_j =
+            2.0 * (epsd_i - state.eps_M_t - state.eps_K_t);
 
         // Calculate effective stress and update material properties
-        double sig_eff = Invariants::equivalentStress(sigd_j);
+        double const sig_eff = Invariants::equivalentStress(sigd_j);
         local_lubby2_properties.update(sig_eff);
 
         auto const& eta_K = local_lubby2_properties.etaK;

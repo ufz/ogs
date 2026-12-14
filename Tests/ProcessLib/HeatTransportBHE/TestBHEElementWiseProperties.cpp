@@ -312,7 +312,7 @@ BHEns::BHE_2U make2UWith(ParameterLib::Parameter<double> const& diameter_param,
 /// for positivity) per element rather than checked entirely at factory time.
 TEST(ProcessLibBHEPipe, CreatePipeRejectsInvalidDiameter)
 {
-    auto cfg = makeConfigTree(
+    auto const cfg = makeConfigTree(
         "<p>"
         "  <diameter>-0.04</diameter>"
         "  <wall_thickness>0.0029</wall_thickness>"
@@ -326,7 +326,7 @@ TEST(ProcessLibBHEPipe, CreatePipeRejectsInvalidDiameter)
 /// thickness at construction time.
 TEST(ProcessLibBHEPipe, CreatePipeRejectsNegativeWallThickness)
 {
-    auto cfg = makeConfigTree(
+    auto const cfg = makeConfigTree(
         "<p>"
         "  <diameter>0.04</diameter>"
         "  <wall_thickness>-0.001</wall_thickness>"
@@ -342,7 +342,7 @@ TEST(BHEValidation, Bhe1PRejectsZeroDiameter)
 {
     ParameterLib::ConstantParameter<double> const zero_diameter{"diameter",
                                                                 0.0};
-    auto bhe = make1PWith(zero_diameter, kOkWallTc);
+    auto const bhe = make1PWith(zero_diameter, kOkWallTc);
     auto const pos = makePos(0);
 
     EXPECT_THROW(bhe.crossSectionAreas(pos), std::runtime_error);
@@ -353,7 +353,7 @@ TEST(BHEValidation, Bhe1PRejectsNegativeDiameter)
 {
     ParameterLib::ConstantParameter<double> const neg_diameter{"diameter",
                                                                -0.1};
-    auto bhe = make1PWith(neg_diameter, kOkWallTc);
+    auto const bhe = make1PWith(neg_diameter, kOkWallTc);
     auto const pos = makePos(0);
 
     EXPECT_THROW(bhe.crossSectionAreas(pos), std::runtime_error);
@@ -363,7 +363,7 @@ TEST(BHEValidation, Bhe1PRejectsNaNDiameter)
 {
     ParameterLib::ConstantParameter<double> const nan_diameter{
         "diameter", std::numeric_limits<double>::quiet_NaN()};
-    auto bhe = make1PWith(nan_diameter, kOkWallTc);
+    auto const bhe = make1PWith(nan_diameter, kOkWallTc);
     auto const pos = makePos(0);
 
     EXPECT_THROW(bhe.crossSectionAreas(pos), std::runtime_error);
@@ -373,7 +373,7 @@ TEST(BHEValidation, Bhe1PRejectsInfDiameter)
 {
     ParameterLib::ConstantParameter<double> const inf_diameter{
         "diameter", std::numeric_limits<double>::infinity()};
-    auto bhe = make1PWith(inf_diameter, kOkWallTc);
+    auto const bhe = make1PWith(inf_diameter, kOkWallTc);
     auto const pos = makePos(0);
 
     EXPECT_THROW(bhe.thermalResistances(pos), std::runtime_error);
@@ -382,7 +382,7 @@ TEST(BHEValidation, Bhe1PRejectsInfDiameter)
 TEST(BHEValidation, Bhe1PRejectsNonPositiveWallTC)
 {
     ParameterLib::ConstantParameter<double> const zero_wall_tc{"wall_tc", 0.0};
-    auto bhe = make1PWith(kOkDiameter, zero_wall_tc);
+    auto const bhe = make1PWith(kOkDiameter, zero_wall_tc);
     auto const pos = makePos(0);
 
     EXPECT_THROW(bhe.thermalResistances(pos), std::runtime_error);
@@ -392,7 +392,7 @@ TEST(BHEValidation, Bhe1PRejectsNaNWallTC)
 {
     ParameterLib::ConstantParameter<double> const nan_wall_tc{
         "wall_tc", std::numeric_limits<double>::quiet_NaN()};
-    auto bhe = make1PWith(kOkDiameter, nan_wall_tc);
+    auto const bhe = make1PWith(kOkDiameter, nan_wall_tc);
     auto const pos = makePos(0);
 
     EXPECT_THROW(bhe.thermalResistances(pos), std::runtime_error);
@@ -406,7 +406,7 @@ TEST(BHEValidation, Bhe1PRejectsBoreholeSmallerThanPipe)
     // than the pipe.
     ParameterLib::ConstantParameter<double> const tiny_diameter{"diameter",
                                                                 0.04};
-    auto bhe = make1PWith(tiny_diameter, kOkWallTc);
+    auto const bhe = make1PWith(tiny_diameter, kOkWallTc);
     auto const pos = makePos(0);
 
     EXPECT_THROW(bhe.thermalResistances(pos), std::runtime_error);
@@ -420,7 +420,7 @@ TEST(BHEValidation, Bhe1UFailsOnBoreholeVsPipeChiGuard)
     // finite-valued.
     ParameterLib::ConstantParameter<double> const small_diameter{"diameter",
                                                                  0.06};
-    auto bhe = make1UWith(small_diameter, kOkWallTc, 0.03);
+    auto const bhe = make1UWith(small_diameter, kOkWallTc, 0.03);
     auto const pos = makePos(0);
 
     EXPECT_THROW(bhe.thermalResistances(pos), std::runtime_error);
@@ -432,7 +432,7 @@ TEST(BHEValidation, Bhe1UFailsOnAcoshDomainViolation)
 {
     // d0 == kPipeOutsideDiameter (0.0458); choose s = 0.02 so that
     // (2*s*s - d0*d0)/d0*d0 < 1.
-    auto bhe = make1UWith(kOkDiameter, kOkWallTc, 0.02);
+    auto const bhe = make1UWith(kOkDiameter, kOkWallTc, 0.02);
     auto const pos = makePos(0);
 
     EXPECT_THROW(bhe.thermalResistances(pos), std::runtime_error);
@@ -445,7 +445,7 @@ TEST(BHEValidation, Bhe1UFailsOnAcoshDomainViolation)
 TEST(BHEValidation, Bhe1UFailsWhenPipesTouch)
 {
     // Pipe-center distance == pipe outside diameter => R_ar acosh arg == 1.
-    auto bhe = make1UWith(kOkDiameter, kOkWallTc, kPipeOutsideDiameter);
+    auto const bhe = make1UWith(kOkDiameter, kOkWallTc, kPipeOutsideDiameter);
     auto const pos = makePos(0);
 
     EXPECT_THROW(bhe.thermalResistances(pos), std::runtime_error);
@@ -457,7 +457,7 @@ TEST(BHEValidation, Bhe2UFailsOnBoreholeVsPipeChiGuard)
     // 2*d0 ~ 0.0917; use D = 0.08 to violate the guard.
     ParameterLib::ConstantParameter<double> const small_diameter{"diameter",
                                                                  0.08};
-    auto bhe = make2UWith(small_diameter, kOkWallTc, 0.03);
+    auto const bhe = make2UWith(small_diameter, kOkWallTc, 0.03);
     auto const pos = makePos(0);
 
     EXPECT_THROW(bhe.thermalResistances(pos), std::runtime_error);
@@ -466,7 +466,7 @@ TEST(BHEValidation, Bhe2UFailsOnBoreholeVsPipeChiGuard)
 /// 2U R_ar_1 argument requires s > d0; violate that.
 TEST(BHEValidation, Bhe2UFailsOnAcoshDomainViolation)
 {
-    auto bhe = make2UWith(kOkDiameter, kOkWallTc, 0.02);
+    auto const bhe = make2UWith(kOkDiameter, kOkWallTc, 0.02);
     auto const pos = makePos(0);
 
     EXPECT_THROW(bhe.thermalResistances(pos), std::runtime_error);
@@ -476,7 +476,7 @@ TEST(BHEValidation, Bhe2UFailsOnAcoshDomainViolation)
 /// rejected strictly.
 TEST(BHEValidation, Bhe2UFailsWhenPipesTouch)
 {
-    auto bhe = make2UWith(kOkDiameter, kOkWallTc, kPipeOutsideDiameter);
+    auto const bhe = make2UWith(kOkDiameter, kOkWallTc, kPipeOutsideDiameter);
     auto const pos = makePos(0);
 
     EXPECT_THROW(bhe.thermalResistances(pos), std::runtime_error);
@@ -582,7 +582,7 @@ Eigen::Vector3d tiltedDownward(double const angle_deg)
 
 TEST(BHE_1U_Advection, HonorsElemDirection)
 {
-    auto bhe = make1UWith(kOkDiameter, kOkWallTc, 0.06);
+    auto const bhe = make1UWith(kOkDiameter, kOkWallTc, 0.06);
 
     auto const e_vert = tiltedDownward(0.0);
     auto const e_tilt = tiltedDownward(30.0);
@@ -624,7 +624,7 @@ TEST(BHE_1U_Advection, HonorsElemDirection)
 
 TEST(BHE_2U_Advection, HonorsElemDirection)
 {
-    auto bhe = make2UWith(kOkDiameter, kOkWallTc, 0.06);
+    auto const bhe = make2UWith(kOkDiameter, kOkWallTc, 0.06);
 
     auto const e_vert = tiltedDownward(0.0);
     auto const e_tilt = tiltedDownward(30.0);
@@ -666,7 +666,7 @@ TEST(BHE_2U_Advection, HonorsElemDirection)
 
 TEST(BHE_1P_Advection, HonorsElemDirection)
 {
-    auto bhe = make1PWith(kOkDiameter, kOkWallTc);
+    auto const bhe = make1PWith(kOkDiameter, kOkWallTc);
 
     auto const e_vert = tiltedDownward(0.0);
     auto const e_tilt = tiltedDownward(30.0);
@@ -788,8 +788,8 @@ LineChain makeVerticalLineChain(std::size_t n_elements)
     }
     for (std::size_t ei = 0; ei < n_elements; ++ei)
     {
-        std::array<MeshLib::Node*, 2> en{c.nodes[ei].get(),
-                                         c.nodes[ei + 1].get()};
+        std::array<MeshLib::Node*, 2> const en{c.nodes[ei].get(),
+                                               c.nodes[ei + 1].get()};
         c.elements.push_back(std::make_unique<MeshLib::Line>(en, ei));
         c.raw_elements.push_back(c.elements.back().get());
     }
@@ -827,7 +827,8 @@ TEST(BHEEndpoints, RejectsReversedInteriorElement)
     // reversed copy (nodes[2] -> nodes[1]). The chain walk should refuse
     // to advance from nodes[1] because no unused element has nodes[1] as
     // its local node 0.
-    std::array<MeshLib::Node*, 2> reversed{c.nodes[2].get(), c.nodes[1].get()};
+    std::array<MeshLib::Node*, 2> const reversed{c.nodes[2].get(),
+                                                 c.nodes[1].get()};
     c.elements[1] = std::make_unique<MeshLib::Line>(reversed, 1);
     c.raw_elements[1] = c.elements[1].get();
     EXPECT_THROW(
@@ -842,7 +843,8 @@ TEST(BHEEndpoints, RejectsBranchedChain)
     // Attach a third element that branches off from node 1 sideways.
     c.nodes.push_back(std::make_unique<MeshLib::Node>(
         std::array<double, 3>{1.0, 0.0, -1.0}, 3));
-    std::array<MeshLib::Node*, 2> branch{c.nodes[1].get(), c.nodes[3].get()};
+    std::array<MeshLib::Node*, 2> const branch{c.nodes[1].get(),
+                                               c.nodes[3].get()};
     c.elements.push_back(std::make_unique<MeshLib::Line>(branch, 2));
     c.raw_elements.push_back(c.elements.back().get());
     EXPECT_THROW(
@@ -861,8 +863,8 @@ TEST(BHEEndpoints, RejectsDisconnectedChain)
         c.nodes.push_back(std::make_unique<MeshLib::Node>(
             std::array<double, 3>{0.0, 0.0, -static_cast<double>(i)}, i));
     }
-    std::array<MeshLib::Node*, 2> e0{c.nodes[0].get(), c.nodes[1].get()};
-    std::array<MeshLib::Node*, 2> e1{c.nodes[2].get(), c.nodes[3].get()};
+    std::array<MeshLib::Node*, 2> const e0{c.nodes[0].get(), c.nodes[1].get()};
+    std::array<MeshLib::Node*, 2> const e1{c.nodes[2].get(), c.nodes[3].get()};
     c.elements.push_back(std::make_unique<MeshLib::Line>(e0, 0));
     c.elements.push_back(std::make_unique<MeshLib::Line>(e1, 1));
     c.raw_elements.push_back(c.elements[0].get());
@@ -889,8 +891,8 @@ TEST(BHEEndpoints, HorizontalBheUsesElementOrderingForEndpoints)
     }
     for (std::size_t ei = 0; ei < n_elements; ++ei)
     {
-        std::array<MeshLib::Node*, 2> en{c.nodes[ei].get(),
-                                         c.nodes[ei + 1].get()};
+        std::array<MeshLib::Node*, 2> const en{c.nodes[ei].get(),
+                                               c.nodes[ei + 1].get()};
         c.elements.push_back(std::make_unique<MeshLib::Line>(en, ei));
         c.raw_elements.push_back(c.elements.back().get());
     }
@@ -913,7 +915,7 @@ TEST(ProcessLibBHEMeshUtils, HorizontalBheIsExtractedFromMesh)
     std::vector<MeshLib::Node*> nodes{new MeshLib::Node(0.0, 0.0, 0.0, 0),
                                       new MeshLib::Node(1.0, 0.0, 0.0, 1),
                                       new MeshLib::Node(2.0, 0.0, 0.0, 2)};
-    std::vector<MeshLib::Element*> elements{
+    std::vector<MeshLib::Element*> const elements{
         new MeshLib::Line(std::array<MeshLib::Node*, 2>{{nodes[0], nodes[1]}}),
         new MeshLib::Line(std::array<MeshLib::Node*, 2>{{nodes[1], nodes[2]}})};
 

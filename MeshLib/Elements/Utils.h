@@ -21,7 +21,7 @@ inline std::vector<Node*> getBaseNodes(std::vector<Element*> const& elements)
     std::vector<Node*> base_nodes;
     base_nodes.reserve(elements.size() * 2);  // Save some of the realloctions.
 
-    for (auto* const e : elements)
+    for (auto const* const e : elements)
     {
         std::copy(e->getNodes(), e->getNodes() + e->getNumberOfBaseNodes(),
                   std::back_inserter(base_nodes));

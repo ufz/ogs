@@ -21,15 +21,15 @@ TEST(MeshEditing, Tri)
     nodes.push_back(new MeshLib::Node(0, 0, 0));
     nodes.push_back(new MeshLib::Node(0, 0, 0.1));
 
-    std::array<MeshLib::Node*, 3> nodes_array = {
+    std::array<MeshLib::Node*, 3> const nodes_array = {
         {nodes[0], nodes[1], nodes[2]}};
     std::vector<MeshLib::Element*> elements;
     MeshLib::Element* elem(new MeshLib::Tri(nodes_array));
     elements.push_back(elem);
     MeshLib::Mesh mesh("testmesh", nodes, elements);
 
-    MeshToolsLib::MeshRevision rev(mesh);
-    MeshLib::Mesh* result = rev.simplifyMesh("new_mesh", 0.2);
+    MeshToolsLib::MeshRevision const rev(mesh);
+    MeshLib::Mesh const* result = rev.simplifyMesh("new_mesh", 0.2);
 
     ASSERT_EQ(MeshLib::MeshElemType::LINE,
               result->getElement(0)->getGeomType());
@@ -80,7 +80,7 @@ TEST(MeshEditing, NodePropertyAfterCollapse)
     ASSERT_NE(nullptr, int_prop);
     int_prop->assign(std::vector<int>{10, 20, 30});
 
-    MeshToolsLib::MeshRevision rev(mesh);
+    MeshToolsLib::MeshRevision const rev(mesh);
     MeshLib::Mesh* const result = rev.simplifyMesh("new_mesh", 0.2);
 
     ASSERT_EQ(2u, result->getNumberOfNodes());
@@ -149,7 +149,7 @@ TEST(MeshEditing, CellPropertyAfterSubdivision)
     ASSERT_NE(nullptr, double_prop);
     double_prop->assign(std::vector<double>{13.75});
 
-    MeshToolsLib::MeshRevision rev(mesh);
+    MeshToolsLib::MeshRevision const rev(mesh);
     MeshLib::Mesh* const result = rev.simplifyMesh("new_mesh", 0.2);
 
     ASSERT_EQ(2u, result->getNumberOfElements());
@@ -190,14 +190,14 @@ TEST(MeshEditing, NonPlanarQuad)
     nodes.push_back(new MeshLib::Node(1, 1, 0.1));
     nodes.push_back(new MeshLib::Node(1, 0, 0));
 
-    std::array<MeshLib::Node*, 4> nodes_array = {
+    std::array<MeshLib::Node*, 4> const nodes_array = {
         {nodes[0], nodes[1], nodes[2], nodes[3]}};
     std::vector<MeshLib::Element*> elements;
     MeshLib::Element* elem(new MeshLib::Quad(nodes_array));
     elements.push_back(elem);
     MeshLib::Mesh mesh("testmesh", nodes, elements);
-    MeshToolsLib::MeshRevision rev(mesh);
-    MeshLib::Mesh* result = rev.simplifyMesh("new_mesh", 0.2);
+    MeshToolsLib::MeshRevision const rev(mesh);
+    MeshLib::Mesh const* result = rev.simplifyMesh("new_mesh", 0.2);
 
     ASSERT_EQ(2u, result->getNumberOfElements());
     ASSERT_EQ(MeshLib::MeshElemType::TRIANGLE,
@@ -214,15 +214,15 @@ TEST(MeshEditing, Quad2Line)
     nodes.push_back(new MeshLib::Node(0, 1, 0.1));
     nodes.push_back(new MeshLib::Node(1, 0, 0.1));
 
-    std::array<MeshLib::Node*, 4> nodes_array = {
+    std::array<MeshLib::Node*, 4> const nodes_array = {
         {nodes[0], nodes[1], nodes[2], nodes[3]}};
     std::vector<MeshLib::Element*> elements;
     MeshLib::Element* elem(new MeshLib::Quad(nodes_array));
     elements.push_back(elem);
     MeshLib::Mesh mesh("testmesh", nodes, elements);
 
-    MeshToolsLib::MeshRevision rev(mesh);
-    MeshLib::Mesh* result = rev.simplifyMesh("new_mesh", 0.2);
+    MeshToolsLib::MeshRevision const rev(mesh);
+    MeshLib::Mesh const* result = rev.simplifyMesh("new_mesh", 0.2);
 
     ASSERT_EQ(MeshLib::MeshElemType::LINE,
               result->getElement(0)->getGeomType());
@@ -241,15 +241,15 @@ TEST(MeshEditing, Quad2Tri)
     nodes.push_back(new MeshLib::Node(0, 1, 0.1));
     nodes.push_back(new MeshLib::Node(1, 1, 0.1));
 
-    std::array<MeshLib::Node*, 4> nodes_array = {
+    std::array<MeshLib::Node*, 4> const nodes_array = {
         {nodes[0], nodes[1], nodes[2], nodes[3]}};
     std::vector<MeshLib::Element*> elements;
     MeshLib::Element* elem(new MeshLib::Quad(nodes_array));
     elements.push_back(elem);
     MeshLib::Mesh mesh("testmesh", nodes, elements);
 
-    MeshToolsLib::MeshRevision rev(mesh);
-    MeshLib::Mesh* result = rev.simplifyMesh("new_mesh", 0.2);
+    MeshToolsLib::MeshRevision const rev(mesh);
+    MeshLib::Mesh const* result = rev.simplifyMesh("new_mesh", 0.2);
 
     ASSERT_EQ(MeshLib::MeshElemType::TRIANGLE,
               result->getElement(0)->getGeomType());
@@ -272,16 +272,16 @@ TEST(MeshEditing, NonPlanarHex)
     nodes.push_back(new MeshLib::Node(1, 1, 1));
     nodes.push_back(new MeshLib::Node(0, 1, 1));
 
-    std::array<MeshLib::Node*, 8> nodes_array = {{nodes[0], nodes[1], nodes[2],
-                                                  nodes[3], nodes[4], nodes[5],
-                                                  nodes[6], nodes[7]}};
+    std::array<MeshLib::Node*, 8> const nodes_array = {
+        {nodes[0], nodes[1], nodes[2], nodes[3], nodes[4], nodes[5], nodes[6],
+         nodes[7]}};
     std::vector<MeshLib::Element*> elements;
     MeshLib::Element* elem(new MeshLib::Hex(nodes_array));
     elements.push_back(elem);
     MeshLib::Mesh mesh("testmesh", nodes, elements);
 
-    MeshToolsLib::MeshRevision rev(mesh);
-    MeshLib::Mesh* result = rev.simplifyMesh("new_mesh", 0.2);
+    MeshToolsLib::MeshRevision const rev(mesh);
+    MeshLib::Mesh const* result = rev.simplifyMesh("new_mesh", 0.2);
 
     ASSERT_EQ(6u, result->getNumberOfElements());
     ASSERT_EQ(MeshLib::MeshElemType::TETRAHEDRON,
@@ -306,16 +306,16 @@ TEST(MeshEditing, Hex2PyramidPrism)
     nodes.push_back(new MeshLib::Node(1, 1, 1));
     nodes.push_back(new MeshLib::Node(0, 1, 1));
 
-    std::array<MeshLib::Node*, 8> nodes_array = {{nodes[0], nodes[1], nodes[2],
-                                                  nodes[3], nodes[4], nodes[5],
-                                                  nodes[6], nodes[7]}};
+    std::array<MeshLib::Node*, 8> const nodes_array = {
+        {nodes[0], nodes[1], nodes[2], nodes[3], nodes[4], nodes[5], nodes[6],
+         nodes[7]}};
     std::vector<MeshLib::Element*> elements;
     MeshLib::Element* elem(new MeshLib::Hex(nodes_array));
     elements.push_back(elem);
     MeshLib::Mesh mesh("testmesh", nodes, elements);
 
-    MeshToolsLib::MeshRevision rev(mesh);
-    MeshLib::Mesh* result = rev.simplifyMesh("new_mesh", 0.2);
+    MeshToolsLib::MeshRevision const rev(mesh);
+    MeshLib::Mesh const* result = rev.simplifyMesh("new_mesh", 0.2);
 
     ASSERT_EQ(2u, result->getNumberOfElements());
     ASSERT_EQ(MeshLib::MeshElemType::PYRAMID,
@@ -342,16 +342,16 @@ TEST(MeshEditing, Hex2FourTets)
     nodes.push_back(new MeshLib::Node(1, 1, 1));
     nodes.push_back(new MeshLib::Node(0, 1, 1));
 
-    std::array<MeshLib::Node*, 8> nodes_array = {{nodes[0], nodes[1], nodes[2],
-                                                  nodes[3], nodes[4], nodes[5],
-                                                  nodes[6], nodes[7]}};
+    std::array<MeshLib::Node*, 8> const nodes_array = {
+        {nodes[0], nodes[1], nodes[2], nodes[3], nodes[4], nodes[5], nodes[6],
+         nodes[7]}};
     std::vector<MeshLib::Element*> elements;
     MeshLib::Element* elem(new MeshLib::Hex(nodes_array));
     elements.push_back(elem);
     MeshLib::Mesh mesh("testmesh", nodes, elements);
 
-    MeshToolsLib::MeshRevision rev(mesh);
-    MeshLib::Mesh* result = rev.simplifyMesh("new_mesh", 0.2);
+    MeshToolsLib::MeshRevision const rev(mesh);
+    MeshLib::Mesh const* result = rev.simplifyMesh("new_mesh", 0.2);
 
     ASSERT_EQ(4u, result->getNumberOfElements());
     ASSERT_EQ(MeshLib::MeshElemType::TETRAHEDRON,
@@ -380,16 +380,16 @@ TEST(MeshEditing, Hex2TwoTets)
     nodes.push_back(new MeshLib::Node(1, 1, 1));
     nodes.push_back(new MeshLib::Node(1, 1, 1));
 
-    std::array<MeshLib::Node*, 8> nodes_array = {{nodes[0], nodes[1], nodes[2],
-                                                  nodes[3], nodes[4], nodes[5],
-                                                  nodes[6], nodes[7]}};
+    std::array<MeshLib::Node*, 8> const nodes_array = {
+        {nodes[0], nodes[1], nodes[2], nodes[3], nodes[4], nodes[5], nodes[6],
+         nodes[7]}};
     std::vector<MeshLib::Element*> elements;
     MeshLib::Element* elem(new MeshLib::Hex(nodes_array));
     elements.push_back(elem);
     MeshLib::Mesh mesh("testmesh", nodes, elements);
 
-    MeshToolsLib::MeshRevision rev(mesh);
-    MeshLib::Mesh* result = rev.simplifyMesh("new_mesh", 0.2);
+    MeshToolsLib::MeshRevision const rev(mesh);
+    MeshLib::Mesh const* result = rev.simplifyMesh("new_mesh", 0.2);
 
     ASSERT_EQ(2u, result->getNumberOfElements());
     ASSERT_EQ(MeshLib::MeshElemType::TETRAHEDRON,
@@ -411,15 +411,15 @@ TEST(MeshEditing, NonPlanarPyramid)
     nodes.push_back(new MeshLib::Node(0, 1, 0));
     nodes.push_back(new MeshLib::Node(1, 0, 1));
 
-    std::array<MeshLib::Node*, 5> nodes_array = {
+    std::array<MeshLib::Node*, 5> const nodes_array = {
         {nodes[0], nodes[1], nodes[2], nodes[3], nodes[4]}};
     std::vector<MeshLib::Element*> elements;
     MeshLib::Element* elem(new MeshLib::Pyramid(nodes_array));
     elements.push_back(elem);
     MeshLib::Mesh mesh("testmesh", nodes, elements);
 
-    MeshToolsLib::MeshRevision rev(mesh);
-    MeshLib::Mesh* result = rev.simplifyMesh("new_mesh", 0.2);
+    MeshToolsLib::MeshRevision const rev(mesh);
+    MeshLib::Mesh const* result = rev.simplifyMesh("new_mesh", 0.2);
 
     ASSERT_EQ(2u, result->getNumberOfElements());
     ASSERT_EQ(MeshLib::MeshElemType::TETRAHEDRON,
@@ -441,15 +441,15 @@ TEST(MeshEditing, Pyramid2Tet)
     nodes.push_back(new MeshLib::Node(1, 0, 0));
     nodes.push_back(new MeshLib::Node(1, 0, 1));
 
-    std::array<MeshLib::Node*, 5> nodes_array = {
+    std::array<MeshLib::Node*, 5> const nodes_array = {
         {nodes[0], nodes[1], nodes[2], nodes[3], nodes[4]}};
     std::vector<MeshLib::Element*> elements;
     MeshLib::Element* elem(new MeshLib::Pyramid(nodes_array));
     elements.push_back(elem);
     MeshLib::Mesh mesh("testmesh", nodes, elements);
 
-    MeshToolsLib::MeshRevision rev(mesh);
-    MeshLib::Mesh* result = rev.simplifyMesh("new_mesh", 0.2);
+    MeshToolsLib::MeshRevision const rev(mesh);
+    MeshLib::Mesh const* result = rev.simplifyMesh("new_mesh", 0.2);
 
     ASSERT_EQ(1u, result->getNumberOfElements());
     ASSERT_EQ(MeshLib::MeshElemType::TETRAHEDRON,
@@ -469,15 +469,15 @@ TEST(MeshEditing, Pyramid2Quad)
     nodes.push_back(new MeshLib::Node(0, 0, 0));
     nodes.push_back(new MeshLib::Node(1, 0, 0.1));
 
-    std::array<MeshLib::Node*, 5> nodes_array = {
+    std::array<MeshLib::Node*, 5> const nodes_array = {
         {nodes[0], nodes[1], nodes[2], nodes[3], nodes[4]}};
     std::vector<MeshLib::Element*> elements;
     MeshLib::Element* elem(new MeshLib::Pyramid(nodes_array));
     elements.push_back(elem);
     MeshLib::Mesh mesh("testmesh", nodes, elements);
 
-    MeshToolsLib::MeshRevision rev(mesh);
-    MeshLib::Mesh* result = rev.simplifyMesh("new_mesh", 0.2);
+    MeshToolsLib::MeshRevision const rev(mesh);
+    MeshLib::Mesh const* result = rev.simplifyMesh("new_mesh", 0.2);
 
     ASSERT_EQ(1u, result->getNumberOfElements());
     ASSERT_EQ(MeshLib::MeshElemType::QUAD,
@@ -497,15 +497,15 @@ TEST(MeshEditing, Pyramid2Tri)
     nodes.push_back(new MeshLib::Node(0, 0, 0));
     nodes.push_back(new MeshLib::Node(1, 0, 0.1));
 
-    std::array<MeshLib::Node*, 5> nodes_array = {
+    std::array<MeshLib::Node*, 5> const nodes_array = {
         {nodes[0], nodes[1], nodes[2], nodes[3], nodes[4]}};
     std::vector<MeshLib::Element*> elements;
     MeshLib::Element* elem(new MeshLib::Pyramid(nodes_array));
     elements.push_back(elem);
     MeshLib::Mesh mesh("testmesh", nodes, elements);
 
-    MeshToolsLib::MeshRevision rev(mesh);
-    MeshLib::Mesh* result = rev.simplifyMesh("new_mesh", 0.2);
+    MeshToolsLib::MeshRevision const rev(mesh);
+    MeshLib::Mesh const* result = rev.simplifyMesh("new_mesh", 0.2);
 
     ASSERT_EQ(3u, result->getNumberOfNodes());
     ASSERT_EQ(1u, result->getNumberOfElements());
@@ -527,15 +527,15 @@ TEST(MeshEditing, NonPlanarPrism)
     nodes.push_back(new MeshLib::Node(1, 1, 1));
     nodes.push_back(new MeshLib::Node(0, -0.5, 2));
 
-    std::array<MeshLib::Node*, 6> nodes_array = {
+    std::array<MeshLib::Node*, 6> const nodes_array = {
         {nodes[0], nodes[1], nodes[2], nodes[3], nodes[4], nodes[5]}};
     std::vector<MeshLib::Element*> elements;
     MeshLib::Element* elem(new MeshLib::Prism(nodes_array));
     elements.push_back(elem);
     MeshLib::Mesh mesh("testmesh", nodes, elements);
 
-    MeshToolsLib::MeshRevision rev(mesh);
-    MeshLib::Mesh* result = rev.simplifyMesh("new_mesh", 0.2);
+    MeshToolsLib::MeshRevision const rev(mesh);
+    MeshLib::Mesh const* result = rev.simplifyMesh("new_mesh", 0.2);
 
     ASSERT_EQ(3u, result->getNumberOfElements());
     ASSERT_EQ(MeshLib::MeshElemType::TETRAHEDRON,
@@ -556,15 +556,15 @@ TEST(MeshEditing, Prism2TwoTets)
     nodes.push_back(new MeshLib::Node(1, 1, 1));
     nodes.push_back(new MeshLib::Node(0, 0, 1));
 
-    std::array<MeshLib::Node*, 6> nodes_array = {
+    std::array<MeshLib::Node*, 6> const nodes_array = {
         {nodes[0], nodes[1], nodes[2], nodes[3], nodes[4], nodes[5]}};
     std::vector<MeshLib::Element*> elements;
     MeshLib::Element* elem(new MeshLib::Prism(nodes_array));
     elements.push_back(elem);
     MeshLib::Mesh mesh("testmesh", nodes, elements);
 
-    MeshToolsLib::MeshRevision rev(mesh);
-    MeshLib::Mesh* result = rev.simplifyMesh("new_mesh", 0.2);
+    MeshToolsLib::MeshRevision const rev(mesh);
+    MeshLib::Mesh const* result = rev.simplifyMesh("new_mesh", 0.2);
 
     ASSERT_EQ(5u, result->getNumberOfNodes());
     ASSERT_EQ(2u, result->getNumberOfElements());
@@ -588,15 +588,15 @@ TEST(MeshEditing, Prism2Quad)
     nodes.push_back(new MeshLib::Node(1, 1, 1));
     nodes.push_back(new MeshLib::Node(0, 0, 1));
 
-    std::array<MeshLib::Node*, 6> nodes_array = {
+    std::array<MeshLib::Node*, 6> const nodes_array = {
         {nodes[0], nodes[1], nodes[2], nodes[3], nodes[4], nodes[5]}};
     std::vector<MeshLib::Element*> elements;
     MeshLib::Element* elem(new MeshLib::Prism(nodes_array));
     elements.push_back(elem);
     MeshLib::Mesh mesh("testmesh", nodes, elements);
 
-    MeshToolsLib::MeshRevision rev(mesh);
-    MeshLib::Mesh* result = rev.simplifyMesh("new_mesh", 0.2);
+    MeshToolsLib::MeshRevision const rev(mesh);
+    MeshLib::Mesh const* result = rev.simplifyMesh("new_mesh", 0.2);
 
     ASSERT_EQ(1u, result->getNumberOfElements());
     ASSERT_EQ(MeshLib::MeshElemType::QUAD,
@@ -617,15 +617,15 @@ TEST(MeshEditing, Prism2Tet)
     nodes.push_back(new MeshLib::Node(1, 1, 1));
     nodes.push_back(new MeshLib::Node(0, 0, 1));
 
-    std::array<MeshLib::Node*, 6> nodes_array = {
+    std::array<MeshLib::Node*, 6> const nodes_array = {
         {nodes[0], nodes[1], nodes[2], nodes[3], nodes[4], nodes[5]}};
     std::vector<MeshLib::Element*> elements;
     MeshLib::Element* elem(new MeshLib::Prism(nodes_array));
     elements.push_back(elem);
     MeshLib::Mesh mesh("testmesh", nodes, elements);
 
-    MeshToolsLib::MeshRevision rev(mesh);
-    MeshLib::Mesh* result = rev.simplifyMesh("new_mesh", 0.2);
+    MeshToolsLib::MeshRevision const rev(mesh);
+    MeshLib::Mesh const* result = rev.simplifyMesh("new_mesh", 0.2);
 
     ASSERT_EQ(1u, result->getNumberOfElements());
     ASSERT_EQ(MeshLib::MeshElemType::TETRAHEDRON,
@@ -646,15 +646,15 @@ TEST(MeshEditing, Prism2Tri)
     nodes.push_back(new MeshLib::Node(1, 1, 1));
     nodes.push_back(new MeshLib::Node(0.9, 0.9, 1));
 
-    std::array<MeshLib::Node*, 6> nodes_array = {
+    std::array<MeshLib::Node*, 6> const nodes_array = {
         {nodes[0], nodes[1], nodes[2], nodes[3], nodes[4], nodes[5]}};
     std::vector<MeshLib::Element*> elements;
     MeshLib::Element* elem(new MeshLib::Prism(nodes_array));
     elements.push_back(elem);
     MeshLib::Mesh mesh("testmesh", nodes, elements);
 
-    MeshToolsLib::MeshRevision rev(mesh);
-    MeshLib::Mesh* result = rev.simplifyMesh("new_mesh", 0.2);
+    MeshToolsLib::MeshRevision const rev(mesh);
+    MeshLib::Mesh const* result = rev.simplifyMesh("new_mesh", 0.2);
 
     ASSERT_EQ(1u, result->getNumberOfElements());
     ASSERT_EQ(MeshLib::MeshElemType::TRIANGLE,

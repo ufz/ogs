@@ -92,7 +92,7 @@ int main(int argc, char* argv[])
                                 false, 2, "N_PARTS");
     cmd.add(nparts);
 
-    TCLAP::SwitchArg ogs2metis_flag(
+    TCLAP::SwitchArg const ogs2metis_flag(
         "s", "ogs2metis",
         "Indicator to convert the ogs mesh file to METIS input file", cmd,
         false);
@@ -113,7 +113,7 @@ int main(int argc, char* argv[])
 
     cmd.parse(argc, argv);
 
-    BaseLib::MPI::Setup mpi_setup(argc, argv);
+    BaseLib::MPI::Setup const mpi_setup(argc, argv);
     BaseLib::initOGSLogger(log_level_arg.getValue());
 
     const auto output_directory = output_directory_arg.getValue();

@@ -98,7 +98,7 @@ parseSolutionDependentDirichletBoundaryCondition(
     //! \ogs_file_param{prj__process_variables__process_variable__boundary_conditions__boundary_condition__type}
     config.checkConfigParameter("type", "SolutionDependentDirichlet");
 
-    auto property_name =
+    auto const property_name =
         //! \ogs_file_param{prj__process_variables__process_variable__boundary_conditions__boundary_condition__SolutionDependentDirichlet__property_name}
         config.getConfigParameter<std::string>("property_name");
 
@@ -119,7 +119,7 @@ createSolutionDependentDirichletBoundaryCondition(
 {
     DBUG("Constructing SolutionDependentDirichletBoundaryCondition.");
 
-    auto& initial_value_parameter = ParameterLib::findParameter<double>(
+    auto const& initial_value_parameter = ParameterLib::findParameter<double>(
         config.initial_value_parameter_string, parameters, 1, &bc_mesh);
 
 // In case of partitioned mesh the boundary could be empty, i.e. there is no

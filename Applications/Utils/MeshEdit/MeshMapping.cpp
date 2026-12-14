@@ -32,8 +32,8 @@ double getClosestPointElevation(MeshLib::Node const& p,
     double elevation(p[2]);
     for (MeshLib::Node* node : nodes)
     {
-        double sqr_dist = (p[0] - (*node)[0]) * (p[0] - (*node)[0]) +
-                          (p[1] - (*node)[1]) * (p[1] - (*node)[1]);
+        double const sqr_dist = (p[0] - (*node)[0]) * (p[0] - (*node)[0]) +
+                                (p[1] - (*node)[1]) * (p[1] - (*node)[1]);
         if (sqr_dist < sqr_shortest_dist)
         {
             sqr_shortest_dist = sqr_dist;
@@ -92,7 +92,7 @@ int main(int argc, char* argv[])
     cmd.add(input_arg);
     cmd.parse(argc, argv);
 
-    BaseLib::MPI::Setup mpi_setup(argc, argv);
+    BaseLib::MPI::Setup const mpi_setup(argc, argv);
     BaseLib::initOGSLogger(log_level_arg.getValue());
 
     std::unique_ptr<MeshLib::Mesh> mesh(
@@ -160,12 +160,12 @@ int main(int argc, char* argv[])
 
         for (MeshLib::Node* node : nodes)
         {
-            MathLib::Point3d min_vol{{(*node)[0] - max_edge,
-                                      (*node)[1] - max_edge,
-                                      -std::numeric_limits<double>::max()}};
-            MathLib::Point3d max_vol{{(*node)[0] + max_edge,
-                                      (*node)[1] + max_edge,
-                                      std::numeric_limits<double>::max()}};
+            MathLib::Point3d const min_vol{
+                {(*node)[0] - max_edge, (*node)[1] - max_edge,
+                 -std::numeric_limits<double>::max()}};
+            MathLib::Point3d const max_vol{
+                {(*node)[0] + max_edge, (*node)[1] + max_edge,
+                 std::numeric_limits<double>::max()}};
             std::vector<const MeshLib::Element*> const& elems =
                 grid.getElementsInVolume(min_vol, max_vol);
             auto const* element =

@@ -115,7 +115,7 @@ public:
         for (unsigned ip = 0; ip < n_integration_points; ip++)
         {
             auto& SD = this->current_states_[ip];
-            auto& ip_data = ip_data_[ip];
+            auto const& ip_data = ip_data_[ip];
 
             ParameterLib::SpatialPosition const x_position{
                 std::nullopt, this->element_.getID(),

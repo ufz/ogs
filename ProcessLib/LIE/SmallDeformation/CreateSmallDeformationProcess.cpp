@@ -40,7 +40,7 @@ std::unique_ptr<Process> createSmallDeformationProcess(
     //! \ogs_file_param{prj__processes__process__SMALL_DEFORMATION_WITH_LIE__process_variables}
     auto const pv_conf = config.getConfigSubtree("process_variables");
     /// Primary process variables as they appear in the global component vector:
-    auto range =
+    auto const range =
         //! \ogs_file_param{prj__processes__process__SMALL_DEFORMATION_WITH_LIE__process_variables__process_variable}
         pv_conf.getConfigParameterList<std::string>("process_variable");
     std::vector<std::reference_wrapper<ProcessVariable>> per_process_variables;
@@ -62,9 +62,9 @@ std::unique_ptr<Process> createSmallDeformationProcess(
             n_var_du++;
         }
 
-        auto variable = std::find_if(variables.cbegin(), variables.cend(),
-                                     [&pv_name](ProcessVariable const& v)
-                                     { return v.getName() == pv_name; });
+        auto const variable = std::find_if(variables.cbegin(), variables.cend(),
+                                           [&pv_name](ProcessVariable const& v)
+                                           { return v.getName() == pv_name; });
 
         if (variable == variables.end())
         {
@@ -147,7 +147,7 @@ std::unique_ptr<Process> createSmallDeformationProcess(
     // Fracture properties
     std::vector<FractureProperty> fracture_properties;
     for (
-        auto fracture_properties_config :
+        auto const fracture_properties_config :
         //! \ogs_file_param{prj__processes__process__SMALL_DEFORMATION_WITH_LIE__fracture_properties}
         config.getConfigSubtreeList("fracture_properties"))
     {

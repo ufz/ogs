@@ -76,8 +76,8 @@ void LookupTable::lookup(std::vector<GlobalVector*> const& x,
             auto bounding_seed_points =
                 input_field.getBoundingSeedPoints(input_field_value);
 
-            InterpolationPoint interpolation_point{bounding_seed_points,
-                                                   input_field_value};
+            InterpolationPoint const interpolation_point{bounding_seed_points,
+                                                         input_field_value};
             interpolation_points.push_back(interpolation_point);
 
             base_entry_input.push_back(bounding_seed_points.first);

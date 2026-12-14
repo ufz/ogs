@@ -275,7 +275,7 @@ GeoLib::RasterHeader getXyzHeader(std::vector<std::string> const& lines)
         coords = readXyzCoordinates(lines[i]);
         if (coords == std::nullopt)
         {
-            MathLib::Point3d org(std::array<double, 3>{{0, 0, 0}});
+            MathLib::Point3d const org(std::array<double, 3>{{0, 0, 0}});
             GeoLib::RasterHeader fail = {0, 0, 0, org, 0, 0};
             return fail;
         }
@@ -338,7 +338,7 @@ GeoLib::Raster* AsciiRasterInterface::getRasterFromXyzFile(
 void AsciiRasterInterface::writeRasterAsASC(GeoLib::Raster const& raster,
                                             std::string const& file_name)
 {
-    GeoLib::RasterHeader header(raster.getHeader());
+    GeoLib::RasterHeader const header(raster.getHeader());
     MathLib::Point3d const& origin(header.origin);
     unsigned const nCols(header.n_cols);
     unsigned const nRows(header.n_rows);

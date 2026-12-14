@@ -20,16 +20,16 @@ void detectHoles(MeshLib::Mesh const& mesh,
                      erase_elems,
                  std::size_t const expected_n_holes)
 {
-    std::vector<MeshLib::Node*> nodes =
+    std::vector<MeshLib::Node*> const nodes =
         MeshLib::copyNodeVector(mesh.getNodes());
     std::vector<MeshLib::Element*> elems =
         MeshLib::copyElementVector(mesh.getElements(), nodes);
-    for (auto pos : erase_elems)
+    for (auto const pos : erase_elems)
     {
         delete elems[pos];
         elems.erase(elems.begin() + pos);
     }
-    MeshLib::Mesh mesh2(
+    MeshLib::Mesh const mesh2(
         "mesh2", nodes, elems, true /* compute_element_neighbors */);
     ASSERT_EQ(expected_n_holes,
               MeshToolsLib::MeshValidation::detectHoles(mesh2));
@@ -43,10 +43,11 @@ TEST(MeshValidation, DetectHolesTri)
         {4, 3, 1, MathLib::Point3d(std::array<double, 3>{{0, 0, 0}}), 1, -9999},
         pix.begin(),
         pix.end());
-    std::unique_ptr<MeshLib::Mesh> mesh(MeshToolsLib::RasterToMesh::convert(
-        raster,
-        MeshLib::MeshElemType::TRIANGLE,
-        MeshLib::UseIntensityAs::ELEVATION));
+    std::unique_ptr<MeshLib::Mesh> const mesh(
+        MeshToolsLib::RasterToMesh::convert(
+            raster,
+            MeshLib::MeshElemType::TRIANGLE,
+            MeshLib::UseIntensityAs::ELEVATION));
     ASSERT_EQ(0, MeshToolsLib::MeshValidation::detectHoles(*mesh));
 
     detectHoles(*mesh, {12}, 1);
@@ -56,7 +57,7 @@ TEST(MeshValidation, DetectHolesTri)
 
 TEST(MeshValidation, DetectHolesHex)
 {
-    auto mesh = std::unique_ptr<MeshLib::Mesh>{
+    auto const mesh = std::unique_ptr<MeshLib::Mesh>{
         MeshToolsLib::MeshGenerator::generateRegularHexMesh(
             5, 4, 4, 1.0, 1.0, 1.0, MathLib::ORIGIN, "mesh")};
     ASSERT_EQ(0, MeshToolsLib::MeshValidation::detectHoles(*mesh));

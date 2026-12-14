@@ -35,19 +35,19 @@ createCreepBGRa(
         MaterialLib::Solids::createLinearElasticIsotropic<DisplacementDim>(
             parameters, config, skip_type_checking);
 
-    auto& A = ParameterLib::findParameter<double>(
+    auto const& A = ParameterLib::findParameter<double>(
         //! \ogs_file_param_special{material__solid__constitutive_relation__CreepBGRa__a}
         config, "a", parameters, 1);
 
-    auto& n = ParameterLib::findParameter<double>(
+    auto const& n = ParameterLib::findParameter<double>(
         //! \ogs_file_param_special{material__solid__constitutive_relation__CreepBGRa__n}
         config, "n", parameters, 1);
 
-    auto& sigma0 = ParameterLib::findParameter<double>(
+    auto const& sigma0 = ParameterLib::findParameter<double>(
         //! \ogs_file_param_special{material__solid__constitutive_relation__CreepBGRa__sigma0}
         config, "sigma0", parameters, 1);
 
-    auto& Q = ParameterLib::findParameter<double>(
+    auto const& Q = ParameterLib::findParameter<double>(
         //! \ogs_file_param_special{material__solid__constitutive_relation__CreepBGRa__q}
         config, "q", parameters, 1);
 

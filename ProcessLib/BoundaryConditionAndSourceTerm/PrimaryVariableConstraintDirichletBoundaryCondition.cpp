@@ -130,10 +130,10 @@ createPrimaryVariableConstraintDirichletBoundaryCondition(
 {
     DBUG("Constructing PrimaryVariableConstraintDirichletBoundaryCondition.");
 
-    auto& parameter = ParameterLib::findParameter<double>(
+    auto const& parameter = ParameterLib::findParameter<double>(
         config.parameter_name, parameters, 1, &bc_mesh);
 
-    auto& threshold_parameter = ParameterLib::findParameter<double>(
+    auto const& threshold_parameter = ParameterLib::findParameter<double>(
         config.threshold_parameter_name, parameters, 1, &bc_mesh);
 
     if (config.comparison_operator_string != "greater" &&

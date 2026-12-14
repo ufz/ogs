@@ -76,7 +76,7 @@ TEST(GeoLib, SurfaceIsPointInSurface)
     {
         std::random_device rd;
 
-        std::string name("Surface");
+        std::string const name("Surface");
         // generate ll and ur in random way
         std::mt19937 random_engine_mt19937(rd());
         std::normal_distribution<> normal_dist_ll(-10, 2);
@@ -98,7 +98,7 @@ TEST(GeoLib, SurfaceIsPointInSurface)
         // random discretization of the domain
         std::default_random_engine re(rd());
         std::uniform_int_distribution<std::size_t> uniform_dist(2, 25);
-        std::array<std::size_t, 2> n_steps = {
+        std::array<std::size_t, 2> const n_steps = {
             {uniform_dist(re), uniform_dist(re)}};
 
         std::unique_ptr<MeshLib::Mesh> sfc_mesh(
@@ -112,7 +112,7 @@ TEST(GeoLib, SurfaceIsPointInSurface)
              normal_dist_angles(random_engine_mt19937),
              normal_dist_angles(random_engine_mt19937)}};
 
-        Eigen::Matrix3d rot_mat(
+        Eigen::Matrix3d const rot_mat(
             getRotMat(euler_angles[0], euler_angles[1], euler_angles[2]));
 
         std::vector<MeshLib::Node*> const& nodes(sfc_mesh->getNodes());

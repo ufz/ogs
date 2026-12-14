@@ -80,7 +80,7 @@ bool createNodeProperties(
         {"T", "T"}};
 
     T value = static_cast<T>(0.0);
-    auto it = pv_to_dict_key.find(pv_name);
+    auto const it = pv_to_dict_key.find(pv_name);
     if (it != pv_to_dict_key.end() && initial_value_dict.contains(it->second))
     {
         value = static_cast<T>(initial_value_dict[it->second]);
@@ -219,7 +219,7 @@ std::unique_ptr<MeshLib::Mesh> mergeMeshToBulkMesh(
     std::unordered_map<std::string, double>& initial_value_dict)
 {
     auto const& other_mesh_nodes = other_mesh.getNodes();
-    GeoLib::AABB aabb(other_mesh_nodes.begin(), other_mesh_nodes.end());
+    GeoLib::AABB const aabb(other_mesh_nodes.begin(), other_mesh_nodes.end());
 
     auto const& bulk_mesh_nodes = bulk_mesh.getNodes();
     auto const bulk_nodes_in_aabb =
@@ -229,7 +229,7 @@ std::unique_ptr<MeshLib::Mesh> mergeMeshToBulkMesh(
     auto const pn_bulk_mesh = partitionNodesByCoordinateMatch(
         bulk_nodes_in_aabb, other_mesh_nodes, aabb,
         false /*return_non_paired_nodes*/);
-    auto interface_nodes_of_bulk_mesh = pn_bulk_mesh.paired_nodes;
+    auto const interface_nodes_of_bulk_mesh = pn_bulk_mesh.paired_nodes;
 
     // Partitioned node vector of the other mesh
     auto const pn_other_mesh = partitionNodesByCoordinateMatch(
@@ -282,7 +282,7 @@ std::unique_ptr<MeshLib::Mesh> mergeMeshToBulkMesh(
         {
             // `node` cannot be declared as `const` because `element` is not
             // `const`.
-            MeshLib::Node* node = element->getNode(i);
+            MeshLib::Node const* node = element->getNode(i);
             auto const new_id = other_mesh_node_id_dict[node->getID()];
             element->setNode(i, new_node_vector[new_id]);
         }

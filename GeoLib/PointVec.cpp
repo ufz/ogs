@@ -137,7 +137,7 @@ void PointVec::push_back(Point* pnt, std::string const* const name)
         return;
     }
 
-    std::map<std::string, std::size_t>::const_iterator it(
+    std::map<std::string, std::size_t>::const_iterator const it(
         _name_id_map.find(*name));
     if (it != _name_id_map.end())
     {
@@ -147,7 +147,7 @@ void PointVec::push_back(Point* pnt, std::string const* const name)
         return;
     }
 
-    std::size_t id(uniqueInsert(pnt));
+    std::size_t const id(uniqueInsert(pnt));
     _pnt_id_map.push_back(id);
     _name_id_map[*name] = id;
     _id_to_name_map.push_back(*name);

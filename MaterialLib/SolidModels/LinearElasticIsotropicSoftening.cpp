@@ -34,7 +34,7 @@ LinearElasticIsotropicSoftening<DisplacementDim>::integrateStress(
     double const strength = _strength(t, x)[0];
     double const strength_prev = _strength(t - dt, x)[0];
 
-    KelvinMatrix C = strength * getElasticTensor(t, x, T);
+    KelvinMatrix const C = strength * getElasticTensor(t, x, T);
     KelvinVector sigma = sigma_prev + C * (eps_m - eps_m_prev);
 
     using Invariants = MathLib::KelvinVector::Invariants<KelvinVectorSize>;

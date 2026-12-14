@@ -75,7 +75,7 @@ void LocalAssemblerInterface::setInitialConditions(
     std::vector<NumLib::LocalToGlobalIndexMap const*> const& dof_tables,
     std::vector<GlobalVector*> const& x, double const t, int const process_id)
 {
-    auto local_x = NumLib::getLocalX(mesh_item_id, dof_tables, x);
+    auto const local_x = NumLib::getLocalX(mesh_item_id, dof_tables, x);
 
     setInitialConditionsConcrete(local_x, t, process_id);
 }

@@ -30,11 +30,12 @@ public:
     std::vector<double> getElementQualityVectorFromRegularPrismMesh(
         MeshLib::MeshQualityType const type)
     {
-        std::unique_ptr<MeshLib::Mesh> mesh(
+        std::unique_ptr<MeshLib::Mesh> const mesh(
             MeshToolsLib::MeshGenerator::generateRegularPrismMesh(
                 lengths[0], lengths[1], lengths[2], n_subdivisions[0],
                 n_subdivisions[1], n_subdivisions[2]));
-        MeshToolsLib::ElementQualityInterface element_quality(*mesh, type);
+        MeshToolsLib::ElementQualityInterface const element_quality(*mesh,
+                                                                    type);
         return element_quality.getQualityVector();
     }
 

@@ -283,7 +283,7 @@ void updateReactantVolumeFraction(Reactant& reactant,
     auto const& liquid_phase =
         medium.phase(MaterialPropertyLib::PhaseName::AqueousLiquid);
 
-    MaterialPropertyLib::VariableArray vars;
+    MaterialPropertyLib::VariableArray const vars;
 
     auto const liquid_density =
         liquid_phase[MaterialPropertyLib::PropertyType::density]
@@ -791,7 +791,7 @@ void PhreeqcIO::updateSystemFromOutputLine(std::string_view const line,
                                            std::size_t const chemical_system_id)
 {
     auto const& output = *_output;
-    auto accepted_items = parseAndFilterChemicalData(
+    auto const accepted_items = parseAndFilterChemicalData(
         line, output.dropped_item_ids, chemical_system_id);
     assert(accepted_items.size() == output.accepted_items.size());
     updateChemicalSystemFromOutput(accepted_items, chemical_system_id);
@@ -872,7 +872,7 @@ void PhreeqcIO::updateChemicalSystemFromOutput(
         auto const& accepted_item = output.accepted_items[item_id];
         auto const& item_name = accepted_item.name;
 
-        auto compare_by_name = [&item_name](auto const& item)
+        auto const compare_by_name = [&item_name](auto const& item)
         { return item.name == item_name; };
 
         switch (accepted_item.item_type)
@@ -1144,7 +1144,7 @@ void PhreeqcIO::executeSpeciationCalculationParallel(double const dt)
             if (RunString(phreeqc_id, inputs[i].c_str()) != IPQ_OK)
             {
                 OutputErrorString(phreeqc_id);
-                std::lock_guard<std::mutex> guard(failed_mutex);
+                std::lock_guard<std::mutex> const guard(failed_mutex);
                 failed_systems.push_back(i);
                 continue;
             }

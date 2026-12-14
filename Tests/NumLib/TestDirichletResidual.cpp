@@ -241,8 +241,8 @@ TEST(NumLibDirichletResidual, DISABLED_EvaluateMeritAtTrialPoint)
 
     auto x = makeDirichletTestVector({2.0, 0.0});
     auto x_prev = makeDirichletTestVector({1.0, 0.0});
-    std::vector<GlobalVector*> xs{&x};
-    std::vector<GlobalVector*> xs_prev{&x_prev};
+    std::vector<GlobalVector*> const xs{&x};
+    std::vector<GlobalVector*> const xs_prev{&x_prev};
     ode_sys.computeKnownSolutions(x, process_id);
 
     auto x_trial = makeDirichletTestVector({2.0, 1.0});
@@ -298,8 +298,8 @@ TEST(NumLibDirichletResidual, DISABLED_EvaluateMeritReportsAssemblyFailure)
     DirichletNewtonODESystem ode_sys(process_id, ode, time_disc);
 
     auto x = makeDirichletTestVector({1.0, 0.0});
-    std::vector<GlobalVector*> xs{&x};
-    std::vector<GlobalVector*> xs_prev{&x};
+    std::vector<GlobalVector*> const xs{&x};
+    std::vector<GlobalVector*> const xs_prev{&x};
     ode_sys.computeKnownSolutions(x, process_id);
 
     auto x_trial = makeDirichletTestVector({1.0, 1.0});
@@ -401,7 +401,7 @@ TEST(NumLibDirichletResidual, DISABLED_DirichletFreeResidualCheck)
     int const maxiter = 2;
 
     std::vector<std::vector<double>> merits;
-    auto checked_residuals = [&](bool const dirichlet_free)
+    auto const checked_residuals = [&](bool const dirichlet_free)
     {
         ODEWithDirichletBCs ode;
         ode.known_solutions = {{{0}, {2.0}}};

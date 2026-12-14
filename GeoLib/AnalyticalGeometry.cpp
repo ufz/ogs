@@ -164,7 +164,7 @@ bool lineSegmentIntersect(GeoLib::LineSegment const& s0,
         return true;
     }
 
-    auto isLineSegmentIntersectingAB =
+    auto const isLineSegmentIntersectingAB =
         [&v](Eigen::Vector3d const& ap, std::size_t i)
     {
         // check if p is located at v=(a,b): (ap = t*v, t in [0,1])
@@ -390,7 +390,7 @@ std::unique_ptr<GeoLib::Point> triangleLineIntersection(
 void computeAndInsertAllIntersectionPoints(GeoLib::PointVec& pnt_vec,
                                            std::vector<GeoLib::Polyline*>& plys)
 {
-    auto computeSegmentIntersections =
+    auto const computeSegmentIntersections =
         [&pnt_vec](GeoLib::Polyline& poly0, GeoLib::Polyline& poly1)
     {
         for (auto seg0_it(poly0.begin()); seg0_it != poly0.end(); ++seg0_it)
@@ -477,7 +477,7 @@ std::vector<MathLib::Point3d> lineSegmentIntersect2d(
 
         // Since orient_ab and orient_abd vanish, a, b, c, d are on the same
         // line and for this reason it is enough to check the x-component.
-        auto isPointOnSegment = [](double q, double p0, double p1)
+        auto const isPointOnSegment = [](double q, double p0, double p1)
         {
             double const t((q - p0) / (p1 - p0));
             return 0 <= t && t <= 1;
@@ -552,9 +552,9 @@ std::vector<MathLib::Point3d> lineSegmentIntersect2d(
 
     // precondition: points a, b, c are collinear
     // the function checks if the point c is onto the line segment (a,b)
-    auto isCollinearPointOntoLineSegment = [](MathLib::Point3d const& a,
-                                              MathLib::Point3d const& b,
-                                              MathLib::Point3d const& c)
+    auto const isCollinearPointOntoLineSegment = [](MathLib::Point3d const& a,
+                                                    MathLib::Point3d const& b,
+                                                    MathLib::Point3d const& c)
     {
         if (b[0] - a[0] != 0)
         {
@@ -627,7 +627,7 @@ void sortSegments(MathLib::Point3d const& seg_beg_pnt,
 {
     double const eps(std::numeric_limits<double>::epsilon());
 
-    auto findNextSegment =
+    auto const findNextSegment =
         [&eps](MathLib::Point3d const& seg_beg_pnt,
                std::vector<GeoLib::LineSegment>& sub_segments,
                std::vector<GeoLib::LineSegment>::iterator& sub_seg_it)
@@ -637,7 +637,7 @@ void sortSegments(MathLib::Point3d const& seg_beg_pnt,
             return;
         }
         // find appropriate segment for the given segment begin point
-        auto act_beg_seg_it = std::find_if(
+        auto const act_beg_seg_it = std::find_if(
             sub_seg_it, sub_segments.end(),
             [&seg_beg_pnt, &eps](GeoLib::LineSegment const& seg)
             {
@@ -671,7 +671,7 @@ void sortSegments(MathLib::Point3d const& seg_beg_pnt,
 
     while (seg_it != sub_segments.end())
     {
-        MathLib::Point3d& new_seg_beg_pnt(seg_it->getEndPoint());
+        MathLib::Point3d const& new_seg_beg_pnt(seg_it->getEndPoint());
         seg_it++;
         if (seg_it != sub_segments.end())
         {

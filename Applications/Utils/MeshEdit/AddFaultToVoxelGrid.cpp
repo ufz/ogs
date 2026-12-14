@@ -63,7 +63,7 @@ int main(int argc, char* argv[])
     cmd.add(log_level_arg);
     cmd.parse(argc, argv);
 
-    BaseLib::MPI::Setup mpi_setup(argc, argv);
+    BaseLib::MPI::Setup const mpi_setup(argc, argv);
     BaseLib::initOGSLogger(log_level_arg.getValue());
 
     std::string const input_name = input_arg.getValue();
@@ -74,7 +74,7 @@ int main(int argc, char* argv[])
 
     std::unique_ptr<MeshLib::Mesh> mesh(
         MeshLib::IO::readMeshFromFile(input_name));
-    std::unique_ptr<MeshLib::Mesh> fault(
+    std::unique_ptr<MeshLib::Mesh> const fault(
         MeshLib::IO::readMeshFromFile(fault_name));
     if (mesh == nullptr)
     {

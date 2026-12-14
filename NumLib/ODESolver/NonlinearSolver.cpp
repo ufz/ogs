@@ -121,7 +121,7 @@ void NonlinearSolver<NonlinearSolverTag::Picard>::
     }
 #endif
 
-    std::vector<double> zero_entries(selected_global_indices.size(), 0.0);
+    std::vector<double> const zero_entries(selected_global_indices.size(), 0.0);
     _r_neq->set(selected_global_indices, zero_entries);
     _equation_system->setReleaseNodalForces(_r_neq, process_id);
 
@@ -433,7 +433,7 @@ void NonlinearSolver<NonlinearSolverTag::Newton>::
     }
 #endif
 
-    std::vector<double> zero_entries(selected_global_indices.size(), 0.0);
+    std::vector<double> const zero_entries(selected_global_indices.size(), 0.0);
     _r_neq->set(selected_global_indices, zero_entries);
     _equation_system->setReleaseNodalForces(_r_neq, process_id);
 

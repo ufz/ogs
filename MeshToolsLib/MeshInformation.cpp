@@ -44,7 +44,7 @@ MeshInformation::getNumberOfElementTypes(const MeshLib::Mesh& mesh)
     const std::vector<MeshLib::Element*>& elements(mesh.getElements());
     for (auto element : elements)
     {
-        MeshLib::MeshElemType t = element->getGeomType();
+        MeshLib::MeshElemType const t = element->getGeomType();
         n_element_types[t]++;
     }
     return n_element_types;

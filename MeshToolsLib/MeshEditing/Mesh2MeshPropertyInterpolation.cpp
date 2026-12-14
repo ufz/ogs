@@ -85,14 +85,14 @@ void Mesh2MeshPropertyInterpolation::interpolatePropertiesForMesh(
     // from interpolated_src_node_properties to accelerate the (source) point
     // search construct a grid
     std::vector<MeshLib::Node*> const& src_nodes(_src_mesh.getNodes());
-    GeoLib::Grid<MeshLib::Node> src_grid(src_nodes.begin(), src_nodes.end(),
-                                         64);
+    GeoLib::Grid<MeshLib::Node> const src_grid(src_nodes.begin(),
+                                               src_nodes.end(), 64);
 
     auto const& dest_elements(dest_mesh.getElements());
     const std::size_t n_dest_elements(dest_elements.size());
     for (std::size_t k(0); k < n_dest_elements; k++)
     {
-        MeshLib::Element& dest_element(*dest_elements[k]);
+        MeshLib::Element const& dest_element(*dest_elements[k]);
         if (dest_element.getGeomType() == MeshLib::MeshElemType::LINE)
         {
             continue;

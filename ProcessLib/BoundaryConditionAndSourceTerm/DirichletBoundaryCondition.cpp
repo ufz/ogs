@@ -65,7 +65,7 @@ std::unique_ptr<DirichletBoundaryCondition> createDirichletBoundaryCondition(
 {
     DBUG("Constructing DirichletBoundaryCondition.");
 
-    auto& parameter = ParameterLib::findParameter<double>(
+    auto const& parameter = ParameterLib::findParameter<double>(
         parameter_name, parameters, 1, &bc_mesh);
 
 // In case of partitioned mesh the boundary could be empty, i.e. there is no

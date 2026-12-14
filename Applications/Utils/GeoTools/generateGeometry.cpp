@@ -73,8 +73,9 @@ std::vector<GeoLib::Point*> generateQuadPoints(
 {
     std::vector<GeoLib::Point*> quad_points;
 
-    auto addPointsOnLine = [&quad_points](auto const& begin, auto const& end,
-                                          auto const number_of_subdivisions)
+    auto const addPointsOnLine =
+        [&quad_points](auto const& begin, auto const& end,
+                       auto const number_of_subdivisions)
     {
         auto intermediate_points = GeoLib::generateEquidistantPoints(
             begin, end, number_of_subdivisions);
@@ -231,7 +232,7 @@ int main(int argc, char* argv[])
     cmd.add(log_level_arg);
     cmd.parse(argc, argv);
 
-    BaseLib::MPI::Setup mpi_setup(argc, argv);
+    BaseLib::MPI::Setup const mpi_setup(argc, argv);
     BaseLib::initOGSLogger(log_level_arg.getValue());
 
     auto const p0 = GeoLib::Point{x0.getValue(), y0.getValue(), z0.getValue()};
@@ -258,7 +259,7 @@ int main(int argc, char* argv[])
     }
     else
     {
-        auto eval = [](int v, int v1)
+        auto const eval = [](int v, int v1)
         {
             if (v1 == -1)
             {
@@ -266,7 +267,6 @@ int main(int argc, char* argv[])
             }
 
             return v1;
-
         };
         if (generateQuadGeometry(
                 p0, p1, nx.getValue(), eval(nx.getValue(), nx1.getValue()),

@@ -406,7 +406,7 @@ std::unique_ptr<PropertyArray> createProperties(
 
     auto properties = std::make_unique<PropertyArray>();
 
-    for (auto property_config : property_configs)
+    for (auto const property_config : property_configs)
     {
         // Parsing the property name:
         auto const property_name =

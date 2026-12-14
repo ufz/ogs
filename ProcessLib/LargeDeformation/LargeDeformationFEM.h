@@ -479,7 +479,7 @@ public:
         typename ConstitutiveRelations::ConstitutiveSetting<DisplacementDim>
             constitutive_setting;
 
-        auto& medium =
+        auto const& medium =
             *this->process_data_.media_map.getMedium(this->element_.getID());
 
         auto const f_bar_variables =

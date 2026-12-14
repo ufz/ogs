@@ -123,7 +123,7 @@ TEST_F(MeshLibProperties, AddDoubleProperties)
     ASSERT_TRUE(mesh != nullptr);
     const std::size_t size(mesh_size * mesh_size * mesh_size);
 
-    std::string_view prop_name("TestProperty");
+    std::string_view const prop_name("TestProperty");
     auto* const double_properties =
         createFilledCellProperty(prop_name, size, 1.0);
     ASSERT_EQ(size, double_properties->size());
@@ -561,7 +561,7 @@ TEST_F(MeshLibProperties, ApplyToPropertyVectorsVisitsEachOnce)
         props,
         [&visited](auto type, MeshLib::PropertyVectorBase* const property)
         {
-            auto* const p =
+            auto const* const p =
                 dynamic_cast<MeshLib::PropertyVector<decltype(type)>*>(
                     property);
             if (p == nullptr)

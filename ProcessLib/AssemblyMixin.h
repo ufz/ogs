@@ -354,8 +354,8 @@ private:
         std::unique_ptr<GlobalMatrix> K_tmp;
         std::unique_ptr<GlobalVector> b_tmp;
 
-        auto getMKb = [&M_tmp, &K_tmp, &b_tmp,
-                       &mat_spec](AssembledMatrixCache const& cache)
+        auto const getMKb = [&M_tmp, &K_tmp, &b_tmp,
+                             &mat_spec](AssembledMatrixCache const& cache)
         {
             if (cache.hasMKb())
             {

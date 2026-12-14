@@ -30,7 +30,7 @@ void assembleOneElement(const std::size_t mesh_item_id,
                         std::vector<double>& local_b_data,
                         ProcessLib::Assembly::MultiMatrixElementCache<2>& cache)
 {
-    std::vector<GlobalIndexType> indices =
+    std::vector<GlobalIndexType> const indices =
         NumLib::getIndices(mesh_item_id, dof_table);
 
     local_M_data.clear();
@@ -254,7 +254,7 @@ void ParallelVectorMatrixAssembler::assemble(
 
     // algorithm ///////////////////////////////////////////////////////////////
 
-    auto stats = CumulativeStats<MultiStats<2>>::create(num_threads_);
+    auto const stats = CumulativeStats<MultiStats<2>>::create(num_threads_);
 
     ThreadException exception;
 #pragma omp parallel num_threads(num_threads_)
@@ -275,11 +275,11 @@ void ParallelVectorMatrixAssembler::assemble(
         // copy to avoid concurrent access
         auto const jac_asm = jacobian_assembler_.copy();
 
-        auto stats_this_thread = stats->clone();
+        auto const stats_this_thread = stats->clone();
         MultiMatrixElementCache<2> cache{M, K, b, stats_this_thread->data,
                                          num_threads_};
 
-        auto local_matrix_output = [&](std::ptrdiff_t element_id)
+        auto const local_matrix_output = [&](std::ptrdiff_t element_id)
         {
             local_matrix_output_(t, process_id, element_id, local_M_data,
                                  local_K_data, local_b_data);
@@ -339,7 +339,7 @@ void ParallelVectorMatrixAssembler::assembleWithJacobian(
     std::size_t const number_of_processes = xs.size();
     // algorithm ///////////////////////////////////////////////////////////////
 
-    auto stats = CumulativeStats<MultiStats<1>>::create(num_threads_);
+    auto const stats = CumulativeStats<MultiStats<1>>::create(num_threads_);
 
     ThreadException exception;
 #pragma omp parallel num_threads(num_threads_)
@@ -358,12 +358,12 @@ void ParallelVectorMatrixAssembler::assembleWithJacobian(
 
         // copy to avoid concurrent access
         auto const jac_asm = jacobian_assembler_.copy();
-        auto stats_this_thread = stats->clone();
+        auto const stats_this_thread = stats->clone();
 
         MultiMatrixElementCache<1> cache{b, Jac, stats_this_thread->data,
                                          num_threads_};
 
-        auto local_matrix_output = [&](std::ptrdiff_t element_id)
+        auto const local_matrix_output = [&](std::ptrdiff_t element_id)
         {
             local_matrix_output_(t, process_id, element_id, local_b_data,
                                  local_Jac_data);

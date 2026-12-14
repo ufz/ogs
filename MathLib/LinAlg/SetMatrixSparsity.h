@@ -24,7 +24,7 @@ struct SetMatrixSparsity
 template <typename MATRIX, typename SPARSITY_PATTERN>
 void setMatrixSparsity(MATRIX& matrix, SPARSITY_PATTERN const& sparsity_pattern)
 {
-    SetMatrixSparsity<MATRIX, SPARSITY_PATTERN> set_sparsity;
+    SetMatrixSparsity<MATRIX, SPARSITY_PATTERN> const set_sparsity;
     set_sparsity(matrix, sparsity_pattern);
 }
 

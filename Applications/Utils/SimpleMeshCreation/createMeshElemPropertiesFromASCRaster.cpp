@@ -89,7 +89,7 @@ int main(int argc, char* argv[])
     cmd.add(log_level_arg);
     cmd.parse(argc, argv);
 
-    BaseLib::MPI::Setup mpi_setup(argc, argv);
+    BaseLib::MPI::Setup const mpi_setup(argc, argv);
     BaseLib::initOGSLogger(log_level_arg.getValue());
 
     // read mesh
@@ -100,7 +100,7 @@ int main(int argc, char* argv[])
     auto raster = std::unique_ptr<GeoLib::Raster>(
         FileIO::AsciiRasterInterface::getRasterFromASCFile(
             raster_arg.getValue()));
-    GeoLib::RasterHeader header(raster->getHeader());
+    GeoLib::RasterHeader const header(raster->getHeader());
     if (refinement_arg.getValue() > 1)
     {
         raster->refineRaster(refinement_arg.getValue());
@@ -116,14 +116,14 @@ int main(int argc, char* argv[])
         }
     }
 
-    std::unique_ptr<MeshLib::Mesh> src_mesh(
+    std::unique_ptr<MeshLib::Mesh> const src_mesh(
         MeshToolsLib::RasterToMesh::convert(*raster,
                                             MeshLib::MeshElemType::QUAD,
                                             MeshLib::UseIntensityAs::DATAVECTOR,
                                             property_arg.getValue()));
 
     // do the interpolation
-    MeshToolsLib::Mesh2MeshPropertyInterpolation mesh_interpolation(
+    MeshToolsLib::Mesh2MeshPropertyInterpolation const mesh_interpolation(
         *src_mesh, property_arg.getValue());
     mesh_interpolation.setPropertiesForMesh(*dest_mesh);
 

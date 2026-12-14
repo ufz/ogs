@@ -145,7 +145,7 @@ TEST(BaseLibConfigTree, Get)
 
         // Testing subtree
         {
-            auto sub = conf.getConfigSubtree("sub");
+            auto const sub = conf.getConfigSubtree("sub");
             EXPECT_ERR_WARN(cbs, false, false);
 
             EXPECT_EQ(6.1f, sub.getConfigParameter<float>("float"));
@@ -157,7 +157,7 @@ TEST(BaseLibConfigTree, Get)
             }
             EXPECT_ERR_WARN(cbs, false, false);
 
-            auto f3 = sub.getConfigParameterOptional<float>(
+            auto const f3 = sub.getConfigParameterOptional<float>(
                 "float3");  // optional value not existent
             ASSERT_FALSE(f3);
             EXPECT_ERR_WARN(cbs, false, false);
@@ -165,7 +165,7 @@ TEST(BaseLibConfigTree, Get)
             // Testing the getConfigParameter...() (non-template) / getValue()
             // combination
 
-            auto bool1 = sub.getConfigSubtree("bool1");
+            auto const bool1 = sub.getConfigSubtree("bool1");
             EXPECT_ERR_WARN(cbs, false, false);
             EXPECT_FALSE(bool1.getValue<bool>());
             EXPECT_ERR_WARN(cbs, false, false);
@@ -207,7 +207,7 @@ TEST(BaseLibConfigTree, Get)
             EXPECT_ANY_THROW(sub.ignoreConfigParameter("float"));
             EXPECT_ERR_WARN(cbs, true, false);
         }
-        for (int i : {0, 1, 2})
+        for (int const i : {0, 1, 2})
         {
             (void)i;
             EXPECT_EQ("Y", conf.peekConfigParameter<std::string>("x"));
@@ -218,7 +218,7 @@ TEST(BaseLibConfigTree, Get)
 
         // Testing attributes
         {
-            auto z = conf.getConfigSubtree("z");
+            auto const z = conf.getConfigSubtree("z");
             EXPECT_ERR_WARN(cbs, false, false);
             EXPECT_EQ(0.5, z.getConfigAttribute<double>("attr"));
             EXPECT_ERR_WARN(cbs, false, false);
@@ -320,7 +320,7 @@ TEST(BaseLibConfigTree, CheckRange)
 
         {
             // check that std::distance can be computed twice in a row
-            auto list = conf.getConfigSubtreeList("val");
+            auto const list = conf.getConfigSubtreeList("val");
             EXPECT_ERR_WARN(cbs, false, false);
             EXPECT_EQ(3, std::distance(list.begin(), list.end()));
             EXPECT_ERR_WARN(cbs, false, false);
@@ -330,7 +330,7 @@ TEST(BaseLibConfigTree, CheckRange)
 
         {
             // check that std::distance can be computed twice in a row
-            auto list = conf.getConfigParameterList<int>("int");
+            auto const list = conf.getConfigParameterList<int>("int");
             EXPECT_ERR_WARN(cbs, false, false);
             EXPECT_EQ(3, std::distance(list.begin(), list.end()));
             EXPECT_ERR_WARN(cbs, false, false);
@@ -363,7 +363,7 @@ TEST(BaseLibConfigTree, GetSubtreeList)
         EXPECT_ERR_WARN(cbs, false, false);
 
         int i = 0;
-        for (auto ct : conf.getConfigSubtreeList("val"))
+        for (auto const ct : conf.getConfigSubtreeList("val"))
         {
             EXPECT_EQ(i, ct.getConfigParameter<int>("int"));
             EXPECT_ERR_WARN(cbs, false, false);
@@ -394,14 +394,14 @@ TEST(BaseLibConfigTree, GetParamList)
         EXPECT_ERR_WARN(cbs, false, false);
 
         int i = 0;
-        for (auto p : conf.getConfigParameterList("int"))
+        for (auto const p : conf.getConfigParameterList("int"))
         {
             EXPECT_EQ(i, p.getValue<int>());
             EXPECT_ERR_WARN(cbs, false, false);
             ++i;
         }
 
-        for (auto p : conf.getConfigParameterList("int2"))
+        for (auto const p : conf.getConfigParameterList("int2"))
         {
             EXPECT_EQ(i, p.getValue<int>());
             EXPECT_ERR_WARN(cbs, false, false);
@@ -411,7 +411,7 @@ TEST(BaseLibConfigTree, GetParamList)
 
         {
             // get list of parameters, i.e., subtrees without children
-            auto range = conf.getConfigParameterList("int3");
+            auto const range = conf.getConfigParameterList("int3");
             EXPECT_ERR_WARN(cbs, false, false);
 
             EXPECT_ANY_THROW(*range.begin());
@@ -443,7 +443,7 @@ TEST(BaseLibConfigTree, GetValueList)
         EXPECT_ERR_WARN(cbs, false, false);
 
         int n = 0;
-        for (auto i : conf.getConfigParameterList<int>("int"))
+        for (auto const i : conf.getConfigParameterList<int>("int"))
         {
             EXPECT_EQ(n, i);
             EXPECT_ERR_WARN(cbs, false, false);
@@ -482,9 +482,9 @@ TEST(BaseLibConfigTree, NoConversion)
         EXPECT_ERR_WARN(cbs, true, false);
 
         // optional value existent but not convertible
-        EXPECT_ANY_THROW(
-            auto d = conf.getConfigParameterOptional<double>("non_double");
-            ASSERT_FALSE(d););
+        EXPECT_ANY_THROW(auto const d = conf.getConfigParameterOptional<double>(
+                             "non_double");
+                         ASSERT_FALSE(d););
         EXPECT_ERR_WARN(cbs, true, false);
 
         // assert that I can only ignore something once
@@ -678,7 +678,7 @@ TEST(BaseLibConfigTree, GetAllChildrenEmptyTreeReturnsNoChildren)
     Callbacks cbs;
     {
         auto const conf = makeConfigTree(std::move(ptree), cbs);
-        auto children = conf.getAllChildren();
+        auto const children = conf.getAllChildren();
         EXPECT_TRUE(children.empty());
         EXPECT_ERR_WARN(cbs, false, false);
     }
@@ -767,9 +767,9 @@ TEST(BaseLibConfigTree, GetAllChildrenChildCanBeDescendedInto)
         auto children = conf.getAllChildren();
 
         EXPECT_EQ(2, children.size());
-        auto inner1 = children[0].second->getConfigSubtree("inner");
+        auto const inner1 = children[0].second->getConfigSubtree("inner");
         EXPECT_EQ("alpha", inner1.getValue<std::string>());
-        auto inner2 = children[1].second->getConfigSubtree("inner");
+        auto const inner2 = children[1].second->getConfigSubtree("inner");
         EXPECT_EQ("beta", inner2.getValue<std::string>());
         EXPECT_ERR_WARN(cbs, false, false);
     }
@@ -937,7 +937,7 @@ TEST(BaseLibConfigTree, GetAllChildrenPartialConsumeSubtreeWarns)
         auto children = conf.getAllChildren();
         EXPECT_EQ(2, children.size());
         // Descend into 'outer1' only; 'outer2' remains unread.
-        auto inner1 = children[0].second->getConfigSubtree("inner");
+        auto const inner1 = children[0].second->getConfigSubtree("inner");
         EXPECT_EQ("alpha", inner1.getValue<std::string>());
         EXPECT_ERR_WARN(cbs, false, false);
     }

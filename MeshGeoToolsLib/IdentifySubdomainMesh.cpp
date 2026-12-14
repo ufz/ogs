@@ -25,8 +25,8 @@ std::vector<std::size_t> identifySubdomainMeshNodes(
 {
     // Convert nodes pointers needed for the mesh_node_searcher algorithm.
     auto const& nodes = subdomain_mesh.getNodes();
-    std::vector<MathLib::Point3dWithID*> subdomain_points{begin(nodes),
-                                                          end(nodes)};
+    std::vector<MathLib::Point3dWithID*> const subdomain_points{begin(nodes),
+                                                                end(nodes)};
 
     auto const& bulk_node_ids =
         mesh_node_searcher.getMeshNodeIDs(subdomain_points);
@@ -123,7 +123,7 @@ std::vector<std::vector<std::size_t>> identifySubdomainMeshElements(
 #pragma omp parallel for
     for (std::ptrdiff_t j = 0; j < std::ssize(elements); ++j)
     {
-        auto* const e = elements[j];
+        auto const* const e = elements[j];
         std::vector<std::size_t> element_node_ids(e->getNumberOfBaseNodes());
         for (unsigned n = 0; n < e->getNumberOfBaseNodes(); ++n)
         {

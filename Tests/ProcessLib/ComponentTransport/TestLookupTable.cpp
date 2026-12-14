@@ -28,8 +28,9 @@ namespace
 std::unique_ptr<LookupTable> createTestLookupTable(const char xml[])
 {
     auto ptree = Tests::readXml(xml);
-    BaseLib::ConfigTree conf(std::move(ptree), "", BaseLib::ConfigTree::onerror,
-                             BaseLib::ConfigTree::onwarning);
+    BaseLib::ConfigTree const conf(std::move(ptree), "",
+                                   BaseLib::ConfigTree::onerror,
+                                   BaseLib::ConfigTree::onwarning);
 
     std::vector<std::unique_ptr<MeshLib::Mesh>> meshes;
     {
@@ -40,7 +41,7 @@ std::unique_ptr<LookupTable> createTestLookupTable(const char xml[])
         meshes.push_back(std::move(mesh));
     }
 
-    std::map<std::string, std::unique_ptr<MathLib::Curve>> curves;
+    std::map<std::string, std::unique_ptr<MathLib::Curve>> const curves;
 
     std::vector<std::unique_ptr<ParameterLib::ParameterBase>> parameters;
     {
@@ -52,7 +53,7 @@ std::unique_ptr<LookupTable> createTestLookupTable(const char xml[])
     std::vector<ProcessLib::ProcessVariable> variables;
     auto const& process_variables_config =
         conf.getConfigSubtree("process_variables");
-    for (auto var_config :
+    for (auto const var_config :
          process_variables_config.getConfigSubtreeList("process_variable"))
     {
         variables.emplace_back(var_config, *meshes[0], meshes, parameters,
@@ -171,7 +172,7 @@ TEST_F(ComponentTransport_FieldGetBoundingSeedPointsTests,
 {
     auto const field = createField({1.0, 2.0, 3.0, 4.0, 5.0});
     double const value = 5.5;
-    auto pair = field.getBoundingSeedPoints(value);
+    auto const pair = field.getBoundingSeedPoints(value);
     EXPECT_DOUBLE_EQ(pair.first, 4.0);
     EXPECT_DOUBLE_EQ(pair.second, 5.0);
 }
@@ -180,7 +181,7 @@ TEST_F(ComponentTransport_FieldGetBoundingSeedPointsTests, TestMiddleValue)
 {
     auto const field = createField({1.0, 2.0, 3.0, 4.0, 5.0});
     double const value = 3.5;
-    auto pair = field.getBoundingSeedPoints(value);
+    auto const pair = field.getBoundingSeedPoints(value);
     EXPECT_DOUBLE_EQ(pair.first, 3.0);
     EXPECT_DOUBLE_EQ(pair.second, 4.0);
 }
@@ -189,7 +190,7 @@ TEST_F(ComponentTransport_FieldGetBoundingSeedPointsTests, TestExactValue)
 {
     auto const field = createField({1.0, 2.0, 3.0, 4.0, 5.0});
     double const value = 3.0;
-    auto pair = field.getBoundingSeedPoints(value);
+    auto const pair = field.getBoundingSeedPoints(value);
     EXPECT_DOUBLE_EQ(pair.first, 2.0);
     EXPECT_DOUBLE_EQ(pair.second, 3.0);
 }
@@ -198,7 +199,7 @@ TEST_F(ComponentTransport_FieldGetBoundingSeedPointsTests, TestTwoElementVector)
 {
     auto const field = createField({2.0, 3.0});
     double const value = 3.0;
-    auto pair = field.getBoundingSeedPoints(value);
+    auto const pair = field.getBoundingSeedPoints(value);
     EXPECT_DOUBLE_EQ(pair.first, 2.0);
     EXPECT_DOUBLE_EQ(pair.second, 3.0);
 }

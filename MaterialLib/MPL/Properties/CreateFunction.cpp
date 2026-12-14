@@ -70,7 +70,7 @@ std::unique_ptr<Function> createFunction(
     //! \ogs_file_param{properties__property__Function__d2value}
     for (auto const& d2value_config : config.getConfigSubtreeList("d2value"))
     {
-        auto variable_names_range =
+        auto const variable_names_range =
             //! \ogs_file_param{properties__property__Function__d2value__variable_name}
             d2value_config.getConfigParameterList<std::string>("variable_name");
 

@@ -48,13 +48,13 @@ protected:
 
 TEST_F(NumLibFixedTimeStepping, EmptyRepeatDtPairs)
 {
-    std::vector<NumLib::RepeatDtPair> empty;
+    std::vector<NumLib::RepeatDtPair> const empty;
     ASSERT_FALSE(NumLib::FixedTimeStepping::areRepeatDtPairsValid(empty));
 }
 
 TEST_F(NumLibFixedTimeStepping, RepeatZeroDtPairs)
 {
-    std::vector<NumLib::RepeatDtPair> zero_repeat_dt_pair_vec{{0, 1.0}};
+    std::vector<NumLib::RepeatDtPair> const zero_repeat_dt_pair_vec{{0, 1.0}};
     ASSERT_FALSE(NumLib::FixedTimeStepping::areRepeatDtPairsValid(
         zero_repeat_dt_pair_vec));
 }
@@ -116,7 +116,7 @@ INSTANTIATE_TEST_SUITE_P(NumLibFixedTimeStepping,
 
 TEST_F(NumLibFixedTimeStepping, next)
 {
-    auto test = [](std::vector<double>& expected_time_points) -> bool
+    auto const test = [](std::vector<double>& expected_time_points) -> bool
     {
         double const t_initial = expected_time_points.front();
 
@@ -157,7 +157,8 @@ TEST_F(NumLibFixedTimeStepping, next)
         return ts_current.timeStepNumber() == dts.size();
     };
 
-    auto ordered_list_generator = ac::ordered_list(ac::generator<double>());
+    auto const ordered_list_generator =
+        ac::ordered_list(ac::generator<double>());
     auto time_points = ac::make_arbitrary(ordered_list_generator);
     // generated list must not be empty
     time_points.discard_if([](std::vector<double> const& xs)

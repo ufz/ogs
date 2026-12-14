@@ -20,7 +20,7 @@ TEST(MeshLib, ElementConstantsQuad4)
     nodes[1] = new Node(0.0, 1.0, 0.0);
     nodes[2] = new Node(1.0, 1.0, 0.0);
     nodes[3] = new Node(1.0, 0.0, 0.0);
-    Quad quad(nodes);
+    Quad const quad(nodes);
 
     ASSERT_EQ(2u, quad.getDimension());
     ASSERT_EQ(4u, quad.getNumberOfNodes());
@@ -49,7 +49,7 @@ TEST(MeshLib, ElementConstantsQuad8)
     nodes[6] = new Node(0.5, 1.0, 0.0);
     nodes[7] = new Node(0.5, 0.0, 0.0);
 
-    Quad8 quad8(nodes);
+    Quad8 const quad8(nodes);
 
     ASSERT_EQ(2u, quad8.getDimension());
     ASSERT_EQ(8u, quad8.getNumberOfNodes());
@@ -79,7 +79,7 @@ TEST(MeshLib, ElementConstantsQuad9)
     nodes[7] = new Node(0.5, 0.0, 0.0);
 
     nodes[8] = new Node(0.5, 0.5, 0.0);
-    Quad9 quad9(nodes);
+    Quad9 const quad9(nodes);
 
     ASSERT_EQ(2u, quad9.getDimension());
     ASSERT_EQ(9u, quad9.getNumberOfNodes());
@@ -106,7 +106,7 @@ TEST(MeshLib, ElementConstantsHex8)
     nodes[5] = new Node(0.0, 1.0, 1.0);
     nodes[6] = new Node(1.0, 1.0, 1.0);
     nodes[7] = new Node(1.0, 0.0, 1.0);
-    Hex ele(nodes);
+    Hex const ele(nodes);
 
     ASSERT_EQ(3u, ele.getDimension());
     ASSERT_EQ(8u, ele.getNumberOfNodes());
@@ -145,7 +145,7 @@ TEST(MeshLib, ElementConstantsHex20)
     nodes[17] = new Node(1.0, 0.0, 0.5);
     nodes[18] = new Node(1.0, 1.0, 0.5);
     nodes[19] = new Node(0.0, 1.0, 0.5);
-    Hex20 ele(nodes);
+    Hex20 const ele(nodes);
 
     ASSERT_EQ(3u, ele.getDimension());
     ASSERT_EQ(20u, ele.getNumberOfNodes());
@@ -168,7 +168,7 @@ TEST(MeshLib, ElementConstantsTet4)
     nodes[1] = new Node(1.0, 0.0, 0.0);
     nodes[2] = new Node(0.0, 1.0, 0.0);
     nodes[3] = new Node(0.0, 0.0, 1.0);
-    Tet ele(nodes);
+    Tet const ele(nodes);
 
     ASSERT_EQ(3u, ele.getDimension());
     ASSERT_EQ(4u, ele.getNumberOfNodes());
@@ -198,7 +198,7 @@ TEST(MeshLib, ElementConstantsTet10)
     nodes[7] = new Node(0.0, 0.0, 0.5);
     nodes[8] = new Node(0.5, 0.0, 0.5);
     nodes[9] = new Node(0.0, 0.5, 0.5);
-    Tet10 ele(nodes);
+    Tet10 const ele(nodes);
 
     ASSERT_EQ(3u, ele.getDimension());
     ASSERT_EQ(10u, ele.getNumberOfNodes());

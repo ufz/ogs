@@ -55,7 +55,7 @@ TEST_F(MaterialPropertyLibExponentialProperty, TestNumericalDerivatives)
         return p->template value<double>(variable_array, pos, time, dt);
     };
 
-    auto f = [&](double const T)
+    auto const f = [&](double const T)
     {
         MPL::VariableArray variable_array;
         variable_array.temperature = T;
@@ -81,7 +81,7 @@ TEST_F(MaterialPropertyLibExponentialProperty, TestNumericalDerivatives)
     };
 
     // Limit values to avoid +-inf.
-    auto gen = ac::IntervalGenerator(-100., 100.);
+    auto const gen = ac::IntervalGenerator(-100., 100.);
     ac::check<double>(f, 10000, ac::make_arbitrary(gen), gtest_reporter);
 }
 
@@ -157,7 +157,7 @@ TEST(MaterialPropertyLib, ExponentialTime)
     MPL::Property const& p =
         MPL::Exponential{"exponential", y_offset, y_ref, exp_data};
 
-    MPL::VariableArray variable_array;
+    MPL::VariableArray const variable_array;
     ParameterLib::SpatialPosition const pos;
     double const time = 20;
     double const dt = std::numeric_limits<double>::quiet_NaN();
@@ -192,7 +192,7 @@ TEST(MaterialPropertyLib, ExponentialPos)
     MPL::Property const& p_z =
         MPL::Exponential{"exponential", y_offset, y_ref, exp_data_z};
 
-    MPL::VariableArray variable_array;
+    MPL::VariableArray const variable_array;
     std::array<double, 3> coords = {0, 20, 0};
     ParameterLib::SpatialPosition const pos =
         ParameterLib::SpatialPosition{{0}, {0}, MathLib::Point3d{coords}};

@@ -61,14 +61,14 @@ TEST_F(ExprtkUtilsTest, CurveWrapperInSymbolTableProperty)
     registerCurveWrappers(symbol_table, {"linear"}, curves, wrappers);
     auto expressions = compileExpressions(symbol_table, {"linear(t)"});
 
-    auto property = [&symbol_table, &expressions](double const t)
+    auto const property = [&symbol_table, &expressions](double const t)
     {
         symbol_table.get_variable("t")->ref() = t;
         return t == expressions[0].value();
     };
 
     // Test with values in the valid range [0, 2] of the linear curve
-    ac::IntervalGenerator<double> generator(0.0, 2.0);
+    ac::IntervalGenerator<double> const generator(0.0, 2.0);
     autocheck::check<double>(property, 100, ac::make_arbitrary(generator),
                              gtest_reporter);
 }
@@ -81,7 +81,7 @@ TEST_F(ExprtkUtilsTest, SymbolTableCacheSetTimeAndPositionWithoutSpatial)
 {
     using namespace ParameterLib;
     auto symbol_table = createBaseSymbolTable(false);
-    SymbolTableCache cache(symbol_table, false);
+    SymbolTableCache const cache(symbol_table, false);
 
     SpatialPosition pos;
     pos.setCoordinates(MathLib::Point3d{{1.0, 2.0, 3.0}});
@@ -94,7 +94,7 @@ TEST_F(ExprtkUtilsTest, SymbolTableCacheSetTimeAndPositionWithSpatial)
 {
     using namespace ParameterLib;
     auto symbol_table = createBaseSymbolTable(true);
-    SymbolTableCache cache(symbol_table, true);
+    SymbolTableCache const cache(symbol_table, true);
 
     SpatialPosition pos;
     pos.setCoordinates(MathLib::Point3d{{1.0, 2.0, 3.0}});
@@ -103,7 +103,7 @@ TEST_F(ExprtkUtilsTest, SymbolTableCacheSetTimeAndPositionWithSpatial)
     cache.setTimeAndPosition(5.0, pos);
 
     // Verify values were set by evaluating expressions that use them
-    std::vector<std::string> expr_strings{"t", "x", "y", "z"};
+    std::vector<std::string> const expr_strings{"t", "x", "y", "z"};
     auto expressions = compileExpressions(symbol_table, expr_strings);
 
     EXPECT_NEAR(5.0, expressions[0].value(),
@@ -120,9 +120,9 @@ TEST_F(ExprtkUtilsTest, SymbolTableCacheSetTimeAndPositionMissingSpatialData)
 {
     using namespace ParameterLib;
     auto symbol_table = createBaseSymbolTable(true);
-    SymbolTableCache cache(symbol_table, true);
+    SymbolTableCache const cache(symbol_table, true);
 
-    SpatialPosition pos;
+    SpatialPosition const pos;
     // Do not set coordinates
 
     // Should throw because spatial variables required but not provided
@@ -145,7 +145,7 @@ TEST_F(ExprtkUtilsTest, SymbolTableCacheReinitialize)
     pos.setCoordinates(MathLib::Point3d{{2.0, 3.0, 4.0}});
     cache.setTimeAndPosition(7.0, pos);
 
-    std::vector<std::string> expr_strings{"t", "x", "y", "z"};
+    std::vector<std::string> const expr_strings{"t", "x", "y", "z"};
     auto expressions = compileExpressions(symbol_table2, expr_strings);
 
     EXPECT_NEAR(7.0, expressions[0].value(),
@@ -199,7 +199,7 @@ TEST_F(ExprtkUtilsTest, CreateBaseSymbolTable)
 {
     // Without spatial variables
     {
-        auto symbol_table = ParameterLib::createBaseSymbolTable(false);
+        auto const symbol_table = ParameterLib::createBaseSymbolTable(false);
         EXPECT_NE(nullptr, symbol_table.get_variable("t"));
         EXPECT_EQ(nullptr, symbol_table.get_variable("x"));
         EXPECT_EQ(nullptr, symbol_table.get_variable("y"));
@@ -208,7 +208,7 @@ TEST_F(ExprtkUtilsTest, CreateBaseSymbolTable)
 
     // With spatial variables
     {
-        auto symbol_table = ParameterLib::createBaseSymbolTable(true);
+        auto const symbol_table = ParameterLib::createBaseSymbolTable(true);
         EXPECT_NE(nullptr, symbol_table.get_variable("t"));
         EXPECT_NE(nullptr, symbol_table.get_variable("x"));
         EXPECT_NE(nullptr, symbol_table.get_variable("y"));
@@ -219,10 +219,10 @@ TEST_F(ExprtkUtilsTest, CreateBaseSymbolTable)
 TEST_F(ExprtkUtilsTest, CreateBaseSymbolTableHasConstants)
 {
     auto symbol_table = ParameterLib::createBaseSymbolTable(false);
-    std::vector<std::string> expr_strings{"pi"};
+    std::vector<std::string> const expr_strings{"pi"};
     auto expressions =
         ParameterLib::compileExpressions(symbol_table, expr_strings);
-    double pi_value = expressions[0].value();
+    double const pi_value = expressions[0].value();
     EXPECT_GT(pi_value, 3.0);
     EXPECT_LT(pi_value, 3.3);
 }
@@ -350,7 +350,7 @@ TEST_F(ExprtkUtilsTest, CompileExpressionsRejectsAssignmentToRegisteredSymbol)
 
 TEST_F(ExprtkUtilsTest, CollectVariablesMultipleVariables)
 {
-    std::vector<std::string> expr_strings{"x + y + z + t"};
+    std::vector<std::string> const expr_strings{"x + y + z + t"};
     auto variables = ParameterLib::collectVariables(expr_strings);
 
     EXPECT_EQ(4, variables.size());
@@ -366,12 +366,12 @@ TEST_F(ExprtkUtilsTest, CollectVariablesMultipleVariables)
 
 TEST_F(ExprtkUtilsTest, CollectVariablesDeduplication)
 {
-    std::vector<std::string> expr_strings{"x + x + x", "x + y"};
+    std::vector<std::string> const expr_strings{"x + x + x", "x + y"};
     auto variables = ParameterLib::collectVariables(expr_strings);
 
     // x should appear only once despite being used multiple times
     EXPECT_EQ(2, variables.size());
-    auto x_count = std::count(variables.begin(), variables.end(), "x");
+    auto const x_count = std::count(variables.begin(), variables.end(), "x");
     EXPECT_EQ(1, x_count);
 }
 
@@ -384,7 +384,7 @@ TEST_F(ExprtkUtilsTest, CollectVariablesWithFunctionNames)
     // is made later by collectUsedCurveNames which filters by checking against
     // the available curves map. This enables detecting which curves are
     // actually used in expressions.
-    std::vector<std::string> expr_strings{"linear(x) + alternating(y)"};
+    std::vector<std::string> const expr_strings{"linear(x) + alternating(y)"};
     auto variables = ParameterLib::collectVariables(expr_strings);
 
     // Both variables (x, y) and curve names (linear, alternating) are collected
@@ -399,7 +399,7 @@ TEST_F(ExprtkUtilsTest, CollectVariablesExcludesConstants)
     // The named constants registered by add_constants() (pi, epsilon, inf)
     // must not be reported as variables: downstream code would otherwise try
     // to (re)create them and clash with the constants.
-    std::vector<std::string> expr_strings{"pi + epsilon + inf + t"};
+    std::vector<std::string> const expr_strings{"pi + epsilon + inf + t"};
     auto variables = ParameterLib::collectVariables(expr_strings);
 
     EXPECT_EQ(std::find(variables.begin(), variables.end(), "pi"),
@@ -415,8 +415,8 @@ TEST_F(ExprtkUtilsTest, CollectVariablesExcludesConstants)
 
 TEST_F(ExprtkUtilsTest, CollectVariablesEmpty)
 {
-    std::vector<std::string> expr_strings{};
-    auto variables = ParameterLib::collectVariables(expr_strings);
+    std::vector<std::string> const expr_strings{};
+    auto const variables = ParameterLib::collectVariables(expr_strings);
 
     EXPECT_EQ(0, variables.size());
 }
@@ -445,7 +445,7 @@ TEST_F(ExprtkUtilsTest, CollectUsedCurveNamesFiltering)
 
 TEST_F(ExprtkUtilsTest, CollectUsedCurveNamesAllMatch)
 {
-    std::vector<std::string> symbol_names{"linear", "alternating"};
+    std::vector<std::string> const symbol_names{"linear", "alternating"};
     auto used_curves =
         ParameterLib::collectUsedCurveNames(symbol_names, curves);
 
@@ -463,9 +463,9 @@ TEST_F(ExprtkUtilsTest, CollectUsedCurveNamesAllMatch)
 TEST_F(ExprtkUtilsTest, CompileExpressionsEmptyList)
 {
     auto symbol_table = ParameterLib::createBaseSymbolTable(false);
-    std::vector<std::string> expr_strings{};
+    std::vector<std::string> const expr_strings{};
 
-    auto expressions =
+    auto const expressions =
         ParameterLib::compileExpressions(symbol_table, expr_strings);
     EXPECT_EQ(0, expressions.size());
 }
@@ -486,7 +486,7 @@ TEST_F(ExprtkUtilsTest, SymbolTableCacheWithSpatialThenWithoutConsistency)
     using namespace ParameterLib;
     // Test that switching between spatial and non-spatial is safe
     auto symbol_table_no_spatial = createBaseSymbolTable(false);
-    SymbolTableCache cache_no_spatial(symbol_table_no_spatial, false);
+    SymbolTableCache const cache_no_spatial(symbol_table_no_spatial, false);
 
     SpatialPosition pos;
     pos.setCoordinates(MathLib::Point3d{{1.0, 2.0, 3.0}});
@@ -539,10 +539,10 @@ TEST_F(ExprtkUtilsTest, SymbolTableCacheCrossTimeStepReuse)
     using namespace ParameterLib;
     // Verify cache works correctly across multiple time steps
     auto symbol_table = createBaseSymbolTable(true);
-    SymbolTableCache cache(symbol_table, true);
+    SymbolTableCache const cache(symbol_table, true);
 
     // Compile expression once
-    std::vector<std::string> expr_strings{"x + y + z + t"};
+    std::vector<std::string> const expr_strings{"x + y + z + t"};
     auto expressions = compileExpressions(symbol_table, expr_strings);
 
     // Evaluate at multiple time steps
@@ -554,7 +554,7 @@ TEST_F(ExprtkUtilsTest, SymbolTableCacheCrossTimeStepReuse)
                                              static_cast<double>(step + 2)}});
         cache.setTimeAndPosition(static_cast<double>(step * 10), pos);
 
-        double expected = step + (step + 1) + (step + 2) + (step * 10);
+        double const expected = step + (step + 1) + (step + 2) + (step * 10);
         EXPECT_NEAR(expected, expressions[0].value(),
                     std::numeric_limits<double>::epsilon());
     }
@@ -565,7 +565,7 @@ TEST_F(ExprtkUtilsTest, CollectVariablesComplexExpressions)
     // Test with nested function calls and complex expressions
     // Note: collectVariables only collects user-defined variables and curves,
     // not built-in functions (sin, cos, sqrt are language primitives)
-    std::vector<std::string> expr_strings{
+    std::vector<std::string> const expr_strings{
         "sin(x) * cos(y) + linear(z)", "sqrt(t) + alternating(x + y)",
         "(linear(z) - alternating(t)) / (x * y)"};
 
@@ -594,11 +594,11 @@ TEST_F(ExprtkUtilsTest, CollectVariablesComplexExpressions)
 TEST_F(ExprtkUtilsTest, CollectUsedCurveNamesComplexExpressions)
 {
     // Test with the complex expressions from above
-    std::vector<std::string> expr_strings{
+    std::vector<std::string> const expr_strings{
         "sin(x) * cos(y) + linear(z)", "sqrt(t) + alternating(x + y)",
         "(linear(z) - alternating(t)) / (x * y)"};
 
-    auto variables = ParameterLib::collectVariables(expr_strings);
+    auto const variables = ParameterLib::collectVariables(expr_strings);
     auto curve_names = ParameterLib::collectUsedCurveNames(variables, curves);
 
     // Should identify only the curves, not built-in functions
@@ -622,20 +622,20 @@ TEST_F(ExprtkUtilsTest, SymbolTableCacheErrorsAreDetected)
     // required but missing. Note: implementation may update time before
     // throwing error on missing coordinates (non-atomic operation).
     auto symbol_table = createBaseSymbolTable(true);
-    SymbolTableCache cache(symbol_table, true);
+    SymbolTableCache const cache(symbol_table, true);
 
     SpatialPosition valid_pos;
     valid_pos.setCoordinates(MathLib::Point3d{{1.0, 2.0, 3.0}});
     cache.setTimeAndPosition(5.0, valid_pos);
 
     // Verify values were set
-    std::vector<std::string> expr_strings{"t", "x", "y", "z"};
+    std::vector<std::string> const expr_strings{"t", "x", "y", "z"};
     auto expressions = compileExpressions(symbol_table, expr_strings);
     EXPECT_NEAR(5.0, expressions[0].value(),
                 std::numeric_limits<double>::epsilon());
 
     // Try to set without coordinates (should throw)
-    SpatialPosition invalid_pos;
+    SpatialPosition const invalid_pos;
     EXPECT_THROW(cache.setTimeAndPosition(10.0, invalid_pos),
                  std::runtime_error);
 
@@ -671,12 +671,12 @@ TEST_F(ExprtkUtilsTest, FullWorkflowWithoutSpatialVariables)
     registerCurveWrappers(symbol_table, {"linear"}, curves, wrappers);
 
     // Compile expressions
-    std::vector<std::string> expr_strings{"custom * linear(2.0) + t"};
+    std::vector<std::string> const expr_strings{"custom * linear(2.0) + t"};
     auto expressions = compileExpressions(symbol_table, expr_strings);
 
     // Set time and evaluate
     symbol_table.get_variable("t")->ref() = 1.0;
-    double result = expressions[0].value();
+    double const result = expressions[0].value();
 
     // custom (3) * linear(2) (2) + t (1) = 6 + 1 = 7
     EXPECT_NEAR(7.0, result, std::numeric_limits<double>::epsilon());
@@ -693,10 +693,10 @@ TEST_F(ExprtkUtilsTest, FullWorkflowWithSpatialVariables)
     registerCurveWrappers(symbol_table, {"alternating"}, curves, wrappers);
 
     // Create cache for efficient evaluation
-    SymbolTableCache cache(symbol_table, true);
+    SymbolTableCache const cache(symbol_table, true);
 
     // Compile expressions
-    std::vector<std::string> expr_strings{"x + y + z + alternating(t)"};
+    std::vector<std::string> const expr_strings{"x + y + z + alternating(t)"};
     auto expressions = compileExpressions(symbol_table, expr_strings);
 
     // Set position and time
@@ -704,7 +704,7 @@ TEST_F(ExprtkUtilsTest, FullWorkflowWithSpatialVariables)
     pos.setCoordinates(MathLib::Point3d{{1.0, 2.0, 3.0}});
     cache.setTimeAndPosition(1.0, pos);
 
-    double result = expressions[0].value();
+    double const result = expressions[0].value();
 
     // x (1) + y (2) + z (3) + alternating(1) (1) = 7
     EXPECT_NEAR(7.0, result, std::numeric_limits<double>::epsilon());
@@ -713,8 +713,8 @@ TEST_F(ExprtkUtilsTest, FullWorkflowWithSpatialVariables)
 TEST_F(ExprtkUtilsTest, CollectVariablesAndCurvesIntegration)
 {
     // Simulate real-world expression analysis
-    std::vector<std::string> expr_strings{"linear(t) * x + y",
-                                          "alternating(z) + 1.0"};
+    std::vector<std::string> const expr_strings{"linear(t) * x + y",
+                                                "alternating(z) + 1.0"};
 
     // Collect all variables
     auto variables = ParameterLib::collectVariables(expr_strings);

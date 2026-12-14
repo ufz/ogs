@@ -7,7 +7,7 @@ namespace MeshLib
 {
 void Properties::removePropertyVector(std::string_view name)
 {
-    auto it(_properties.find(std::string(name)));
+    auto const it(_properties.find(std::string(name)));
     if (it == _properties.end())
     {
         WARN("A property of the name '{:s}' does not exist.", name);
@@ -109,7 +109,7 @@ Properties& Properties::operator=(Properties const& properties)
     }
 
     _properties = properties._properties;
-    std::vector<std::size_t> exclude_positions;
+    std::vector<std::size_t> const exclude_positions;
     for (auto& name_vector_pair : _properties)
     {
         PropertyVectorBase* t(

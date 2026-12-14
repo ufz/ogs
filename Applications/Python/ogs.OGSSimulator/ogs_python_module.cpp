@@ -53,7 +53,7 @@ struct FlushLogGuard
 std::pair<int, std::vector<char*>> toArgcArgv(
     std::vector<std::string>& argv_str)
 {
-    int argc = argv_str.size();
+    int const argc = argv_str.size();
     auto argv_vec = argv_str |
                     ranges::views::transform([](auto& s) { return s.data(); }) |
                     ranges::to<std::vector<char*>>();
@@ -171,7 +171,7 @@ public:
         try
         {
             run_time.start();
-            bool solver_succeeded = simulation->executeSimulation();
+            bool const solver_succeeded = simulation->executeSimulation();
             simulation->outputLastTimeStep();
             test_definition = simulation->getTestDefinition();
             test_definition_pending = true;
@@ -220,7 +220,7 @@ public:
 
         try
         {
-            bool solver_succeeded = simulation->executeTimeStep();
+            bool const solver_succeeded = simulation->executeTimeStep();
             ogs_status = solver_succeeded ? EXIT_SUCCESS : EXIT_FAILURE;
         }
         catch (std::exception& e)

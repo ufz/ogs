@@ -26,7 +26,7 @@ struct ParameterSetIceWaterRock
 TEST(MaterialPropertyLib, VolumeFractionAverage_Density)
 {
     std::stringstream prj;
-    ParameterSetIceWaterRock water_ice_rock;
+    ParameterSetIceWaterRock const water_ice_rock;
 
     prj << "<medium>\n";
     prj << "  <phases>\n";
@@ -98,8 +98,9 @@ TEST(MaterialPropertyLib, VolumeFractionAverage_Density)
         medium->property(MaterialPropertyLib::PropertyType::porosity)
             .template value<double>(vars, pos, time, dt);
 
-    auto rho_m = medium->property(MaterialPropertyLib::PropertyType::density)
-                     .template value<double>(vars, pos, time, dt);
+    auto const rho_m =
+        medium->property(MaterialPropertyLib::PropertyType::density)
+            .template value<double>(vars, pos, time, dt);
 
     auto const rho_expected =
         (1 - phi) * water_ice_rock.rho_R +
@@ -114,7 +115,7 @@ TEST(MaterialPropertyLib, VolumeFractionAverage_Density)
 TEST(MaterialPropertyLib, VolumeFractionAverage_ThermalConductivity)
 {
     std::stringstream prj;
-    ParameterSetIceWaterRock water_ice_rock;
+    ParameterSetIceWaterRock const water_ice_rock;
 
     prj << "<medium>\n";
     prj << "  <phases>\n";
@@ -215,7 +216,7 @@ TEST(MaterialPropertyLib, VolumeFractionAverage_ThermalConductivity)
         medium->property(MaterialPropertyLib::PropertyType::porosity)
             .template value<double>(vars, pos, time, dt);
 
-    auto kap_m =
+    auto const kap_m =
         medium
             ->property(MaterialPropertyLib::PropertyType::thermal_conductivity)
             .template value<double>(vars, pos, time, dt);

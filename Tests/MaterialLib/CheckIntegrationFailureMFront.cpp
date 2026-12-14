@@ -16,8 +16,8 @@ namespace MSM = MaterialLib::Solids::MFront;
 
 TEST(MaterialLib_MFrontGeneric, IntegrationFailureIncludesMFrontDiagnostic)
 {
-    std::vector<std::unique_ptr<ParameterLib::ParameterBase>> parameters;
-    auto local_coordinate_system = std::nullopt;
+    std::vector<std::unique_ptr<ParameterLib::ParameterBase>> const parameters;
+    auto const local_coordinate_system = std::nullopt;
 
     auto ptree = Tests::readXml(R"XML(
         <type>MFront</type>
@@ -25,9 +25,9 @@ TEST(MaterialLib_MFrontGeneric, IntegrationFailureIncludesMFrontDiagnostic)
         <library path_is_relative_to_prj_file="false">libOgsMFrontBehaviourForUnitTests</library>
         <material_properties />
         )XML");
-    BaseLib::ConfigTree config_tree(std::move(ptree), "FILENAME",
-                                    &BaseLib::ConfigTree::onerror,
-                                    &BaseLib::ConfigTree::onwarning);
+    BaseLib::ConfigTree const config_tree(std::move(ptree), "FILENAME",
+                                          &BaseLib::ConfigTree::onerror,
+                                          &BaseLib::ConfigTree::onwarning);
 
     auto mfront_model =
         MSM::createMFrontGeneric<3, boost::mp11::mp_list<MSM::Strain>,
@@ -47,8 +47,8 @@ TEST(MaterialLib_MFrontGeneric, IntegrationFailureIncludesMFrontDiagnostic)
     variable_array.mechanical_strain = KV::Zero().eval();
     variable_array.temperature = 293.15;
 
-    auto state = mfront_model->createMaterialStateVariables();
-    ParameterLib::SpatialPosition pos;
+    auto const state = mfront_model->createMaterialStateVariables();
+    ParameterLib::SpatialPosition const pos;
 
     try
     {

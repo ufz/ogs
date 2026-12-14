@@ -76,8 +76,8 @@ HydroMechanicsProcess<DisplacementDim>::HydroMechanicsProcess(
     }
 
     // create a map from a material ID to a fracture ID
-    auto max_frac_mat_id = std::max_element(_vec_fracture_mat_IDs.begin(),
-                                            _vec_fracture_mat_IDs.end());
+    auto const max_frac_mat_id = std::max_element(_vec_fracture_mat_IDs.begin(),
+                                                  _vec_fracture_mat_IDs.end());
     _process_data.map_materialID_to_fractureID.resize(*max_frac_mat_id + 1);
     for (unsigned i = 0; i < _vec_fracture_mat_IDs.size(); i++)
     {
@@ -140,7 +140,7 @@ HydroMechanicsProcess<DisplacementDim>::HydroMechanicsProcess(
     {
         auto const& material_ids = vec_junction_nodeID_matIDs[i].second;
         assert(material_ids.size() == 2);
-        std::array<int, 2> fracture_ids{
+        std::array<int, 2> const fracture_ids{
             {_process_data.map_materialID_to_fractureID[material_ids[0]],
              _process_data.map_materialID_to_fractureID[material_ids[1]]}};
 
@@ -318,7 +318,8 @@ void HydroMechanicsProcess<DisplacementDim>::updateElementLevelSets(
     std::vector<FractureProperty*> e_fracture_props;
     std::unordered_map<int, int> e_fracID_to_local;
     unsigned tmpi = 0;
-    for (auto fid : _process_data.vec_ele_connected_fractureIDs[e.getID()])
+    for (auto const fid :
+         _process_data.vec_ele_connected_fractureIDs[e.getID()])
     {
         e_fracture_props.push_back(&_process_data.fracture_properties[fid]);
         e_fracID_to_local.insert({fid, tmpi++});
@@ -326,7 +327,8 @@ void HydroMechanicsProcess<DisplacementDim>::updateElementLevelSets(
     std::vector<JunctionProperty*> e_junction_props;
     std::unordered_map<int, int> e_juncID_to_local;
     tmpi = 0;
-    for (auto fid : _process_data.vec_ele_connected_junctionIDs[e.getID()])
+    for (auto const fid :
+         _process_data.vec_ele_connected_junctionIDs[e.getID()])
     {
         e_junction_props.push_back(&_process_data.junction_properties[fid]);
         e_juncID_to_local.insert({fid, tmpi++});
@@ -334,9 +336,9 @@ void HydroMechanicsProcess<DisplacementDim>::updateElementLevelSets(
     std::vector<double> const levelsets(uGlobalEnrichments(
         e_fracture_props, e_junction_props, e_fracID_to_local, pt));
 
-    auto update_levelset_property = [&](unsigned const i, int const id,
-                                        unsigned const levelset_idx_offset,
-                                        unsigned const name_offset)
+    auto const update_levelset_property =
+        [&](unsigned const i, int const id, unsigned const levelset_idx_offset,
+            unsigned const name_offset)
     {
         auto levelset_property = MeshLib::getOrCreateMeshProperty<double>(
             const_cast<MeshLib::Mesh&>(mesh),
@@ -374,9 +376,9 @@ void HydroMechanicsProcess<DisplacementDim>::initializeConcreteProcess(
         NumLib::IntegrationOrder{integration_order}, mesh.isAxiallySymmetric(),
         _process_data);
 
-    auto add_secondary_variable = [&](std::string const& name,
-                                      int const num_components,
-                                      auto get_ip_values_function)
+    auto const add_secondary_variable = [&](std::string const& name,
+                                            int const num_components,
+                                            auto get_ip_values_function)
     {
         _secondary_variables.addSecondaryVariable(
             name,
@@ -558,7 +560,7 @@ void HydroMechanicsProcess<DisplacementDim>::postTimestepConcreteProcess(
     MathLib::LinAlg::setLocalAccessibleVector(*x[process_id]);
 
     const int monolithic_process_id = 0;
-    ProcessVariable& pv_g =
+    ProcessVariable const& pv_g =
         this->getProcessVariables(monolithic_process_id)[g_variable_id];
     auto const num_comp = pv_g.getNumberOfGlobalComponents();
     auto& mesh_prop_g = *MeshLib::getOrCreateMeshProperty<double>(
@@ -593,7 +595,7 @@ void HydroMechanicsProcess<DisplacementDim>::assembleConcreteProcess(
 {
     DBUG("Assemble HydroMechanicsProcess.");
 
-    std::vector<NumLib::LocalToGlobalIndexMap const*> dof_table = {
+    std::vector<NumLib::LocalToGlobalIndexMap const*> const dof_table = {
         _local_to_global_index_map.get()};
     // Call global assembler for each local assembly item.
     GlobalExecutor::executeMemberDereferenced(
@@ -611,14 +613,14 @@ void HydroMechanicsProcess<DisplacementDim>::
     DBUG("AssembleWithJacobian HydroMechanicsProcess.");
 
     // Call global assembler for each local assembly item.
-    std::vector<NumLib::LocalToGlobalIndexMap const*> dof_table = {
+    std::vector<NumLib::LocalToGlobalIndexMap const*> const dof_table = {
         _local_to_global_index_map.get()};
     GlobalExecutor::executeSelectedMemberDereferenced(
         _global_assembler, &VectorMatrixAssembler::assembleWithJacobian,
         _local_assemblers, getActiveElementIDs(), dof_table, t, dt, x, x_prev,
         process_id, &b, &Jac);
 
-    auto copyRhs = [&](int const variable_id, auto& output_vector)
+    auto const copyRhs = [&](int const variable_id, auto& output_vector)
     {
         transformVariableFromGlobalVector(b, variable_id,
                                           *_local_to_global_index_map,

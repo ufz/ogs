@@ -33,8 +33,8 @@ TEST(IsPntInElement, Line)
 {
     GeoLib::Point pnt;
     std::vector<MeshLib::Node*> nodes(createNodes());
-    std::array<MeshLib::Node*, 2> line_nodes = {{nodes[0], nodes[4]}};
-    MeshLib::Line line(line_nodes);
+    std::array<MeshLib::Node*, 2> const line_nodes = {{nodes[0], nodes[4]}};
+    MeshLib::Line const line(line_nodes);
     pnt = GeoLib::Point(0, 0, 0.7);
     ASSERT_TRUE(line.isPntInElement(pnt));
     pnt = GeoLib::Point(0, 0.1, 0.7);
@@ -46,8 +46,9 @@ TEST(IsPntInElement, Tri)
 {
     GeoLib::Point pnt;
     std::vector<MeshLib::Node*> nodes(createNodes());
-    std::array<MeshLib::Node*, 3> tri_nodes = {{nodes[0], nodes[1], nodes[4]}};
-    MeshLib::Tri tri(tri_nodes);
+    std::array<MeshLib::Node*, 3> const tri_nodes = {
+        {nodes[0], nodes[1], nodes[4]}};
+    MeshLib::Tri const tri(tri_nodes);
 
     pnt = GeoLib::Point(0.1, 0, 0.1);
     ASSERT_TRUE(tri.isPntInElement(pnt));
@@ -60,9 +61,9 @@ TEST(IsPntInElement, Quad)
 {
     GeoLib::Point pnt;
     std::vector<MeshLib::Node*> nodes(createNodes());
-    std::array<MeshLib::Node*, 4> quad_nodes = {
+    std::array<MeshLib::Node*, 4> const quad_nodes = {
         {nodes[0], nodes[1], nodes[5], nodes[4]}};
-    MeshLib::Quad quad(quad_nodes);
+    MeshLib::Quad const quad(quad_nodes);
 
     pnt = GeoLib::Point(0.1, 0, 0.1);
     ASSERT_TRUE(quad.isPntInElement(pnt));
@@ -78,9 +79,9 @@ TEST(IsPntInElement, Tet)
 {
     GeoLib::Point pnt;
     std::vector<MeshLib::Node*> nodes(createNodes());
-    std::array<MeshLib::Node*, 4> tet_nodes = {
+    std::array<MeshLib::Node*, 4> const tet_nodes = {
         {nodes[0], nodes[1], nodes[2], nodes[4]}};
-    MeshLib::Tet tet(tet_nodes);
+    MeshLib::Tet const tet(tet_nodes);
 
     pnt = GeoLib::Point(0.5, 0.3, 0.1);
     ASSERT_TRUE(tet.isPntInElement(pnt));
@@ -95,7 +96,7 @@ TEST(IsPntInElement, Pyramid)
     std::vector<MeshLib::Node*> nodes(createNodes());
     std::array<MeshLib::Node*, 5> pyr_nodes{};
     std::copy(nodes.begin(), nodes.begin() + 5, pyr_nodes.begin());
-    MeshLib::Pyramid pyr(pyr_nodes);
+    MeshLib::Pyramid const pyr(pyr_nodes);
 
     pnt = GeoLib::Point(0.5, 0.00001, -0.000001);
     ASSERT_FALSE(pyr.isPntInElement(pnt));
@@ -112,9 +113,9 @@ TEST(IsPntInElement, Prism)
 {
     GeoLib::Point pnt;
     std::vector<MeshLib::Node*> nodes(createNodes());
-    std::array<MeshLib::Node*, 6> prism_nodes = {
+    std::array<MeshLib::Node*, 6> const prism_nodes = {
         {nodes[0], nodes[1], nodes[2], nodes[4], nodes[5], nodes[6]}};
-    MeshLib::Prism prism(prism_nodes);
+    MeshLib::Prism const prism(prism_nodes);
 
     pnt = GeoLib::Point(0.5, 0.5, 0.1);
     ASSERT_TRUE(prism.isPntInElement(pnt));
@@ -130,7 +131,7 @@ TEST(IsPntInElement, Hex)
     std::vector<MeshLib::Node*> nodes(createNodes());
     std::array<MeshLib::Node*, 8> hex_nodes{};
     std::copy(nodes.begin(), nodes.end(), hex_nodes.begin());
-    MeshLib::Hex hex(hex_nodes);
+    MeshLib::Hex const hex(hex_nodes);
 
     pnt = GeoLib::Point(0.99, 0.99, 0.99);
     ASSERT_TRUE(hex.isPntInElement(pnt));
@@ -181,7 +182,7 @@ TYPED_TEST(MeshLibIsPntInElementTest,
     // I.e., this coordinate will be +/- (1 + eps).
     for (unsigned comp = 0; comp < 3; ++comp)
     {
-        for (int pm : {-1, 1})
+        for (int const pm : {-1, 1})
         {
             double const eps = 1e-6;
             unsigned const n_repetitions = 100;
@@ -192,7 +193,7 @@ TYPED_TEST(MeshLibIsPntInElementTest,
 
                 coords[comp] = pm * (1 + eps);
 
-                MathLib::Point3d pt(coords);
+                MathLib::Point3d const pt(coords);
 
                 EXPECT_FALSE(e.isPntInElement(pt))
                     << "Point " << pt << " is inside the element " << e;
@@ -217,7 +218,7 @@ TYPED_TEST(MeshLibIsPntInElementTest,
     // I.e., this coordinate will be +/- (1 + eps).
     for (unsigned comp = 0; comp < 3; ++comp)
     {
-        for (int pm : {-1, 1})
+        for (int const pm : {-1, 1})
         {
             std::array<double, 3> coords{};
 
@@ -229,7 +230,7 @@ TYPED_TEST(MeshLibIsPntInElementTest,
                 ASSERT_TRUE(c == comp || coords[c] == 0);
             }
 
-            MathLib::Point3d pt(coords);
+            MathLib::Point3d const pt(coords);
 
             EXPECT_FALSE(e.isPntInElement(pt))
                 << "Point " << pt << " is inside the element " << e;

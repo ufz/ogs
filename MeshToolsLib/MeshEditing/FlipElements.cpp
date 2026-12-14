@@ -54,10 +54,11 @@ std::unique_ptr<MeshLib::Mesh> createFlippedMesh(MeshLib::Mesh const& mesh)
         return nullptr;
     }
 
-    std::vector<MeshLib::Node*> new_nodes(copyNodeVector(mesh.getNodes()));
+    std::vector<MeshLib::Node*> const new_nodes(
+        copyNodeVector(mesh.getNodes()));
     std::vector<MeshLib::Element*> const& elems(mesh.getElements());
     std::vector<MeshLib::Element*> new_elems;
-    std::size_t n_elems(mesh.getNumberOfElements());
+    std::size_t const n_elems(mesh.getNumberOfElements());
     new_elems.reserve(n_elems);
 
     for (std::size_t i = 0; i < n_elems; ++i)

@@ -15,9 +15,10 @@ ProcessLib::ProcessVariable& findVariableByName(
     std::string const& name, std::string const& tag)
 {
     // Find corresponding variable by name.
-    auto variable = std::find_if(variables.cbegin(), variables.cend(),
-                                 [&name](ProcessLib::ProcessVariable const& v)
-                                 { return v.getName() == name; });
+    auto const variable =
+        std::find_if(variables.cbegin(), variables.cend(),
+                     [&name](ProcessLib::ProcessVariable const& v)
+                     { return v.getName() == name; });
 
     if (variable == variables.end())
     {
@@ -76,7 +77,7 @@ std::vector<std::reference_wrapper<ProcessVariable>> findProcessVariables(
     bool const optional)
 {
     //! \ogs_file_special
-    auto var_names = pv_config.getConfigParameterList<std::string>(tag);
+    auto const var_names = pv_config.getConfigParameterList<std::string>(tag);
 
     if (var_names.empty())
     {

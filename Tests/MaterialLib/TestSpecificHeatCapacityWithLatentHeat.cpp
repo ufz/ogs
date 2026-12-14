@@ -30,7 +30,7 @@ std::unique_ptr<MaterialPropertyLib::Medium> createMyMedium(double L_IW,
                                                             double porosity)
 {
     std::stringstream prj;
-    IceWaterRockParameters water_ice_rock;
+    IceWaterRockParameters const water_ice_rock;
 
     prj << "<medium>\n";
     prj << "  <phases>\n";
@@ -137,7 +137,7 @@ TEST(MaterialPropertyLib, SpecificHeatCapacityWithLatentHeat_trivial)
     double const t = std::numeric_limits<double>::quiet_NaN();
     double const dt = std::numeric_limits<double>::quiet_NaN();
     MPL::VariableArray vars;
-    IceWaterRockParameters water_ice_rock;
+    IceWaterRockParameters const water_ice_rock;
 
     auto const zero_latent_heat_IW = 0.0;
     auto const full_porosity = 1.0;
@@ -173,7 +173,7 @@ TEST(MaterialPropertyLib, SpecificHeatCapacityWithLatentHeat_atTc)
     double const t = std::numeric_limits<double>::quiet_NaN();
     double const dt = std::numeric_limits<double>::quiet_NaN();
     MPL::VariableArray vars;
-    IceWaterRockParameters water_ice_rock;
+    IceWaterRockParameters const water_ice_rock;
 
     auto const phi = 0.46;
     auto const& medium = createMyMedium(water_ice_rock.L_IW, phi);
@@ -215,7 +215,7 @@ TEST(MaterialPropertyLib, SpecificHeatCapacityWithLatentHeat_belowTc)
     double const t = std::numeric_limits<double>::quiet_NaN();
     double const dt = std::numeric_limits<double>::quiet_NaN();
     MPL::VariableArray vars;
-    IceWaterRockParameters water_ice_rock;
+    IceWaterRockParameters const water_ice_rock;
 
     auto const full_porosity = 1.0;
     auto const& medium = createMyMedium(water_ice_rock.L_IW, full_porosity);
@@ -242,7 +242,7 @@ TEST(MaterialPropertyLib, SpecificHeatCapacityWithLatentHeat_aboveTc)
     double const t = std::numeric_limits<double>::quiet_NaN();
     double const dt = std::numeric_limits<double>::quiet_NaN();
     MPL::VariableArray vars;
-    IceWaterRockParameters water_ice_rock;
+    IceWaterRockParameters const water_ice_rock;
 
     auto const full_porosity = 1.0;
     auto const& medium = createMyMedium(water_ice_rock.L_IW, full_porosity);
@@ -271,7 +271,7 @@ TEST(MaterialPropertyLib, SpecificHeatCapacityWithLatentHeat_dValue_vs_FD)
     ParameterLib::SpatialPosition const pos;
     double const t = std::numeric_limits<double>::quiet_NaN();
     double const dt = std::numeric_limits<double>::quiet_NaN();
-    IceWaterRockParameters water_ice_rock;
+    IceWaterRockParameters const water_ice_rock;
 
     auto const phi = 0.46;
     auto const& medium = createMyMedium(water_ice_rock.L_IW, phi);

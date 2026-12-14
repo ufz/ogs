@@ -53,7 +53,7 @@ TEST(NumLibFunctionInterpolationTest, Linear1DElement)
                                                  ShapeMatricesType>(element);
 
     const unsigned integration_order = 2;
-    IntegrationMethod integration_method(integration_order);
+    IntegrationMethod const integration_method(integration_order);
 
     ShapeMatricesType::ShapeMatrices shape_matrix(
         ShapeFunction::DIM, ShapeFunction::DIM, ShapeFunction::NPOINTS);

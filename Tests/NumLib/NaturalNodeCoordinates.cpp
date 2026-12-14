@@ -87,8 +87,8 @@ TEST(NumLibNaturalCoordinates, Line2)
 
     auto const& xs = NumLib::NaturalCoordinates<MeshElement>::coordinates;
     std::array<Node, MeshElement::n_all_nodes> ns{{Node{xs[0]}, Node{xs[1]}}};
-    std::array<Node*, MeshElement::n_all_nodes> nodes{{&ns[0], &ns[1]}};
-    MeshElement element(nodes);
+    std::array<Node*, MeshElement::n_all_nodes> const nodes{{&ns[0], &ns[1]}};
+    MeshElement const element(nodes);
 
     bool const test_result1 = test<ShapeFunction, 1>(element);
     ASSERT_TRUE(test_result1) << "Test failed for dimension 1.";
@@ -108,8 +108,9 @@ TEST(NumLibNaturalCoordinates, Line3)
     auto const& xs = NumLib::NaturalCoordinates<MeshElement>::coordinates;
     std::array<Node, MeshElement::n_all_nodes> ns{
         {Node{xs[0]}, Node{xs[1]}, Node{xs[2]}}};
-    std::array<Node*, MeshElement::n_all_nodes> nodes{{&ns[0], &ns[1], &ns[2]}};
-    MeshElement element(nodes);
+    std::array<Node*, MeshElement::n_all_nodes> const nodes{
+        {&ns[0], &ns[1], &ns[2]}};
+    MeshElement const element(nodes);
 
     bool const test_result1 = test<ShapeFunction, 1>(element);
     ASSERT_TRUE(test_result1) << "Test failed for dimension 1.";
@@ -129,8 +130,9 @@ TEST(NumLibNaturalCoordinates, Tri3)
     auto const& xs = NumLib::NaturalCoordinates<MeshElement>::coordinates;
     std::array<Node, MeshElement::n_all_nodes> ns{
         {Node{xs[0]}, Node{xs[1]}, Node{xs[2]}}};
-    std::array<Node*, MeshElement::n_all_nodes> nodes{{&ns[0], &ns[1], &ns[2]}};
-    MeshElement element(nodes);
+    std::array<Node*, MeshElement::n_all_nodes> const nodes{
+        {&ns[0], &ns[1], &ns[2]}};
+    MeshElement const element(nodes);
 
     bool const test_result2 = test<ShapeFunction, 2>(element);
     ASSERT_TRUE(test_result2) << "Test failed for dimension 2.";
@@ -148,9 +150,9 @@ TEST(NumLibNaturalCoordinates, Tri6)
     std::array<Node, MeshElement::n_all_nodes> ns{{Node{xs[0]}, Node{xs[1]},
                                                    Node{xs[2]}, Node{xs[3]},
                                                    Node{xs[4]}, Node{xs[5]}}};
-    std::array<Node*, MeshElement::n_all_nodes> nodes{
+    std::array<Node*, MeshElement::n_all_nodes> const nodes{
         {&ns[0], &ns[1], &ns[2], &ns[3], &ns[4], &ns[5]}};
-    MeshElement element(nodes);
+    MeshElement const element(nodes);
 
     bool const test_result2 = test<ShapeFunction, 2>(element);
     ASSERT_TRUE(test_result2) << "Test failed for dimension 2.";
@@ -167,9 +169,9 @@ TEST(NumLibNaturalCoordinates, Quad4)
     auto const& xs = NumLib::NaturalCoordinates<MeshElement>::coordinates;
     std::array<Node, MeshElement::n_all_nodes> ns{
         {Node{xs[0]}, Node{xs[1]}, Node{xs[2]}, Node{xs[3]}}};
-    std::array<Node*, MeshElement::n_all_nodes> nodes{
+    std::array<Node*, MeshElement::n_all_nodes> const nodes{
         {&ns[0], &ns[1], &ns[2], &ns[3]}};
-    MeshElement element(nodes);
+    MeshElement const element(nodes);
 
     bool const test_result2 = test<ShapeFunction, 2>(element);
     ASSERT_TRUE(test_result2) << "Test failed for dimension 2.";
@@ -187,9 +189,9 @@ TEST(NumLibNaturalCoordinates, Quad8)
     std::array<Node, MeshElement::n_all_nodes> ns{
         {Node{xs[0]}, Node{xs[1]}, Node{xs[2]}, Node{xs[3]}, Node{xs[4]},
          Node{xs[5]}, Node{xs[6]}, Node{xs[7]}}};
-    std::array<Node*, MeshElement::n_all_nodes> nodes{
+    std::array<Node*, MeshElement::n_all_nodes> const nodes{
         {&ns[0], &ns[1], &ns[2], &ns[3], &ns[4], &ns[5], &ns[6], &ns[7]}};
-    MeshElement element(nodes);
+    MeshElement const element(nodes);
 
     bool const test_result2 = test<ShapeFunction, 2>(element);
     ASSERT_TRUE(test_result2) << "Test failed for dimension 2.";
@@ -207,10 +209,10 @@ TEST(NumLibNaturalCoordinates, Quad9)
     std::array<Node, MeshElement::n_all_nodes> ns{
         {Node{xs[0]}, Node{xs[1]}, Node{xs[2]}, Node{xs[3]}, Node{xs[4]},
          Node{xs[5]}, Node{xs[6]}, Node{xs[7]}, Node{xs[8]}}};
-    std::array<Node*, MeshElement::n_all_nodes> nodes{{&ns[0], &ns[1], &ns[2],
-                                                       &ns[3], &ns[4], &ns[5],
-                                                       &ns[6], &ns[7], &ns[8]}};
-    MeshElement element(nodes);
+    std::array<Node*, MeshElement::n_all_nodes> const nodes{
+        {&ns[0], &ns[1], &ns[2], &ns[3], &ns[4], &ns[5], &ns[6], &ns[7],
+         &ns[8]}};
+    MeshElement const element(nodes);
 
     bool const test_result2 = test<ShapeFunction, 2>(element);
     ASSERT_TRUE(test_result2) << "Test failed for dimension 2.";
@@ -227,9 +229,9 @@ TEST(NumLibNaturalCoordinates, Tet4)
     auto const& xs = NumLib::NaturalCoordinates<MeshElement>::coordinates;
     std::array<Node, MeshElement::n_all_nodes> ns{
         {Node{xs[0]}, Node{xs[1]}, Node{xs[2]}, Node{xs[3]}}};
-    std::array<Node*, MeshElement::n_all_nodes> nodes{
+    std::array<Node*, MeshElement::n_all_nodes> const nodes{
         {&ns[0], &ns[1], &ns[2], &ns[3]}};
-    MeshElement element(nodes);
+    MeshElement const element(nodes);
 
     bool const test_result3 = test<ShapeFunction, 3>(element);
     ASSERT_TRUE(test_result3) << "Test failed for dimension 3.";
@@ -244,10 +246,10 @@ TEST(NumLibNaturalCoordinates, Tet10)
     std::array<Node, MeshElement::n_all_nodes> ns{
         {Node{xs[0]}, Node{xs[1]}, Node{xs[2]}, Node{xs[3]}, Node{xs[4]},
          Node{xs[5]}, Node{xs[6]}, Node{xs[7]}, Node{xs[8]}, Node{xs[9]}}};
-    std::array<Node*, MeshElement::n_all_nodes> nodes{
+    std::array<Node*, MeshElement::n_all_nodes> const nodes{
         {&ns[0], &ns[1], &ns[2], &ns[3], &ns[4], &ns[5], &ns[6], &ns[7], &ns[8],
          &ns[9]}};
-    MeshElement element(nodes);
+    MeshElement const element(nodes);
 
     bool const test_result3 = test<ShapeFunction, 3>(element);
     ASSERT_TRUE(test_result3) << "Test failed for dimension 3.";
@@ -262,9 +264,9 @@ TEST(NumLibNaturalCoordinates, Prism6)
     std::array<Node, MeshElement::n_all_nodes> ns{{Node{xs[0]}, Node{xs[1]},
                                                    Node{xs[2]}, Node{xs[3]},
                                                    Node{xs[4]}, Node{xs[5]}}};
-    std::array<Node*, MeshElement::n_all_nodes> nodes{
+    std::array<Node*, MeshElement::n_all_nodes> const nodes{
         {&ns[0], &ns[1], &ns[2], &ns[3], &ns[4], &ns[5]}};
-    MeshElement element(nodes);
+    MeshElement const element(nodes);
 
     bool const test_result3 = test<ShapeFunction, 3>(element);
     ASSERT_TRUE(test_result3) << "Test failed for dimension 3.";
@@ -280,10 +282,10 @@ TEST(NumLibNaturalCoordinates, Prism15)
         {Node{xs[0]}, Node{xs[1]}, Node{xs[2]}, Node{xs[3]}, Node{xs[4]},
          Node{xs[5]}, Node{xs[6]}, Node{xs[7]}, Node{xs[8]}, Node{xs[9]},
          Node{xs[10]}, Node{xs[11]}, Node{xs[12]}, Node{xs[13]}, Node{xs[14]}}};
-    std::array<Node*, MeshElement::n_all_nodes> nodes{
+    std::array<Node*, MeshElement::n_all_nodes> const nodes{
         {&ns[0], &ns[1], &ns[2], &ns[3], &ns[4], &ns[5], &ns[6], &ns[7], &ns[8],
          &ns[9], &ns[10], &ns[11], &ns[12], &ns[13], &ns[14]}};
-    MeshElement element(nodes);
+    MeshElement const element(nodes);
 
     bool const test_result3 = test<ShapeFunction, 3>(element);
     ASSERT_TRUE(test_result3) << "Test failed for dimension 3.";
@@ -297,9 +299,9 @@ TEST(NumLibNaturalCoordinates, Pyramid5)
     auto const& xs = NumLib::NaturalCoordinates<MeshElement>::coordinates;
     std::array<Node, MeshElement::n_all_nodes> ns{
         {Node{xs[0]}, Node{xs[1]}, Node{xs[2]}, Node{xs[3]}, Node{xs[4]}}};
-    std::array<Node*, MeshElement::n_all_nodes> nodes{
+    std::array<Node*, MeshElement::n_all_nodes> const nodes{
         {&ns[0], &ns[1], &ns[2], &ns[3], &ns[4]}};
-    MeshElement element(nodes);
+    MeshElement const element(nodes);
 
     bool const test_result3 = test<ShapeFunction, 3>(element);
     ASSERT_TRUE(test_result3) << "Test failed for dimension 3.";
@@ -316,10 +318,10 @@ TEST(NumLibNaturalCoordinates, Pyramid13)
          Node{xs[5]}, Node{xs[6]}, Node{xs[7]}, Node{xs[8]}, Node{xs[9]},
          Node{xs[10]}, Node{xs[11]}, Node{xs[12]}}};
 
-    std::array<Node*, MeshElement::n_all_nodes> nodes{
+    std::array<Node*, MeshElement::n_all_nodes> const nodes{
         {&ns[0], &ns[1], &ns[2], &ns[3], &ns[4], &ns[5], &ns[6], &ns[7], &ns[8],
          &ns[9], &ns[10], &ns[11], &ns[12]}};
-    MeshElement element(nodes);
+    MeshElement const element(nodes);
 
     bool const test_result3 = test<ShapeFunction, 3>(element);
     ASSERT_TRUE(test_result3) << "Test failed for dimension 3.";
@@ -334,9 +336,9 @@ TEST(NumLibNaturalCoordinates, Hex8)
     std::array<Node, MeshElement::n_all_nodes> ns{
         {Node{xs[0]}, Node{xs[1]}, Node{xs[2]}, Node{xs[3]}, Node{xs[4]},
          Node{xs[5]}, Node{xs[6]}, Node{xs[7]}}};
-    std::array<Node*, MeshElement::n_all_nodes> nodes{
+    std::array<Node*, MeshElement::n_all_nodes> const nodes{
         {&ns[0], &ns[1], &ns[2], &ns[3], &ns[4], &ns[5], &ns[6], &ns[7]}};
-    MeshElement element(nodes);
+    MeshElement const element(nodes);
 
     bool const test_result3 = test<ShapeFunction, 3>(element);
     ASSERT_TRUE(test_result3) << "Test failed for dimension 3.";
@@ -354,12 +356,12 @@ TEST(NumLibNaturalCoordinates, Hex20)
          Node{xs[10]}, Node{xs[11]}, Node{xs[12]}, Node{xs[13]}, Node{xs[14]},
          Node{xs[15]}, Node{xs[16]}, Node{xs[17]}, Node{xs[18]}, Node{xs[19]}}};
 
-    std::array<Node*, MeshElement::n_all_nodes> nodes{
+    std::array<Node*, MeshElement::n_all_nodes> const nodes{
         {&ns[0],  &ns[1],  &ns[2],  &ns[3],  &ns[4],  &ns[5],  &ns[6],
          &ns[7],  &ns[8],  &ns[9],  &ns[10], &ns[11], &ns[12], &ns[13],
          &ns[14], &ns[15], &ns[16], &ns[17], &ns[18], &ns[19]}};
 
-    MeshElement element(nodes);
+    MeshElement const element(nodes);
 
     bool const test_result3 = test<ShapeFunction, 3>(element);
     ASSERT_TRUE(test_result3) << "Test failed for dimension 3.";

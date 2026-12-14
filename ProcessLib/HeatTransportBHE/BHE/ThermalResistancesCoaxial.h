@@ -44,7 +44,8 @@ inline AdvectiveThermalResistanceCoaxial calculateAdvectiveThermalResistance(
     double const hydraulic_diameter =
         coaxialPipesAnnulusDiameter(inner_pipe, outer_pipe);
 
-    auto advective_thermal_resistance = [&](double Nu, double diameter_ratio)
+    auto const advective_thermal_resistance =
+        [&](double Nu, double diameter_ratio)
     {
         return 1.0 / (Nu * fluid.thermal_conductivity * std::numbers::pi) *
                diameter_ratio;

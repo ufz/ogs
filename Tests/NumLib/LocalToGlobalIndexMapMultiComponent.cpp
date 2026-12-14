@@ -79,7 +79,7 @@ public:
         {
             components.emplace_back(*mesh_items_all_nodes);
         }
-        std::vector<int> vec_var_n_components(1, num_components);
+        std::vector<int> const vec_var_n_components(1, num_components);
         dof_map = std::make_unique<NL::LocalToGlobalIndexMap>(
             std::move(components), vec_var_n_components, order);
 
@@ -103,7 +103,7 @@ public:
         {
             components.emplace_back(*mesh_items_all_nodes);
         }
-        std::vector<int> vec_var_n_components(1, num_components);
+        std::vector<int> const vec_var_n_components(1, num_components);
         dof_map = std::make_unique<NL::LocalToGlobalIndexMap>(
             std::move(components), vec_var_n_components, order);
 
@@ -319,8 +319,8 @@ TEST_F(NumLibLocalToGlobalIndexMapMultiDOFTest, DISABLED_Test1Comp)
     test<NL::ComponentOrder::BY_LOCATION>(
         num_components, 0, ComputeGlobalIndexByComponent{num_components});
 
-    auto dof_map_bc = std::move(dof_map);
-    auto dof_map_boundary_bc = std::move(dof_map_boundary);
+    auto const dof_map_bc = std::move(dof_map);
+    auto const dof_map_boundary_bc = std::move(dof_map_boundary);
 
     test<NL::ComponentOrder::BY_COMPONENT>(
         num_components, 0,

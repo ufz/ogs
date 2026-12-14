@@ -23,7 +23,7 @@ std::unique_ptr<Lubby2<DisplacementDim>> createLubby2(
     DBUG("Create Lubby2 material");
 
     // Kelvin shear modulus.
-    auto& kelvin_shear_modulus = ParameterLib::findParameter<double>(
+    auto const& kelvin_shear_modulus = ParameterLib::findParameter<double>(
         //! \ogs_file_param_special{material__solid__constitutive_relation__Lubby2__kelvin_shear_modulus}
         config, "kelvin_shear_modulus", parameters, 1);
 
@@ -31,14 +31,14 @@ std::unique_ptr<Lubby2<DisplacementDim>> createLubby2(
          kelvin_shear_modulus.name);
 
     // Kelvin viscosity.
-    auto& kelvin_viscosity = ParameterLib::findParameter<double>(
+    auto const& kelvin_viscosity = ParameterLib::findParameter<double>(
         //! \ogs_file_param_special{material__solid__constitutive_relation__Lubby2__kelvin_viscosity}
         config, "kelvin_viscosity", parameters, 1);
 
     DBUG("Use '{:s}' as kelvin viscosity parameter.", kelvin_viscosity.name);
 
     // Maxwell shear modulus.
-    auto& maxwell_shear_modulus = ParameterLib::findParameter<double>(
+    auto const& maxwell_shear_modulus = ParameterLib::findParameter<double>(
         //! \ogs_file_param_special{material__solid__constitutive_relation__Lubby2__maxwell_shear_modulus}
         config, "maxwell_shear_modulus", parameters, 1);
 
@@ -46,7 +46,7 @@ std::unique_ptr<Lubby2<DisplacementDim>> createLubby2(
          maxwell_shear_modulus.name);
 
     // Maxwell bulk modulus.
-    auto& maxwell_bulk_modulus = ParameterLib::findParameter<double>(
+    auto const& maxwell_bulk_modulus = ParameterLib::findParameter<double>(
         //! \ogs_file_param_special{material__solid__constitutive_relation__Lubby2__maxwell_bulk_modulus}
         config, "maxwell_bulk_modulus", parameters, 1);
 
@@ -54,14 +54,14 @@ std::unique_ptr<Lubby2<DisplacementDim>> createLubby2(
          maxwell_bulk_modulus.name);
 
     // Maxwell viscosity.
-    auto& maxwell_viscosity = ParameterLib::findParameter<double>(
+    auto const& maxwell_viscosity = ParameterLib::findParameter<double>(
         //! \ogs_file_param_special{material__solid__constitutive_relation__Lubby2__maxwell_viscosity}
         config, "maxwell_viscosity", parameters, 1);
 
     DBUG("Use '{:s}' as maxwell viscosity parameter.", maxwell_viscosity.name);
 
     // Dependency parameter for mK.
-    auto& dependency_parameter_mK = ParameterLib::findParameter<double>(
+    auto const& dependency_parameter_mK = ParameterLib::findParameter<double>(
         //! \ogs_file_param_special{material__solid__constitutive_relation__Lubby2__dependency_parameter_mk}
         config, "dependency_parameter_mk", parameters, 1);
 
@@ -69,7 +69,7 @@ std::unique_ptr<Lubby2<DisplacementDim>> createLubby2(
          dependency_parameter_mK.name);
 
     // Dependency parameter for mvK.
-    auto& dependency_parameter_mvK = ParameterLib::findParameter<double>(
+    auto const& dependency_parameter_mvK = ParameterLib::findParameter<double>(
         //! \ogs_file_param_special{material__solid__constitutive_relation__Lubby2__dependency_parameter_mvk}
         config, "dependency_parameter_mvk", parameters, 1);
 
@@ -77,7 +77,7 @@ std::unique_ptr<Lubby2<DisplacementDim>> createLubby2(
          dependency_parameter_mvK.name);
 
     // Dependency parameter for mvM.
-    auto& dependency_parameter_mvM = ParameterLib::findParameter<double>(
+    auto const& dependency_parameter_mvM = ParameterLib::findParameter<double>(
         //! \ogs_file_param_special{material__solid__constitutive_relation__Lubby2__dependency_parameter_mvm}
         config, "dependency_parameter_mvm", parameters, 1);
 

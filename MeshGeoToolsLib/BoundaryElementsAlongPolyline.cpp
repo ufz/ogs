@@ -33,8 +33,8 @@ bool includesAllEdgeNodeIDs(std::vector<std::size_t> const& vec_node_ids,
     unsigned j = 0;
     for (; j < edge.getNumberOfBaseNodes(); j++)
     {
-        auto itr = std::find(vec_node_ids.begin(), vec_node_ids.end(),
-                             getNodeIndex(edge, j));
+        auto const itr = std::find(vec_node_ids.begin(), vec_node_ids.end(),
+                                   getNodeIndex(edge, j));
         if (itr != vec_node_ids.end())
         {
             edge_node_distances.push_back(
@@ -73,15 +73,17 @@ MeshLib::Element* modifyEdgeNodeOrdering(
     {  // Create a new element with reversed local node index
         if (auto const* e = dynamic_cast<MeshLib::Line const*>(&edge))
         {
-            std::array nodes = {const_cast<MeshLib::Node*>(e->getNode(1)),
-                                const_cast<MeshLib::Node*>(e->getNode(0))};
+            std::array const nodes = {
+                const_cast<MeshLib::Node*>(e->getNode(1)),
+                const_cast<MeshLib::Node*>(e->getNode(0))};
             return new MeshLib::Line(nodes, e->getID());
         }
         if (auto const* e = dynamic_cast<MeshLib::Line3 const*>(&edge))
         {
-            std::array nodes = {const_cast<MeshLib::Node*>(e->getNode(1)),
-                                const_cast<MeshLib::Node*>(e->getNode(0)),
-                                const_cast<MeshLib::Node*>(e->getNode(2))};
+            std::array const nodes = {
+                const_cast<MeshLib::Node*>(e->getNode(1)),
+                const_cast<MeshLib::Node*>(e->getNode(0)),
+                const_cast<MeshLib::Node*>(e->getNode(2))};
             return new MeshLib::Line3(nodes, e->getID());
         }
         OGS_FATAL("Not implemented for element type {:s}",
@@ -107,7 +109,7 @@ BoundaryElementsAlongPolyline::BoundaryElementsAlongPolyline(
     auto const& ele_ids_near_ply = es.getSearchedElementIDs();
 
     // check all edges of the elements near the polyline
-    for (auto ele_id : ele_ids_near_ply)
+    for (auto const ele_id : ele_ids_near_ply)
     {
         auto* e = mesh.getElement(ele_id);
         // skip line elements
@@ -153,11 +155,11 @@ BoundaryElementsAlongPolyline::BoundaryElementsAlongPolyline(
     std::sort(begin(_boundary_elements), end(_boundary_elements),
               [&](MeshLib::Element* e1, MeshLib::Element* e2)
               {
-                  std::size_t dist1 = std::distance(
+                  std::size_t const dist1 = std::distance(
                       node_ids_on_poly.begin(),
                       std::find(node_ids_on_poly.begin(),
                                 node_ids_on_poly.end(), getNodeIndex(*e1, 0)));
-                  std::size_t dist2 = std::distance(
+                  std::size_t const dist2 = std::distance(
                       node_ids_on_poly.begin(),
                       std::find(node_ids_on_poly.begin(),
                                 node_ids_on_poly.end(), getNodeIndex(*e2, 0)));

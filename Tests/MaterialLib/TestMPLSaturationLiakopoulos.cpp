@@ -63,16 +63,16 @@ TEST(MaterialPropertyLib, SaturationLiakopoulos)
     {
         variable_array.capillary_pressure = p_cap[idx];
 
-        auto s_L =
+        auto const s_L =
             medium->property(MaterialPropertyLib::PropertyType::saturation)
                 .template value<double>(variable_array, pos, time, dt);
-        auto ds_L_dp_cap =
+        auto const ds_L_dp_cap =
             medium->property(MaterialPropertyLib::PropertyType::saturation)
                 .template dValue<double>(
                     variable_array,
                     MaterialPropertyLib::Variable::capillary_pressure, pos,
                     time, dt);
-        auto d2s_L_dp_cap2 =
+        auto const d2s_L_dp_cap2 =
             medium->property(MaterialPropertyLib::PropertyType::saturation)
                 .template d2Value<double>(
                     variable_array,

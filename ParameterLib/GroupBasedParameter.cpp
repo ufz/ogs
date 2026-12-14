@@ -29,7 +29,7 @@ std::unique_ptr<ParameterBase> createGroupBasedParameter(
     using Values = std::vector<double>;
     std::map<int, Values> vec_index_values;
     //! \ogs_file_param{prj__parameters__parameter__Group__index_values}
-    for (auto p : config.getConfigSubtreeList("index_values"))
+    for (auto const p : config.getConfigSubtreeList("index_values"))
     {
         //! \ogs_file_param{prj__parameters__parameter__Group__index_values__index}
         auto const index = p.getConfigParameter<int>("index");
@@ -58,7 +58,7 @@ std::unique_ptr<ParameterBase> createGroupBasedParameter(
     }
 
     // check the input
-    for (auto p : vec_index_values)
+    for (auto const& p : vec_index_values)
     {
 #ifndef USE_PETSC  // In case of partitioned meshes not all of the material ids
                    // might be available in the particular partition, therefore

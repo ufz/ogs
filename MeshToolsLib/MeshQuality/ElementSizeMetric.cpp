@@ -39,7 +39,7 @@ std::size_t ElementSizeMetric::calc1dQuality()
 
     for (std::size_t k(0); k < nElems; k++)
     {
-        double area(std::numeric_limits<double>::max());
+        double const area(std::numeric_limits<double>::max());
         _element_quality_metric[k] =
             MeshToolsLib::computeElementVolumeNumerically(*elements[k]);
         if (_element_quality_metric[k] <

@@ -36,7 +36,7 @@ void PhaseFieldIrreversibleDamageOracleBoundaryCondition::preTimestep(
 {
     // phase-field variable is considered irreversible if it loses more than 95%
     // of the stiffness, which is a widely used threshold.
-    double irreversibleDamage = 0.05;
+    double const irreversibleDamage = 0.05;
 
     _bc_values.ids.clear();
     _bc_values.values.clear();

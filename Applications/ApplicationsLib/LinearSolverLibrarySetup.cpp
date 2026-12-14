@@ -104,7 +104,7 @@ std::shared_ptr<LinearSolverLibrarySetup> LinearSolverLibrarySetup::create(
     static std::mutex mutex;
 
     // Lock to avoid multiple initializations.
-    std::lock_guard lock{mutex};
+    std::lock_guard const lock{mutex};
 
     std::shared_ptr lsls = instance.lock();
 

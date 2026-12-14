@@ -585,8 +585,8 @@ public:
              &in_data = behaviour_data.s1.thermodynamic_forces,
              &Q]<typename TDF>(TDF tdf)
             {
-                OGSMFrontThermodynamicForcesView<DisplacementDim, TDynForces>
-                    view;
+                OGSMFrontThermodynamicForcesView<DisplacementDim,
+                                                 TDynForces> const view;
 
                 if constexpr (TDF::type ==
                               mgis::behaviour::Variable::Type::STENSOR)
@@ -641,7 +641,7 @@ public:
             // MFront stores the variables in local coordinate system.
             // The `size` variable could be used to find out the type of
             // variable.
-            InternalVariable new_variable{
+            InternalVariable const new_variable{
                 name, static_cast<int>(size),
                 [offset, size](
                     typename MechanicsBase<

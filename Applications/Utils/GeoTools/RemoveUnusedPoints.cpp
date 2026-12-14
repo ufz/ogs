@@ -26,7 +26,7 @@
 
 auto createMapping(std::vector<bool> const& used_points)
 {
-    auto getCountOrMax = [cnt = 0u](bool used) mutable
+    auto const getCountOrMax = [cnt = 0u](bool used) mutable
     { return used ? cnt++ : std::numeric_limits<std::size_t>::max(); };
 
     return used_points | ranges::views::transform(getCountOrMax) |
@@ -57,7 +57,7 @@ int main(int argc, char* argv[])
     cmd.add(log_level_arg);
     cmd.parse(argc, argv);
 
-    BaseLib::MPI::Setup mpi_setup(argc, argv);
+    BaseLib::MPI::Setup const mpi_setup(argc, argv);
     BaseLib::initOGSLogger(log_level_arg.getValue());
 
     GeoLib::GEOObjects geometry;
@@ -86,7 +86,7 @@ int main(int argc, char* argv[])
     // mark used points
     auto used_points = std::vector<bool>(points->size(), false);
 
-    auto mark = [&](auto const* const object)
+    auto const mark = [&](auto const* const object)
     { GeoLib::markUsedPoints(*object, used_points); };
 
     if (polylines)
@@ -114,7 +114,7 @@ int main(int argc, char* argv[])
 
     auto const mapping = createMapping(used_points);
 
-    auto reset = [&mapping](auto* object)
+    auto const reset = [&mapping](auto* object)
     { GeoLib::resetPointIDs(*object, mapping); };
 
     // reset point ids is polylines

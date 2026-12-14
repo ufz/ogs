@@ -41,7 +41,7 @@ TEST(MeshLibMappedPropertyVector, Double)
     ASSERT_EQ(dataArray->GetNumberOfTuples(), number_of_tuples);
 
     ASSERT_EQ(dataArray->GetValue(0), 1.0);
-    double* range = dataArray->GetRange(0);
+    double const* range = dataArray->GetRange(0);
     ASSERT_EQ(range[0], 1.0);
     ASSERT_EQ(range[1], 1.0 + mesh->getNumberOfElements() - 1.0);
 
@@ -75,7 +75,7 @@ TEST(MeshLibMappedPropertyVector, Int)
     ASSERT_EQ(dataArray->GetNumberOfTuples(), number_of_tuples);
 
     ASSERT_EQ(dataArray->GetValue(0), -5);
-    double* range = dataArray->GetRange(0);
+    double const* range = dataArray->GetRange(0);
     ASSERT_EQ(-5.0, range[0]);
     ASSERT_EQ(-5.0 + static_cast<double>(mesh->getNumberOfElements()) - 1.0,
               range[1]);
@@ -111,7 +111,7 @@ TEST(MeshLibMappedPropertyVector, Unsigned)
     ASSERT_EQ(dataArray->GetNumberOfTuples(), number_of_tuples);
 
     ASSERT_EQ(dataArray->GetValue(0), 0);
-    double* range = dataArray->GetRange(0);
+    double const* range = dataArray->GetRange(0);
     ASSERT_EQ(range[0], 0);
     ASSERT_EQ(range[1], 0 + mesh->getNumberOfElements() - 1);
 

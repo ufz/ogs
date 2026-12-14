@@ -45,7 +45,7 @@ public:
         for (std::size_t i(min_coords.second[0]); i<=max_coords.second[0]; i++) {
             for (std::size_t j(min_coords.second[1]); j<=max_coords.second[1]; j++) {
                 for (std::size_t k(min_coords.second[2]); k<=max_coords.second[2]; k++) {
-                    std::size_t idx(i+j*_n_steps[0]+k*n_plane);
+                    std::size_t const idx(i + j * _n_steps[0] + k * n_plane);
                     elements_vec.insert(end(elements_vec),
                                         begin(_elements_in_grid_box[idx]),
                                         end(_elements_in_grid_box[idx]));

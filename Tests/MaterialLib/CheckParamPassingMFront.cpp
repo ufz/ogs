@@ -62,7 +62,7 @@ auto createParams(double E, double nu, double alpha)
 {
     std::vector<std::unique_ptr<ParameterLib::ParameterBase>> parameters;
 
-    auto add_param = [&parameters](const char* name, double value)
+    auto const add_param = [&parameters](const char* name, double value)
     {
         parameters.push_back(
             std::make_unique<ParameterLib::ConstantParameter<double>>(name,
@@ -86,7 +86,7 @@ auto createParams(double E, double nu, double alpha)
 auto createMFront(
     std::vector<std::unique_ptr<ParameterLib::ParameterBase>> const& parameters)
 {
-    auto local_coordinate_system = std::nullopt;
+    auto const local_coordinate_system = std::nullopt;
 
     const char* xml = R"XML(
         <type>MFront</type>
@@ -99,9 +99,9 @@ auto createMFront(
         </material_properties>
         )XML";
     auto ptree = Tests::readXml(xml);
-    BaseLib::ConfigTree config_tree(std::move(ptree), "FILENAME",
-                                    &BaseLib::ConfigTree::onerror,
-                                    &BaseLib::ConfigTree::onwarning);
+    BaseLib::ConfigTree const config_tree(std::move(ptree), "FILENAME",
+                                          &BaseLib::ConfigTree::onerror,
+                                          &BaseLib::ConfigTree::onwarning);
 
     return MSM::createMFrontGeneric<
         3, boost::mp11::mp_list<MSM::Strain, MSM::LiquidPressure>,
@@ -162,7 +162,7 @@ TEST(MaterialLib_CheckParamPassingMFront, SuccessTest)
 
         auto const t = ts[i];
         auto const dt = t - ts[i - 1];
-        ParameterLib::SpatialPosition pos{};
+        ParameterLib::SpatialPosition const pos{};
 
         // Integrate
         auto solution = mfront_model->integrateStress(
@@ -246,7 +246,7 @@ TEST(MaterialLib_CheckParamPassingMFront, UnexpectedParamValues)
 
         auto const t = ts[i];
         auto const dt = t - ts[i - 1];
-        ParameterLib::SpatialPosition pos{};
+        ParameterLib::SpatialPosition const pos{};
 
         // Integrate
         auto solution = mfront_model->integrateStress(
@@ -334,7 +334,7 @@ TEST(MaterialLib_CheckParamPassingMFront, UnexpectedCurrentGradients)
 
         auto const t = ts[i];
         auto const dt = t - ts[i - 1];
-        ParameterLib::SpatialPosition pos{};
+        ParameterLib::SpatialPosition const pos{};
 
         // Integrate
         auto solution = mfront_model->integrateStress(
@@ -422,7 +422,7 @@ TEST(MaterialLib_CheckParamPassingMFront, UnexpectedPrevGradients)
 
         auto const t = ts[i];
         auto const dt = t - ts[i - 1];
-        ParameterLib::SpatialPosition pos{};
+        ParameterLib::SpatialPosition const pos{};
 
         // Integrate
         auto solution = mfront_model->integrateStress(
@@ -512,7 +512,7 @@ TEST(MaterialLib_CheckParamPassingMFront, UnexpectedPrevForces)
 
         auto const t = ts[i];
         auto const dt = t - ts[i - 1];
-        ParameterLib::SpatialPosition pos{};
+        ParameterLib::SpatialPosition const pos{};
 
         // Integrate
         auto solution = mfront_model->integrateStress(
@@ -600,7 +600,7 @@ TEST(MaterialLib_CheckParamPassingMFront, UnexpectedCurrentExternalState)
 
         auto const t = ts[i];
         auto const dt = t - ts[i - 1];
-        ParameterLib::SpatialPosition pos{};
+        ParameterLib::SpatialPosition const pos{};
 
         // Integrate
         auto solution = mfront_model->integrateStress(
@@ -689,7 +689,7 @@ TEST(MaterialLib_CheckParamPassingMFront, UnexpectedPrevExternalState)
 
         auto const t = ts[i];
         auto const dt = t - ts[i - 1];
-        ParameterLib::SpatialPosition pos{};
+        ParameterLib::SpatialPosition const pos{};
 
         // Integrate
         auto solution = mfront_model->integrateStress(

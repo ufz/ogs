@@ -18,7 +18,7 @@ class ThreadException
 public:
     void capture()
     {
-        std::unique_lock<std::mutex> guard{lock_};
+        std::unique_lock<std::mutex> const guard{lock_};
         exception_ = std::current_exception();
     }
 

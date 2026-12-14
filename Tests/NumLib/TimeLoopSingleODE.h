@@ -82,7 +82,7 @@ NumLib::NonlinearSolverStatus TimeLoopSingleODE<NLTag>::loop(
     // solution vector
     std::vector<GlobalVector*> xs;
     xs.push_back(&NumLib::GlobalVectorProvider::provider.getVector(x0));
-    GlobalVector& x = *xs.back();
+    GlobalVector const& x = *xs.back();
 
     std::vector<GlobalVector*> xs_prev;
     xs_prev.push_back(&NumLib::GlobalVectorProvider::provider.getVector(x0));

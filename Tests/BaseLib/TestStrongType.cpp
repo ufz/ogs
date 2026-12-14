@@ -24,7 +24,7 @@ TEST(BaseLibStrongType, CopyOrMoveValueIn_Class)
 
     // copy value in, mutable vector
     {
-        std::vector<int> v_copy = v;
+        std::vector<int> const v_copy = v;
 
         StrongVector sv{v_copy};
 
@@ -67,7 +67,7 @@ TEST(BaseLibStrongType, CopyValueIn_PrimitiveType)
 
     // copy value in, mutable value
     {
-        double d2 = d;
+        double const d2 = d;
 
         StrongDouble sd{d2};
 
@@ -205,13 +205,13 @@ TEST(BaseLibStrongType, Constexpr)
 
     static_assert(s() == 5);
 
-    std::array<double, s()> a = {};
+    std::array<double, s()> const a = {};
     static_assert(a.size() == 5);
 }
 
 TEST(BaseLibStrongType, CompileTimePure)
 {
-    auto check = []<typename T>(std::type_identity<T>)
+    auto const check = []<typename T>(std::type_identity<T>)
     {
         using ST = BaseLib::StrongType<T, struct Tag1>;
 

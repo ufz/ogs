@@ -52,12 +52,12 @@ int main(int argc, char* argv[])
     cmd.add(log_level_arg);
     cmd.parse(argc, argv);
 
-    BaseLib::MPI::Setup mpi_setup(argc, argv);
+    BaseLib::MPI::Setup const mpi_setup(argc, argv);
     BaseLib::initOGSLogger(log_level_arg.getValue());
 
     INFO("reading the TIN file...");
     const std::string tinFileName(inArg.getValue());
-    std::string point_vec_name{"SurfacePoints"};
+    std::string const point_vec_name{"SurfacePoints"};
     GeoLib::PointVec point_vec{point_vec_name, std::vector<GeoLib::Point*>{},
                                GeoLib::PointVec::NameIdMap{}};
     std::unique_ptr<GeoLib::Surface> sfc(

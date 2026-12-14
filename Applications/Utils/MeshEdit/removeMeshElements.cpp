@@ -119,7 +119,7 @@ int main(int argc, char* argv[])
                             false);
     cmd.add(zveArg);
 
-    std::vector<std::string> allowed_ele_types{
+    std::vector<std::string> const allowed_ele_types{
         "point", "line", "tri", "quad", "hex", "prism", "tet", "pyramid"};
     TCLAP::ValuesConstraint<std::string> allowedVals{allowed_ele_types};
     TCLAP::MultiArg<std::string> eleTypeArg(
@@ -170,10 +170,10 @@ int main(int argc, char* argv[])
     cmd.add(log_level_arg);
     cmd.parse(argc, argv);
 
-    BaseLib::MPI::Setup mpi_setup(argc, argv);
+    BaseLib::MPI::Setup const mpi_setup(argc, argv);
     BaseLib::initOGSLogger(log_level_arg.getValue());
 
-    std::unique_ptr<MeshLib::Mesh const> mesh(
+    std::unique_ptr<MeshLib::Mesh const> const mesh(
         MeshLib::IO::readMeshFromFile(mesh_in.getValue()));
     if (mesh == nullptr)
     {
@@ -291,8 +291,9 @@ int main(int argc, char* argv[])
     }
 
     // remove the elements and create a new mesh object.
-    std::unique_ptr<MeshLib::Mesh const> new_mesh(MeshToolsLib::removeElements(
-        *mesh, searcher.getSearchedElementIDs(), mesh->getName()));
+    std::unique_ptr<MeshLib::Mesh const> const new_mesh(
+        MeshToolsLib::removeElements(*mesh, searcher.getSearchedElementIDs(),
+                                     mesh->getName()));
 
     if (new_mesh == nullptr)
     {

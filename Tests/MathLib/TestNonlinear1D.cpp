@@ -30,7 +30,7 @@ TYPED_TEST(MathLibRegulaFalsi, QuadraticFunction)
     auto rf = NL::makeRegulaFalsi<TypeParam>(f, -0.1, 1.1);
     double old_range = rf.getRange();
 
-    auto format_double =
+    auto const format_double =
         [p = std::numeric_limits<double>::max_digits10](double const value)
     { return fmt::format("{:23.{}g}", value, p); };
     DBUG(" 0 -- x ~ {}, range = {}", format_double(rf.getResult()),
@@ -39,7 +39,7 @@ TYPED_TEST(MathLibRegulaFalsi, QuadraticFunction)
     for (unsigned n = 0; n < 10; ++n)
     {
         rf.step(1);
-        double range = rf.getRange();
+        double const range = rf.getRange();
         // expect that the interval of the root search shrinks
         EXPECT_GT(old_range, range);
         old_range = range;

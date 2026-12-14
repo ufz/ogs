@@ -205,7 +205,7 @@ void LocalLinearLeastSquaresExtrapolator::extrapolateElement(
         // http://eigen.tuxfamily.org/dox/group__TopicLinearAlgebraDecompositions.html
         //
         // Decomposes interpolation_matrix = U S V^T.
-        Eigen::JacobiSVD<Eigen::MatrixXd> svd(
+        Eigen::JacobiSVD<Eigen::MatrixXd> const svd(
             interpolation_matrix, Eigen::ComputeThinU | Eigen::ComputeThinV);
 
         auto const& S = svd.singularValues();

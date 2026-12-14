@@ -61,7 +61,7 @@ std::shared_ptr<MeshLib::Element const> getReferenceElement(
 {
     auto const create = []<typename ElementType>(Type<ElementType>)
     {
-        auto ref_elt =
+        auto const ref_elt =
             std::make_shared<NumLib::ReferenceElement<ElementType>>();
         return std::shared_ptr<MeshLib::Element const>{ref_elt,
                                                        &ref_elt->element};

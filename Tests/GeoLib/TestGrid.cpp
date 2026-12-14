@@ -12,15 +12,17 @@
 TEST(GeoLib, InsertZeroPointsInGrid)
 {
     std::vector<GeoLib::Point*> pnts;
-    ASSERT_THROW(GeoLib::Grid<GeoLib::Point> grid(pnts.begin(), pnts.end()),
-                 std::runtime_error);
+    ASSERT_THROW(
+        GeoLib::Grid<GeoLib::Point> const grid(pnts.begin(), pnts.end()),
+        std::runtime_error);
 }
 
 TEST(GeoLib, InsertOnePointInGrid)
 {
     std::vector<GeoLib::Point*> pnts;
     pnts.push_back(new GeoLib::Point(0.0, 0.0, 0.0));
-    ASSERT_NO_THROW(GeoLib::Grid<GeoLib::Point> grid(pnts.begin(), pnts.end()));
+    ASSERT_NO_THROW(
+        GeoLib::Grid<GeoLib::Point> const grid(pnts.begin(), pnts.end()));
     std::for_each(pnts.begin(), pnts.end(),
                   std::default_delete<GeoLib::Point>());
 }
@@ -30,7 +32,8 @@ TEST(GeoLib, InsertTwoPointsInGrid)
     std::vector<GeoLib::Point*> pnts;
     pnts.push_back(new GeoLib::Point(4.5, -400.0, 0.0));
     pnts.push_back(new GeoLib::Point(50, -300.0, 0.0));
-    ASSERT_NO_THROW(GeoLib::Grid<GeoLib::Point> grid(pnts.begin(), pnts.end()));
+    ASSERT_NO_THROW(
+        GeoLib::Grid<GeoLib::Point> const grid(pnts.begin(), pnts.end()));
     std::for_each(pnts.begin(), pnts.end(),
                   std::default_delete<GeoLib::Point>());
 }
@@ -45,10 +48,10 @@ TEST(GeoLib, InsertManyPointsInGrid)
     // fill the vector with points
     for (std::size_t i(0); i < i_max; i++)
     {
-        std::size_t offset0(i * j_max * k_max);
+        std::size_t const offset0(i * j_max * k_max);
         for (std::size_t j(0); j < j_max; j++)
         {
-            std::size_t offset1(j * k_max + offset0);
+            std::size_t const offset1(j * k_max + offset0);
             for (std::size_t k(0); k < k_max; k++)
             {
                 pnts[offset1 + k] =
@@ -59,7 +62,8 @@ TEST(GeoLib, InsertManyPointsInGrid)
         }
     }
 
-    ASSERT_NO_THROW(GeoLib::Grid<GeoLib::Point> grid(pnts.begin(), pnts.end()));
+    ASSERT_NO_THROW(
+        GeoLib::Grid<GeoLib::Point> const grid(pnts.begin(), pnts.end()));
     std::for_each(pnts.begin(), pnts.end(),
                   std::default_delete<GeoLib::Point>());
 }
@@ -71,7 +75,7 @@ TEST(GeoLib, InsertPointsWithSameXCoordinateInGrid)
     pnts.push_back(new GeoLib::Point(0, 1, 0));
     pnts.push_back(new GeoLib::Point(0, 1, 0.1));
 
-    GeoLib::Grid<GeoLib::Point> grid(pnts.begin(), pnts.end());
+    GeoLib::Grid<GeoLib::Point> const grid(pnts.begin(), pnts.end());
     std::for_each(pnts.begin(), pnts.end(),
                   std::default_delete<GeoLib::Point>());
 }
@@ -85,8 +89,8 @@ TEST(GeoLib, SearchNearestPointInGrid)
         grid = new GeoLib::Grid<GeoLib::Point>(pnts.begin(), pnts.end()));
     ASSERT_NE(grid, nullptr);
 
-    GeoLib::Point p0(0, 10, 10);
-    GeoLib::Point* res(grid->getNearestPoint(p0));
+    GeoLib::Point const p0(0, 10, 10);
+    GeoLib::Point const* res(grid->getNearestPoint(p0));
     ASSERT_EQ(0.0, sqrt(MathLib::sqrDist(*res, *pnts[0])));
 
     delete grid;
@@ -105,10 +109,10 @@ TEST(GeoLib, SearchNearestPointsInDenseGrid)
     // cube [0,(i_max-1)/i_max] x [0,(j_max-1)/j_max] x [0,(k_max-1)/k_max]
     for (std::size_t i(0); i < i_max; i++)
     {
-        std::size_t offset0(i * j_max * k_max);
+        std::size_t const offset0(i * j_max * k_max);
         for (std::size_t j(0); j < j_max; j++)
         {
-            std::size_t offset1(j * k_max + offset0);
+            std::size_t const offset1(j * k_max + offset0);
             for (std::size_t k(0); k < k_max; k++)
             {
                 pnts[offset1 + k] = new GeoLib::Point(
@@ -121,13 +125,13 @@ TEST(GeoLib, SearchNearestPointsInDenseGrid)
     }
 
     // create the grid
-    GeoLib::Grid<GeoLib::Point>* grid(nullptr);
+    GeoLib::Grid<GeoLib::Point> const* grid(nullptr);
     ASSERT_NO_THROW(
         grid = new GeoLib::Grid<GeoLib::Point>(pnts.begin(), pnts.end()));
 
     // search point (1,1,1) is outside of the point set
     GeoLib::Point search_pnt(std::array<double, 3>({{1, 1, 1}}), 0);
-    GeoLib::Point* res(grid->getNearestPoint(search_pnt));
+    GeoLib::Point const* res(grid->getNearestPoint(search_pnt));
     ASSERT_EQ(i_max * j_max * k_max - 1, res->getID());
     ASSERT_NEAR(sqrt(3.0) / 50.0, sqrt(MathLib::sqrDist(*res, search_pnt)),
                 std::numeric_limits<double>::epsilon());
@@ -150,10 +154,10 @@ TEST(GeoLib, SearchNearestPointsInDenseGrid)
     // the test
     for (std::size_t i(0); i < i_max; i = i + 4)
     {
-        std::size_t offset0(i * j_max * k_max);
+        std::size_t const offset0(i * j_max * k_max);
         for (std::size_t j(0); j < j_max; j = j + 4)
         {
-            std::size_t offset1(j * k_max + offset0);
+            std::size_t const offset1(j * k_max + offset0);
             for (std::size_t k(0); k < k_max; k = k + 4)
             {
                 res = grid->getNearestPoint(*pnts[offset1 + k]);

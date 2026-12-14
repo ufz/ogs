@@ -60,8 +60,8 @@ std::unique_ptr<Process> createHydroMechanicsProcess(
     //! \ogs_file_param{prj__processes__process__HYDRO_MECHANICS__process_variables}
     auto const pv_config = config.getConfigSubtree("process_variables");
 
-    ProcessVariable* variable_p = nullptr;
-    ProcessVariable* variable_u = nullptr;
+    ProcessVariable const* variable_p = nullptr;
+    ProcessVariable const* variable_u = nullptr;
     std::vector<std::vector<std::reference_wrapper<ProcessVariable>>>
         process_variables;
 
@@ -148,7 +148,8 @@ std::unique_ptr<Process> createHydroMechanicsProcess(
     }
 
     //! \ogs_file_param{prj__processes__process__HYDRO_MECHANICS__mass_lumping}
-    auto mass_lumping = config.getConfigParameter<bool>("mass_lumping", false);
+    auto const mass_lumping =
+        config.getConfigParameter<bool>("mass_lumping", false);
 
     auto const is_linear =
         //! \ogs_file_param{prj__processes__process__linear}
@@ -185,8 +186,9 @@ std::unique_ptr<Process> createHydroMechanicsProcess(
     DBUG("Media properties verified.");
 
     // Initial stress conditions
-    auto initial_stress = ProcessLib::createInitialStress<DisplacementDim>(
-        config, parameters, mesh);
+    auto const initial_stress =
+        ProcessLib::createInitialStress<DisplacementDim>(config, parameters,
+                                                         mesh);
 
     HydroMechanicsProcessData<DisplacementDim> process_data{
         materialIDs(mesh),

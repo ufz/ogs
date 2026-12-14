@@ -162,7 +162,7 @@ TEST_F(GeoLibPolyline, Close)
     std::vector<std::size_t> point_ids(points.size());
     std::iota(point_ids.begin(), point_ids.end(), 0);
 
-    for (auto point_id : point_ids)
+    for (auto const point_id : point_ids)
     {
         ASSERT_TRUE(polyline.addPoint(point_id));
     }

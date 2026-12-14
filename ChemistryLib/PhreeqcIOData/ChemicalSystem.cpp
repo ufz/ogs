@@ -21,7 +21,7 @@ void ChemicalSystem::initialize(std::size_t const num_chemical_systems)
         component.amount.resize(num_chemical_systems);
     }
 
-    for (auto& kinetic_reactant : kinetic_reactants)
+    for (auto const& kinetic_reactant : kinetic_reactants)
     {
         kinetic_reactant.molality->resize(num_chemical_systems);
         kinetic_reactant.molality_prev->resize(num_chemical_systems);
@@ -29,7 +29,7 @@ void ChemicalSystem::initialize(std::size_t const num_chemical_systems)
         kinetic_reactant.volume_fraction_prev->resize(num_chemical_systems);
     }
 
-    for (auto& equilibrium_reactant : equilibrium_reactants)
+    for (auto const& equilibrium_reactant : equilibrium_reactants)
     {
         equilibrium_reactant.molality->resize(num_chemical_systems);
         equilibrium_reactant.molality_prev->resize(num_chemical_systems);
@@ -37,7 +37,7 @@ void ChemicalSystem::initialize(std::size_t const num_chemical_systems)
         equilibrium_reactant.volume_fraction_prev->resize(num_chemical_systems);
     }
 
-    for (auto& exchanger : exchangers)
+    for (auto const& exchanger : exchangers)
     {
         exchanger.molality->resize(num_chemical_systems);
     }

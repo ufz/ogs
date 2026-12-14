@@ -93,7 +93,7 @@ public:
 
         auto const& process_data = this->_process_data;
 
-        auto p_nodal_values = Eigen::Map<const NodalVectorType>(
+        auto const p_nodal_values = Eigen::Map<const NodalVectorType>(
             &local_x[pressure_index], pressure_size);
 
         auto const& medium =
@@ -180,7 +180,8 @@ public:
                 liquid_phase
                     .property(MaterialPropertyLib::PropertyType::viscosity)
                     .template value<double>(vars, pos, t, dt);
-            GlobalDimMatrixType K_over_mu = intrinsic_permeability / viscosity;
+            GlobalDimMatrixType const K_over_mu =
+                intrinsic_permeability / viscosity;
 
             GlobalDimVectorType const velocity =
                 process_data.has_gravity

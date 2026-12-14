@@ -377,8 +377,8 @@ PropertyDataType SaturationLuMcCartney::d2Value(
     auto const& w = std::get<1>(variables);
     auto const y = water_content(v, w, rho_d_and_phi);
     double DDS = 0.0;
-    auto returnVariableTuple = [](const Variable v1,
-                                  const Variable v2) -> std::tuple<int, int>
+    auto const returnVariableTuple =
+        [](const Variable v1, const Variable v2) -> std::tuple<int, int>
     {
         if (v1 == Variable::capillary_pressure &&
             v2 == Variable::capillary_pressure)

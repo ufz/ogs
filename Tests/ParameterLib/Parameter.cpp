@@ -29,9 +29,9 @@ std::unique_ptr<Parameter<double>> constructParameterFromString(
     std::map<std::string, std::unique_ptr<MathLib::Curve>> const& curves = {})
 {
     auto xml_ptree = Tests::readXml(xml.c_str());
-    BaseLib::ConfigTree config_tree(std::move(xml_ptree), "",
-                                    BaseLib::ConfigTree::onerror,
-                                    BaseLib::ConfigTree::onwarning);
+    BaseLib::ConfigTree const config_tree(std::move(xml_ptree), "",
+                                          BaseLib::ConfigTree::onerror,
+                                          BaseLib::ConfigTree::onwarning);
     auto parameter_base = createParameter(config_tree, meshes, {}, curves);
     return std::unique_ptr<Parameter<double>>(
         static_cast<Parameter<double>*>(parameter_base.release()));
@@ -54,7 +54,7 @@ TEST_F(ParameterLibParameter, GroupBasedParameterElement)
     MeshLib::addPropertyToMesh<int>(*meshes[0], "MaterialIDs",
                                     MeshLib::MeshItemType::Cell, 1, {mat_ids});
 
-    auto parameter = constructParameterFromString(
+    auto const parameter = constructParameterFromString(
         "<name>parameter</name>"
         "<type>Group</type>"
         "<group_id_property>MaterialIDs</group_id_property>"
@@ -63,7 +63,7 @@ TEST_F(ParameterLibParameter, GroupBasedParameterElement)
         "<index_values><index>3</index><value>300</value></index_values>",
         meshes);
 
-    double t = 0;
+    double const t = 0;
     ParameterLib::SpatialPosition x;
     x.setElementID(0);
     ASSERT_EQ(0.0, (*parameter)(t, x)[0]);
@@ -82,7 +82,7 @@ TEST_F(ParameterLibParameter, GroupBasedParameterNode)
                                     MeshLib::MeshItemType::Node, 1,
                                     {group_ids});
 
-    auto parameter = constructParameterFromString(
+    auto const parameter = constructParameterFromString(
         "<name>parameter</name>"
         "<type>Group</type>"
         "<group_id_property>PointGroupIDs</group_id_property>"
@@ -91,7 +91,7 @@ TEST_F(ParameterLibParameter, GroupBasedParameterNode)
         "<index_values><index>3</index><value>300</value></index_values>",
         meshes);
 
-    double t = 0;
+    double const t = 0;
     ParameterLib::SpatialPosition x;
     x.setNodeID(0);
     ASSERT_EQ(0.0, (*parameter)(t, x)[0]);
@@ -151,7 +151,7 @@ TEST_F(ParameterLibParameter, GetNodalValuesOnElement_constant)
         meshes);
 
     double const t = 0;
-    auto expected_value =
+    auto const expected_value =
         [](MeshLib::Element* const /*e*/, std::size_t const /*local_node_id*/)
     { return 42.23; };
 
@@ -174,7 +174,7 @@ TEST_F(ParameterLibParameter, GetNodalValuesOnElement_node)
     double const t = 0;
 
     // For all elements all nodes have the value of the node id.
-    auto expected_value =
+    auto const expected_value =
         [](MeshLib::Element* const e, std::size_t const local_node_id)
     {
         return static_cast<double>(
@@ -201,7 +201,7 @@ TEST_F(ParameterLibParameter, GetNodalValuesOnElement_element)
     double const t = 0;
 
     // For all elements all nodes have the value of the element id.
-    auto expected_value =
+    auto const expected_value =
         [](MeshLib::Element* const e, std::size_t const /*local_node_id*/)
     { return static_cast<double>(e->getID()); };
 
@@ -239,7 +239,7 @@ TEST_F(ParameterLibParameter, GetNodalValuesOnElement_curveScaledNode)
     double const t = 0.5;
 
     // For all elements all nodes have the value of the node id times the time.
-    auto expected_value =
+    auto const expected_value =
         [&t](MeshLib::Element* const e, std::size_t const local_node_id)
     {
         return static_cast<double>(
@@ -261,9 +261,9 @@ TEST_F(ParameterLibParameter,
         "</property>";
 
     auto xml_ptree = Tests::readXml(xml);
-    BaseLib::ConfigTree config_tree(std::move(xml_ptree), "",
-                                    BaseLib::ConfigTree::onerror,
-                                    BaseLib::ConfigTree::onwarning);
+    BaseLib::ConfigTree const config_tree(std::move(xml_ptree), "",
+                                          BaseLib::ConfigTree::onerror,
+                                          BaseLib::ConfigTree::onwarning);
 
     std::vector<std::unique_ptr<ParameterBase>> parameters;
 
@@ -286,13 +286,13 @@ TEST_F(ParameterLibParameter,
         "</property>";
 
     auto xml_ptree = Tests::readXml(xml);
-    BaseLib::ConfigTree config_tree(std::move(xml_ptree), "",
-                                    BaseLib::ConfigTree::onerror,
-                                    BaseLib::ConfigTree::onwarning);
+    BaseLib::ConfigTree const config_tree(std::move(xml_ptree), "",
+                                          BaseLib::ConfigTree::onerror,
+                                          BaseLib::ConfigTree::onwarning);
 
     std::vector<std::unique_ptr<ParameterBase>> parameters;
 
-    auto& p = getNamedOrCreateInlineParameter(
+    auto const& p = getNamedOrCreateInlineParameter(
         config_tree.getConfigSubtree("property")
             .getConfigParameter<std::string>("dry_thermal_conductivity"),
         parameters,
@@ -305,7 +305,7 @@ TEST_F(ParameterLibParameter,
               "SaturationWeightedThermalConductivity_dry_inline");
 
     double const t = 0.0;
-    ParameterLib::SpatialPosition x;
+    ParameterLib::SpatialPosition const x;
     auto const values = p(t, x);
     ASSERT_EQ(values.size(), 2u);
     EXPECT_EQ(values[0], 1.0);
@@ -315,7 +315,7 @@ TEST_F(ParameterLibParameter,
 TEST_F(ParameterLibParameter,
        GetNamedOrCreateInlineParameter_InlineParameterCreated)
 {
-    std::string pname = "lambda_dry";
+    std::string const pname = "lambda_dry";
     auto const xml =
         "<property>"
         "  <dry_thermal_conductivity>" +
@@ -324,9 +324,9 @@ TEST_F(ParameterLibParameter,
         "</property>";
 
     auto xml_ptree = Tests::readXml(xml.c_str());
-    BaseLib::ConfigTree config_tree(std::move(xml_ptree), "",
-                                    BaseLib::ConfigTree::onerror,
-                                    BaseLib::ConfigTree::onwarning);
+    BaseLib::ConfigTree const config_tree(std::move(xml_ptree), "",
+                                          BaseLib::ConfigTree::onerror,
+                                          BaseLib::ConfigTree::onwarning);
 
     std::vector<std::unique_ptr<ParameterBase>> parameters;
     const std::vector<double> lambda_dry = {1.23456, 2.34567};
@@ -335,7 +335,7 @@ TEST_F(ParameterLibParameter,
         std::make_unique<ParameterLib::ConstantParameter<double>>(
             pname, std::move(lambda_dry)));
 
-    auto& p = getNamedOrCreateInlineParameter(
+    auto const& p = getNamedOrCreateInlineParameter(
         config_tree.getConfigSubtree("property")
             .getConfigParameter<std::string>("dry_thermal_conductivity"),
         parameters,
@@ -346,7 +346,7 @@ TEST_F(ParameterLibParameter,
     EXPECT_EQ(p.name, pname);
 
     double const t = 0.0;
-    ParameterLib::SpatialPosition x;
+    ParameterLib::SpatialPosition const x;
     auto const values = p(t, x);
 
     ASSERT_EQ(values.size(), lambda_dry.size());

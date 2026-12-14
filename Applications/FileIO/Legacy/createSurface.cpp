@@ -69,9 +69,9 @@ bool createSurface(GeoLib::Polyline const& ply,
         0.0, 0, geo_names, false, false);
 
     // write to random file in temp directory
-    auto geo_file = std::filesystem::temp_directory_path() /=
+    auto const geo_file = std::filesystem::temp_directory_path() /=
         BaseLib::randomString(32);
-    auto msh_file = std::filesystem::temp_directory_path() /=
+    auto const msh_file = std::filesystem::temp_directory_path() /=
         BaseLib::randomString(32);
 
     BaseLib::IO::writeStringToFile(gmsh_io.writeToString(), geo_file);

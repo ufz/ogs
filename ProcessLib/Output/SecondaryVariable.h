@@ -216,7 +216,7 @@ SecondaryVariableFunctions makeExtrapolator2(
 
     if (num_components == 1)
     {
-        auto method_wrapped =
+        auto const method_wrapped =
             [accessor](
                 LocalAssemblerInterface const& loc_asm, const double /*t*/,
                 std::vector<GlobalVector*> const& /*x*/,
@@ -232,7 +232,7 @@ SecondaryVariableFunctions makeExtrapolator2(
                                 method_wrapped);
     }
 
-    auto method_wrapped =
+    auto const method_wrapped =
         [accessor, num_components](
             LocalAssemblerInterface const& loc_asm, const double /*t*/,
             std::vector<GlobalVector*> const& /*x*/,

@@ -31,7 +31,7 @@ struct GeoLibGenerateEquidistantPoints : public testing::Test
 
     ~GeoLibGenerateEquidistantPoints()
     {
-        for (auto* p : equidistant_points)
+        for (auto const* p : equidistant_points)
         {
             delete p;
         }

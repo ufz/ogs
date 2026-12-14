@@ -115,12 +115,12 @@ void ForwardDifferencesJacobianAssembler::assembleWithJacobian(
     // Compute remaining terms of the Jacobian.
     if (!local_M_data.empty())
     {
-        auto local_M = MathLib::toMatrix(local_M_data, num_r_c, num_r_c);
+        auto const local_M = MathLib::toMatrix(local_M_data, num_r_c, num_r_c);
         local_Jac.noalias() += local_M / dt;
     }
     if (!local_K_data.empty())
     {
-        auto local_K = MathLib::toMatrix(local_K_data, num_r_c, num_r_c);
+        auto const local_K = MathLib::toMatrix(local_K_data, num_r_c, num_r_c);
         local_Jac.noalias() += local_K;
     }
 
@@ -139,7 +139,7 @@ void ForwardDifferencesJacobianAssembler::assembleWithJacobian(
 
     if (!local_M_data.empty())
     {
-        auto M = MathLib::toMatrix(local_M_data, num_r_c, num_r_c);
+        auto const M = MathLib::toMatrix(local_M_data, num_r_c, num_r_c);
         b -= M * (x - x_prev) / dt;
         local_M_data.clear();
     }

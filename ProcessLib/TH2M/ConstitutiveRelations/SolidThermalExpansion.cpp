@@ -15,7 +15,7 @@ void SolidThermalExpansionModel<DisplacementDim>::eval(
     SolidThermalExpansionData<DisplacementDim>& out) const
 {
     namespace MPL = MaterialPropertyLib;
-    MPL::VariableArray variables;
+    MPL::VariableArray const variables;
 
     // Consider also anisotropic thermal expansion.
     out.solid_linear_thermal_expansivity_vector =

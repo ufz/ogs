@@ -43,7 +43,7 @@ bool TetGenInterface::readTetGenGeometry(std::string const& geo_fname,
             geo_fname);
         return false;
     }
-    std::string ext(BaseLib::getFileExtension(geo_fname));
+    std::string const ext(BaseLib::getFileExtension(geo_fname));
     if (ext != ".smesh")
     {
         ERR("TetGenInterface::readTetGenGeometry() - unknown file type (only "
@@ -279,8 +279,8 @@ bool TetGenInterface::readNodesFromStream(std::ifstream& ins,
             continue;
         }
         // read header line
-        bool header_okay = parseNodesFileHeader(line, n_nodes, dim,
-                                                n_attributes, boundary_markers);
+        bool const header_okay = parseNodesFileHeader(
+            line, n_nodes, dim, n_attributes, boundary_markers);
         if (!header_okay)
         {
             return false;
@@ -427,7 +427,7 @@ bool TetGenInterface::readElementsFromStream(
         }
 
         // read header line
-        bool header_okay = parseElementsFileHeader(
+        bool const header_okay = parseElementsFileHeader(
             line, n_tets, n_nodes_per_tet, region_attributes);
         if (!header_okay)
         {

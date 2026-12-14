@@ -74,17 +74,18 @@ TEST(MaterialPropertyLib, RelPermBrooksCoreyNonwettingPhase)
         m << m_beg.str() << m_sat.str() << m_end.str();
 
         auto const& medium = Tests::createTestMaterial(m.str());
-        MaterialPropertyLib::VariableArray variable_array;
+        MaterialPropertyLib::VariableArray const variable_array;
         ParameterLib::SpatialPosition const pos;
         double const time = std::numeric_limits<double>::quiet_NaN();
         double const dt = std::numeric_limits<double>::quiet_NaN();
 
-        auto k_rel = medium
-                         ->property(MaterialPropertyLib::PropertyType::
-                                        relative_permeability_nonwetting_phase)
-                         .template value<double>(variable_array, pos, time, dt);
+        auto const k_rel =
+            medium
+                ->property(MaterialPropertyLib::PropertyType::
+                               relative_permeability_nonwetting_phase)
+                .template value<double>(variable_array, pos, time, dt);
 
-        auto dk_rel_ds_L =
+        auto const dk_rel_ds_L =
             medium
                 ->property(MaterialPropertyLib::PropertyType::
                                relative_permeability_nonwetting_phase)

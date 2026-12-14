@@ -19,7 +19,7 @@ std::pair<MatVec*, bool> SimpleMatrixVectorProvider::get_(
     std::size_t& id, std::map<MatVec*, std::size_t>& used_map, Args&&... args)
 {
     id = _next_id++;
-    auto res =
+    auto const res =
         used_map.emplace(MathLib::MatrixVectorTraits<MatVec>::newInstance(
                              std::forward<Args>(args)...)
                              .release(),
@@ -48,7 +48,7 @@ GlobalMatrix& SimpleMatrixVectorProvider::getMatrix(
 
 void SimpleMatrixVectorProvider::releaseMatrix(GlobalMatrix const& A)
 {
-    auto it = _used_matrices.find(const_cast<GlobalMatrix*>(&A));
+    auto const it = _used_matrices.find(const_cast<GlobalMatrix*>(&A));
     if (it == _used_matrices.end())
     {
         OGS_FATAL(
@@ -113,7 +113,7 @@ GlobalVector& SimpleMatrixVectorProvider::getVector(GlobalVector const& x,
 
 void SimpleMatrixVectorProvider::releaseVector(GlobalVector const& x)
 {
-    auto it = _used_vectors.find(const_cast<GlobalVector*>(&x));
+    auto const it = _used_vectors.find(const_cast<GlobalVector*>(&x));
     if (it == _used_vectors.end())
     {
         OGS_FATAL(

@@ -48,7 +48,7 @@ int main(int argc, char* argv[])
     cmd.add(log_level_arg);
     cmd.parse(argc, argv);
 
-    BaseLib::MPI::Setup mpi_setup(argc, argv);
+    BaseLib::MPI::Setup const mpi_setup(argc, argv);
     BaseLib::initOGSLogger(log_level_arg.getValue());
 
     const std::string filename(mesh_arg.getValue());
@@ -65,7 +65,7 @@ int main(int argc, char* argv[])
     std::vector<std::size_t> selected_node_ids;
     if (showNodeWithMaxEle_arg.getValue())
     {
-        auto itr = std::max_element(
+        auto const itr = std::max_element(
             mesh->getNodes().begin(), mesh->getNodes().end(),
             [&mesh](MeshLib::Node* i, MeshLib::Node* j)
             {
@@ -74,7 +74,7 @@ int main(int argc, char* argv[])
             });
         if (itr != mesh->getNodes().end())
         {
-            MeshLib::Node* node = *itr;
+            MeshLib::Node const* node = *itr;
             selected_node_ids.push_back(node->getID());
         }
     }
@@ -83,7 +83,7 @@ int main(int argc, char* argv[])
                              nodeId_arg.getValue().end());
 
     auto const materialIds = materialIDs(*mesh);
-    for (auto ele_id : eleId_arg.getValue())
+    for (auto const ele_id : eleId_arg.getValue())
     {
         std::stringstream out;
         out << std::scientific
@@ -121,7 +121,7 @@ int main(int argc, char* argv[])
     }
 
     auto const& connections = MeshLib::calculateNodesConnectedByElements(*mesh);
-    for (auto node_id : selected_node_ids)
+    for (auto const node_id : selected_node_ids)
     {
         std::stringstream out;
         out << std::scientific

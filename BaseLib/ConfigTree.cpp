@@ -158,7 +158,7 @@ Range<ConfigTree::ParameterIterator> ConfigTree::getConfigParameterList(
     checkUnique(param);
     markVisited(param, Attr::TAG, true);
 
-    auto p = tree_->equal_range(param);
+    auto const p = tree_->equal_range(param);
 
     return Range<ParameterIterator>(ParameterIterator(p.first, param, *this),
                                     ParameterIterator(p.second, param, *this));
@@ -189,7 +189,7 @@ std::optional<ConfigTree> ConfigTree::getConfigSubtreeOptional(
 {
     checkUnique(root);
 
-    if (auto subtree = tree_->get_child_optional(root))
+    if (auto const subtree = tree_->get_child_optional(root))
     {
         markVisited(root, Attr::TAG, false);
         return ConfigTree(*subtree, *this, root);
@@ -204,7 +204,7 @@ Range<ConfigTree::SubtreeIterator> ConfigTree::getConfigSubtreeList(
     checkUnique(root);
     markVisited(root, Attr::TAG, true);
 
-    auto p = tree_->equal_range(root);
+    auto const p = tree_->equal_range(root);
 
     return Range<SubtreeIterator>(SubtreeIterator(p.first, root, *this),
                                   SubtreeIterator(p.second, root, *this));
@@ -239,7 +239,7 @@ void ConfigTree::ignoreConfigParameter(const std::string& param) const
 {
     checkUnique(param);
     // if not found, peek only
-    bool peek_only = tree_->find(param) == tree_->not_found();
+    bool const peek_only = tree_->find(param) == tree_->not_found();
     markVisited(param, Attr::TAG, peek_only);
 }
 
@@ -249,7 +249,7 @@ void ConfigTree::ignoreConfigAttribute(const std::string& attr) const
 
     // Exercise: Guess what not! (hint: if not found, peek only)
     // Btw. (not a hint) tree_->find() does not seem to work here.
-    bool peek_only = !tree_->get_child_optional("<xmlattr>." + attr);
+    bool const peek_only = !tree_->get_child_optional("<xmlattr>." + attr);
 
     markVisited(attr, Attr::ATTR, peek_only);
 }
@@ -259,7 +259,7 @@ void ConfigTree::ignoreConfigParameterAll(const std::string& param) const
     checkUnique(param);
     auto& ct = markVisited(param, Attr::TAG, true);
 
-    auto p = tree_->equal_range(param);
+    auto const p = tree_->equal_range(param);
     for (auto it = p.first; it != p.second; ++it)
     {
         ++ct.count;
@@ -427,8 +427,8 @@ void ConfigTree::markVisitedDecrement(Attr const is_attr,
 {
     auto const type = std::type_index(typeid(nullptr));
 
-    auto p = visited_params_.emplace(std::make_pair(is_attr, key),
-                                     CountType{-1, type});
+    auto const p = visited_params_.emplace(std::make_pair(is_attr, key),
+                                           CountType{-1, type});
 
     if (!p.second)
     {  // no insertion happened
@@ -478,7 +478,7 @@ void ConfigTree::checkAndInvalidate()
     }
 
     // iterate over attributes
-    if (auto attrs = tree_->get_child_optional("<xmlattr>"))
+    if (auto const attrs = tree_->get_child_optional("<xmlattr>"))
     {
         for (auto const& p : *attrs)
         {

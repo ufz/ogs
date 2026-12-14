@@ -218,7 +218,7 @@ HeatTransportBHEProcess::initializeAssemblyOnSubmeshes(
     namespace R = ranges;
     namespace RV = ranges::views;
 
-    auto get_residuum_name =
+    auto const get_residuum_name =
         [](ProcessLib::ProcessVariable const& pv) -> std::string
     {
         std::string const& pv_name = pv.getName();
@@ -233,7 +233,7 @@ HeatTransportBHEProcess::initializeAssemblyOnSubmeshes(
         OGS_FATAL("Unexpected process variable name '{}'.", pv_name);
     };
 
-    auto get_residuum_names = [get_residuum_name](auto const& pvs)
+    auto const get_residuum_names = [get_residuum_name](auto const& pvs)
     { return pvs | RV::transform(get_residuum_name); };
 
     auto residuum_names = _process_variables |
@@ -273,7 +273,7 @@ void HeatTransportBHEProcess::assembleConcreteProcess(
         MathLib::setMatrixSparsity(K, *spec.sparsity_pattern);
 
         // assemble BHE elements
-        std::vector<NumLib::LocalToGlobalIndexMap const*> dof_table = {
+        std::vector<NumLib::LocalToGlobalIndexMap const*> const dof_table = {
             _local_to_global_index_map.get()};
         GlobalExecutor::executeSelectedMemberDereferenced(
             _global_assembler, &VectorMatrixAssembler::assemble,
@@ -471,7 +471,7 @@ void HeatTransportBHEProcess::algebraicBcConcreteProcess(
 #ifndef USE_PETSC
     auto M_normal = M.getRawMatrix();
     auto K_normal = K.getRawMatrix();
-    auto n_original_rows = K_normal.rows();
+    auto const n_original_rows = K_normal.rows();
     auto const n_BHE_outflow_pairs = vec_outflow_BHE_node_indices_.size();
     auto const n_BHE_inflow_pairs = vec_inflow_BHE_node_indices_.size();
 
@@ -504,7 +504,7 @@ void HeatTransportBHEProcess::algebraicBcConcreteProcess(
         K_normal.row(n_original_rows + i) = K_Plus;
     }
 
-    auto b_normal = b.getRawVector();
+    auto const b_normal = b.getRawVector();
     Eigen::SparseVector<double> b_Plus(b_normal.rows() + n_BHE_outflow_pairs +
                                        n_BHE_inflow_pairs);
     b_Plus.setZero();
@@ -527,8 +527,8 @@ void HeatTransportBHEProcess::algebraicBcConcreteProcess(
         auto const [bhe_idx, first_BHE_top_index, second_BHE_top_index] =
             vec_inflow_BHE_node_indices_[i];
 
-        auto first_BHE_top_index_pair = first_BHE_top_index;
-        auto second_BHE_top_index_pair = second_BHE_top_index;
+        auto const first_BHE_top_index_pair = first_BHE_top_index;
+        auto const second_BHE_top_index_pair = second_BHE_top_index;
 
         K_Plus.insert(first_BHE_top_index_pair) =
             w_val;  // for power BC, the inflow node must be positive
@@ -545,8 +545,8 @@ void HeatTransportBHEProcess::algebraicBcConcreteProcess(
             auto const T_in = bhe.updateFlowRateAndTemperature(T_out, t);
             return T_in - T_out;
         };
-        auto delta_T = std::visit(calculate_delta_T,
-                                  _process_data._vec_BHE_property[bhe_idx]);
+        auto const delta_T = std::visit(
+            calculate_delta_T, _process_data._vec_BHE_property[bhe_idx]);
 
         b_Plus.insert(n_original_rows + n_BHE_outflow_pairs + i) =
             delta_T * w_val;

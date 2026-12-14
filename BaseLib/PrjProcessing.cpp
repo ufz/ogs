@@ -78,7 +78,7 @@ void traverseIncludes(xmlDoc* doc, xmlNode* node,
                     reinterpret_cast<const char*>(cur_node->name),
                     cur_node->line);
             }
-            auto filename_length = xmlStrlen(include_file_char_pointer);
+            auto const filename_length = xmlStrlen(include_file_char_pointer);
             std::string filename(
                 reinterpret_cast<char*>(include_file_char_pointer),
                 filename_length);
@@ -111,7 +111,7 @@ void traverseIncludes(xmlDoc* doc, xmlNode* node,
             const std::string xml = buffer.str();
 
             // Replace lines containing <?xml ... ?>
-            std::regex xmlDeclaration("<\\?xml.*?>");
+            std::regex const xmlDeclaration("<\\?xml.*?>");
             const std::string xml_filtered =
                 std::regex_replace(xml, xmlDeclaration, "");
 
@@ -148,7 +148,7 @@ void replaceIncludes(std::stringstream& prj_stream,
     // debugging libxml2 (or other libraries) at this point, the floating point
     // exceptions are temporarily disabled and are restored at the end of the
     // function.
-    [[maybe_unused]] DisableFPE disable_fpe;
+    [[maybe_unused]] DisableFPE const disable_fpe;
 
     auto doc = xmlReadMemory(prj_stream.str().c_str(), prj_stream.str().size(),
                              nullptr, nullptr, 0);
@@ -200,7 +200,7 @@ bool patchStream(std::string const& patch_file, std::string const& prj_file,
             continue;
         }
         bool node_after_includes = false;
-        xmlAttr* attribute = node->properties;
+        xmlAttr const* attribute = node->properties;
         while (attribute)
         {
             // Check for after_includes-attribute
@@ -346,7 +346,7 @@ void readAndPatchPrj(
     }
 
     // read base prj file into stream
-    if (std::ifstream file(prj_file); file)
+    if (std::ifstream const file(prj_file); file)
     {
         prj_stream << file.rdbuf();
     }
@@ -383,8 +383,8 @@ void prepareProjectFile(std::stringstream& prj_stream,
     // With WritePrj::all, each intermediate stage is written to
     // <out_stem>_stageNN_<step>.prj, where step names the file just applied.
     int stage = 0;
-    auto write_stage = [&](std::filesystem::path const& file,
-                           std::string_view const suffix = "")
+    auto const write_stage = [&](std::filesystem::path const& file,
+                                 std::string_view const suffix = "")
     {
         if (write_prj == WritePrj::all)
         {

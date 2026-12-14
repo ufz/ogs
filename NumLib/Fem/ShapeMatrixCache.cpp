@@ -29,7 +29,7 @@ static auto initShapeMatrices(
 
     // The reference element will be used as dummy argument below. That's
     // sufficient, since we only want to compute the shape matrix N.
-    NumLib::ReferenceElement<MeshElement> reference_element;
+    NumLib::ReferenceElement<MeshElement> const reference_element;
 
     // dim does not matter, here.
     constexpr int dim = 3;

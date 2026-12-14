@@ -54,7 +54,7 @@ int main(int argc, char* argv[])
     cmd.add(log_level_arg);
     cmd.parse(argc, argv);
 
-    BaseLib::MPI::Setup mpi_setup(argc, argv);
+    BaseLib::MPI::Setup const mpi_setup(argc, argv);
     BaseLib::initOGSLogger(log_level_arg.getValue());
 
     // *** read geometry
@@ -77,7 +77,7 @@ int main(int argc, char* argv[])
     MeshGeoToolsLib::GeoMapper geo_mapper(geometries, geo_name);
 
     // *** read mesh
-    std::unique_ptr<MeshLib::Mesh> mesh(MeshLib::IO::readMeshFromFile(
+    std::unique_ptr<MeshLib::Mesh> const mesh(MeshLib::IO::readMeshFromFile(
         mesh_in.getValue(), true /* compute_element_neighbors */));
 
     if (additional_insert_mapping.getValue())

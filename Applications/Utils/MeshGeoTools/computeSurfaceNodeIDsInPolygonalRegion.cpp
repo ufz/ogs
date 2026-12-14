@@ -95,10 +95,10 @@ int main(int argc, char* argv[])
     cmd.add(log_level_arg);
     cmd.parse(argc, argv);
 
-    BaseLib::MPI::Setup mpi_setup(argc, argv);
+    BaseLib::MPI::Setup const mpi_setup(argc, argv);
     BaseLib::initOGSLogger(log_level_arg.getValue());
 
-    std::unique_ptr<MeshLib::Mesh const> mesh(
+    std::unique_ptr<MeshLib::Mesh const> const mesh(
         MeshLib::IO::readMeshFromFile(mesh_in.getValue()));
     INFO("Mesh read: {:d} nodes, {:d} elements.", mesh->getNumberOfNodes(),
          mesh->getNumberOfElements());
@@ -113,12 +113,12 @@ int main(int argc, char* argv[])
          geo_objs.getPolylineVec(geo_name)->size());
 
     Eigen::Vector3d const dir({0.0, 0.0, -1.0});
-    double angle(90);
+    double const angle(90);
 
-    auto computeElementTopSurfaceAreas =
+    auto const computeElementTopSurfaceAreas =
         [](MeshLib::Mesh const& mesh, Eigen::Vector3d const& d, double angle)
     {
-        std::unique_ptr<MeshLib::Mesh> surface_mesh(
+        std::unique_ptr<MeshLib::Mesh> const surface_mesh(
             MeshToolsLib::MeshSurfaceExtraction::getMeshSurface(mesh, d,
                                                                 angle));
         return MeshToolsLib::MeshSurfaceExtraction::getSurfaceAreaForNodes(

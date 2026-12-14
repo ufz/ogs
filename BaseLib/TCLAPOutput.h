@@ -68,12 +68,12 @@ public:
                   << std::endl;
 
         std::string const message = _cmd.getMessage();
-        std::list<TCLAP::ArgGroup*> argSets = _cmd.getArgGroups();
+        std::list<TCLAP::ArgGroup*> const argSets = _cmd.getArgGroups();
 
         std::list<TCLAP::Arg*> unlabelled;
         for (auto& argSet : argSets)
         {
-            TCLAP::ArgGroup& argGroup = *argSet;
+            TCLAP::ArgGroup const& argGroup = *argSet;
 
             int const visible = CountVisibleArgs(argGroup);
             bool const exclusive = visible > 1 && argGroup.isExclusive();

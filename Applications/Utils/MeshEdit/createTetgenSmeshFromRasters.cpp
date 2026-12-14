@@ -80,7 +80,7 @@ int main(int argc, char* argv[])
 
     cmd.parse(argc, argv);
 
-    BaseLib::MPI::Setup mpi_setup(argc, argv);
+    BaseLib::MPI::Setup const mpi_setup(argc, argv);
     BaseLib::initOGSLogger(log_level_arg.getValue());
 
     if (min_thickness_arg.isSet())
@@ -138,12 +138,12 @@ int main(int argc, char* argv[])
         ERR("The raster files are not accessible.");
         return EXIT_FAILURE;
     }
-    std::unique_ptr<MeshLib::Mesh> tg_mesh =
+    std::unique_ptr<MeshLib::Mesh> const tg_mesh =
         lv.getMesh("BoundaryRepresentation");
     if (tg_mesh != nullptr)
     {
         std::vector<MeshLib::Node> tg_attr(lv.getAttributePoints());
-        FileIO::TetGenInterface tetgen_interface;
+        FileIO::TetGenInterface const tetgen_interface;
         tetgen_interface.writeTetGenSmesh(output_name, *tg_mesh, tg_attr);
         INFO("Smesh was successfully written.");
     }

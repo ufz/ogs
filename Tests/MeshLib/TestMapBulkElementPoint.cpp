@@ -59,7 +59,8 @@ static Eigen::MatrixXd getSelectedNodes(Coords const& natural_coordss,
             continue;
         }
 
-        Eigen::Map<const Eigen::Vector3d> coords(natural_coordss[i_in].data());
+        Eigen::Map<const Eigen::Vector3d> const coords(
+            natural_coordss[i_in].data());
 
         sel_coordss.col(i_out).noalias() = coords;
 

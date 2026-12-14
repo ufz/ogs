@@ -101,7 +101,7 @@ TYPED_TEST_SUITE(ShapeFunctionTest, ShapeFunctionTestTypes);
 // Access private members via this pointer or TestFixture:: for types
 TYPED_TEST(ShapeFunctionTest, PartitionOfUnity)
 {
-    auto isPartitionOfUnity =
+    auto const isPartitionOfUnity =
         [](std::array<double, TypeParam::DIM>& natural_coordinates_point)
         -> bool
     {
@@ -122,7 +122,7 @@ TYPED_TEST(ShapeFunctionTest, PartitionOfUnity)
 
 TYPED_TEST(ShapeFunctionTest, SumOfGradientsIsZero)
 {
-    auto isSumOfGradientsZero =
+    auto const isSumOfGradientsZero =
         [](std::array<double, TypeParam::DIM>& natural_coordinates_point)
         -> bool
     {
@@ -156,9 +156,9 @@ TEST(NumLib, FemShapeQuad4)
         r << 0.5, 0.5;
         ShapeQuad4::computeShapeFunction(r, N);
         ShapeQuad4::computeGradShapeFunction(r, dN);
-        double exp_N[] = {0.5625, 0.1875, 0.0625, 0.1875};
-        double exp_dN[] = {0.375, -0.375, -0.125, 0.125,
-                           0.375, 0.125,  -0.125, -0.375};
+        double const exp_N[] = {0.5625, 0.1875, 0.0625, 0.1875};
+        double const exp_dN[] = {0.375, -0.375, -0.125, 0.125,
+                                 0.375, 0.125,  -0.125, -0.375};
         ASSERT_ARRAY_NEAR(exp_N, N, N.size(), eps);
         ASSERT_ARRAY_NEAR(exp_dN, dN, dN.size(), eps);
     }

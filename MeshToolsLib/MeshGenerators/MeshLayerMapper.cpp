@@ -69,7 +69,7 @@ MeshLib::Mesh* MeshLayerMapper::createStaticLayers(
         return nullptr;
     }
 
-    auto layer_to_material_id = [&](unsigned const layer_id)
+    auto const layer_to_material_id = [&](unsigned const layer_id)
     { return ranges::views::repeat_n(nLayers - layer_id, nOrgElems); };
     materials->assign(ranges::views::iota(0u, nLayers + 1) |
                       ranges::views::transform(layer_to_material_id) |
@@ -154,7 +154,7 @@ bool MeshLayerMapper::createRasterLayers(
         return false;
     }
 
-    auto top = std::make_unique<MeshLib::Mesh>(mesh);
+    auto const top = std::make_unique<MeshLib::Mesh>(mesh);
     if (!layerMapping(*top, *rasters.back(), noDataReplacementValue))
     {
         return false;
@@ -219,7 +219,7 @@ void MeshLayerMapper::addLayerToMesh(const MeshLib::Mesh& dem_mesh,
 
     for (std::size_t i = 0; i < nElems; ++i)
     {
-        MeshLib::Element* elem(elems[i]);
+        MeshLib::Element const* elem(elems[i]);
         if (elem->getGeomType() != MeshLib::MeshElemType::TRIANGLE)
         {
             continue;

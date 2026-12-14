@@ -233,7 +233,7 @@ std::size_t copyFieldPropertyDataToPartitions(
 
     auto const ip_meta_data = MeshLib::getIntegrationPointMetaDataSingleField(
         MeshLib::getIntegrationPointMetaData(properties), pv.getPropertyName());
-    auto copyFieldData =
+    auto const copyFieldData =
         [&](std::vector<const MeshLib::Element*> const& elements)
     {
         for (auto const element : elements)
@@ -282,7 +282,7 @@ void setIntegrationPointNumberOfPartition(MeshLib::Properties const& properties,
         auto const& ip_meta_data =
             MeshLib::getIntegrationPointMetaDataSingleField(
                 opt_ip_meta_data_all, property->getPropertyName());
-        auto countIntegrationPoints =
+        auto const countIntegrationPoints =
             [&](std::vector<const MeshLib::Element*> const& elements)
         {
             std::size_t counter = 0;
@@ -350,7 +350,7 @@ bool copyPropertyVector(
     }
     partitioned_pv->resize(partitioned_pv_size);
 
-    auto copy_property_vector_values =
+    auto const copy_property_vector_values =
         [&](Partition const& p, std::size_t offset)
     {
         if (item_type == MeshLib::MeshItemType::IntegrationPoint)
@@ -447,7 +447,7 @@ MeshLib::Properties partitionProperties(
     setIntegrationPointNumberOfPartition(properties, partitions);
 
     Properties partitioned_properties;
-    auto count_tuples = [&](MeshItemType const mesh_item_type)
+    auto const count_tuples = [&](MeshItemType const mesh_item_type)
     {
         return std::accumulate(
             begin(partitions), end(partitions), 0,
@@ -543,10 +543,10 @@ std::vector<std::vector<std::size_t>> computePartitionIDPerElement(
     std::vector<MeshLib::Element*> const& elements,
     std::span<std::size_t const> const bulk_node_ids)
 {
-    auto node_partition_ids = ranges::views::transform(
+    auto const node_partition_ids = ranges::views::transform(
         [&](MeshLib::Element const* const element)
         {
-            auto node_lookup = ranges::views::transform(
+            auto const node_lookup = ranges::views::transform(
                 [&](std::size_t const i)
                 { return node_partition_map[bulk_node_ids[i]]; });
 
@@ -617,7 +617,7 @@ void distributeElementsIntoPartitions(
         auto node_partition_ids = partition_ids_per_element[element_id];
         // make partition ids unique
         std::sort(node_partition_ids.begin(), node_partition_ids.end());
-        auto last =
+        auto const last =
             std::unique(node_partition_ids.begin(), node_partition_ids.end());
         node_partition_ids.erase(last, node_partition_ids.end());
 
@@ -814,7 +814,7 @@ void NodeWiseMeshPartitioner::renumberBulkElementIdsProperty(
 
         // Create global-to-local element id mapping for the bulk partition.
         std::map<std::size_t, std::size_t> global_to_local;
-        auto map_elements =
+        auto const map_elements =
             [&global_to_local](
                 std::vector<MeshLib::Element const*> const& elements,
                 std::size_t const offset)
@@ -829,7 +829,7 @@ void NodeWiseMeshPartitioner::renumberBulkElementIdsProperty(
         map_elements(bulk_partition.elements, 0);
 
         // Renumber the local bulk_element_ids map.
-        auto renumber_elements =
+        auto const renumber_elements =
             [&bulk_element_ids, &global_to_local](
                 std::vector<MeshLib::Element const*> const& elements,
                 std::size_t const offset)
@@ -1116,7 +1116,8 @@ void writeElements(std::string const& file_name_base,
     // created, but left empty, to keep the binary file format compatible.
     auto const file_name_ele_g =
         file_name_base + "_partitioned_msh_ele_g" + npartitions_str + ".bin";
-    std::ofstream ghost_element_info_os(file_name_ele_g, std::ios::binary);
+    std::ofstream const ghost_element_info_os(file_name_ele_g,
+                                              std::ios::binary);
     if (!ghost_element_info_os)
     {
         OGS_FATAL("Could not open file '{:s}' for output.", file_name_ele_g);
@@ -1127,7 +1128,7 @@ void writeElements(std::string const& file_name_base,
         const auto& partition = partitions[i];
         auto const local_node_ids = enumerateLocalNodeIds(partition.nodes);
 
-        auto writeElementData =
+        auto const writeElementData =
             [&local_node_ids](
                 std::vector<MeshLib::Element const*> const& elements,
                 long const element_offsets,

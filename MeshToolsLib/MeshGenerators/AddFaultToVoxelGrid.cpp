@@ -70,7 +70,7 @@ bool testTriangleIntersectingAABB(MeshLib::Node const& n0,
     // Theorem (see C. Ericson "Real Time Collision Detection" for details)
     for (auto const& a : axx)
     {
-        Eigen::Vector3d p = v.transpose() * a;
+        Eigen::Vector3d const p = v.transpose() * a;
         double const r = e.dot(a.cwiseAbs());
         if (std::max(-p.maxCoeff(), p.minCoeff()) > r)
         {
@@ -158,7 +158,7 @@ bool isVoxelGrid(MeshLib::Mesh const& mesh)
     {
         return false;
     }
-    auto is_voxel = [](auto const& e)
+    auto const is_voxel = [](auto const& e)
     {
         auto const n = e->getNodes();
         return ((*n[0])[2] != (*n[1])[2] || (*n[1])[2] != (*n[2])[2] ||

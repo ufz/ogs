@@ -11,7 +11,7 @@ namespace PhreeqcIOData
 {
 void UserPunch::initialize(std::size_t const num_chemical_systems)
 {
-    for (auto& secondary_variable : secondary_variables)
+    for (auto const& secondary_variable : secondary_variables)
     {
         secondary_variable.value->resize(num_chemical_systems);
     }

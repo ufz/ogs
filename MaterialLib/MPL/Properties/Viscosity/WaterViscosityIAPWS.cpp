@@ -74,7 +74,7 @@ double computeBarMu0Factor(const double barT)
 {
     double sum_val = 0.;
     double barT_i = 1.;
-    for (double value : Hi)
+    for (double const value : Hi)
     {
         sum_val += (value / barT_i);
         barT_i *= barT;

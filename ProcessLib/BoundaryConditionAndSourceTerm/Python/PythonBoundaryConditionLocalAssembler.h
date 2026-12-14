@@ -73,8 +73,9 @@ private:
 
         assert(local_node_id < impl_.element.getNumberOfNodes());
 
-        std::array natural_coordss{MathLib::Point3d{NumLib::NaturalCoordinates<
-            HigherOrderMeshElement>::coordinates[local_node_id]}};
+        std::array const natural_coordss{
+            MathLib::Point3d{NumLib::NaturalCoordinates<
+                HigherOrderMeshElement>::coordinates[local_node_id]}};
 
         bool const is_axially_symmetric = false;  // does not matter for N
         auto const shape_matrices = NumLib::computeShapeMatrices<

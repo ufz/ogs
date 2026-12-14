@@ -68,8 +68,8 @@ SmallDeformationProcess<DisplacementDim>::SmallDeformationProcess(
     }
 
     // create a map from a material ID to a fracture ID
-    auto max_frac_mat_id = std::max_element(_vec_fracture_mat_IDs.begin(),
-                                            _vec_fracture_mat_IDs.end());
+    auto const max_frac_mat_id = std::max_element(_vec_fracture_mat_IDs.begin(),
+                                                  _vec_fracture_mat_IDs.end());
     _process_data.map_materialID_to_fractureID.resize(*max_frac_mat_id + 1);
     for (unsigned i = 0; i < _vec_fracture_mat_IDs.size(); i++)
     {
@@ -133,7 +133,7 @@ SmallDeformationProcess<DisplacementDim>::SmallDeformationProcess(
     {
         auto const& material_ids = vec_junction_nodeID_matIDs[i].second;
         assert(material_ids.size() == 2);
-        std::array<int, 2> fracture_ids{
+        std::array<int, 2> const fracture_ids{
             {_process_data.map_materialID_to_fractureID[material_ids[0]],
              _process_data.map_materialID_to_fractureID[material_ids[1]]}};
 
@@ -251,7 +251,8 @@ void SmallDeformationProcess<DisplacementDim>::updateElementLevelSets(
     std::vector<FractureProperty*> e_fracture_props;
     std::unordered_map<int, int> e_fracID_to_local;
     unsigned tmpi = 0;
-    for (auto fid : _process_data.vec_ele_connected_fractureIDs[e.getID()])
+    for (auto const fid :
+         _process_data.vec_ele_connected_fractureIDs[e.getID()])
     {
         e_fracture_props.push_back(&_process_data.fracture_properties[fid]);
         e_fracID_to_local.insert({fid, tmpi++});
@@ -259,7 +260,8 @@ void SmallDeformationProcess<DisplacementDim>::updateElementLevelSets(
     std::vector<JunctionProperty*> e_junction_props;
     std::unordered_map<int, int> e_juncID_to_local;
     tmpi = 0;
-    for (auto fid : _process_data.vec_ele_connected_junctionIDs[e.getID()])
+    for (auto const fid :
+         _process_data.vec_ele_connected_junctionIDs[e.getID()])
     {
         e_junction_props.push_back(&_process_data.junction_properties[fid]);
         e_juncID_to_local.insert({fid, tmpi++});
@@ -267,9 +269,9 @@ void SmallDeformationProcess<DisplacementDim>::updateElementLevelSets(
     std::vector<double> const levelsets(uGlobalEnrichments(
         e_fracture_props, e_junction_props, e_fracID_to_local, pt));
 
-    auto update_levelset_property = [&](unsigned const i, int const id,
-                                        unsigned const levelset_idx_offset,
-                                        unsigned const name_offset)
+    auto const update_levelset_property =
+        [&](unsigned const i, int const id, unsigned const levelset_idx_offset,
+            unsigned const name_offset)
     {
         auto levelset_property = MeshLib::getOrCreateMeshProperty<double>(
             const_cast<MeshLib::Mesh&>(mesh),
@@ -315,9 +317,9 @@ void SmallDeformationProcess<DisplacementDim>::initializeConcreteProcess(
             // by location order is needed for output
             NumLib::ComponentOrder::BY_LOCATION);
 
-    auto add_secondary_variable = [&](std::string const& name,
-                                      int const num_components,
-                                      auto get_ip_values_function)
+    auto const add_secondary_variable = [&](std::string const& name,
+                                            int const num_components,
+                                            auto get_ip_values_function)
     {
         _secondary_variables.addSecondaryVariable(
             name,
@@ -427,7 +429,7 @@ void SmallDeformationProcess<DisplacementDim>::assembleConcreteProcess(
 {
     DBUG("Assemble SmallDeformationProcess.");
 
-    std::vector<NumLib::LocalToGlobalIndexMap const*> dof_table = {
+    std::vector<NumLib::LocalToGlobalIndexMap const*> const dof_table = {
         _local_to_global_index_map.get()};
     // Call global assembler for each local assembly item.
     GlobalExecutor::executeSelectedMemberDereferenced(
@@ -446,7 +448,7 @@ void SmallDeformationProcess<DisplacementDim>::
     DBUG("AssembleWithJacobian SmallDeformationProcess.");
 
     // Call global assembler for each local assembly item.
-    std::vector<NumLib::LocalToGlobalIndexMap const*> dof_table = {
+    std::vector<NumLib::LocalToGlobalIndexMap const*> const dof_table = {
         _local_to_global_index_map.get()};
     GlobalExecutor::executeSelectedMemberDereferenced(
         _global_assembler, &VectorMatrixAssembler::assembleWithJacobian,

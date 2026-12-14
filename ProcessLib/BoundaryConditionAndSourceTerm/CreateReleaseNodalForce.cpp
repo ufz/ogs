@@ -87,7 +87,7 @@ std::unique_ptr<BoundaryCondition> createReleaseNodalForce(
     // Create component ids vector for the current variable.
     auto const& number_of_components =
         dof_table_bulk.getNumberOfVariableComponents(variable_id);
-    std::vector<int> component_ids =
+    std::vector<int> const component_ids =
         ranges::views::iota(0, number_of_components) | ranges::to_vector;
 
     // BC mesh subset creation

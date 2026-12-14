@@ -110,7 +110,7 @@ public:
         // set a conductivity tensor
         setIdentityMatrix(dim, D);
         D *= conductivity;
-        MeshLib::ElementCoordinatesMappingLocal ele_local_coord(
+        MeshLib::ElementCoordinatesMappingLocal const ele_local_coord(
             *mesh_element,
             MeshLib::CoordinateSystem(*mesh_element).getDimension());
         auto R = ele_local_coord.getRotationMatrixToGlobal().topLeftCorner(
@@ -200,7 +200,7 @@ TYPED_TEST(NumLibFemIsoTest, CheckMassMatrix)
          i++)
     {
         auto const& shape = shape_matrices[i];
-        auto wp = this->integration_method.getWeightedPoint(i);
+        auto const wp = this->integration_method.getWeightedPoint(i);
         M.noalias() +=
             shape.N.transpose() * shape.N * shape.detJ * wp.getWeight();
     }
@@ -227,7 +227,7 @@ TYPED_TEST(NumLibFemIsoTest, CheckLaplaceMatrix)
          i++)
     {
         auto const& shape = shape_matrices[i];
-        auto wp = this->integration_method.getWeightedPoint(i);
+        auto const wp = this->integration_method.getWeightedPoint(i);
         K.noalias() += shape.dNdx.transpose() * this->globalD * shape.dNdx *
                        shape.detJ * wp.getWeight();
     }
@@ -254,7 +254,7 @@ TYPED_TEST(NumLibFemIsoTest, CheckMassLaplaceMatrices)
          i++)
     {
         auto const& shape = shape_matrices[i];
-        auto wp = this->integration_method.getWeightedPoint(i);
+        auto const wp = this->integration_method.getWeightedPoint(i);
         M.noalias() +=
             shape.N.transpose() * shape.N * shape.detJ * wp.getWeight();
         K.noalias() += shape.dNdx.transpose() * (this->globalD * shape.dNdx) *

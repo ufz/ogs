@@ -48,7 +48,7 @@ void addIntegrationPointDataToMesh(
     std::vector<std::unique_ptr<IntegrationPointWriter>> const&
         integration_point_writer)
 {
-    auto meta_data = IntegrationPointMetaData{
+    auto const meta_data = IntegrationPointMetaData{
         integration_point_writer |
         ranges::views::transform(
             [&](auto const& ip_writer)

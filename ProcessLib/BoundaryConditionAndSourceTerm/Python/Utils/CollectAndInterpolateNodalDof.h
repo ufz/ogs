@@ -65,7 +65,7 @@ void interpolate(
     // We assume that all_process_variables_for_this_process have the same
     // order as the d.o.f. table. Therefore we can iterate over
     // all_process_variables_for_this_process.
-    for (auto pv_ref : pv_refs)
+    for (auto const pv_ref : pv_refs)
     {
         auto const& pv = pv_ref.get();
         auto const num_comp = pv.getNumberOfGlobalComponents();

@@ -23,7 +23,7 @@
 /// elements.
 /// In particular, this fixes issues between OGS6 meshes with and without
 /// InSitu-Lib
-void fixVtkInconsistencies(std::vector<MeshLib::Element*>& elements)
+void fixVtkInconsistencies(std::vector<MeshLib::Element*> const& elements)
 {
     for (auto* const element : elements)
     {
@@ -110,7 +110,7 @@ int main(int argc, char* argv[])
         "epsilons. This switch disables the volume comparison.");
     cmd.add(no_volume_check_arg);
 
-    std::vector<int> method_ids{0, 1, 2, 3};
+    std::vector<int> const method_ids{0, 1, 2, 3};
     TCLAP::ValuesConstraint<int> allowed_values(method_ids);
     TCLAP::ValueArg<int> method_arg("m", "method",
                                     "reordering method selection", false, 1,
@@ -129,7 +129,7 @@ int main(int argc, char* argv[])
     cmd.add(log_level_arg);
     cmd.parse(argc, argv);
 
-    BaseLib::MPI::Setup mpi_setup(argc, argv);
+    BaseLib::MPI::Setup const mpi_setup(argc, argv);
     BaseLib::initOGSLogger(log_level_arg.getValue());
 
     std::unique_ptr<MeshLib::Mesh> mesh(

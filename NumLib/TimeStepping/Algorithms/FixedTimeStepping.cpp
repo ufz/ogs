@@ -78,7 +78,7 @@ void incorporateFixedTimesForOutput(
         return;
     }
 
-    if (auto lower_bound = std::lower_bound(
+    if (auto const lower_bound = std::lower_bound(
             begin(fixed_times_for_output), end(fixed_times_for_output),
             t_initial, [](auto const time, NumLib::Time const& initial_time)
             { return NumLib::Time(time) < initial_time; });
@@ -91,7 +91,7 @@ void incorporateFixedTimesForOutput(
             t_initial());
     }
 
-    if (auto upper_bound =
+    if (auto const upper_bound =
             std::upper_bound(begin(fixed_times_for_output),
                              end(fixed_times_for_output), t_end());
         upper_bound != end(fixed_times_for_output))

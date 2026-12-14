@@ -101,7 +101,7 @@ public:
      */
     bool getElementIDByName(const std::string& name, std::size_t& id) const
     {
-        auto it(_name_id_map.find(name));
+        auto const it(_name_id_map.find(name));
 
         if (it != _name_id_map.end())
         {
@@ -115,7 +115,7 @@ public:
     const T* getElementByName(const std::string& name) const
     {
         std::size_t id;
-        bool ret(getElementIDByName(name, id));
+        bool const ret(getElementIDByName(name, id));
         if (ret)
         {
             return _data_vec[id];
@@ -136,7 +136,7 @@ public:
     bool getNameOfElementByID(std::size_t id, std::string& element_name) const
     {
         // search in map for id
-        auto it = findFirstElementByID(id);
+        auto const it = findFirstElementByID(id);
         if (it == _name_id_map.end())
         {
             return false;
@@ -182,7 +182,7 @@ public:
             return;
         }
 
-        auto it(_name_id_map.find(*name));
+        auto const it(_name_id_map.find(*name));
         if (it == _name_id_map.end())
         {
             _name_id_map[*name] = _data_vec.size() - 1;
@@ -200,7 +200,7 @@ public:
     virtual void setNameForElement(std::size_t id, std::string const& name)
     {
         // Erase id if found in map.
-        auto it = findFirstElementByID(id);
+        auto const it = findFirstElementByID(id);
         if (it != _name_id_map.end())
         {
             _name_id_map.erase(it);

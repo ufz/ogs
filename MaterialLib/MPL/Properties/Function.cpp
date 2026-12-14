@@ -74,8 +74,8 @@ static exprtk::symbol_table<double> createSymbolTable(
     auto symbol_table =
         ParameterLib::createBaseSymbolTable(spatial_position_is_required);
 
-    std::unordered_set<std::string> curve_name_set(used_curve_names.begin(),
-                                                   used_curve_names.end());
+    std::unordered_set<std::string> const curve_name_set(
+        used_curve_names.begin(), used_curve_names.end());
 
     for (auto const& v : expression_symbol_names)
     {
@@ -91,7 +91,7 @@ static exprtk::symbol_table<double> createSymbolTable(
             [&v, &symbol_table](double* ptr, std::size_t const size)
         { symbol_table.add_vector(v, ptr, size); };
 
-        auto add_any_variable = BaseLib::Overloaded{
+        auto const add_any_variable = BaseLib::Overloaded{
             [&add_scalar](VariableArray::Scalar* address)
             { add_scalar(*address); },
             [&add_vector](VariableArray::KelvinVector* address)
@@ -412,8 +412,9 @@ void PerThreadData::updateNonScalarVariables(
 {
     for (auto const& variable : non_scalar_variables)
     {
-        auto assign_kelvin_vector = [&variable, &new_variable_array](
-                                        VariableArray::KelvinVector* address)
+        auto const assign_kelvin_vector =
+            [&variable,
+             &new_variable_array](VariableArray::KelvinVector* address)
         {
             auto assign_value = [&destination = *address,
                                  &variable]<typename S>(S const& source)
@@ -446,7 +447,7 @@ void PerThreadData::updateNonScalarVariables(
                        *std::get<VariableArray::KelvinVector const*>(
                            new_variable_array.address_of(variable)));
         };
-        auto assign_deformation_gradient =
+        auto const assign_deformation_gradient =
             [&variable,
              &new_variable_array](VariableArray::DeformationGradient* address)
         {

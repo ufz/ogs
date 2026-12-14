@@ -181,9 +181,9 @@ void Mesh::setDimension()
 std::pair<double, double> minMaxEdgeLength(
     std::vector<Element*> const& elements)
 {
-    auto min_max = [](auto const a, auto const b) -> std::pair<double, double> {
-        return {std::min(a.first, b.first), std::max(a.second, b.second)};
-    };
+    auto const min_max = [](auto const a,
+                            auto const b) -> std::pair<double, double>
+    { return {std::min(a.first, b.first), std::max(a.second, b.second)}; };
 
     using limits = std::numeric_limits<double>;
     auto const bounds = ranges::accumulate(

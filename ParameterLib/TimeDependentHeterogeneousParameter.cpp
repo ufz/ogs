@@ -127,8 +127,8 @@ std::unique_ptr<ParameterBase> createTimeDependentHeterogeneousParameter(
     for (auto const p : time_series_config.getConfigSubtreeList("pair"))
     {
         //! \ogs_file_param{prj__parameters__parameter__TimeDependentHeterogeneous__time_series__pair__time}
-        auto time = p.getConfigParameter<double>("time");
-        auto parameter_name =
+        auto const time = p.getConfigParameter<double>("time");
+        auto const parameter_name =
             //! \ogs_file_param{prj__parameters__parameter__TimeDependentHeterogeneous__time_series__pair__parameter_name}
             p.getConfigParameter<std::string>("parameter_name");
         time_series.emplace_back(time, parameter_name);

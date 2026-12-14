@@ -305,7 +305,7 @@ protected:
         auto const& medium =
             *_process_data.media_map.getMedium(_element.getID());
 
-        auto thermal_conductivity =
+        auto const thermal_conductivity =
             MaterialPropertyLib::formEigenTensor<GlobalDim>(
                 medium
                     .property(
@@ -343,7 +343,7 @@ protected:
         std::vector<double> local_p{
             local_x.data() + pressure_index,
             local_x.data() + pressure_index + pressure_size};
-        std::vector<double> local_T{
+        std::vector<double> const local_T{
             local_x.data() + temperature_index,
             local_x.data() + temperature_index + temperature_size};
 

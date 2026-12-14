@@ -20,23 +20,23 @@ std::unique_ptr<FractureModelBase<DisplacementDim>> createCoulomb(
     config.checkConfigParameter("type", "Coulomb");
     DBUG("Create Coulomb material");
 
-    auto& Kn = ParameterLib::findParameter<double>(
+    auto const& Kn = ParameterLib::findParameter<double>(
         //! \ogs_file_param_special{material__fracture_model__Coulomb__normal_stiffness}
         config, "normal_stiffness", parameters, 1);
 
-    auto& Ks = ParameterLib::findParameter<double>(
+    auto const& Ks = ParameterLib::findParameter<double>(
         //! \ogs_file_param_special{material__fracture_model__Coulomb__shear_stiffness}
         config, "shear_stiffness", parameters, 1);
 
-    auto& friction_angle = ParameterLib::findParameter<double>(
+    auto const& friction_angle = ParameterLib::findParameter<double>(
         //! \ogs_file_param_special{material__fracture_model__Coulomb__friction_angle}
         config, "friction_angle", parameters, 1);
 
-    auto& dilatancy_angle = ParameterLib::findParameter<double>(
+    auto const& dilatancy_angle = ParameterLib::findParameter<double>(
         //! \ogs_file_param_special{material__fracture_model__Coulomb__dilatancy_angle}
         config, "dilatancy_angle", parameters, 1);
 
-    auto& cohesion = ParameterLib::findParameter<double>(
+    auto const& cohesion = ParameterLib::findParameter<double>(
         //! \ogs_file_param_special{material__fracture_model__Coulomb__cohesion}
         config, "cohesion", parameters, 1);
 
@@ -48,7 +48,7 @@ std::unique_ptr<FractureModelBase<DisplacementDim>> createCoulomb(
         //! \ogs_file_param{material__fracture_model__Coulomb__tension_cutoff}
         config.getConfigParameter<bool>("tension_cutoff");
 
-    typename Coulomb::Coulomb<DisplacementDim>::MaterialProperties mp{
+    typename Coulomb::Coulomb<DisplacementDim>::MaterialProperties const mp{
         Kn, Ks, friction_angle, dilatancy_angle, cohesion};
 
     auto const& nonlinear_solver_config =

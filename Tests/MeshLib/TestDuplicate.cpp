@@ -18,17 +18,17 @@ TEST(MeshLib, Duplicate)
     auto mesh = std::unique_ptr<MeshLib::Mesh>{
         MeshToolsLib::MeshGenerator::generateRegularQuadMesh(10, 5, 1)};
 
-    std::vector<MeshLib::Node*> new_nodes(
+    std::vector<MeshLib::Node*> const new_nodes(
         MeshLib::copyNodeVector(mesh->getNodes()));
-    std::vector<MeshLib::Element*> new_elements(
+    std::vector<MeshLib::Element*> const new_elements(
         MeshLib::copyElementVector(mesh->getElements(), new_nodes));
 
-    MeshLib::Mesh new_mesh("new", new_nodes, new_elements);
+    MeshLib::Mesh const new_mesh("new", new_nodes, new_elements);
 
     ASSERT_EQ(mesh->getNumberOfElements(), new_mesh.getNumberOfElements());
     ASSERT_EQ(mesh->getNumberOfNodes(), new_mesh.getNumberOfNodes());
 
-    std::vector<std::size_t> del_idx(1, 1);
+    std::vector<std::size_t> const del_idx(1, 1);
     std::unique_ptr<MeshLib::Mesh> mesh2(
         MeshToolsLib::removeNodes(*mesh, del_idx, "mesh2"));
 

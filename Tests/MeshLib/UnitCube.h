@@ -118,7 +118,7 @@ inline void checkVolume(MeshLib::Mesh const& mesh)
 // expected node order are left untouched, so this works with any VTK version.
 // Other cell types are not passed in, so that a wrong node order of theirs is
 // not silently repaired here.
-inline void fixPrismNodeOrder(MeshLib::Mesh& mesh)
+inline void fixPrismNodeOrder(MeshLib::Mesh const& mesh)
 {
     std::vector<MeshLib::Element*> prisms;
     for (auto* const e : mesh.getElements())

@@ -129,8 +129,8 @@ int main(int argc, char* argv[])
                                      "UR_Y");
 
     cmd.add(ur_y_arg);
-    std::vector<std::string> allowed_functions_vector{"sinxsiny", "exp",
-                                                      "step"};
+    std::vector<std::string> const allowed_functions_vector{"sinxsiny", "exp",
+                                                            "step"};
     TCLAP::ValuesConstraint<std::string> allowed_functions(
         allowed_functions_vector);
     TCLAP::ValueArg<std::string> function_arg(
@@ -147,7 +147,7 @@ int main(int argc, char* argv[])
     cmd.add(log_level_arg);
     cmd.parse(argc, argv);
 
-    BaseLib::MPI::Setup mpi_setup(argc, argv);
+    BaseLib::MPI::Setup const mpi_setup(argc, argv);
     BaseLib::initOGSLogger(log_level_arg.getValue());
 
     std::array input_points = {
@@ -164,7 +164,7 @@ int main(int argc, char* argv[])
     auto const& header = raster->getHeader();
     auto const& origin = header.origin;
 
-    auto function_selector = [](std::string const& function_string)
+    auto const function_selector = [](std::string const& function_string)
         -> std::function<double(GeoLib::Point const& p,
                                 GeoLib::AABB const& aabb)>
     {
@@ -182,8 +182,9 @@ int main(int argc, char* argv[])
         }
         OGS_FATAL("Function '{}' isn't implemented.", function_string);
     };
-    std::function<double(GeoLib::Point const& p, GeoLib::AABB const& aabb)>
-        computeFunctionValue = function_selector(function_arg.getValue());
+    std::function<double(GeoLib::Point const& p,
+                         GeoLib::AABB const& aabb)> const computeFunctionValue =
+        function_selector(function_arg.getValue());
 
     for (std::size_t r = 0; r < header.n_rows; r++)
     {

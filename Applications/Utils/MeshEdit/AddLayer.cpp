@@ -70,7 +70,7 @@ int main(int argc, char* argv[])
     cmd.add(log_level_arg);
     cmd.parse(argc, argv);
 
-    BaseLib::MPI::Setup mpi_setup(argc, argv);
+    BaseLib::MPI::Setup const mpi_setup(argc, argv);
     BaseLib::initOGSLogger(log_level_arg.getValue());
 
     if (set_material_arg.isSet() && copy_material_ids_arg.isSet())
@@ -81,7 +81,7 @@ int main(int argc, char* argv[])
     }
 
     INFO("Reading mesh '{:s}' ... ", mesh_arg.getValue());
-    auto subsfc_mesh = std::unique_ptr<MeshLib::Mesh>(
+    auto const subsfc_mesh = std::unique_ptr<MeshLib::Mesh>(
         MeshLib::IO::readMeshFromFile(mesh_arg.getValue(), true));
     if (!subsfc_mesh)
     {
@@ -96,7 +96,7 @@ int main(int argc, char* argv[])
         layer_id = set_material_arg.getValue();
     }
 
-    std::unique_ptr<MeshLib::Mesh> result(MeshToolsLib::addLayerToMesh(
+    std::unique_ptr<MeshLib::Mesh> const result(MeshToolsLib::addLayerToMesh(
         *subsfc_mesh, layer_thickness_arg.getValue(), mesh_out_arg.getValue(),
         layer_position_arg.getValue(), copy_material_ids_arg.getValue(),
         layer_id));

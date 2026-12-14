@@ -284,7 +284,7 @@ void allRanksThrowOrNone([[maybe_unused]] std::exception_ptr const& exception,
 template <typename Exception>
 void allRanksThrowOrNone([[maybe_unused]] std::exception_ptr const& exception)
 {
-    auto warning_callback =
+    auto const warning_callback =
         []<typename... Args>(fmt::format_string<Args...> fmt, Args&&... args)
     { WARN(fmt, std::forward<Args>(args)...); };
 

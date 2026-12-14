@@ -136,7 +136,7 @@ struct SmallDeformationLocalAssemblerInterface
             MathLib::KelvinVector::kelvinVectorToTensor(sigma_sum) /
             n_integration_points;
 
-        Eigen::SelfAdjointEigenSolver<Eigen::Matrix<double, 3, 3>> e_s(
+        Eigen::SelfAdjointEigenSolver<Eigen::Matrix<double, 3, 3>> const e_s(
             sigma_avg);
 
         Eigen::Map<Eigen::Vector3d>(

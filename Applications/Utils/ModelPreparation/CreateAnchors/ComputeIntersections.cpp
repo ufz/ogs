@@ -14,16 +14,16 @@
 
 int GetGridDimension(vtkUnstructuredGrid* grid)
 {
-    vtkIdType numCells = grid->GetNumberOfCells();
+    vtkIdType const numCells = grid->GetNumberOfCells();
     int maxDim = 0;
 
-    vtkSmartPointer<vtkGenericCell> cell =
+    vtkSmartPointer<vtkGenericCell> const cell =
         vtkSmartPointer<vtkGenericCell>::New();
 
     for (vtkIdType i = 0; i < numCells; ++i)
     {
         grid->GetCell(i, cell);
-        int dim = cell->GetCellDimension();
+        int const dim = cell->GetCellDimension();
         if (dim > maxDim)
         {
             maxDim = dim;
@@ -55,7 +55,7 @@ std::vector<IntersectionResult> findOrderedIntersections(
 
     intersections.push_back(IntersectionResult(p0, 0.0));
     intersections.push_back(IntersectionResult(p1, 1.0));
-    Eigen::Vector3d transition_point = p0 + (p1 - p0) * free_fraction;
+    Eigen::Vector3d const transition_point = p0 + (p1 - p0) * free_fraction;
     if (!isPointClose(p0, transition_point, tol) &&
         !isPointClose(p1, transition_point, tol))
     {
@@ -65,7 +65,7 @@ std::vector<IntersectionResult> findOrderedIntersections(
             IntersectionResult(transition_point, free_fraction));
     }
     // For cell intersection
-    vtkSmartPointer<vtkGenericCell> cell =
+    vtkSmartPointer<vtkGenericCell> const cell =
         vtkSmartPointer<vtkGenericCell>::New();
 
     vtkNew<vtkIdList> filteredCellIds;
@@ -73,7 +73,7 @@ std::vector<IntersectionResult> findOrderedIntersections(
     vtkSmartPointer<vtkDataSet> cells_to_be_intersected;
     if (GetGridDimension(grid) < 3)
     {
-        vtkSmartPointer<vtkExtractEdges> extractEdges =
+        vtkSmartPointer<vtkExtractEdges> const extractEdges =
             vtkSmartPointer<vtkExtractEdges>::New();
         extractEdges->SetInputData(grid);
         extractEdges->Update();
@@ -89,7 +89,7 @@ std::vector<IntersectionResult> findOrderedIntersections(
     locator->FindCellsAlongLine(p0.data(), p1.data(), tol, filteredCellIds);
     for (vtkIdType i = 0; i < filteredCellIds->GetNumberOfIds(); ++i)
     {
-        vtkIdType cellId = filteredCellIds->GetId(i);
+        vtkIdType const cellId = filteredCellIds->GetId(i);
         cells_to_be_intersected->GetCell(cellId, cell);
 
         double t;
@@ -97,10 +97,10 @@ std::vector<IntersectionResult> findOrderedIntersections(
         double pcoords[3];
         int subId;
 
-        int intersected = cell->IntersectWithLine(p0.data(), p1.data(), tol, t,
-                                                  x, pcoords, subId);
+        int const intersected = cell->IntersectWithLine(
+            p0.data(), p1.data(), tol, t, x, pcoords, subId);
 
-        Eigen::Vector3d x_vec(x[0], x[1], x[2]);
+        Eigen::Vector3d const x_vec(x[0], x[1], x[2]);
 
         if (!intersected)
         {

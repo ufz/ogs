@@ -192,7 +192,7 @@ MicroPorosityStateSpace<DisplacementDim> computeMicroPorosity(
     auto const update_solution = [&](ResidualVectorType const& increment)
     { solution += increment; };
 
-    auto newton_solver = NumLib::NewtonRaphson(
+    auto const newton_solver = NumLib::NewtonRaphson(
         linear_solver, update_jacobian, update_residual, update_solution,
         micro_porosity_parameters.nonlinear_solver_parameters);
 

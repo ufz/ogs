@@ -245,7 +245,7 @@ void writeElements(std::vector<MeshLib::Element*> const& ele_vec,
             out << (*material_ids)[i] << " ";
         }
         out << ElemType2StringOutput(element.getGeomType()) << " ";
-        unsigned nElemNodes(element.getNumberOfBaseNodes());
+        unsigned const nElemNodes(element.getNumberOfBaseNodes());
         for (std::size_t j = 0; j < nElemNodes; ++j)
         {
             out << element.getNode(j)->getID() << " ";
@@ -298,7 +298,7 @@ MeshLib::Mesh* MeshIO::loadMeshFromFile(const std::string& file_name)
             {
                 std::getline(in, line_string);
                 BaseLib::trim(line_string);
-                unsigned nNodes = atoi(line_string.c_str());
+                unsigned const nNodes = atoi(line_string.c_str());
                 for (unsigned i = 0; i < nNodes; ++i)
                 {
                     std::getline(in, line_string);
@@ -323,7 +323,7 @@ MeshLib::Mesh* MeshIO::loadMeshFromFile(const std::string& file_name)
             {
                 std::getline(in, line_string);
                 BaseLib::trim(line_string);
-                unsigned nElements = atoi(line_string.c_str());
+                unsigned const nElements = atoi(line_string.c_str());
                 for (unsigned i = 0; i < nElements; ++i)
                 {
                     std::getline(in, line_string);

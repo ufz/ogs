@@ -50,7 +50,7 @@ TEST(AOdotBTest, ThreeD_MatchesReference)
     KV::KelvinMatrixType<3> M_ref = KV::KelvinMatrixType<3>::Zero();
 
     auto pairs_indices = ranges::views::indices(0, 6);
-    auto cartesian =
+    auto const cartesian =
         ranges::views::cartesian_product(pairs_indices, pairs_indices);
 
     for (const auto& [I, J] : cartesian)
@@ -94,7 +94,7 @@ TEST(AOdotBTest, TwoD_MatchesReference)
     Eigen::Matrix<double, 4, 4> M_ref = Eigen::Matrix<double, 4, 4>::Zero();
 
     auto pairs_indices_2d = ranges::views::indices(0, 4);
-    auto cartesian_2d =
+    auto const cartesian_2d =
         ranges::views::cartesian_product(pairs_indices_2d, pairs_indices_2d);
 
     for (const auto& [I, J] : cartesian_2d)

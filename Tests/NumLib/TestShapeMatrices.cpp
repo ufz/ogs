@@ -25,7 +25,7 @@ TEST(NumLib, FemShapeMatricesWithEigen)
     using ShapeMatricesType =
         ShapeMatrices<NodalVector, DimNodalMatrix, DimMatrix, DimNodalMatrix>;
 
-    auto setShapeDataToOnes = [](ShapeMatricesType& shape)
+    auto const setShapeDataToOnes = [](ShapeMatricesType& shape)
     {
         shape.N.setOnes();
         shape.dNdr.setOnes();

@@ -40,7 +40,7 @@ PythonSourceTerm::PythonSourceTerm(
 void PythonSourceTerm::integrate(const double t, const GlobalVector& x,
                                  GlobalVector& b, GlobalMatrix* Jac) const
 {
-    FlushStdoutGuard guard(_flush_stdout);
+    FlushStdoutGuard const guard(_flush_stdout);
 
     try
     {

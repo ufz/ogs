@@ -385,7 +385,7 @@ void forEachReflectedFlattenedIPDataAccessor(
             using MemberRef = std::invoke_result_t<Accessor, Class const&>;
             using Member = std::remove_cvref_t<MemberRef>;
 
-            auto accessor_member_from_ip_data_vec_element =
+            auto const accessor_member_from_ip_data_vec_element =
                 [accessor_next_level = refl_data.accessor,
                  accessor_current_level_from_ip_data_vec_element](
                     auto const& ip_data_vec_element) -> Member const&
@@ -484,7 +484,7 @@ void forEachReflectedFlattenedIPDataAccessor(ReflData const& reflection_data,
             // is IPData.
             using Member = typename AccessorResult::value_type;
 
-            auto accessor_ip_data_vec_in_loc_asm =
+            auto const accessor_ip_data_vec_in_loc_asm =
                 [ip_data_vector_accessor =
                      refl_data.accessor](LocAsmIF const& loc_asm) -> auto const&
             { return ip_data_vector_accessor(loc_asm); };

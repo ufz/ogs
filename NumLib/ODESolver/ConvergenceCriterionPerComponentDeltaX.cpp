@@ -92,7 +92,7 @@ double ConvergenceCriterionPerComponentDeltaX::apply(
         for (auto const& l :
              MeshLib::views::meshLocations(ms, MeshLib::MeshItemType::Node))
         {
-            auto index = _dof_table->getGlobalIndex(l, global_component);
+            auto const index = _dof_table->getGlobalIndex(l, global_component);
             damping_final = std::min(
                 damping_final,
                 base_damping / std::max(1.0, (minus_delta_x.get(index) *

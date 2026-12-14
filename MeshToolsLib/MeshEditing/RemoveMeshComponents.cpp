@@ -23,14 +23,14 @@ MeshLib::Mesh* removeElements(
     }
 
     INFO("Removing total {:d} elements...", removed_element_ids.size());
-    std::vector<MeshLib::Element*> tmp_elems =
+    std::vector<MeshLib::Element*> const tmp_elems =
         BaseLib::excludeObjectCopy(mesh.getElements(), removed_element_ids);
     INFO("{:d} elements remain in mesh.", tmp_elems.size());
 
     // copy node and element objects
     std::vector<MeshLib::Node*> new_nodes =
         MeshLib::copyNodeVector(mesh.getNodes());
-    std::vector<MeshLib::Element*> new_elems =
+    std::vector<MeshLib::Element*> const new_elems =
         MeshLib::copyElementVector(tmp_elems, new_nodes);
 
     // delete unused nodes
@@ -38,7 +38,7 @@ MeshLib::Mesh* removeElements(
     ns.searchNodesConnectedToOnlyGivenElements(removed_element_ids);
     auto& removed_node_ids(ns.getSearchedNodeIDs());
     INFO("Removing total {:d} nodes...", removed_node_ids.size());
-    for (auto nodeid : removed_node_ids)
+    for (auto const nodeid : removed_node_ids)
     {
         delete new_nodes[nodeid];
         new_nodes[nodeid] = nullptr;
@@ -111,7 +111,7 @@ MeshLib::Mesh* removeNodes(const MeshLib::Mesh& mesh,
     MeshLib::ElementSearch es(mesh);
     es.searchByNodeIDs(del_nodes_idx);
     auto& removed_element_ids = es.getSearchedElementIDs();
-    for (auto eid : removed_element_ids)
+    for (auto const eid : removed_element_ids)
     {
         delete new_elems[eid];
         new_elems[eid] = nullptr;

@@ -51,7 +51,7 @@ struct MaterialLibSolidsVector3 : public ::testing::Test
 
 TEST_F(MaterialLibSolidsKelvinVector4, SelfTestMappingKelvinToTensor)
 {
-    auto f = [](KelvinVectorType<2> const& v)
+    auto const f = [](KelvinVectorType<2> const& v)
     {
         return (v - tensorToKelvin<2>(kelvinVectorToTensor(v))).norm() <=
                2 * std::numeric_limits<double>::epsilon() * v.norm();
@@ -63,7 +63,7 @@ TEST_F(MaterialLibSolidsKelvinVector4, SelfTestMappingKelvinToTensor)
 
 TEST_F(MaterialLibSolidsKelvinVector6, SelfTestMappingKelvinToTensor)
 {
-    auto f = [](KelvinVectorType<3> const& v)
+    auto const f = [](KelvinVectorType<3> const& v)
     {
         return (v - tensorToKelvin<3>(kelvinVectorToTensor(v))).norm() <=
                1.5 * std::numeric_limits<double>::epsilon() * v.norm();
@@ -79,7 +79,7 @@ TEST_F(MaterialLibSolidsKelvinVector6, SelfTestMappingKelvinToTensor)
 
 TEST_F(MaterialLibSolidsKelvinVector4, Determinant)
 {
-    auto f = [](KelvinVectorType<2> const& v)
+    auto const f = [](KelvinVectorType<2> const& v)
     {
         return std::abs(Invariants<4>::determinant(v) -
                         kelvinVectorToTensor(v).determinant()) <=
@@ -93,7 +93,7 @@ TEST_F(MaterialLibSolidsKelvinVector4, Determinant)
 
 TEST_F(MaterialLibSolidsKelvinVector6, Determinant)
 {
-    auto f = [](KelvinVectorType<3> const& v)
+    auto const f = [](KelvinVectorType<3> const& v)
     {
         return std::abs(Invariants<6>::determinant(v) -
                         kelvinVectorToTensor(v).determinant()) <=
@@ -111,7 +111,7 @@ TEST_F(MaterialLibSolidsKelvinVector6, Determinant)
 
 TEST_F(MaterialLibSolidsKelvinVector4, Inverse)
 {
-    auto f = [](KelvinVectorType<2> const& v)
+    auto const f = [](KelvinVectorType<2> const& v)
     {
         auto const error =
             (inverse(v) - tensorToKelvin<2>(kelvinVectorToTensor(v).inverse()))
@@ -135,7 +135,7 @@ TEST_F(MaterialLibSolidsKelvinVector4, Inverse)
 
 TEST_F(MaterialLibSolidsKelvinVector6, Inverse)
 {
-    auto f = [](KelvinVectorType<3> const& v)
+    auto const f = [](KelvinVectorType<3> const& v)
     {
         auto const error =
             (inverse(v) - tensorToKelvin<3>(kelvinVectorToTensor(v).inverse()))
@@ -164,7 +164,7 @@ TEST_F(MaterialLibSolidsKelvinVector6, Inverse)
 
 TEST_F(MaterialLibSolidsVector2, SelfTestLiftVectorToKelvin)
 {
-    auto f = [](Eigen::Vector2d const& v)
+    auto const f = [](Eigen::Vector2d const& v)
     {
         return (v - reduceKelvinToVector<2>(liftVectorToKelvin<2>(v))).norm() <=
                2 * std::numeric_limits<double>::epsilon() * v.norm();
@@ -176,7 +176,7 @@ TEST_F(MaterialLibSolidsVector2, SelfTestLiftVectorToKelvin)
 
 TEST_F(MaterialLibSolidsVector3, SelfTestLiftVectorToKelvin)
 {
-    auto f = [](Eigen::Vector3d const& v)
+    auto const f = [](Eigen::Vector3d const& v)
     {
         return (v - reduceKelvinToVector<3>(liftVectorToKelvin<3>(v))).norm() <=
                2 * std::numeric_limits<double>::epsilon() * v.norm();

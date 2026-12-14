@@ -19,8 +19,9 @@ namespace
 std::unique_ptr<MathLib::Curve> createCurveFromXml(char const xml[])
 {
     auto ptree = Tests::readXml(xml);
-    BaseLib::ConfigTree conf(std::move(ptree), "", BaseLib::ConfigTree::onerror,
-                             BaseLib::ConfigTree::onwarning);
+    BaseLib::ConfigTree const conf(std::move(ptree), "",
+                                   BaseLib::ConfigTree::onerror,
+                                   BaseLib::ConfigTree::onwarning);
     return MathLib::createCurve("test", conf.getConfigSubtree("curve"));
 }
 

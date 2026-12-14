@@ -50,7 +50,7 @@ std::vector<GeoLib::Point*> createRandomPoints(
 
     std::vector<GeoLib::Point*> random_points(number_of_random_points);
 
-    auto random_point_generator = [&]()
+    auto const random_point_generator = [&]()
     {
         return new GeoLib::Point(
             std::array{normal_dist_x(random_engine_mt19937),

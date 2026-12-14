@@ -24,7 +24,7 @@ parseDirichletBoundaryConditionWithinTimeIntervalConfig(
 
     //! \ogs_file_param{prj__process_variables__process_variable__boundary_conditions__boundary_condition__DirichletWithinTimeInterval__time_interval}
     config.peekConfigParameter<std::string>("time_interval");
-    auto time_interval = NumLib::createTimeInterval(config);
+    auto const time_interval = NumLib::createTimeInterval(config);
 
     return {name, time_interval};
 }
@@ -39,7 +39,7 @@ createDirichletBoundaryConditionWithinTimeInterval(
 {
     DBUG("Constructing DirichletBoundaryConditionWithinTimeInterval.");
 
-    auto& param = ParameterLib::findParameter<double>(
+    auto const& param = ParameterLib::findParameter<double>(
         config_args.parameter_name, parameters, 1, &bc_mesh);
 
 // In case of partitioned mesh the boundary could be empty, i.e. there is no

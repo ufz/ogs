@@ -29,9 +29,10 @@ MeshLib::IO::PVDFile& OutputVTKFormat::findOrCreatePVDFile(
     if (it == mesh_name_to_pvd_file.end())
     {
         auto const filename = constructPVDName(mesh_name);
-        auto p = mesh_name_to_pvd_file.emplace(std::piecewise_construct,
-                                               std::forward_as_tuple(mesh_name),
-                                               std::forward_as_tuple(filename));
+        auto const p =
+            mesh_name_to_pvd_file.emplace(std::piecewise_construct,
+                                          std::forward_as_tuple(mesh_name),
+                                          std::forward_as_tuple(filename));
         return p.first->second;
     }
 
@@ -64,7 +65,7 @@ void outputMeshVtk(OutputVTKFormat const& output_file,
     // debugging VTK (or other libraries) at this point, the possibly set
     // exceptions are temporarily disabled and are restored at the end of the
     // function.
-    [[maybe_unused]] DisableFPE disable_fpe;
+    [[maybe_unused]] DisableFPE const disable_fpe;
     outputMeshVtk(path, mesh, output_variables, output_file.compression,
                   output_file.data_mode);
 }
@@ -118,9 +119,9 @@ void OutputXDMFHDF5Format::outputMeshXdmf(
     // \TODO The XdmfOutput will create on construction the XdmfHdfWriter
     if (!mesh_xdmf_hdf_writer)
     {
-        auto name = constructFilename(meshes[0].get().getName(), timestep, t,
-                                      iteration, converged);
-        std::filesystem::path path(BaseLib::joinPaths(directory, name));
+        auto const name = constructFilename(meshes[0].get().getName(), timestep,
+                                            t, iteration, converged);
+        std::filesystem::path const path(BaseLib::joinPaths(directory, name));
         mesh_xdmf_hdf_writer = std::make_unique<MeshLib::IO::XdmfHdfWriter>(
             meshes, path, timestep, t, output_variables, static_variables,
             compression, n_files, chunk_size_bytes,

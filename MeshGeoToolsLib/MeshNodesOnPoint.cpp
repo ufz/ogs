@@ -24,7 +24,7 @@ MeshNodesOnPoint::MeshNodesOnPoint(MeshLib::Mesh const& mesh,
     }
     else
     {
-        auto is_base_node = [this](std::size_t const id)
+        auto const is_base_node = [this](std::size_t const id)
         {
             return MeshLib::isBaseNode(*_mesh.getNode(id),
                                        _mesh.getElementsConnectedToNode(id));

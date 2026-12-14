@@ -273,7 +273,7 @@ void ThermalTwoPhaseFlowWithPPLocalAssembler<ShapeFunction, GlobalDim>::
             contaminant_vapour_component
                 .property(MaterialPropertyLib::PropertyType::henry_coefficient)
                 .template value<double>(vars, pos, t, dt);
-        double d_henry_contaminant_dT =
+        double const d_henry_contaminant_dT =
             contaminant_vapour_component
                 .property(MaterialPropertyLib::PropertyType::henry_coefficient)
                 .template dValue<double>(
@@ -778,7 +778,7 @@ void ThermalTwoPhaseFlowWithPPLocalAssembler<ShapeFunction, GlobalDim>::
 
         if (_process_data.has_gravity)
         {
-            NodalVectorType gravity_operator =
+            NodalVectorType const gravity_operator =
                 dNdx.transpose() * permeability * b * w;
             Ba.noalias() += (mol_density_nonwet * x_air_nonwet * lambda_nonwet *
                              density_nonwet) *

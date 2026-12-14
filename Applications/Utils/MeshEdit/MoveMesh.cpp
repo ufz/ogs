@@ -58,7 +58,7 @@ int main(int argc, char* argv[])
     cmd.add(log_level_arg);
     cmd.parse(argc, argv);
 
-    BaseLib::MPI::Setup mpi_setup(argc, argv);
+    BaseLib::MPI::Setup const mpi_setup(argc, argv);
     BaseLib::initOGSLogger(log_level_arg.getValue());
 
     std::string fname(mesh_arg.getValue());
@@ -77,7 +77,8 @@ int main(int argc, char* argv[])
         fabs(y_arg.getValue()) < std::numeric_limits<double>::epsilon() &&
         fabs(z_arg.getValue()) < std::numeric_limits<double>::epsilon())
     {
-        GeoLib::AABB aabb(mesh->getNodes().begin(), mesh->getNodes().end());
+        GeoLib::AABB const aabb(mesh->getNodes().begin(),
+                                mesh->getNodes().end());
         auto const [min, max] = aabb.getMinMaxPoints();
         displacement = -(max + min) / 2.0;
     }

@@ -14,7 +14,7 @@ TEST(NumLibTime, AddSameIncrementToEquivalentTimes)
     // such that the same time point as 'set' is reached (but the correction may
     // be different)
     NumLib::Time time_numeric(0.0);
-    NumLib::Time time_set(1.0);
+    NumLib::Time const time_set(1.0);
     double const delta_t = 1e-8;
     for (int i = 0; i < 1e8; ++i)
     {

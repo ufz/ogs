@@ -15,7 +15,7 @@ namespace NumLib
 {
 StaggeredCoupling::~StaggeredCoupling()
 {
-    for (auto* x : solutions_of_last_cpl_iteration_)
+    for (auto const* x : solutions_of_last_cpl_iteration_)
     {
         NumLib::GlobalVectorProvider::provider.releaseVector(*x);
     }
@@ -38,7 +38,7 @@ void StaggeredCoupling::initializeCoupledSolutions(
 void StaggeredCoupling::setFirstIterationIndicator(
     std::vector<CouplingNodeVariant> const& coupling_nodes)
 {
-    auto is_regular_node = [](const CouplingNodeVariant& node)
+    auto const is_regular_node = [](const CouplingNodeVariant& node)
     { return std::holds_alternative<CouplingNode>(node); };
 
     for (auto const& coupling_node :
@@ -52,7 +52,7 @@ void StaggeredCoupling::setFirstIterationIndicator(
 void StaggeredCoupling::resetCouplingConvergenceCriteria(
     std::vector<CouplingNodeVariant> const& coupling_nodes)
 {
-    auto is_regular_node = [](const CouplingNodeVariant& node)
+    auto const is_regular_node = [](const CouplingNodeVariant& node)
     { return std::holds_alternative<CouplingNode>(node); };
 
     for (auto& coupling_node :

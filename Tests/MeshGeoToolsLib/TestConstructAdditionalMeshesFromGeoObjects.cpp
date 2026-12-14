@@ -31,14 +31,14 @@ TEST(ConstructAdditionalMeshesFromGeoObjects, PointMesh)
             *MeshToolsLib::MeshGenerator::generateRegularHexMesh(
                 length, n_subdivisions));
 #else
-    std::unique_ptr<MeshLib::Mesh> mesh(
+    std::unique_ptr<MeshLib::Mesh> const mesh(
         MeshToolsLib::MeshGenerator::generateRegularHexMesh(length,
                                                             n_subdivisions));
 #endif
 
     // create geometry: for every mesh node exactly one point
     GeoLib::GEOObjects geometries;
-    GeoLib::Point shift(0.0, 0.0, 0.0);
+    GeoLib::Point const shift(0.0, 0.0, 0.0);
     std::string geometry_name("AllMeshNodes");
     // all points have a name
     int const points_per_edge = 10;
@@ -70,14 +70,14 @@ TEST(ConstructAdditionalMeshesFromGeoObjects, PointMeshLargeSearchRadius)
             *MeshToolsLib::MeshGenerator::generateRegularHexMesh(
                 length, n_subdivisions));
 #else
-    std::unique_ptr<MeshLib::Mesh> mesh(
+    std::unique_ptr<MeshLib::Mesh> const mesh(
         MeshToolsLib::MeshGenerator::generateRegularHexMesh(length,
                                                             n_subdivisions));
 #endif
 
     // create geometry: for every mesh node exactly one point
     GeoLib::GEOObjects geometries;
-    GeoLib::Point shift(0.0, 0.0, 0.0);
+    GeoLib::Point const shift(0.0, 0.0, 0.0);
     std::string geometry_name("AllMeshNodes");
     // all points have a name
     int const points_per_edge = 2;

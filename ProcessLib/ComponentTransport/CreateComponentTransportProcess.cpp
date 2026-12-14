@@ -125,7 +125,7 @@ std::unique_ptr<Process> createComponentTransportProcess(
     }
 
     // Check number of components for each process variable
-    auto it = std::find_if(
+    auto const it = std::find_if(
         collected_process_variables.cbegin(),
         collected_process_variables.cend(),
         [](std::reference_wrapper<ProcessLib::ProcessVariable> const& pv)
@@ -161,7 +161,7 @@ std::unique_ptr<Process> createComponentTransportProcess(
 
         if (!chemical_solver_interface)
         {
-            for (auto& pv : collected_process_variables)
+            for (auto const& pv : collected_process_variables)
             {
                 per_process_variable.emplace_back(pv);
                 process_variables.push_back(std::move(per_process_variable));
@@ -169,14 +169,15 @@ std::unique_ptr<Process> createComponentTransportProcess(
         }
         else
         {
-            auto sort_by_component =
+            auto const sort_by_component =
                 [&per_process_variable,
                  collected_process_variables](auto const& c_name)
             {
-                auto pv = std::find_if(collected_process_variables.begin(),
-                                       collected_process_variables.end(),
-                                       [&c_name](auto const& v) -> bool
-                                       { return v.get().getName() == c_name; });
+                auto const pv =
+                    std::find_if(collected_process_variables.begin(),
+                                 collected_process_variables.end(),
+                                 [&c_name](auto const& v) -> bool
+                                 { return v.get().getName() == c_name; });
 
                 if (pv == collected_process_variables.end())
                 {
@@ -241,7 +242,7 @@ std::unique_ptr<Process> createComponentTransportProcess(
         //! \ogs_file_param{prj__processes__process__ComponentTransport__non_advective_form}
         config.getConfigParameter<bool>("non_advective_form", false);
 
-    bool chemically_induced_porosity_change =
+    bool const chemically_induced_porosity_change =
         //! \ogs_file_param{prj__processes__process__ComponentTransport__chemically_induced_porosity_change}
         config.getConfigParameter<bool>("chemically_induced_porosity_change",
                                         false);

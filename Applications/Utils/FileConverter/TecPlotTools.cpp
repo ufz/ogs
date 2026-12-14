@@ -70,7 +70,7 @@ std::string_view getZonetype(std::string const& line)
     }
     start += std::size("ZONETYPE=") - 1;
 
-    auto end = line.find(',', start);
+    auto const end = line.find(',', start);
     if (end == std::string::npos)
     {
         OGS_FATAL(
@@ -219,9 +219,9 @@ int writeDataToMesh(std::string const& file_name,
         return -4;
     }
 
-    GeoLib::Point origin(0, 0, 0);
-    GeoLib::RasterHeader header{dims.first, dims.second, 1,
-                                origin,     cellsize,    -9999};
+    GeoLib::Point const origin(0, 0, 0);
+    GeoLib::RasterHeader const header{dims.first, dims.second, 1,
+                                      origin,     cellsize,    -9999};
 
     std::unique_ptr<MeshLib::Mesh> mesh(
         MeshToolsLib::RasterToMesh::convert(scalars[0].data(),
@@ -309,7 +309,8 @@ int splitFile(std::ifstream& in, std::string const& file_name)
                                 val_total);
             out << line << "\n";
             name = getName(line);
-            std::pair<std::size_t, std::size_t> dims = getDimensions(line);
+            std::pair<std::size_t, std::size_t> const dims =
+                getDimensions(line);
             val_total = dims.first * dims.second;
             val_count = 0;
             continue;
@@ -475,7 +476,7 @@ int main(int argc, char* argv[])
     cmd.add(log_level_arg);
     cmd.parse(argc, argv);
 
-    BaseLib::MPI::Setup mpi_setup(argc, argv);
+    BaseLib::MPI::Setup const mpi_setup(argc, argv);
     BaseLib::initOGSLogger(log_level_arg.getValue());
 
     if (!input_arg.isSet())

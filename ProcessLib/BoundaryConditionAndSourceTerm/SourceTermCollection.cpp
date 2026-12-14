@@ -32,7 +32,7 @@ void SourceTermCollection::integrate(const double t, GlobalVector const& x,
 {
     // For parallel computing with DDC, a partition may not have source term
     // but a nullptr is assigned to its element in _source_terms.
-    auto non_nullptr = [](std::unique_ptr<SourceTermBase> const& st)
+    auto const non_nullptr = [](std::unique_ptr<SourceTermBase> const& st)
     { return st != nullptr; };
 
     for (auto const& st : _source_terms | ranges::views::filter(non_nullptr))

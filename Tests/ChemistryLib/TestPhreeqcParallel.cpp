@@ -476,7 +476,7 @@ std::vector<std::string> calciteDissolutionRate()
 
 TEST(PhreeqcDump, PrintProducesDumpDirective)
 {
-    Dump dump("test_phreeqc_dump");
+    Dump const dump("test_phreeqc_dump");
     std::ostringstream os;
     dump.print(os, 5);
 
@@ -637,14 +637,14 @@ TEST(PhreeqcDump, ReadDumpFromStringHandlesCarriageReturn)
 
 TEST(PhreeqcInstancePool, CreateSingleInstance)
 {
-    PhreeqcInstancePool pool(phreeqc_database, 1);
+    PhreeqcInstancePool const pool(phreeqc_database, 1);
     EXPECT_EQ(pool.size(), 1);
     EXPECT_GE(pool.getInstanceForThread(0), 0);
 }
 
 TEST(PhreeqcInstancePool, CreateMultipleInstances)
 {
-    PhreeqcInstancePool pool(phreeqc_database, 4);
+    PhreeqcInstancePool const pool(phreeqc_database, 4);
     EXPECT_EQ(pool.size(), 4);
 
     // All IDs should be distinct
@@ -654,7 +654,7 @@ TEST(PhreeqcInstancePool, CreateMultipleInstances)
         ids.push_back(pool.getInstanceForThread(i));
     }
     std::sort(ids.begin(), ids.end());
-    auto last = std::unique(ids.begin(), ids.end());
+    auto const last = std::unique(ids.begin(), ids.end());
     EXPECT_EQ(std::distance(ids.begin(), last), 4)
         << "All instance IDs should be distinct";
 }
@@ -667,7 +667,8 @@ TEST(PhreeqcInstancePool, PhreeqcIOWorksWithForeignInstanceAlive)
 {
     // The pool owns destruction of foreign_id, so no separate RAII guard is
     // needed.
-    PhreeqcInstancePool foreign_pool(phreeqc_database, /*num_instances=*/1);
+    PhreeqcInstancePool const foreign_pool(phreeqc_database,
+                                           /*num_instances=*/1);
     int const foreign_id = foreign_pool.getInstanceForThread(0);
     ASSERT_GE(foreign_id, 0);
     PhreeqcInstancePool::configureForStringIO(foreign_id);

@@ -68,10 +68,10 @@ void extract1DBoundaryMeshes(MeshLib::Mesh const& mesh,
             continue;
         }
 
-        auto* node = *it;
+        auto const* node = *it;
         auto* new_node = new MeshLib::Node(*node);
-        std::vector<MeshLib::Node*> side_nodes{new_node};
-        std::vector<MeshLib::Element*> side_elements{
+        std::vector<MeshLib::Node*> const side_nodes{new_node};
+        std::vector<MeshLib::Element*> const side_elements{
             new MeshLib::Point({new_node})};
 
         MeshLib::Mesh side_mesh(side.name, side_nodes, side_elements);
@@ -287,7 +287,7 @@ int main(int argc, char* argv[])
     auto log_level_arg = BaseLib::makeLogLevelArg();
     cmd.add(log_level_arg);
     cmd.parse(argc, argv);
-    BaseLib::MPI::Setup mpi_setup(argc, argv);
+    BaseLib::MPI::Setup const mpi_setup(argc, argv);
     BaseLib::initOGSLogger(log_level_arg.getValue());
 
     const std::string eleTypeName(eleTypeArg.getValue());

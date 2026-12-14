@@ -39,7 +39,7 @@ struct Medium
     explicit Medium(std::vector<std::size_t> const& phases_)
         : property(MPL::number_of_properties)
     {
-        for (auto p : phases_)
+        for (auto const p : phases_)
         {
             phases.emplace_back(p);
         }
@@ -89,7 +89,7 @@ std::string makeProperties(std::size_t const ind,
 
     for (std::size_t p = 0; p < properties.size(); ++p)
     {
-        std::string property = makeProperty(ind + 2, p, properties[p]);
+        std::string const property = makeProperty(ind + 2, p, properties[p]);
         if ((!property.empty()) && (p != static_cast<std::size_t>(MPL::name)))
         {
             temp.push_back(property);

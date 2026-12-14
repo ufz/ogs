@@ -60,14 +60,14 @@ void AnchorTerm<GlobalDim>::integrate(const double t, GlobalVector const& x,
         auto node_local_indices = [](int const i)
         { return Eigen::seqN(i, Eigen::fix<GlobalDim>, Eigen::fix<2>); };
 
-        auto node_coords = [element](int const i)
+        auto const node_coords = [element](int const i)
         { return element->getNode(i)->asEigenVector3d(); };
         GlobalDimVector const l_original =
             (node_coords(1) - node_coords(0)).template head<GlobalDim>();
         double const l_original_norm = l_original.norm();
 
         // Displacement in the two nodes.
-        auto u = [&local_x, &node_local_indices](int const i)
+        auto const u = [&local_x, &node_local_indices](int const i)
         { return local_x(node_local_indices(i)); };
         GlobalDimVector const l = l_original + u(1) - u(0);
 

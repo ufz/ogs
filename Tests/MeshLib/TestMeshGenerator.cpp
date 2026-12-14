@@ -86,10 +86,10 @@ TEST(MeshLib, MeshGeneratorRegularHex)
         0, MathLib::sqrDist(*(msh->getNode(msh->getNumberOfNodes() - 1)),
                             *(msh2->getNode(msh->getNumberOfNodes() - 1))));
 
-    unsigned n_x(10);
-    unsigned n_y(5);
-    unsigned n_z(2);
-    double delta(1.2);
+    unsigned const n_x(10);
+    unsigned const n_y(5);
+    unsigned const n_z(2);
+    double const delta(1.2);
     std::unique_ptr<Mesh> hex_mesh(
         MeshToolsLib::MeshGenerator::generateRegularHexMesh(n_x, n_y, n_z,
                                                             delta));
@@ -104,9 +104,9 @@ TEST(MeshLib, MeshGeneratorRegularHex)
 
 TEST(MeshLib, MeshGeneratorRegularQuad)
 {
-    unsigned n_x(10);
-    unsigned n_y(5);
-    double delta(1.2);
+    unsigned const n_x(10);
+    unsigned const n_y(5);
+    double const delta(1.2);
     std::unique_ptr<Mesh> quad_mesh(
         MeshToolsLib::MeshGenerator::generateRegularQuadMesh(n_x, n_y, delta));
     ASSERT_EQ(n_x * n_y, quad_mesh->getNumberOfElements());
@@ -134,9 +134,9 @@ TEST(MeshLib, MeshGeneratorRegularPrism)
     double const l_x(10);
     double const l_y(10);
     double const l_z(8);
-    unsigned n_x(10);
-    unsigned n_y(5);
-    unsigned n_z(4);
+    unsigned const n_x(10);
+    unsigned const n_y(5);
+    unsigned const n_z(4);
     std::unique_ptr<Mesh> mesh(
         MeshToolsLib::MeshGenerator::generateRegularPrismMesh(l_x, l_y, l_z,
                                                               n_x, n_y, n_z));

@@ -56,12 +56,12 @@ int main(int argc, char* argv[])
 
     cmd.parse(argc, argv);
 
-    BaseLib::MPI::Setup mpi_setup(argc, argv);
+    BaseLib::MPI::Setup const mpi_setup(argc, argv);
     BaseLib::initOGSLogger(log_level_arg.getValue());
 
     // read the Gocad SGrid
     INFO("Start reading Gocad SGrid.");
-    FileIO::Gocad::GocadSGridReader reader(sg_file_arg.getValue());
+    FileIO::Gocad::GocadSGridReader const reader(sg_file_arg.getValue());
     INFO("End reading Gocad SGrid.");
 
     if (face_set_arg.getValue())
@@ -71,7 +71,7 @@ int main(int argc, char* argv[])
             reader, BaseLib::extractPath(sg_file_arg.getValue()));
     }
 
-    std::unique_ptr<MeshLib::Mesh> mesh(reader.getMesh());
+    std::unique_ptr<MeshLib::Mesh> const mesh(reader.getMesh());
     MeshToolsLib::MeshInformation::writePropertyVectorInformation(*mesh);
 
     INFO("Writing mesh to '{:s}'.", mesh_output_arg.getValue());

@@ -23,8 +23,8 @@ void testAsNoVerticalPlaneMesh(
 {
     std::vector<MeshLib::Element*> elements{new ElementType(element_nodes)};
 
-    std::vector<MeshLib::Node*> nodes(element_nodes.begin(),
-                                      element_nodes.end());
+    std::vector<MeshLib::Node*> const nodes(element_nodes.begin(),
+                                            element_nodes.end());
 
     std::vector<std::unique_ptr<MeshLib::Mesh>> meshes;
     meshes.push_back(std::make_unique<MeshLib::Mesh>(
@@ -48,8 +48,8 @@ void testAsVerticalPlaneMesh(const unsigned expected_space_dimension,
 {
     std::vector<MeshLib::Element*> elements{new MeshLib::Quad(element_nodes)};
 
-    std::vector<MeshLib::Node*> nodes(element_nodes.begin(),
-                                      element_nodes.end());
+    std::vector<MeshLib::Node*> const nodes(element_nodes.begin(),
+                                            element_nodes.end());
 
     std::vector<std::unique_ptr<MeshLib::Mesh>> meshes;
     meshes.push_back(std::make_unique<MeshLib::Mesh>(

@@ -42,9 +42,9 @@ public:
         Eigen::VectorXd const& anchor_cross_sectional_area,
         Eigen::VectorXd const& anchor_stiffness)
     {
-        auto bei = Eigen::Map<Eigen::VectorX<vtkIdType>>(
+        auto const bei = Eigen::Map<Eigen::VectorX<vtkIdType>>(
             bulk_element_ids.data(), bulk_element_ids.size());
-        auto pcni = Eigen::Map<Eigen::VectorX<vtkIdType>>(
+        auto const pcni = Eigen::Map<Eigen::VectorX<vtkIdType>>(
             point_cloud_node_ids.data(), point_cloud_node_ids.size());
         return {conv(natural_coordss),
                 conv(real_coordss),

@@ -56,7 +56,7 @@ int main(int argc, char* argv[])
     cmd.add(log_level_arg);
     cmd.parse(argc, argv);
 
-    BaseLib::MPI::Setup mpi_setup(argc, argv);
+    BaseLib::MPI::Setup const mpi_setup(argc, argv);
     BaseLib::initOGSLogger(log_level_arg.getValue());
 
     // read a mesh file
@@ -72,7 +72,7 @@ int main(int argc, char* argv[])
     // revise the mesh
     INFO("Simplifying the mesh...");
     MeshToolsLib::MeshRevision const rev(const_cast<MeshLib::Mesh&>(*org_mesh));
-    unsigned int minDim =
+    unsigned int const minDim =
         (minDim_arg.isSet() ? minDim_arg.getValue() : org_mesh->getDimension());
     std::unique_ptr<MeshLib::Mesh> new_mesh(
         rev.simplifyMesh("revised_mesh", eps_arg.getValue(), minDim));

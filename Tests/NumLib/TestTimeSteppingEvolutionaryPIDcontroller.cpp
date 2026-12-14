@@ -17,8 +17,9 @@ std::unique_ptr<NumLib::TimeStepAlgorithm> createTestTimeStepper(
     const char xml[])
 {
     auto ptree = Tests::readXml(xml);
-    BaseLib::ConfigTree conf(std::move(ptree), "", BaseLib::ConfigTree::onerror,
-                             BaseLib::ConfigTree::onwarning);
+    BaseLib::ConfigTree const conf(std::move(ptree), "",
+                                   BaseLib::ConfigTree::onerror,
+                                   BaseLib::ConfigTree::onwarning);
     auto const& sub_config = conf.getConfigSubtree("time_stepping");
     return NumLib::createEvolutionaryPIDcontroller(
         NumLib::parseEvolutionaryPIDcontroller(sub_config));
@@ -81,7 +82,7 @@ TEST(NumLibTimeStepping, testEvolutionaryPIDcontroller)
 
     // e_n_minus2 is filled.
     solution_error = 0.5e-3;
-    auto timestepper_dt2 = PIDStepper->next(
+    auto const timestepper_dt2 = PIDStepper->next(
         solution_error, number_iterations, previous_timestep, current_timestep);
     ASSERT_TRUE(current_timestep.isAccepted());
     NumLib::updateTimeSteps(timestepper_dt2, previous_timestep,
@@ -112,7 +113,7 @@ TEST(NumLibTimeStepping, testEvolutionaryPIDcontroller)
 
     // With e_n, e_n_minus1, e_n_minus2
     solution_error = 0.4e-3;
-    auto timestepper_dt4 = PIDStepper->next(
+    auto const timestepper_dt4 = PIDStepper->next(
         solution_error, number_iterations, previous_timestep, current_timestep);
     ASSERT_TRUE(current_timestep.isAccepted());
     NumLib::updateTimeSteps(timestepper_dt4, previous_timestep,

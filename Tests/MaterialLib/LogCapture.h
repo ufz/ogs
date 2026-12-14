@@ -22,7 +22,8 @@ class LogCapture final
 public:
     LogCapture() : previous_(BaseLib::console)
     {
-        auto sink = std::make_shared<spdlog::sinks::ostream_sink_st>(stream_);
+        auto const sink =
+            std::make_shared<spdlog::sinks::ostream_sink_st>(stream_);
         BaseLib::console =
             std::make_shared<spdlog::logger>("test capture", sink);
         BaseLib::console->set_level(spdlog::level::warn);

@@ -300,14 +300,14 @@ FlowAndTemperatureControl createAdvancedBuildingPower(
             createCoolingVariant(cooling_config, parameters, curves));
         cooling = true;
     }
-    auto key = std::make_tuple(heating, hot_water, cooling);
+    auto const key = std::make_tuple(heating, hot_water, cooling);
 
-    auto it = advancedBuildingPower.find(key);
+    auto const it = advancedBuildingPower.find(key);
     if (it == advancedBuildingPower.end())
         OGS_FATAL(
             "AdvancedBuildingPower combination is not "
             "implemented.");
-    auto factory = it->second;
+    auto const factory = it->second;
 
     return factory(building_heating_curves,
                    building_hot_water_curves,

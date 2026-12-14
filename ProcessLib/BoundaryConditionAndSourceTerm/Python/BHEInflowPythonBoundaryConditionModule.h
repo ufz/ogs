@@ -12,5 +12,5 @@ namespace ProcessLib
 {
 //! Creates BHE Inflow Python bindings for the Python BC class.
 OGS_EXPORT_SYMBOL void bheInflowpythonBindBoundaryCondition(
-    pybind11::module& m);
+    pybind11::module const& m);
 }  // namespace ProcessLib
