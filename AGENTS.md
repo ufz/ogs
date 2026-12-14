@@ -50,6 +50,9 @@ Every process must have:
   `ctest -LE large` takes hours; run it for changes to processes or shared
   infrastructure.
 - Always run ctests from release build.
+- Build: `cmake --build ../build/<preset> --target <t> -j N -- -l <load>`;
+  ninja's own options go after `--`. Building `testrunner` also builds
+  `vtkdiff`, `xdmfdiff` and `ogs_test_dlopen`, which the ctests call.
 - Python-based (`.py`) notebook tests (require `release-all` preset) also based
   on ctest, prefixed with `nb-`
 - Check `.clang-format`, `.clang-tidy` for linting rules
