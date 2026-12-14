@@ -53,10 +53,32 @@ Every process must have:
 - Build: `cmake --build ../build/<preset> --target <t> -j N -- -l <load>`;
   ninja's own options go after `--`. Building `testrunner` also builds
   `vtkdiff`, `xdmfdiff` and `ogs_test_dlopen`, which the ctests call.
-- Python-based (`.py`) notebook tests (require `release-all` preset) also based
-  on ctest, prefixed with `nb-`
+- Benchmark ctests are named after the project file's path below `Tests/Data`,
+  not after the process: `ogs-<path>/<prj>[-omp]`, e.g. SmallDeformation's are
+  under `ogs-Mechanics/`. Registered by `OgsTest()`, `AddTest()` and
+  `NotebookTest()` (`scripts/cmake/test/`) in `ProcessLib/<X>/Tests.cmake`.
+- `ctest -N` lists about 1000 tests in a `release` tree, about 1200 with
+  `OGS_USE_PIP=ON`. About 300 means the tree was configured without the
+  benchmarks: run `cmake --preset <preset>` again before trusting a `-R`
+  selection.
+- `testrunner` without a filter runs all unit tests in under a minute.
+  `--gtest_filter` patterns are separated by `:`. A filter that matches
+  nothing prints `PASSED 0 tests` and exits 0: check the count.
+- Python-based (`.py`) notebook tests are ctests prefixed with `nb-`; they and
+  the `pytest` ctest need `OGS_USE_PIP=ON` (`release-all` preset, or `release`
+  with `-DOGS_USE_PIP=ON` to skip MFront). Without it `NotebookTest()`
+  registers nothing.
+- `web/` changes: `cmake --build ../build/<preset> -t web` builds the site
+  (yarn, no C++ build) into `../build/<preset>/web/public`.
 - Check `.clang-format`, `.clang-tidy` for linting rules
-- Use `pre-commit` to lint changes
+- Lint as CI does (`scripts/ci/jobs/pre-commit.yml`; CI jobs live in
+  `scripts/ci/jobs/*.yml`, included from `.gitlab-ci.yml` and
+  `scripts/ci/pipelines/*.yml`):
+  `python3 scripts/ci/check-configuration.py`;
+  `SKIP=git-diff-check pre-commit run --from-ref <base> --to-ref HEAD`;
+  `CI_MERGE_REQUEST_DIFF_BASE_SHA=<base> pre-commit run --hook-stage manual
+  clang-format`; `scripts/ci/check-merge-request-commits.sh <base>`. CI pins
+  `uvx pre-commit==$PRE_COMMIT_VERSION`.
 
 ## Documentation
 
