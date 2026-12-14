@@ -622,6 +622,7 @@ MeshLib::Mesh* createMesh(std::ifstream& in, DataType type,
 {
     std::vector<MeshLib::Node*> nodes;
     std::vector<MeshLib::Element*> elems;
+    // NOLINTNEXTLINE(misc-const-correctness) modified by the parser
     std::map<std::size_t, std::size_t> node_id_map;
     INFO("Parsing {:s} {:s}.", dataType2ShortString(type), mesh_name);
     bool return_val;
