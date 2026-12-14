@@ -42,7 +42,7 @@ void assembleOneElement(const std::size_t mesh_item_id,
     local_assembler.assemble(t, dt, local_x, local_x_prev, local_M_data,
                              local_K_data, local_b_data);
 
-    cache.add(local_M_data, local_K_data, local_b_data, std::move(indices));
+    cache.add(local_M_data, local_K_data, local_b_data, indices);
 }
 
 void assembleForStaggeredSchemeOneElement(

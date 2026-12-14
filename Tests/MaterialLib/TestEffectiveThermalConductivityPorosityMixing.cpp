@@ -360,8 +360,7 @@ TEST(MaterialPropertyLib, EffectiveThermalConductivityPorosityMixingRot90deg)
         "</properties>"
         "</medium>";
 
-    auto const& medium =
-        Tests::createTestMaterial(std::move(m), 3, &coordinate_system);
+    auto const& medium = Tests::createTestMaterial(m, 3, &coordinate_system);
 
     MaterialPropertyLib::VariableArray variable_array;
     ParameterLib::SpatialPosition const pos;

@@ -100,7 +100,7 @@ std::unique_ptr<BoundaryCondition> createReleaseNodalForce(
     // Create local DOF table from the BC mesh subset for the given variable
     // and component ids.
     auto dof_table_boundary = dof_table_bulk.deriveBoundaryConstrainedMap(
-        variable_id, std::move(component_ids), std::move(bc_mesh_subset));
+        variable_id, component_ids, std::move(bc_mesh_subset));
 
     ParameterLib::SpatialPosition pos;
     pos.setNodeID(0);
