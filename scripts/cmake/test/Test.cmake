@@ -58,6 +58,28 @@ include(${CMAKE_CURRENT_SOURCE_DIR}/scripts/cmake/test/AddTest.cmake)
 include(${CMAKE_CURRENT_SOURCE_DIR}/scripts/cmake/test/OgsTest.cmake)
 include(${CMAKE_CURRENT_SOURCE_DIR}/scripts/cmake/test/NotebookTest.cmake)
 
+if(Python_EXECUTABLE)
+    # Build frontends may remove their isolated Python environment after
+    # configure.
+    execute_process(
+        COMMAND
+            "${Python_EXECUTABLE}" -c
+            "import sys; print(getattr(sys, '_base_executable', sys.executable))"
+        OUTPUT_VARIABLE _test_python
+        OUTPUT_STRIP_TRAILING_WHITESPACE COMMAND_ERROR_IS_FATAL ANY
+    )
+    add_test(
+        NAME cmake-test-notebook-logs
+        COMMAND
+            "${_test_python}"
+            "${PROJECT_SOURCE_DIR}/scripts/cmake/test/test_notebook_logs.py"
+            "${CMAKE_COMMAND}" "${CMAKE_CTEST_COMMAND}"
+    )
+    set_tests_properties(
+        cmake-test-notebook-logs PROPERTIES LABELS "default;small"
+    )
+endif()
+
 # Check notebook testrunner
 NotebookTest(
     NOTEBOOKFILE
