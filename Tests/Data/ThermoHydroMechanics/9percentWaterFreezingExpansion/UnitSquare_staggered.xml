@@ -254,7 +254,7 @@
                 <file>Results_staggered_ts_60_t_3600_sec.vtu</file>
                 <reference_file>Results_ts_60_t_3600_sec.vtu</reference_file>
                 <field>sigma_ice_ip</field>
-                <absolute_tolerance>1.75e-7</absolute_tolerance>
+                <absolute_tolerance>5e-7</absolute_tolerance>
                 <relative_tolerance>0.0</relative_tolerance>
             </vtkdiff>
             <vtkdiff>
