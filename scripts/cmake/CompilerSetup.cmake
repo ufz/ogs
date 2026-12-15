@@ -3,14 +3,35 @@ set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-# Set compiler helper variables
-if((CMAKE_CXX_COMPILER_ID MATCHES "Clang") OR (CMAKE_CXX_COMPILER_ID MATCHES
-                                               "IntelLLVM")
-)
+if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|IntelLLVM")
     set(COMPILER_IS_CLANG TRUE)
+    if(CMAKE_CXX_COMPILER_ID STREQUAL "AppleClang")
+        set(_minimum_compiler_version ${ogs.minimum_version.apple_clang})
+    else()
+        set(_minimum_compiler_version ${ogs.minimum_version.clang})
+    endif()
 elseif(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
     set(COMPILER_IS_GCC TRUE)
+    # The manylinux 2.28 image currently provides GCC 14.2.
+    if(LINUX AND OGS_BUILD_WHEEL)
+        set(_minimum_compiler_version 14.2.0)
+    else()
+        set(_minimum_compiler_version ${ogs.minimum_version.gcc})
+    endif()
+elseif(MSVC)
+    set(_minimum_compiler_version ${ogs.minimum_version.msvc.compiler})
 endif()
+
+if(DEFINED _minimum_compiler_version AND CMAKE_CXX_COMPILER_VERSION
+                                         VERSION_LESS _minimum_compiler_version
+)
+    message(
+        FATAL_ERROR
+            "${CMAKE_CXX_COMPILER_ID} ${_minimum_compiler_version} or newer is required. "
+            "Found ${CMAKE_CXX_COMPILER_VERSION} at ${CMAKE_CXX_COMPILER}."
+    )
+endif()
+unset(_minimum_compiler_version)
 
 if(APPLE AND CMAKE_SYSTEM_PROCESSOR STREQUAL "arm64")
     set(APPLE_ARM TRUE)
@@ -22,27 +43,18 @@ if(COMPILER_IS_GCC OR COMPILER_IS_CLANG OR CMAKE_CXX_COMPILER_ID STREQUAL
 )
 
     # Exclude Eigen, system headers, and CPM dependencies from code coverage.
-    function(_ogs_add_coverage_exclusions)
-        if(NOT OGS_COVERAGE)
-            return()
-        endif()
-
-        set(coverage_excludes
+    if(OGS_COVERAGE)
+        add_compile_options(
             $<$<COMPILE_LANGUAGE:CXX>:-fprofile-exclude-files=/usr/include/.*>
             $<$<COMPILE_LANGUAGE:CXX>:-fprofile-exclude-files=.*/_deps/.*>
         )
         if(CPM_SOURCE_CACHE)
             string(REPLACE "/" "\\/" cpm_cache_regex "${CPM_SOURCE_CACHE}")
-            list(
-                APPEND
-                coverage_excludes
+            add_compile_options(
                 $<$<COMPILE_LANGUAGE:CXX>:-fprofile-exclude-files=${cpm_cache_regex}/.*>
             )
         endif()
-        add_compile_options(${coverage_excludes})
-    endfunction()
-
-    _ogs_add_coverage_exclusions()
+    endif()
 
     # Profiling
     if(OGS_PROFILE)
@@ -70,16 +82,6 @@ if(COMPILER_IS_GCC OR COMPILER_IS_CLANG OR CMAKE_CXX_COMPILER_ID STREQUAL
     endif()
 
     if(COMPILER_IS_GCC)
-        set(_ogs_minimum_gcc ${ogs.minimum_version.gcc})
-        # The manylinux 2.28 image currently provides GCC 14.2.
-        if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND OGS_BUILD_WHEEL)
-            set(_ogs_minimum_gcc 14.2.0)
-        endif()
-        if(CMAKE_CXX_COMPILER_VERSION VERSION_LESS ${_ogs_minimum_gcc})
-            message(FATAL_ERROR "Aborting: GCC ${_ogs_minimum_gcc} is \
-                    required! Found version ${CMAKE_CXX_COMPILER_VERSION}."
-            )
-        endif()
         add_compile_options($<$<COMPILE_LANGUAGE:CXX>:-fext-numeric-literals>)
         # GCC versions reporting false positives from inlined Eigen code despite
         # Eigen being a SYSTEM include. Listed explicitly so that fixed future
@@ -105,8 +107,7 @@ if(COMPILER_IS_GCC OR COMPILER_IS_CLANG OR CMAKE_CXX_COMPILER_ID STREQUAL
                 add_compile_options(
                     $<$<COMPILE_LANGUAGE:CXX>:-Wno-stringop-overread>
                 )
-            endif()
-            if(CMAKE_CXX_COMPILER_VERSION VERSION_GREATER_EQUAL 15)
+            else()
                 add_compile_options(
                     $<$<COMPILE_LANGUAGE:CXX>:-Wno-maybe-uninitialized>
                 )
@@ -122,91 +123,53 @@ if(COMPILER_IS_GCC OR COMPILER_IS_CLANG OR CMAKE_CXX_COMPILER_ID STREQUAL
         endif()
     endif()
 
-    if(COMPILER_IS_CLANG)
-        if(CMAKE_CXX_COMPILER_ID MATCHES "AppleClang")
-            if(CMAKE_CXX_COMPILER_VERSION VERSION_LESS
-               ${ogs.minimum_version.apple_clang}
-            )
-                message(
-                    FATAL_ERROR
-                        "Aborting: Apple Clang ${ogs.minimum_version.apple_clang} \
-                    is required! Found version ${CMAKE_CXX_COMPILER_VERSION}. Update Xcode!"
-                )
-            endif()
-        else()
-            if(CMAKE_CXX_COMPILER_VERSION VERSION_LESS
-               ${ogs.minimum_version.clang}
-            )
-                message(
-                    FATAL_ERROR "Aborting: Clang ${ogs.minimum_version.clang} \
-                    is required! Found version ${CMAKE_CXX_COMPILER_VERSION}"
-                )
-            endif()
-        endif()
-    endif()
-
     if(CMAKE_CXX_COMPILER_ID STREQUAL "Intel")
         # Use highest instruction set available on the compilation host
         # processor
         add_compile_options(-xHOST)
     endif()
 
-    # Linker detection: prefer mold > lld > gold > regular OR set manually
-    set(OGS_LINKER "" CACHE STRING "Preferred linker (mold|lld|gold|default)")
-    set_property(CACHE OGS_LINKER PROPERTY STRINGS mold lld gold default)
-
-    if(NOT OGS_LINKER)
-        foreach(linker mold lld gold)
+    # Verify the version output as some compiler wrappers ignore -fuse-ld.
+    if(NOT OGS_LINKER AND NOT CMAKE_LINKER_TYPE)
+        set(_linker default)
+        foreach(candidate IN ITEMS mold lld gold)
+            if(OGS_BUILD_WHEEL AND candidate STREQUAL "gold")
+                continue()
+            endif()
             execute_process(
-                COMMAND ${CMAKE_CXX_COMPILER} -fuse-ld=${linker} -Wl,--version
+                COMMAND "${CMAKE_CXX_COMPILER}" -fuse-ld=${candidate}
+                        -Wl,--version
                 RESULT_VARIABLE _res
                 OUTPUT_VARIABLE _linker_version
                 ERROR_QUIET
             )
-
-            if(_res EQUAL 0)
-                if(linker STREQUAL "lld" AND _linker_version MATCHES "LLD")
-                    set(OGS_LINKER lld CACHE STRING "" FORCE)
-                    break()
-                elseif(linker STREQUAL "gold" AND _linker_version MATCHES
-                                                  "GNU gold"
-                       AND NOT OGS_BUILD_WHEEL
-                )
-                    set(OGS_LINKER gold CACHE STRING "" FORCE)
-                    break()
-                elseif(linker STREQUAL "mold" AND _linker_version MATCHES
-                                                  "mold"
-                )
-                    set(OGS_LINKER mold CACHE STRING "" FORCE)
-                    break()
-                endif()
+            string(TOLOWER "${_linker_version}" _linker_version)
+            if(_res EQUAL 0 AND _linker_version MATCHES "${candidate}")
+                set(_linker "${candidate}")
+                break()
             endif()
         endforeach()
-
-        if(NOT OGS_LINKER)
-            set(OGS_LINKER default CACHE STRING "" FORCE)
-        endif()
+        set(CACHE{OGS_LINKER} TYPE STRING FORCE VALUE "${_linker}")
     endif()
+    set(OGS_LINKER "" CACHE STRING "Preferred linker")
+    set_property(CACHE OGS_LINKER PROPERTY STRINGS mold lld gold default)
 
     if(OGS_LINKER AND NOT OGS_LINKER STREQUAL "default")
-        add_link_options(-fuse-ld=${OGS_LINKER})
+        string(TOUPPER "${OGS_LINKER}" _linker_type)
+        if(DEFINED CMAKE_CXX_USING_LINKER_${_linker_type}
+           AND DEFINED CMAKE_C_USING_LINKER_${_linker_type}
+        )
+            set(CMAKE_LINKER_TYPE "${_linker_type}")
+        else()
+            # Preserve custom linker paths and toolchains without CMake
+            # mappings.
+            add_link_options(-fuse-ld=${OGS_LINKER})
+        endif()
         message(STATUS "Using ${OGS_LINKER} linker")
-    else()
-        message(STATUS "Using default system linker")
     endif()
 endif()
 
 if(MSVC)
-    if(CMAKE_CXX_COMPILER_VERSION VERSION_LESS
-       ${ogs.minimum_version.msvc.compiler}
-    )
-        message(
-            FATAL_ERROR
-                "Aborting: Visual Studio compiler \
-            ${ogs.minimum_version.msvc.compiler} is required. Found version \
-            ${CMAKE_CXX_COMPILER_VERSION}."
-        )
-    endif()
     if(MSVC_TOOLSET_VERSION LESS ${ogs.minimum_version.msvc.toolset})
         message(
             FATAL_ERROR
@@ -218,7 +181,7 @@ if(MSVC)
     endif()
     if(OGS_CPU_ARCHITECTURE STREQUAL "native")
         set(CPU_FLAGS /favor:blend)
-    else()
+    elseif(OGS_CPU_ARCHITECTURE)
         set(CPU_FLAGS /favor:${OGS_CPU_ARCHITECTURE})
     endif()
     add_compile_options(
@@ -241,7 +204,9 @@ if(MSVC)
         NOMINMAX
         BOOST_CONFIG_SUPPRESS_OUTDATED_MESSAGE # when VC is newer than Boost
     )
-    set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} /ignore:4099")
+    add_link_options(
+        "$<$<STREQUAL:$<TARGET_PROPERTY:TYPE>,EXECUTABLE>:/ignore:4099>"
+    )
 
     # Use Multi-ToolTask scheduler
     if(NOT CMAKE_VS_GLOBALS MATCHES "(^|;)UseMultiToolTask=")
