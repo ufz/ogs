@@ -8,13 +8,6 @@ function(ogs_import_headers target)
     target_include_directories(${target} SYSTEM INTERFACE ${ARGN})
 endfunction()
 
-if(NOT GUIX_BUILD AND NOT CPM_SOURCE_CACHE)
-    message(
-        WARNING "CPM_SOURCE_CACHE is not set. We highly recommend to set it, "
-                "see https://www.opengeosys.org/docs/devguide/packages/cpm/."
-    )
-endif()
-
 if(OGS_BUILD_TESTING)
     if(GUIX_BUILD)
         find_package(GTest REQUIRED)
@@ -188,17 +181,6 @@ if(OGS_USE_MFRONT)
         add_library(MFrontGenericInterface ALIAS mgis::MFrontGenericInterface)
     else()
         set(CMAKE_REQUIRE_FIND_PACKAGE_TFEL TRUE)
-        # Patch only works when CPM_SOURCE_CACHE is set. Following conditional
-        # logic can be removed if
-        # https://github.com/cpm-cmake/CPM.cmake/issues/577 is resolved.
-        if(NOT CPM_SOURCE_CACHE)
-            message(
-                FATAL_ERROR
-                    "CPM_SOURCE_CACHE not set but is required when "
-                    "patched third-party libraries are used, see "
-                    "https://www.opengeosys.org/docs/devguide/packages/cpm/."
-            )
-        endif()
         if(OGS_CPU_ARCHITECTURE STREQUAL "generic")
             set(_enable_portable_build_option "enable-portable-build ON")
         endif()

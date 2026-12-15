@@ -44,7 +44,8 @@ shared `CPM_SOURCE_CACHE` outside that directory, they live under
 `$CPM_SOURCE_CACHE/_ext/<package>/<hash>`. The key includes the generator,
 build type, compiler paths and versions, and external project arguments.
 For example, serial and MPI builds can share downloaded sources while keeping
-their compiled libraries separate.
+their compiled libraries separate. Without a shared cache, CPM keeps patched
+sources in `_deps/sources` under the build directory.
 
 After an interrupted build, run the same configure command again. CMake records
 a successful installation only after the external build completes.
