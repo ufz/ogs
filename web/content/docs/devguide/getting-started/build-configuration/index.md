@@ -22,20 +22,29 @@ To separate source code from generated files such as compiled libraries, executa
 
 ## Configure with CMake
 
-For configuring a build the open source tool [CMake](http://www.cmake.org) is used. `CMakeLists.txt` files replace traditional Makefiles or IDE project files.
+Use [CMake](https://cmake.org/) {{< dataFile "versions.minimum_version.cmake" >}}
+or newer. Check the version and list the presets available on your platform
+from the repository root.
 
-We provide CMake configuration presets defined in [CMakePresets.json](https://gitlab.opengeosys.org/ogs/ogs/-/blob/master/CMakePresets.json) for simple build configuration! Otherwise see [Configure manually](#option-configure-manually)). See the following table for commonly used presets:
+```bash
+cmake --version
+cmake --list-presets
+```
+
+The [project presets](https://gitlab.opengeosys.org/ogs/ogs/-/blob/master/CMakePresets.json)
+cover the most common configurations. You can also
+[configure manually](#option-configure-manually).
 
 ### Available CMake presets
 
 <!-- vale off -->
 
-|               | Ninja[^1]     | Visual Studio    |
-| ------------- | ------------- | ---------------- |
-| CLI Release   | release       | msvc-release     |
-| CLI Debug     | debug         | msvc-debug       |
-| GUI Release   | release-gui   | msvc-release-gui |
-| GUI Debug     | debug-gui     | msvc-debug-gui   |
+|                   | Ninja[^1]     | Visual Studio    |
+| ----------------- | ------------- | ---------------- |
+| CLI Release       | release       | msvc-release     |
+| CLI Debug         | debug         | msvc-debug       |
+| GUI Release       | release-gui   | msvc-release-gui |
+| GUI Debug         | debug-gui     | msvc-debug-gui   |
 | PETSc Release[^2] | release-petsc | -                |
 | PETSc Debug[^2]   | debug-petsc   | -                |
 
@@ -128,7 +137,8 @@ Use the [Windows Terminal](https://apps.microsoft.com/detail/9N0DX20HK701) for a
 
 ## Option: Configure manually
 
-If you cannot use CMake presets (e.g. when your CMake installation does not support it) manually create a build directory and run CMake from within with all required parameters, e.g:
+To configure without a preset, create a build directory and pass the required
+options explicitly.
 
 ```bash
 # in ogs source-directory
