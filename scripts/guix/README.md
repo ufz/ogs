@@ -47,7 +47,7 @@ cmake --preset release -DOGS_TEST_USE_PATH=ON \
 
 # Run CTest against the same build directory, within the Guix environment.
 guix time-machine -C scripts/guix/channels.scm -- \
-  shell --rebuild-cache -m scripts/guix/manifest-serial.scm cmake -- \
+  shell --rebuild-cache -m scripts/guix/manifest-serial.scm cmake-minimal@4 -- \
   ctest --test-dir ../build/guix-test -LE large --output-on-failure -j 8
 ```
 

@@ -1,6 +1,5 @@
 # ---- OGS-6 Project ----
-cmake_minimum_required(VERSION 3.31)
-cmake_policy(SET CMP0155 OLD) # Disable module import scanning.
+cmake_minimum_required(VERSION 4.2)
 
 if(APPLE AND NOT (DEFINED CMAKE_OSX_DEPLOYMENT_TARGET
                   OR DEFINED ENV{MACOSX_DEPLOYMENT_TARGET})
@@ -15,12 +14,17 @@ endif()
 
 project(OGS-6)
 
+# OGS does not use C++ modules.
+if(NOT DEFINED CMAKE_CXX_SCAN_FOR_MODULES)
+    set(CMAKE_CXX_SCAN_FOR_MODULES OFF)
+endif()
+
 include(scripts/cmake/CMakeSetup.cmake)
 include(ParseCMakeArgs)
 include(Options)
 
-include(scripts/cmake/UseCompilerCache.cmake)
 if(NOT OGS_DISABLE_COMPILER_CACHE)
+    include(UseCompilerCache)
     useCompilerCache()
 endif()
 # Suppress dev-warning in CPMFindPackage(NAME Boost)
@@ -37,7 +41,6 @@ include(GitSetup)
 include(GuixSetup)
 include(PythonSetup)
 include(ProcessesSetup)
-include(ProjectSetup)
 include(Functions)
 include(CompilerSetup)
 include(JobPools)
@@ -100,8 +103,10 @@ list(REMOVE_ITEM _OGS_EXECUTABLES testrunner SWMMConverter)
 
 if(OGS_BUILD_WHEEL)
     execute_process(
-        COMMAND ${Python_EXECUTABLE} scripts/python/compare_binaries.py
-                "${_OGS_EXECUTABLES}" ECHO_OUTPUT_VARIABLE ECHO_ERROR_VARIABLE
+        COMMAND
+            "${Python_EXECUTABLE}"
+            "${PROJECT_SOURCE_DIR}/scripts/python/compare_binaries.py"
+            "${_OGS_EXECUTABLES}" ECHO_OUTPUT_VARIABLE ECHO_ERROR_VARIABLE
         RESULT_VARIABLE result
     )
     if(NOT result EQUAL 0)
