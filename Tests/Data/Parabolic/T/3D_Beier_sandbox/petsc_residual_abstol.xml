@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff>
+    <!-- PETSc sets Dirichlet rows to 1 instead of keeping the diagonal
+         entry, so the initial residual is much smaller than with Eigen and
+         the residual floor of about 2e-9 never reaches reltol 1e-10. -->
+    <add sel="/*/time_loop/processes/process/convergence_criterion">
+        <abstol>1e-8</abstol>
+    </add>
+</OpenGeoSysProjectDiff>
