@@ -1,0 +1,10 @@
+diff --git a/ThirdParty/loguru/vtkloguru/CMakeLists.txt b/ThirdParty/loguru/vtkloguru/CMakeLists.txt
+index a0810a2f29..4947655af5 100644
+--- a/ThirdParty/loguru/vtkloguru/CMakeLists.txt
++++ b/ThirdParty/loguru/vtkloguru/CMakeLists.txt
+@@ -35,3 +35,5 @@ vtk_module_link(VTK::loguru PRIVATE Threads::Threads)
+ if (loguru_have_stacktraces)
+   vtk_module_link(VTK::loguru PRIVATE ${CMAKE_DL_LIBS})
+ endif ()
++
++set_target_properties(loguru PROPERTIES CXX_VISIBILITY_PRESET default)

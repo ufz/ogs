@@ -12,8 +12,8 @@ cmake_minimum_required(VERSION 4.2)
 project(Probe NONE)
 include("@CMAKE_CURRENT_LIST_DIR@/../BuildExternalProject.cmake")
 set(CPM_SOURCE_CACHE "${PROJECT_SOURCE_DIR}/cache")
-BuildExternalProject(Dummy SKIP_FIND SOURCE_DIR "${PROJECT_SOURCE_DIR}/dummy"
-    BUILD_ALWAYS ON CMAKE_ARGS -DCMAKE_INSTALL_PREFIX=<INSTALL_DIR> "-DVALUE=one argument")
+BuildExternalProject(Dummy SOURCE_DIR "${PROJECT_SOURCE_DIR}/dummy"
+    BUILD_ALWAYS ON CMAKE_ARGS -DCMAKE_INSTALL_PREFIX=<INSTALL_DIR> "-DVALUE=one argument" "-DBRACKET=[a]=")
 ]=]
     @ONLY
 )
@@ -24,6 +24,9 @@ cmake_minimum_required(VERSION 4.2)
 project(Dummy NONE)
 if(NOT VALUE STREQUAL "one argument")
     message(FATAL_ERROR "Argument was split")
+endif()
+if(NOT BRACKET STREQUAL "[a]=")
+    message(FATAL_ERROR "Argument was cut at a bracket")
 endif()
 if(NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/retry")
     file(TOUCH "${CMAKE_CURRENT_SOURCE_DIR}/retry")

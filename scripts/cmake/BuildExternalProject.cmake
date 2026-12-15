@@ -3,7 +3,7 @@
 function(BuildExternalProject target)
     # CACHE_KEY identifies dependencies discovered by the caller. Only forward
     # ExternalProject arguments, preserving spaces and literal CMake syntax.
-    cmake_parse_arguments(PARSE_ARGV 1 arg "SKIP_FIND" "CACHE_KEY" "")
+    cmake_parse_arguments(PARSE_ARGV 1 arg "" "CACHE_KEY" "")
     set(arguments "")
     foreach(value IN LISTS arg_UNPARSED_ARGUMENTS)
         set(delimiter "=")
@@ -83,17 +83,5 @@ ${arguments})
                                                   COMMAND_ERROR_IS_FATAL ANY
         )
         file(WRITE "${stamp}" "${key}")
-    endif()
-
-    if(NOT arg_SKIP_FIND)
-        list(PREPEND CMAKE_PREFIX_PATH "${build_dir}")
-        find_package(${target} MODULE QUIET)
-        if(NOT ${target}_FOUND)
-            # A previous cache key may still be in the parent CMakeCache.
-            set(${target}_DIR "${target}_DIR-NOTFOUND")
-            find_package(
-                ${target} CONFIG REQUIRED PATHS "${build_dir}" NO_DEFAULT_PATH
-            )
-        endif()
     endif()
 endfunction()

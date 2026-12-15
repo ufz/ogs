@@ -10,8 +10,29 @@ set(OGS_EXTERNAL_DEPENDENCIES_CACHE ""
     CACHE PATH "Directory containing source archives of external dependencies."
 )
 
-set(_defaultCMakeArgs "-DCMAKE_INSTALL_PREFIX=<INSTALL_DIR>")
-if(CCACHE_EXECUTABLE)
+# An explicit archive takes precedence over system discovery. Otherwise the Git
+# checkout is only used when requested or the system package is missing.
+function(ogs_external_source package archive repository tag)
+    option(OGS_BUILD_${package} "Build ${package} locally (use a clean cache)"
+           OFF
+    )
+    set(path "${OGS_EXTERNAL_DEPENDENCIES_CACHE}/${archive}")
+    if(OGS_EXTERNAL_DEPENDENCIES_CACHE AND EXISTS "${path}")
+        set(${package}_SOURCE URL "${path}" PARENT_SCOPE)
+        set(OGS_BUILD_${package} ON PARENT_SCOPE)
+    else()
+        set(${package}_SOURCE GIT_REPOSITORY "${repository}" GIT_TAG "${tag}"
+            PARENT_SCOPE
+        )
+    endif()
+endfunction()
+
+set(_EXT_LIBS "")
+set(_defaultCMakeArgs "-DCMAKE_INSTALL_PREFIX=<INSTALL_DIR>"
+                      "-DCMAKE_BUILD_TYPE=${CMAKE_BUILD_TYPE}"
+)
+
+if(CCACHE_EXECUTABLE AND NOT OGS_DISABLE_COMPILER_CACHE)
     list(APPEND _defaultCMakeArgs
          "-DCMAKE_C_COMPILER_LAUNCHER=${CCACHE_EXECUTABLE}"
          "-DCMAKE_CXX_COMPILER_LAUNCHER=${CCACHE_EXECUTABLE}"
@@ -35,23 +56,19 @@ if(MSVC)
     list(APPEND _defaultCMakeArgs "-DCMAKE_CXX_COMPILER=cl.exe"
          "-DCMAKE_C_COMPILER=cl.exe"
     )
+else()
+    list(APPEND _defaultCMakeArgs "-DCMAKE_C_COMPILER=${CMAKE_C_COMPILER}"
+         "-DCMAKE_CXX_COMPILER=${CMAKE_CXX_COMPILER}"
+    )
 endif()
 
 if(OGS_USE_MFRONT)
-    option(OGS_BUILD_TFEL
-           "Build TFEL locally. Needs to be set with a clean cache!" OFF
-    )
-    set(_tfel_source
-        GIT_REPOSITORY
-        https://github.com/${ogs.minimum_version.tfel-repo}/tfel.git GIT_TAG
+    ogs_external_source(
+        TFEL tfel-rliv-${ogs.minimum_version.tfel-rliv}.zip
+        https://github.com/${ogs.minimum_version.tfel-repo}/tfel.git
         rliv-${ogs.minimum_version.tfel-rliv}
     )
-    set(_tfel_source_file
-        ${OGS_EXTERNAL_DEPENDENCIES_CACHE}/tfel-rliv-${ogs.minimum_version.tfel-rliv}.zip
-    )
-    if(EXISTS ${_tfel_source_file})
-        set(_tfel_source URL ${_tfel_source_file})
-    elseif(NOT OGS_BUILD_TFEL)
+    if(NOT OGS_BUILD_TFEL AND NOT build_dir_TFEL)
         find_program(MFRONT mfront)
         if(CONDA_BUILD)
             set(TFELHOME $ENV{CONDA_PREFIX})
@@ -114,15 +131,13 @@ if(OGS_USE_MFRONT)
         endif()
 
         BuildExternalProject(
-            TFEL ${_tfel_source} CACHE_KEY
-            "Boost=${Boost_VERSION};${Boost_DIR};${Boost_INCLUDE_DIR}"
-            CMAKE_ARGS "-DCMAKE_BUILD_TYPE=${CMAKE_BUILD_TYPE}"
-                       "-DBUILD_SHARED_LIBS=OFF"
+            TFEL ${TFEL_SOURCE}
+            CACHE_KEY "Boost=${Boost_VERSION};${Boost_DIR};${Boost_INCLUDE_DIR}"
+            CMAKE_ARGS "-DBUILD_SHARED_LIBS=OFF"
                        "-DCMAKE_POSITION_INDEPENDENT_CODE=ON"
                        "-Denable-testing=OFF"
                        ${_defaultCMakeArgs}
-                       "${_tfel_cmake_args}"
-                       SKIP_FIND
+                       ${_tfel_cmake_args}
         )
         message(
             STATUS
@@ -144,11 +159,7 @@ if(OGS_USE_MFRONT)
 endif()
 
 if(OGS_USE_PETSC)
-    option(OGS_BUILD_PETSC
-           "Build PETSc locally. Needs to be set with a clean cache!" OFF
-    )
-    # Force CMake to accept a given PETSc configuration in case the failure of
-    # MPI tests. This may cause the compilation broken.
+    # Allow cross builds to bypass the MPI executable probe.
     option(FORCE_PETSC_EXECUTABLE_RUNS
            "Force CMake to accept a given PETSc configuration" ON
     )
@@ -166,40 +177,40 @@ if(OGS_USE_PETSC)
 
     # On Python 3.13 this fix is needed:
     # https://gitlab.com/petsc/petsc/-/merge_requests/7790
-    if(Python_VERSION GREATER_EQUAL 3.13)
+    if(Python_VERSION VERSION_GREATER_EQUAL 3.13)
         if(3.22.4 VERSION_GREATER ${ogs.minimum_version.petsc})
             set(ogs.minimum_version.petsc 3.22.4)
         endif()
     endif()
 
-    set(_petsc_source GIT_REPOSITORY https://gitlab.com/petsc/petsc.git GIT_TAG
-                      v${ogs.minimum_version.petsc}
+    ogs_external_source(
+        PETSC petsc-v${ogs.minimum_version.petsc}.zip
+        https://gitlab.com/petsc/petsc.git v${ogs.minimum_version.petsc}
     )
-    set(_petsc_source_file
-        ${OGS_EXTERNAL_DEPENDENCIES_CACHE}/petsc-v${ogs.minimum_version.petsc}.zip
-    )
-    if(DEFINED ENV{OGS_PETSC_CONFIG_OPTIONS} AND "${OGS_PETSC_CONFIG_OPTIONS}"
-                                                 STREQUAL ""
-    )
+    if(NOT OGS_PETSC_CONFIG_OPTIONS)
         set(OGS_PETSC_CONFIG_OPTIONS "$ENV{OGS_PETSC_CONFIG_OPTIONS}")
     endif()
-    if(EXISTS ${_petsc_source_file})
-        set(_petsc_source URL ${_petsc_source_file})
-    elseif(NOT (OGS_PETSC_CONFIG_OPTIONS OR OGS_BUILD_PETSC))
-        # Replace with cmake_pkg_config(IMPORT PETSc REQUIRED) when cmake min. >
-        # 4.1
-        find_package(PkgConfig REQUIRED)
-        pkg_search_module(PETSc IMPORTED_TARGET PETSc)
+    # Accept both the space-separated CLI form and preset lists.
+    if(OGS_PETSC_CONFIG_OPTIONS AND NOT OGS_PETSC_CONFIG_OPTIONS MATCHES ";")
+        separate_arguments(
+            OGS_PETSC_CONFIG_OPTIONS NATIVE_COMMAND
+            "${OGS_PETSC_CONFIG_OPTIONS}"
+        )
     endif()
 
-    if(NOT TARGET PkgConfig::PETSc)
+    # FindPkgConfig also searches CMAKE_PREFIX_PATH, including PETSc arch dirs.
+    find_package(PkgConfig REQUIRED)
+    if(NOT (OGS_PETSC_CONFIG_OPTIONS OR OGS_BUILD_PETSC OR build_dir_PETSc))
+        pkg_check_modules(PETSC QUIET IMPORTED_TARGET PETSc)
+    endif()
+    if(NOT TARGET PkgConfig::PETSC)
         message(
             STATUS
                 "Using ogs-compiled PETSc. If you want to find a system "
                 "installation in a non-standard path, try setting CMAKE_PREFIX_PATH to "
                 "the PETSc install location, e.g.\n"
-                "     cmake --preset petsc -DCMAKE_PREFIX_PATH=/path/to/petsc/install/arch-linux-c-opt --fresh OR\n"
-                "     cmake --preset petsc -DCMAKE_PREFIX_PATH=\${PETSC_DIR}/\${PETSC_ARCH} --fresh"
+                "     cmake --preset release-petsc -DCMAKE_PREFIX_PATH=/path/to/petsc/install/arch-linux-c-opt --fresh OR\n"
+                "     cmake --preset release-petsc -DCMAKE_PREFIX_PATH=\${PETSC_DIR}/\${PETSC_ARCH} --fresh"
         )
         set(_configure_opts "")
         if(NOT "--download-fc" IN_LIST OGS_PETSC_CONFIG_OPTIONS)
@@ -237,15 +248,12 @@ if(OGS_USE_PETSC)
             list(APPEND _configure_opts --download-make)
         endif()
 
-        unset(ENV{PETSC_DIR})
         BuildExternalProject(
-            PETSc ${_petsc_source}
+            PETSc ${PETSC_SOURCE}
             LOG_OUTPUT_ON_FAILURE ON
+            CONFIGURE_ENVIRONMENT_MODIFICATION
+                PETSC_DIR=unset: CMAKE_POLICY_VERSION_MINIMUM=set:3.5
             CONFIGURE_COMMAND
-                ${CMAKE_COMMAND}
-                -E
-                env
-                CMAKE_POLICY_VERSION_MINIMUM=3.5
                 ./configure
                 --prefix=<INSTALL_DIR>
                 --download-f2cblaslapack=1
@@ -256,23 +264,21 @@ if(OGS_USE_PETSC)
             BUILD_IN_SOURCE ON
             BUILD_COMMAND make -j$ENV{CMAKE_BUILD_PARALLEL_LEVEL} all
             INSTALL_COMMAND make -j$ENV{CMAKE_BUILD_PARALLEL_LEVEL} install
-                            SKIP_FIND
         )
         message(
             STATUS
                 "ExternalProject_Add(): added package PETSc@${ogs.minimum_version.petsc}"
         )
-        set(_EXT_LIBS ${_EXT_LIBS} PETSc CACHE INTERNAL "")
-        set(CMAKE_PREFIX_PATH ${CMAKE_PREFIX_PATH} ${build_dir_PETSc})
+        list(APPEND _EXT_LIBS PETSc)
+        list(PREPEND CMAKE_PREFIX_PATH "${build_dir_PETSc}")
+        pkg_check_modules(PETSC REQUIRED IMPORTED_TARGET PETSc)
     endif()
-
-    find_package(PkgConfig REQUIRED)
-    pkg_search_module(PETSC REQUIRED IMPORTED_TARGET PETSc)
     target_compile_definitions(PkgConfig::PETSC INTERFACE USE_PETSC)
 
     include(CheckCXXSourceCompiles)
     unset(OGS_PETSC_HAVE_MUMPS CACHE)
-    set(_petsc_required_includes "${CMAKE_REQUIRED_INCLUDES}")
+    include(CMakePushCheckState)
+    cmake_push_check_state(RESET)
     set(CMAKE_REQUIRED_INCLUDES "${PETSC_INCLUDE_DIRS}")
     check_cxx_source_compiles(
         "#include <petscconf.h>
@@ -282,8 +288,7 @@ if(OGS_USE_PETSC)
          int main() { return 0; }"
         OGS_PETSC_HAVE_MUMPS
     )
-    set(CMAKE_REQUIRED_INCLUDES "${_petsc_required_includes}")
-    unset(_petsc_required_includes)
+    cmake_pop_check_state()
     if(OGS_PETSC_HAVE_MUMPS)
         message(STATUS "PETSc was built with MUMPS support.")
     else()
@@ -295,18 +300,11 @@ if(OGS_USE_PETSC)
 endif()
 
 if(OGS_USE_LIS)
-    option(OGS_BUILD_LIS
-           "Build LIS locally. Needs to be set with a clean cache!" OFF
+    ogs_external_source(
+        LIS lis-${ogs.minimum_version.lis}.zip
+        https://github.com/anishida/lis.git ${ogs.minimum_version.lis}
     )
-    set(_lis_source GIT_REPOSITORY https://github.com/anishida/lis.git GIT_TAG
-                    ${ogs.minimum_version.lis}
-    )
-    set(_lis_source_file
-        ${OGS_EXTERNAL_DEPENDENCIES_CACHE}/lis-${ogs.minimum_version.lis}.zip
-    )
-    if(EXISTS ${_lis_source_file})
-        set(_lis_source URL ${_lis_source_file})
-    elseif(NOT OGS_BUILD_LIS)
+    if(NOT OGS_BUILD_LIS AND NOT build_dir_LIS)
         find_package(LIS)
     endif()
     if(NOT LIS_FOUND)
@@ -314,7 +312,7 @@ if(OGS_USE_LIS)
             set(_lis_config_args --enable-shared)
         endif()
         BuildExternalProject(
-            LIS ${_lis_source}
+            LIS ${LIS_SOURCE}
             CONFIGURE_COMMAND ./configure --enable-omp --prefix=<INSTALL_DIR>
                               ${_lis_config_args}
             BUILD_IN_SOURCE ON
@@ -325,31 +323,23 @@ if(OGS_USE_LIS)
             STATUS
                 "ExternalProject_Add(): added package LIS@${ogs.minimum_version.lis}"
         )
-        set(ENV{LIS_ROOT_DIR} ${build_dir_LIS})
+        set(LIS_ROOT "${build_dir_LIS}")
         find_package(LIS REQUIRED)
     endif()
 endif()
 
 # ZLIB
-option(OGS_BUILD_ZLIB "Build ZLIB locally. Needs to be set with a clean cache!"
-       OFF
+ogs_external_source(
+    ZLIB zlib-${ogs.tested_version.zlib}.zip https://github.com/madler/zlib.git
+    v${ogs.tested_version.zlib}
 )
-set(_zlib_source GIT_REPOSITORY https://github.com/madler/zlib.git GIT_TAG
-                 v${ogs.tested_version.zlib}
-)
-set(_zlib_source_file
-    ${OGS_EXTERNAL_DEPENDENCIES_CACHE}/zlib-${ogs.tested_version.zlib}.zip
-)
-if(EXISTS ${_zlib_source_file})
-    set(_zlib_source URL ${_zlib_source_file})
-elseif(NOT OGS_BUILD_ZLIB)
+if(NOT OGS_BUILD_ZLIB AND NOT build_dir_ZLIB)
     find_package(ZLIB)
 endif()
 if(NOT ZLIB_FOUND)
     BuildExternalProject(
-        ZLIB ${_zlib_source}
-        CMAKE_ARGS "-DCMAKE_BUILD_TYPE=${CMAKE_BUILD_TYPE}"
-                   "-DCMAKE_POLICY_VERSION_MINIMUM=3.5" ${_defaultCMakeArgs}
+        ZLIB ${ZLIB_SOURCE} CMAKE_ARGS "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
+                                       ${_defaultCMakeArgs}
     )
     message(
         STATUS
@@ -366,24 +356,19 @@ if(NOT ZLIB_FOUND)
             ${build_dir_ZLIB}/${CMAKE_INSTALL_LIBDIR}/zlib${_zlib_debug_postfix}${CMAKE_STATIC_LIBRARY_SUFFIX}
             ${build_dir_ZLIB}/${CMAKE_INSTALL_BINDIR}/zlib${_zlib_debug_postfix}${CMAKE_SHARED_LIBRARY_SUFFIX}
         )
-        # requires CMake 3.24 to be effective:
         set(ZLIB_USE_STATIC_LIBS "ON")
-        set(ZLIB_ROOT ${build_dir_ZLIB})
         # Force local zlib build, found netcdf-installed zlib sometimes
         set(ZLIB_LIBRARIES
             ${build_dir_ZLIB}/${CMAKE_INSTALL_LIBDIR}/zlibstatic${_zlib_debug_postfix}${CMAKE_STATIC_LIBRARY_SUFFIX}
         )
-        set(ZLIB_INCLUDE_DIRS ${build_dir_ZLIB})
     endif()
-    set(_EXT_LIBS ${_EXT_LIBS} ZLIB CACHE INTERNAL "")
+    set(ZLIB_ROOT "${build_dir_ZLIB}")
+    find_package(ZLIB REQUIRED)
+    list(APPEND _EXT_LIBS ZLIB)
 endif()
 
 # HDF5
-option(OGS_BUILD_HDF5 "Build HDF5 locally. Needs to be set with a clean cache!"
-       OFF
-)
 set(_hdf5_options
-    "-DCMAKE_BUILD_TYPE=${CMAKE_BUILD_TYPE}"
     "-DHDF5_GENERATE_HEADERS=OFF"
     "-DHDF5_BUILD_TOOLS=OFF"
     "-DHDF5_BUILD_EXAMPLES=OFF"
@@ -394,7 +379,7 @@ set(_hdf5_options
     "-DBUILD_TESTING=OFF"
     "-DHDF5_ENABLE_Z_LIB_SUPPORT=ON"
 )
-if("${ZLIB_INCLUDE_DIRS}" MATCHES "${build_dir_ZLIB}")
+if("ZLIB" IN_LIST _EXT_LIBS)
     list(APPEND _hdf5_options "-DZLIB_ROOT=${build_dir_ZLIB}")
     if(WIN32)
         list(APPEND _hdf5_options "-DZLIB_USE_STATIC_LIBS=ON"
@@ -425,33 +410,25 @@ endif()
 # Building from source requires newer hdf version
 string(REPLACE "." "_" HDF5_TAG ${ogs.tested_version.hdf5})
 
-set(_hdf5_source GIT_REPOSITORY https://github.com/HDFGroup/hdf5.git GIT_TAG
-                 hdf5-${HDF5_TAG}
+ogs_external_source(
+    HDF5 hdf5-${ogs.tested_version.hdf5}.zip
+    https://github.com/HDFGroup/hdf5.git hdf5-${HDF5_TAG}
 )
-set(_hdf5_source_file
-    ${OGS_EXTERNAL_DEPENDENCIES_CACHE}/hdf5-${ogs.tested_version.hdf5}.zip
-)
-
 set(HDF5_PREFER_PARALLEL ON)
-
-if(EXISTS ${_hdf5_source_file})
-    set(_hdf5_source URL ${_hdf5_source_file})
-elseif(NOT OGS_BUILD_HDF5)
+if(NOT OGS_BUILD_HDF5 AND NOT build_dir_HDF5)
     find_package(HDF5 ${ogs.minimum_version.hdf5} COMPONENTS C)
 endif()
-if(NOT _HDF5_FOUND AND NOT HDF5_FOUND)
+if(NOT HDF5_FOUND)
     BuildExternalProject(
-        HDF5 ${_hdf5_source} CMAKE_ARGS ${_hdf5_options} ${_defaultCMakeArgs}
-                                        ${_cmake_generator} SKIP_FIND
+        HDF5 ${HDF5_SOURCE} CMAKE_ARGS ${_hdf5_options} ${_defaultCMakeArgs}
+                                       ${_cmake_generator}
     )
     message(
         STATUS
             "ExternalProject_Add(): added package HDF5@${ogs.tested_version.hdf5}"
     )
-    set(_EXT_LIBS ${_EXT_LIBS} HDF5 CACHE INTERNAL "")
-    set(_HDF5_FOUND ON CACHE INTERNAL "")
-endif()
-if(_HDF5_FOUND)
+    list(APPEND _EXT_LIBS HDF5)
+
     # Use HDF-provided install method, see ext build directory /
     # share/USING_HDF5_CMake.txt
     if(HDF5_USE_STATIC_LIBRARIES)
@@ -460,12 +437,10 @@ if(_HDF5_FOUND)
         set(_hdf5_LIB_TYPE SHARED) # or SHARED
     endif()
     string(TOLOWER ${_hdf5_LIB_TYPE} _hdf5_SEARCH_TYPE)
-    set(HDF5_ROOT ${build_dir_HDF5})
+    set(HDF5_DIR "HDF5_DIR-NOTFOUND")
     find_package(
-        HDF5 REQUIRED NAMES hdf5
-        COMPONENTS C ${_hdf5_SEARCH_TYPE} NO_CMAKE_PATH
-                   NO_CMAKE_ENVIRONMENT_PATH NO_SYSTEM_ENVIRONMENT_PATH
-                   NO_CMAKE_SYSTEM_PATH
+        HDF5 REQUIRED NAMES hdf5 COMPONENTS C ${_hdf5_SEARCH_TYPE} PATHS
+                                            "${build_dir_HDF5}" NO_DEFAULT_PATH
     )
     set(HDF5_INCLUDE_DIRS ${HDF5_INCLUDE_DIR})
     set(HDF5_LIBRARIES ${HDF5_C_${_hdf5_LIB_TYPE}_LIBRARY})
@@ -477,25 +452,16 @@ if(_HDF5_FOUND)
 endif()
 
 # VTK
-option(OGS_BUILD_VTK "Build VTK locally. Needs to be set with a clean cache!"
-       OFF
+ogs_external_source(
+    VTK vtk-v${ogs.minimum_version.vtk}.tar.gz
+    https://github.com/kitware/vtk.git v${ogs.minimum_version.vtk}
 )
-unset(VTK_OPTIONS)
-foreach(option_index ${ogs.libraries.vtk.options})
-    if(${ogs.libraries.vtk.options_${option_index}.condition.cmake})
-        foreach(cmake_index ${ogs.libraries.vtk.options_${option_index}.cmake})
-            string(
-                REPLACE
-                    "="
-                    " "
-                    cmake_option
-                    "${ogs.libraries.vtk.options_${option_index}.cmake_${cmake_index}}"
-            )
-            list(
-                APPEND
-                VTK_OPTIONS
-                "-D${ogs.libraries.vtk.options_${option_index}.cmake_${cmake_index}}"
-            )
+set(VTK_OPTIONS "")
+foreach(index IN LISTS ogs.libraries.vtk.options)
+    set(_group "ogs.libraries.vtk.options_${index}")
+    if(${${_group}.condition.cmake})
+        foreach(item IN LISTS ${_group}.cmake)
+            list(APPEND VTK_OPTIONS "-D${${_group}.cmake_${item}}")
         endforeach()
     endif()
 endforeach()
@@ -515,7 +481,6 @@ list(
     "-DCMAKE_POSITION_INDEPENDENT_CODE=ON"
     "-DCMAKE_CXX_VISIBILITY_PRESET=default"
     "-DCMAKE_VISIBILITY_INLINES_HIDDEN=OFF"
-    "-DCMAKE_BUILD_TYPE=${CMAKE_BUILD_TYPE}"
 )
 if(APPLE)
     list(APPEND VTK_OPTIONS
@@ -529,16 +494,6 @@ if(OGS_USE_PETSC AND EXISTS ${build_dir_HDF5})
          "-DHDF5_ROOT=${build_dir_HDF5}"
     )
 endif()
-
-# Building from source requires newer hdf version
-string(REPLACE "." "_" HDF5_TAG ${ogs.tested_version.hdf5})
-
-set(_vtk_source GIT_REPOSITORY https://github.com/kitware/vtk.git GIT_TAG
-                v${ogs.minimum_version.vtk}
-)
-set(_vtk_source_file
-    ${OGS_EXTERNAL_DEPENDENCIES_CACHE}/vtk-v${ogs.minimum_version.vtk}.tar.gz
-)
 
 # Resolve fast_float installation
 function(ogs_find_fast_float_for_system_vtk)
@@ -561,10 +516,10 @@ function(ogs_find_fast_float_for_system_vtk)
 endfunction()
 
 if(GUIX_BUILD)
-    find_package(VTK COMPONENTS ${VTK_COMPONENTS})
-elseif(EXISTS ${_vtk_source_file})
-    set(_vtk_source URL ${_vtk_source_file})
-elseif(NOT OGS_BUILD_VTK AND (NOT OGS_USE_MKL OR CONDA_BUILD))
+    find_package(VTK REQUIRED COMPONENTS ${VTK_COMPONENTS})
+elseif(NOT OGS_BUILD_VTK AND NOT build_dir_VTK AND (NOT OGS_USE_MKL
+                                                    OR CONDA_BUILD)
+)
     # Typically VTK also pulls in libgomp dependency when found on system
     unset(VTK_COMPONENTS)
     foreach(opt ${VTK_OPTIONS})
@@ -579,57 +534,24 @@ elseif(NOT OGS_BUILD_VTK AND (NOT OGS_USE_MKL OR CONDA_BUILD))
     )
 endif()
 if(NOT VTK_FOUND)
-    file(
-        DOWNLOAD
-        https://gitlab.kitware.com/bilke/vtk/-/commit/70b16fda87f82520fa29b48c6a62bafa405d8ee2.patch
-        ${PROJECT_SOURCE_DIR}/scripts/cmake/vtk-mac.patch
-    )
-    file(
-        WRITE ${PROJECT_SOURCE_DIR}/scripts/cmake/vtk-visibility.patch
-        "diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 8952207077..d9c067bb89 100644
---- a/CMakeLists.txt
-+++ b/CMakeLists.txt
-@@ -130,4 +130,8 @@ option(BUILD_SHARED_LIBS \"Build VTK with shared libraries.\" ON)
- set(VTK_BUILD_SHARED_LIBS \${BUILD_SHARED_LIBS})
--set(CMAKE_CXX_VISIBILITY_PRESET \"hidden\")
--set(CMAKE_VISIBILITY_INLINES_HIDDEN 1)
-+if (NOT DEFINED CMAKE_CXX_VISIBILITY_PRESET)
-+  set(CMAKE_CXX_VISIBILITY_PRESET \"hidden\")
-+endif ()
-+if (NOT DEFINED CMAKE_VISIBILITY_INLINES_HIDDEN)
-+  set(CMAKE_VISIBILITY_INLINES_HIDDEN 1)
-+endif ()
- set(CMAKE_POSITION_INDEPENDENT_CODE TRUE)
-"
-    )
-    if("${OGS_EXTERNAL_DEPENDENCIES_CACHE}" STREQUAL "")
-        set(_vtk_patch PATCH_COMMAND git apply)
+    # Cached source archives already include platform patches.
+    if("GIT_REPOSITORY" IN_LIST VTK_SOURCE)
         if(APPLE)
-            # Fixes https://stackoverflow.com/questions/9894961
-            list(APPEND _vtk_patch
-                 "${PROJECT_SOURCE_DIR}/scripts/cmake/vtk-mac.patch"
-            )
-            message(STATUS "Applying VTK Mac patch")
+            set(_vtk_patch_file "${CMAKE_CURRENT_LIST_DIR}/vtk-mac.patch")
         elseif(LINUX)
-            # VTK's CMakeLists.txt unconditionally forces hidden symbol
-            # visibility, ignoring any -DCMAKE_CXX_VISIBILITY_PRESET passed in
-            # via VTK_OPTIONS. With the static VTK libs linked into the
-            # ogs.OGSSimulator/OGSMesh/mpl Python extension modules (shared
-            # objects), that hidden visibility can turn some libstdc++
-            # vague-linkage template instantiations (used by vtkLogger) into
-            # undefined hidden symbols, which ld refuses to link into a shared
-            # object ("... can not be used when making a shared object"). This
-            # patch makes VTK respect an already-set
-            # CMAKE_CXX_VISIBILITY_PRESET/CMAKE_VISIBILITY_INLINES_HIDDEN
-            # instead of overriding it.
-            list(APPEND _vtk_patch
-                 "${PROJECT_SOURCE_DIR}/scripts/cmake/vtk-visibility.patch"
+            set(_vtk_patch_file
+                "${CMAKE_CURRENT_LIST_DIR}/vtk-visibility.patch"
             )
-            message(STATUS "Applying VTK visibility patch")
-        elseif(WIN32)
-            # No patches on Win
-            unset(_vtk_patch)
+        endif()
+        if(_vtk_patch_file)
+            file(SHA256 "${_vtk_patch_file}" _patch_hash)
+            set_property(
+                DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+                                          "${_vtk_patch_file}"
+            )
+            set(_vtk_patch CACHE_KEY "${_patch_hash}" PATCH_COMMAND git apply
+                           "${_vtk_patch_file}"
+            )
         endif()
     endif()
 
@@ -641,15 +563,16 @@ index 8952207077..d9c067bb89 100644
     endif()
 
     BuildExternalProject(
-        VTK ${_vtk_source} CMAKE_ARGS ${VTK_OPTIONS} ${_defaultCMakeArgs}
-                                      ${_vtk_patch} ${_cmake_generator}
+        VTK ${VTK_SOURCE} CMAKE_ARGS ${VTK_OPTIONS} ${_defaultCMakeArgs}
+                                     ${_vtk_patch} ${_cmake_generator}
     )
     message(
         STATUS
             "ExternalProject_Add(): added package VTK@${ogs.minimum_version.vtk}"
     )
-    set(VTK_VERSION "${ogs.minimum_version.vtk}" CACHE INTERNAL "")
-    set(_EXT_LIBS ${_EXT_LIBS} VTK CACHE INTERNAL "")
+    set(VTK_DIR "VTK_DIR-NOTFOUND")
+    find_package(VTK CONFIG REQUIRED PATHS "${build_dir_VTK}" NO_DEFAULT_PATH)
+    list(APPEND _EXT_LIBS VTK)
 endif()
 
 # cmake-lint: disable=C0103

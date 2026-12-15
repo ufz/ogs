@@ -20,7 +20,6 @@ Tests/Data/Parabolic/HT/InvalidProjectFiles/*.prj
 Tests/Data/_out
 
 CMakeUserPresets.json
-scripts/cmake/vtk-*.patch
 
 .snakemake
 
