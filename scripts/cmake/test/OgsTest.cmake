@@ -204,6 +204,8 @@ macro(_ogs_add_test TEST_NAME)
         endif()
     endif()
 
+    ogs_test_needs_log_echo("${OgsTest_PROPERTIES}" _echo_log)
+
     add_test(
         NAME ${TEST_NAME}
         COMMAND
@@ -214,7 +216,8 @@ macro(_ogs_add_test TEST_NAME)
             "-DLOG_FILE_BASENAME=${TEST_NAME_UNDERSCORE}.txt"
             "-DLOG_ROOT=${PROJECT_BINARY_DIR}/logs"
             "-DTEST_COMMAND_IS_EXPECTED_TO_SUCCEED=${TEST_COMMAND_IS_EXPECTED_TO_SUCCEED}"
-            -P ${PROJECT_SOURCE_DIR}/scripts/cmake/test/AddTestWrapper.cmake
+            "-DECHO_LOG=${_echo_log}" -P
+            ${PROJECT_SOURCE_DIR}/scripts/cmake/test/AddTestWrapper.cmake
     )
 
     set_tests_properties(

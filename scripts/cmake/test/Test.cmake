@@ -69,6 +69,13 @@ if(Python_EXECUTABLE)
         OUTPUT_STRIP_TRAILING_WHITESPACE COMMAND_ERROR_IS_FATAL ANY
     )
     add_test(
+        NAME cmake-test-wrapper
+        COMMAND
+            "${_test_python}"
+            "${PROJECT_SOURCE_DIR}/scripts/cmake/test/test_wrapper.py"
+            "${CMAKE_COMMAND}" "${CMAKE_CTEST_COMMAND}" "${PROJECT_SOURCE_DIR}"
+    )
+    add_test(
         NAME cmake-test-notebook-logs
         COMMAND
             "${_test_python}"
@@ -76,7 +83,8 @@ if(Python_EXECUTABLE)
             "${CMAKE_COMMAND}" "${CMAKE_CTEST_COMMAND}"
     )
     set_tests_properties(
-        cmake-test-notebook-logs PROPERTIES LABELS "default;small"
+        cmake-test-wrapper cmake-test-notebook-logs PROPERTIES LABELS
+                                                               "default;small"
     )
 endif()
 

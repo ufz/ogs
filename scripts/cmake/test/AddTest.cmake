@@ -364,6 +364,8 @@ macro(_add_test TEST_NAME)
         endforeach()
     endif()
 
+    ogs_test_needs_log_echo("${AddTest_PROPERTIES}" _echo_log)
+
     add_test(
         NAME ${TEST_NAME}
         COMMAND
@@ -376,7 +378,7 @@ macro(_add_test TEST_NAME)
             "-DLOG_ROOT=${PROJECT_BINARY_DIR}/logs"
             "-DLOG_FILE_BASENAME=${TEST_NAME}.txt"
             "-DTEST_COMMAND_IS_EXPECTED_TO_SUCCEED=${TEST_COMMAND_IS_EXPECTED_TO_SUCCEED}"
-            "-DUV_RUN_ARGS=${_uv_run_args}" -P
+            "-DECHO_LOG=${_echo_log}" "-DUV_RUN_ARGS=${_uv_run_args}" -P
             ${PROJECT_SOURCE_DIR}/scripts/cmake/test/AddTestWrapper.cmake
     )
 
@@ -725,4 +727,14 @@ function(isTestCommandExpectedToSucceed TEST_NAME)
     set(TEST_COMMAND_IS_EXPECTED_TO_SUCCEED
         "${TEST_COMMAND_IS_EXPECTED_TO_SUCCEED}" PARENT_SCOPE
     )
+endfunction()
+
+# Tests with output expressions need the log relayed to CTest; see
+# AddTestWrapper.cmake.
+function(ogs_test_needs_log_echo properties output)
+    if("${properties}" MATCHES "(PASS|FAIL|SKIP)_REGULAR_EXPRESSION")
+        set(${output} ON PARENT_SCOPE)
+    else()
+        set(${output} OFF PARENT_SCOPE)
+    endif()
 endfunction()

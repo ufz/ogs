@@ -138,7 +138,9 @@ function(NotebookTest)
             "-DLOG_ROOT=${PROJECT_BINARY_DIR}/logs"
             "-DLOG_FILE_BASENAME=${NotebookTest_NAME_WE}_${_log_hash}.txt"
             "-DTEST_COMMAND_IS_EXPECTED_TO_SUCCEED=${TEST_COMMAND_IS_EXPECTED_TO_SUCCEED}"
-            -P ${PROJECT_SOURCE_DIR}/scripts/cmake/test/AddTestWrapper.cmake
+            # Always relayed for the SKIP_REGULAR_EXPRESSION below.
+            -DECHO_LOG=ON -P
+            ${PROJECT_SOURCE_DIR}/scripts/cmake/test/AddTestWrapper.cmake
     )
 
     set_tests_properties(

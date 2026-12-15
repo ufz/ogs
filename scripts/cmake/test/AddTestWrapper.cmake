@@ -24,18 +24,29 @@ endfunction()
 resolve_test_tool_from_path(VTKDIFF_EXE)
 resolve_test_tool_from_path(XDMFDIFF_EXE)
 
+# Stream output directly to disk, so CTest does not accumulate a large pipe
+# buffer and a timed-out test retains its partial output. The run writes to a
+# separate file, so a passing retry does not remove the log of a failed attempt.
+file(MAKE_DIRECTORY "${LOG_ROOT}")
+set(LOG_FILE "${LOG_ROOT}/${LOG_FILE_BASENAME}.part")
+message(STATUS "Streaming test log to: ${LOG_FILE}")
+
 # IMPORTANT: multiple arguments in a single variable have to be in list notation
-# (;) and have to be quoted when passed
-# "-DEXECUTABLE_ARGS=${AddTest_EXECUTABLE_ARGS}"
+# (;) and have to be quoted when passed.
 execute_process(
     COMMAND ${WRAPPER_COMMAND} ${WRAPPER_ARGS} ${UV_RUN_ARGS} ${EXECUTABLE}
             ${EXECUTABLE_ARGS}
     WORKING_DIRECTORY ${WORKING_DIRECTORY}
     RESULT_VARIABLE EXIT_CODE
-    OUTPUT_VARIABLE LOG
-    ERROR_VARIABLE LOG ECHO_OUTPUT_VARIABLE ECHO_ERROR_VARIABLE COMMAND_ECHO
-                   STDOUT
+    OUTPUT_FILE "${LOG_FILE}"
+    ERROR_FILE "${LOG_FILE}" COMMAND_ECHO STDOUT
 )
+
+# CTest matches PASS/FAIL/SKIP_REGULAR_EXPRESSION only against the test's
+# output, so relay the log for tests having such a property.
+if(ECHO_LOG)
+    execute_process(COMMAND ${CMAKE_COMMAND} -E cat "${LOG_FILE}")
+endif()
 
 set(SAVE_LOG true)
 set(TEST_LOG_DIR "${LOG_ROOT}")
@@ -65,16 +76,31 @@ else()
     endif()
 endif()
 
-set(LOG_FILE "${TEST_LOG_DIR}/${LOG_FILE_BASENAME}")
-
 if(SAVE_LOG)
-    if(NOT EXISTS "${TEST_LOG_DIR}")
-        file(MAKE_DIRECTORY "${TEST_LOG_DIR}")
-    endif()
-
-    file(WRITE "${LOG_FILE}" "${LOG}")
+    file(MAKE_DIRECTORY "${TEST_LOG_DIR}")
+    set(DESTINATION_LOG_FILE "${TEST_LOG_DIR}/${LOG_FILE_BASENAME}")
+    file(RENAME "${LOG_FILE}" "${DESTINATION_LOG_FILE}")
+    set(LOG_FILE "${DESTINATION_LOG_FILE}")
+else()
+    file(REMOVE "${LOG_FILE}")
 endif()
 
 if(NOT EXIT_CODE STREQUAL "0")
-    message(FATAL_ERROR "Exit code: ${EXIT_CODE}; log file: ${LOG_FILE}")
+    if(ECHO_LOG)
+        message(FATAL_ERROR "Exit code: ${EXIT_CODE}; log file: ${LOG_FILE}")
+    endif()
+    # The end of the output usually contains the error, without flooding CTest.
+    set(LOG_TAIL_BYTES 8192)
+    file(SIZE "${LOG_FILE}" LOG_SIZE)
+    math(EXPR LOG_OFFSET "${LOG_SIZE} - ${LOG_TAIL_BYTES}")
+    if(LOG_OFFSET LESS 0)
+        set(LOG_OFFSET 0)
+    endif()
+    file(READ "${LOG_FILE}" LOG_TAIL OFFSET ${LOG_OFFSET}
+         LIMIT ${LOG_TAIL_BYTES}
+    )
+    message(
+        FATAL_ERROR
+            "Exit code: ${EXIT_CODE}; log file: ${LOG_FILE}\n${LOG_TAIL}"
+    )
 endif()

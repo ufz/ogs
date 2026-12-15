@@ -73,6 +73,19 @@ class TestNotebookLogs(unittest.TestCase):
             assert (
                 len(set(notebook_logs)) == 2
             ), f"duplicate LOG_FILE_BASENAME {notebook_logs} for {nb_tests}"
+            # The default skip pattern needs the log relayed to CTest.
+            for test in nb_data:
+                assert (
+                    "-DECHO_LOG=ON" in test["command"]
+                ), f"{test['name']}: {test['command']}"
+                skip_properties = [
+                    prop["value"]
+                    for prop in test["properties"]
+                    if prop["name"] == "SKIP_REGULAR_EXPRESSION"
+                ]
+                assert skip_properties == [
+                    ["ZMQError: Address already in use"]
+                ], f"{test['name']}: {test['properties']}"
 
 
 if __name__ == "__main__":
