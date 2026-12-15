@@ -519,6 +519,9 @@ bool TimeLoop::executeTimeStepUnguarded()
         preTsNonlinearSolvePostTs(_current_time, _dt(), timesteps);
     INFO("[time] Time step #{:d} took {:g} s.", timesteps,
          time_timestep.elapsed());
+    // Keep the log complete up to the last time step if the run is killed,
+    // e.g. by a test timeout.
+    BaseLib::console->flush();
 
     const double prev_dt = _dt();
     // keep a copy of _current_time to check if a new point in time is computed

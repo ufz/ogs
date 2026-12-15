@@ -28,6 +28,22 @@ static constexpr int EXIT_ARGPARSE_EXIT_OK = 2;  // "mangled" TCLAP status
 static_assert(EXIT_FAILURE == 1);
 static_assert(EXIT_SUCCESS == 0);
 
+/// Flushes the OGS log when a call returns to Python, so the log and Python's
+/// output appear in order also if stdout is buffered.
+struct FlushLogGuard
+{
+    FlushLogGuard() = default;
+    FlushLogGuard(FlushLogGuard const&) = delete;
+    FlushLogGuard& operator=(FlushLogGuard const&) = delete;
+    ~FlushLogGuard()
+    {
+        if (BaseLib::console)
+        {
+            BaseLib::console->flush();
+        }
+    }
+};
+
 #define OGS_ALWAYS_ASSERT(cond)                      \
     if (!(cond))                                     \
     {                                                \
@@ -322,7 +338,8 @@ PYBIND11_MODULE(OGSSimulator, m)
     m.doc() = "pybind11 ogs plugin";
 
     pybind11::class_<OGSSimulation>(m, "OGSSimulation")
-        .def(pybind11::init<std::vector<std::string>&>())
+        .def(pybind11::init<std::vector<std::string>&>(),
+             pybind11::call_guard<FlushLogGuard>())
         .def("current_time", &OGSSimulation::currentTime,
              "get current OGS time")
         .def("end_time", &OGSSimulation::endTime, "get end OGS time")
@@ -333,8 +350,9 @@ PYBIND11_MODULE(OGSSimulator, m)
              "before end_time() is reached (e.g. on a stalled or a throwing "
              "time step)")
         .def("execute_simulation", &OGSSimulation::executeSimulation,
-             "execute OGS simulation")
+             pybind11::call_guard<FlushLogGuard>(), "execute OGS simulation")
         .def("execute_time_step", &OGSSimulation::executeTimeStep,
+             pybind11::call_guard<FlushLogGuard>(),
              "execute one OGS time step; returns a non-zero exit code both "
              "when the simulation is already finished (no step is taken) "
              "and when a step is taken but fails to converge or throws, so a "
@@ -345,7 +363,8 @@ PYBIND11_MODULE(OGSSimulator, m)
              pybind11::arg("name"), "get unstructured grid from ogs")
         .def("mesh_names", &OGSSimulation::getMeshNames,
              "get names of all meshes from ogs")
-        .def("close", &OGSSimulation::finalize, "finalize OGS simulation")
+        .def("close", &OGSSimulation::finalize,
+             pybind11::call_guard<FlushLogGuard>(), "finalize OGS simulation")
         .def_property_readonly("status", &OGSSimulation::status)
         .def_property_readonly(
             "initialized", &OGSSimulation::initialized,

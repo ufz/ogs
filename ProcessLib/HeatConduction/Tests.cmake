@@ -30,6 +30,32 @@ if(NOT (OGS_USE_MPI OR OGS_USE_LIS))
     OgsTest(PROJECTFILE Parabolic/T/2D_Soil_freezing_round_BHE/m16m15projectB.prj RUNTIME 10)
     OgsTest(PROJECTFILE Parabolic/T/TimeDecayBC/time_decay_bc.prj RUNTIME 1)
     OgsTest(PROJECTFILE Parabolic/T/1D_dirichlet/line_60_heat.prj)
+    if(TARGET ogs AND TARGET vtkdiff AND NOT OGS_BUILD_WHEEL)
+        # Without VTKDIFF_EXE ogs looks for vtkdiff in PATH.
+        if(OGS_TEST_USE_PATH)
+            set(_ogs_exe ogs)
+            set(_test_environment "")
+        else()
+            set(_test_environment VTKDIFF_EXE=$<TARGET_FILE:vtkdiff>)
+            if(OGS_TEST_EXECUTABLE)
+                set(_ogs_exe "${OGS_TEST_EXECUTABLE}")
+            else()
+                set(_ogs_exe $<TARGET_FILE:ogs>)
+            endif()
+        endif()
+        add_test(
+            NAME ogs-log-order
+            COMMAND
+                ${CMAKE_COMMAND} -DOGS=${_ogs_exe}
+                -DPROJECT_FILE=${Data_SOURCE_DIR}/Parabolic/T/1D_dirichlet/line_60_heat.prj
+                -DOUTPUT_DIRECTORY=${Data_BINARY_DIR}/Parabolic/T/1D_dirichlet/log_order
+                -P ${PROJECT_SOURCE_DIR}/scripts/cmake/test/LogOrderTest.cmake
+        )
+        set_tests_properties(
+            ogs-log-order PROPERTIES ENVIRONMENT "${_test_environment}" LABELS
+                                     "default"
+        )
+    endif()
     # variation of the test above with assembly optimization
     OgsTest(PROJECTFILE Parabolic/T/1D_dirichlet/linear/line_60_heat.xml)
     # another variation with more optimizations

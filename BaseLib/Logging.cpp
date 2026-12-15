@@ -4,27 +4,37 @@
 #include "Logging.h"
 
 #include <spdlog/common.h>
+#include <spdlog/details/null_mutex.h>
+#include <spdlog/sinks/base_sink.h>
 #include <spdlog/sinks/stdout_color_sinks.h>
 #include <spdlog/spdlog.h>
 
-#if defined(_WIN32) && defined(OGS_BUILD_WHEEL)
+#ifdef _WIN32
 #include <io.h>
-#include <spdlog/details/null_mutex.h>
-#include <spdlog/sinks/base_sink.h>
-
-#include <cstdio>
-#include <mutex>
+#else
+#include <unistd.h>
 #endif
 
+#include <cstdio>
 #include <exception>
 #include <iostream>
 #include <map>
+#include <mutex>
 
 #include "Error.h"
 #include "MPI.h"
 
 namespace
 {
+// Thread-safe sinks are required when OGS logs concurrently, e.g. from OpenMP
+// assembly threads. Otherwise a non-thread-safe sink races and may corrupt
+// output (e.g. console output interleaved into other files).
+#if defined(USE_PETSC) || defined(_OPENMP)
+using ConsoleMutex = std::mutex;
+#else
+using ConsoleMutex = spdlog::details::null_mutex;
+#endif
+
 #if defined(_WIN32) && defined(OGS_BUILD_WHEEL)
 // Stdout sink for Windows wheel builds resolving the target on every write.
 //
@@ -62,6 +72,44 @@ protected:
         // _write is unbuffered; nothing to flush.
     }
 };
+#else
+// Stdout sink leaving the flushing to the C stdio buffer. spdlog's stdout sinks
+// flush after every message, which costs one write system call per log line.
+// For redirected output, e.g. into a test log file, that dominates the run time
+// of chatty simulations. The time loop flushes after every time step, and
+// warnings and errors are flushed immediately; see initOGSLogger().
+template <typename Mutex>
+class BufferedStdoutSink final : public spdlog::sinks::base_sink<Mutex>
+{
+protected:
+    void sink_it_(spdlog::details::log_msg const& msg) override
+    {
+        spdlog::memory_buf_t formatted;
+        this->formatter_->format(msg, formatted);
+        auto size = formatted.size();
+#ifdef _WIN32
+        // Text-mode stdout turns "\n" into "\r\n" itself; drop the "\r" of
+        // spdlog's "\r\n" line ending to avoid "\r\r\n".
+        if (size >= 2 && formatted[size - 2] == '\r')
+        {
+            formatted[size - 2] = '\n';
+            --size;
+        }
+#endif
+        std::fwrite(formatted.data(), 1, size, stdout);
+    }
+
+    void flush_() override { std::fflush(stdout); }
+};
+
+bool isStdoutTerminal()
+{
+#ifdef _WIN32
+    return _isatty(_fileno(stdout)) != 0;
+#else
+    return isatty(fileno(stdout)) != 0;
+#endif
+}
 #endif  // defined(_WIN32) && defined(OGS_BUILD_WHEEL)
 
 #ifdef USE_PETSC
@@ -108,25 +156,25 @@ void initOGSLogger(std::string const& log_level)
 #if defined(_WIN32) && defined(OGS_BUILD_WHEEL)
         // Custom sink re-resolving stdout per write; see Fd1StdoutSink above.
         // No colour on Windows console as a consequence.
-#if defined(USE_PETSC) || defined(_OPENMP)
         console = std::make_shared<spdlog::logger>(
-            "ogs", std::make_shared<Fd1StdoutSink<std::mutex>>());
-#else
-        console = std::make_shared<spdlog::logger>(
-            "ogs",
-            std::make_shared<Fd1StdoutSink<spdlog::details::null_mutex>>());
-#endif
+            "ogs", std::make_shared<Fd1StdoutSink<ConsoleMutex>>());
         spdlog::register_logger(console);
 #else
+        if (isStdoutTerminal())
+        {
 #if defined(USE_PETSC) || defined(_OPENMP)
-        // Thread-safe sink is required when OGS logs concurrently, e.g. from
-        // OpenMP assembly threads. Otherwise the non-thread-safe sink races and
-        // may corrupt output (e.g. console output interleaved into other
-        // files).
-        console = spdlog::stdout_color_mt("ogs");
+            console = spdlog::stdout_color_mt("ogs");
 #else
-        console = spdlog::stdout_color_st("ogs");
+            console = spdlog::stdout_color_st("ogs");
 #endif
+        }
+        else
+        {
+            console = std::make_shared<spdlog::logger>(
+                "ogs", std::make_shared<BufferedStdoutSink<ConsoleMutex>>());
+            console->flush_on(spdlog::level::warn);
+            spdlog::register_logger(console);
+        }
 #endif  // defined(_WIN32) && defined(OGS_BUILD_WHEEL)
         // Default pattern and error handler both for MPI and non-MPI builds.
         spdlog::set_pattern("%^%l:%$ %v");
