@@ -467,6 +467,13 @@ foreach(index IN LISTS ogs.libraries.vtk.options)
 endforeach()
 list(REMOVE_DUPLICATES VTK_OPTIONS)
 
+# Without components VTK probes every module, including optional codecs.
+set(VTK_COMPONENTS "${VTK_OPTIONS}")
+list(FILTER VTK_COMPONENTS INCLUDE REGEX "^-DVTK_MODULE_ENABLE_VTK_.+=YES$")
+list(TRANSFORM VTK_COMPONENTS REPLACE "^-DVTK_MODULE_ENABLE_VTK_(.+)=YES$"
+                                      "\\1"
+)
+
 # Setting static libs for easier packaging. Needs PIC because the static libs
 # also get linked into the ogs.OGSSimulator/OGSMesh/mpl Python extension
 # modules, which are shared objects. Also needs default (non-hidden) symbol
@@ -520,13 +527,6 @@ if(GUIX_BUILD)
 elseif(NOT OGS_BUILD_VTK AND NOT build_dir_VTK AND (NOT OGS_USE_MKL
                                                     OR CONDA_BUILD)
 )
-    # Typically VTK also pulls in libgomp dependency when found on system
-    unset(VTK_COMPONENTS)
-    foreach(opt ${VTK_OPTIONS})
-        if("${opt}" MATCHES "-DVTK_MODULE_ENABLE_VTK_(.*)=YES")
-            list(APPEND VTK_COMPONENTS ${CMAKE_MATCH_1})
-        endif()
-    endforeach()
     message(STATUS "Searching VTK on system with components: ${VTK_COMPONENTS}")
     ogs_find_fast_float_for_system_vtk()
     find_package(
