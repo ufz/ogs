@@ -156,8 +156,8 @@
                 <scaling>1</scaling>
             </eigen>
             <petsc>
-                <prefix>sd</prefix>
-                <parameters>-sd_ksp_type cg -sd_pc_type bjacobi -sd_ksp_rtol 1e-16 -sd_ksp_max_it 10000</parameters>
+                <prefix>T</prefix>
+                <parameters>-T_ksp_type gmres -T_pc_type lu -T_pc_factor_mat_solver_type mumps -T_ksp_rtol 1e-12</parameters>
             </petsc>
         </linear_solver>
         <linear_solver>
@@ -171,8 +171,8 @@
                 <scaling>1</scaling>
             </eigen>
             <petsc>
-                <prefix>sd</prefix>
-                <parameters>-sd_ksp_type cg -sd_pc_type bjacobi -sd_ksp_rtol 1e-16 -sd_ksp_max_it 10000</parameters>
+                <prefix>p</prefix>
+                <parameters>-p_ksp_type bcgs -p_pc_type bjacobi -p_sub_pc_factor_zeropivot 0 -p_ksp_rtol 1e-16 -p_ksp_max_it 10000</parameters>
             </petsc>
         </linear_solver>
         <linear_solver>
@@ -186,8 +186,8 @@
                 <scaling>1</scaling>
             </eigen>
             <petsc>
-                <prefix>sd</prefix>
-                <parameters>-sd_ksp_type cg -sd_pc_type bjacobi -sd_ksp_rtol 1e-16 -sd_ksp_max_it 10000</parameters>
+                <prefix>u</prefix>
+                <parameters>-u_ksp_type gmres -u_pc_type lu -u_pc_factor_mat_solver_type mumps -u_ksp_rtol 1e-12</parameters>
             </petsc>
         </linear_solver>
     </add>

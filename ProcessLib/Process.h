@@ -91,6 +91,13 @@ public:
         double const t,
         int const process_id);
 
+    /// Must be called after setInitialConditions for all processes and after
+    /// all process solutions have been made locally accessible.
+    void postInitialConditions(
+        std::vector<GlobalVector*> const& process_solutions,
+        double const t,
+        int const process_id);
+
     MathLib::MatrixSpecifications getMatrixSpecifications(
         const int process_id) const override;
 
