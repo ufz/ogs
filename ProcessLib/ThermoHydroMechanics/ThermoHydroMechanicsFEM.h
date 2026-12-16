@@ -226,12 +226,6 @@ public:
         return result;
     }
 
-    std::vector<double> getFixedStressSplitVariables() const override
-    {
-        return Common::HydroMechanics::getFixedStressSplitVariables(
-            _process_data.coupling_scheme, _element.getID());
-    }
-
     std::vector<double> const& getIntPtFluidDensity(
         const double t,
         std::vector<GlobalVector*> const& x,

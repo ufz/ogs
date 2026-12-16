@@ -78,16 +78,6 @@ ThermoHydroMechanicsProcess<DisplacementDim>::ThermoHydroMechanicsProcess(
             static_cast<int>(mesh.getDimension() == 2 ? 4 : 6) /*n components*/,
             integration_order, local_assemblers_,
             &LocalAssemblerInterface<DisplacementDim>::getEpsilon));
-
-    if (!_use_monolithic_scheme)
-    {
-        _integration_point_writer.emplace_back(
-            std::make_unique<MeshLib::IntegrationPointWriter>(
-                "strain_rate_variable_ip", 1, integration_order,
-                local_assemblers_,
-                &LocalAssemblerInterface<
-                    DisplacementDim>::getFixedStressSplitVariables));
-    }
 }
 
 template <int DisplacementDim>

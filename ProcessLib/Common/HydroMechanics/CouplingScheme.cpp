@@ -3,7 +3,6 @@
 
 #include "CouplingScheme.h"
 
-#include <algorithm>
 #include <cmath>
 
 #include "BaseLib/ConfigTree.h"
@@ -120,33 +119,6 @@ void allocateFixedStressSplitVariablesOfElement(
         staggered->fixed_stress_split_variables_per_element[element_id].resize(
             n_integration_points, 0.0);
     }
-}
-
-std::size_t setFixedStressSplitVariables(CouplingScheme& coupling_scheme,
-                                         std::size_t const element_id,
-                                         double const* const values)
-{
-    auto* const staggered = std::get_if<Staggered>(&coupling_scheme);
-    if (!staggered)
-    {
-        return 0;
-    }
-    auto& fixed_stress_split_variables =
-        staggered->fixed_stress_split_variables_per_element[element_id];
-    std::copy_n(values, fixed_stress_split_variables.size(),
-                fixed_stress_split_variables.begin());
-    return fixed_stress_split_variables.size();
-}
-
-std::vector<double> getFixedStressSplitVariables(
-    CouplingScheme const& coupling_scheme, std::size_t const element_id)
-{
-    auto const* const staggered = std::get_if<Staggered>(&coupling_scheme);
-    if (!staggered)
-    {
-        return {};
-    }
-    return staggered->fixed_stress_split_variables_per_element[element_id];
 }
 
 }  // namespace ProcessLib::Common::HydroMechanics

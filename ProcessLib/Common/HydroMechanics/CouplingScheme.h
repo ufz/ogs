@@ -65,15 +65,4 @@ void allocateFixedStressSplitVariables(CouplingScheme& coupling_scheme,
 void allocateFixedStressSplitVariablesOfElement(CouplingScheme& coupling_scheme,
                                                 std::size_t element_id,
                                                 unsigned n_integration_points);
-
-/// Sets the strain rate variables of the given element from \c values, and
-/// returns the number of values read.
-std::size_t setFixedStressSplitVariables(CouplingScheme& coupling_scheme,
-                                         std::size_t element_id,
-                                         double const* values);
-
-/// Returns the strain rate variables of the given element, or an empty vector
-/// for the monolithic scheme.
-std::vector<double> getFixedStressSplitVariables(
-    CouplingScheme const& coupling_scheme, std::size_t element_id);
 }  // namespace ProcessLib::Common::HydroMechanics
