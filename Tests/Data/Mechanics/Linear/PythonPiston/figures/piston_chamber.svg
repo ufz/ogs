@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Source of piston_chamber.png.
+     Export: rsvg-convert piston_chamber.svg -o piston_chamber.png -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1520" height="882" viewBox="0 0 1520 882">
+  <defs>
+    <marker id="arrow" viewBox="0 0 16 12" refX="15" refY="6"
+            markerWidth="16" markerHeight="12" markerUnits="userSpaceOnUse"
+            orient="auto-start-reverse">
+      <path d="M0,0 L16,6 L0,12 z" fill="#1e1e1e"/>
+    </marker>
+    <marker id="arrow-small" viewBox="0 0 12 10" refX="11" refY="5"
+            markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse"
+            orient="auto">
+      <path d="M0,0 L12,5 L0,10 z" fill="#1e1e1e"/>
+    </marker>
+    <!-- Roller support, tip at the origin, pointing in +x. -->
+    <g id="roller" fill="none" stroke="#1e1e1e" stroke-width="1.5">
+      <path d="M0,0 L-23,-15 L-23,15 z" fill="#ffffff"/>
+      <circle cx="-30.5" cy="-7.5" r="7.5" fill="#ffffff"/>
+      <circle cx="-30.5" cy="7.5" r="7.5" fill="#ffffff"/>
+      <path d="M-38,-15 V15"/>
+      <path d="M-45,-15 l7,7 M-45,-7.5 l7,7 M-45,0 l7,7 M-45,7.5 l7,7"/>
+    </g>
+  </defs>
+
+  <rect width="1520" height="882" fill="#ffffff"/>
+  <rect x="10.5" y="10.5" width="1499" height="862" fill="none"
+        stroke="#9d9d9d" stroke-width="1"/>
+
+  <!-- Overview: chamber with piston -->
+  <g id="overview">
+    <rect x="179" y="329" width="375" height="112" fill="#fff4e6"/>
+    <rect x="179" y="441" width="375" height="300" fill="#e9ecef"/>
+    <path d="M367,92 V775" stroke="#d1d7dc" stroke-width="2"
+          stroke-dasharray="12 10"/>
+    <g fill="none" stroke="#1e1e1e" stroke-width="2">
+      <path d="M179,141 V741 H554 V141"/>
+      <path d="M179,329 H554"/>
+    </g>
+    <path d="M179,441 H554" stroke="#9aa0a6" stroke-width="1"
+          stroke-dasharray="6 4"/>
+    <rect x="366" y="329" width="188" height="112" fill="none"
+          stroke="#1e1e1e" stroke-width="3" stroke-dasharray="10 10"/>
+    <!-- rotational symmetry -->
+    <path d="M348,96 C300,100 296,128 318,136 C345,147 395,145 415,130
+             C430,118 418,103 386,97"
+          fill="none" stroke="#1e1e1e" stroke-width="1.5"
+          marker-end="url(#arrow-small)"/>
+    <g font-family="Inter, 'Liberation Sans', Helvetica, Arial, sans-serif"
+       font-size="17" fill="#1e1e1e">
+      <text x="188" y="357">Elastic piston</text>
+      <text x="356" y="656" text-anchor="middle">Chamber filled with ideal gas</text>
+    </g>
+    <!-- dimension h0 -->
+    <g stroke="#1e1e1e" stroke-width="1.5" fill="none">
+      <path d="M104,441 H179 M104,741 H179"/>
+      <path d="M141,442 V740" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    </g>
+  </g>
+
+  <!-- zoom lines -->
+  <path d="M366,329 L741,216 M366,441 L741,516" stroke="#1e1e1e"
+        stroke-width="1.2" fill="none"/>
+
+  <!-- Detail: simulation domain -->
+  <g id="detail">
+    <rect x="741" y="216" width="488" height="300" fill="#fff4e6"
+          stroke="#1e1e1e" stroke-width="2"/>
+    <g font-family="Inter, 'Liberation Sans', Helvetica, Arial, sans-serif"
+       font-size="17" fill="#1e1e1e" text-anchor="middle">
+      <text x="985" y="359">Simulation</text>
+      <text x="985" y="384">Domain</text>
+    </g>
+    <!-- axes -->
+    <g stroke="#1e1e1e" stroke-width="2" fill="none">
+      <path d="M741,603 V142" marker-end="url(#arrow)"/>
+      <path d="M1229,516 H1440" marker-end="url(#arrow)"/>
+    </g>
+    <!-- side rollers: u_x = 0 at x = 0 and x = R -->
+    <use xlink:href="#roller" x="740" y="257"/>
+    <use xlink:href="#roller" x="740" y="332"/>
+    <use xlink:href="#roller" x="740" y="407"/>
+    <use xlink:href="#roller" x="740" y="482"/>
+    <use xlink:href="#roller" transform="translate(1229,249.5) scale(-1,1)"/>
+    <use xlink:href="#roller" transform="translate(1229,324.5) scale(-1,1)"/>
+    <use xlink:href="#roller" transform="translate(1229,399.5) scale(-1,1)"/>
+    <use xlink:href="#roller" transform="translate(1229,474.5) scale(-1,1)"/>
+    <!-- top rollers: u_y prescribed at y = d -->
+    <use xlink:href="#roller" transform="translate(815,215) rotate(90)"/>
+    <use xlink:href="#roller" transform="translate(935,215) rotate(90)"/>
+    <use xlink:href="#roller" transform="translate(1035,215) rotate(90)"/>
+    <use xlink:href="#roller" transform="translate(1155,215) rotate(90)"/>
+    <!-- prescribed downward displacement of the top face -->
+    <path d="M985,85 V160" stroke="#c92a2a" stroke-width="3" fill="none"
+          marker-end="url(#arrow-red)"/>
+    <defs>
+      <marker id="arrow-red" viewBox="0 0 16 12" refX="15" refY="6"
+              markerWidth="16" markerHeight="12" markerUnits="userSpaceOnUse"
+              orient="auto">
+        <path d="M0,0 L16,6 L0,12 z" fill="#c92a2a"/>
+      </marker>
+    </defs>
+    <!-- dimensions d and R -->
+    <g stroke="#1e1e1e" stroke-width="1.5" fill="none">
+      <path d="M1229,216 H1341"/>
+      <path d="M1324,217 V515" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+      <path d="M1229,516 V603"/>
+      <path d="M742,591 H1228" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    </g>
+  </g>
+
+  <!-- math labels -->
+  <g font-family="'Latin Modern Roman', 'CMU Serif', 'Nimbus Roman', 'Times New Roman', serif"
+     font-size="22" fill="#000000" xml:space="preserve">
+    <text x="727" y="174" text-anchor="middle" font-style="italic">y</text>
+    <text x="1408" y="528" text-anchor="middle" font-style="italic">x</text>
+    <text x="1337" y="364"><tspan font-style="italic">d</tspan> = 0.04 m</text>
+    <text x="924" y="583"><tspan font-style="italic">R</tspan> = 0.05 m</text>
+    <text x="19" y="597"><tspan font-style="italic">h</tspan><tspan
+          font-size="15" dy="4">0</tspan><tspan dy="-4">&#160;=&#160;0.1 m</tspan></text>
+    <text x="1000" y="120" fill="#c92a2a"><tspan font-style="italic">ū</tspan><tspan
+          font-size="15" dy="4" font-style="italic">y</tspan><tspan
+          dy="-4">&#160;=&#160;−</tspan><tspan font-style="italic">t</tspan><tspan>·</tspan><tspan
+          font-style="italic">h</tspan><tspan font-size="15" dy="4">0</tspan><tspan
+          dy="-4">/20</tspan></text>
+  </g>
+</svg>
