@@ -5,6 +5,7 @@
 
 #include <tclap/CmdLine.h>
 
+#include <cstdio>
 #include <filesystem>
 
 #include "BaseLib/FileTools.h"
@@ -114,8 +115,10 @@ CommandLineArguments parseCommandLineArguments(int argc, char* argv[],
     TCLAP::SwitchArg enable_fpe_arg("", "enable-fpe",
                                     "enables floating point exceptions");
 #endif  // _WIN32
-    TCLAP::SwitchArg unbuffered_cout_arg("", "unbuffered-std-out",
-                                         "use unbuffered standard output");
+    TCLAP::SwitchArg unbuffered_cout_arg(
+        "", "unbuffered-std-out",
+        "use unbuffered standard output, e.g. to follow the log written into a "
+        "pipe or a file");
 
     TCLAP::ValueArg<std::string> reference_path_arg(
         "r", "reference",
@@ -209,6 +212,9 @@ CommandLineArguments parseCommandLineArguments(int argc, char* argv[],
     if (unbuffered_cout_arg.isSet())
     {
         std::cout.setf(std::ios::unitbuf);
+        // The log is written to the C stdout, which is buffered if not
+        // connected to a terminal.
+        std::setvbuf(stdout, nullptr, _IONBF, 0);
     }
 #ifndef _WIN32
     cli_args.enable_fpe_is_set = enable_fpe_arg.isSet();
