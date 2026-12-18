@@ -113,21 +113,37 @@ deploy docs:
 deploy doxysearch:
   stage: package
   needs: [ "build docs" ]
-  tags: [ doxysearch ]
+  tags: [shell, envinf, podman]
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
-      variables:
-        DOXYSEARCH_FOLDER: "/var/www/doxysearch.opengeosys.org/$CI_COMMIT_BRANCH"
     - if: $CI_COMMIT_TAG
-      variables:
-        DOXYSEARCH_FOLDER: "/var/www/doxysearch.opengeosys.org/$CI_COMMIT_TAG"
   variables:
     GIT_STRATEGY: none # no checkout
+  environment:
+    name: doxysearch-production
+    url: https://doxysearch.opengeosys.org
   script:
-    - mkdir -p ${DOXYSEARCH_FOLDER}
-    - cp /var/www/doxysearch.opengeosys.org/doxysearch.cgi ${DOXYSEARCH_FOLDER}/
-    - cp build/searchdata.xml ${DOXYSEARCH_FOLDER}/
-    - doxyindexer -o ${DOXYSEARCH_FOLDER} ${DOXYSEARCH_FOLDER}/searchdata.xml
+    - |
+      : "${DOXYSEARCH_SSH_PRIVATE_KEY:?Configure the doxysearch deploy key}"
+      : "${DOXYSEARCH_SSH_KNOWN_HOSTS:?Configure the verified GitLab SSH host key}"
+      chmod 600 "$DOXYSEARCH_SSH_PRIVATE_KEY"
+      search_index=$(mktemp)
+      trap 'rm -f -- "$search_index"' EXIT
+      # Match the serving container's Doxygen and Xapian packages.
+      podman run --rm --interactive docker.io/library/ubuntu:24.04 sh -ec '
+        export DEBIAN_FRONTEND=noninteractive
+        apt-get update -qq >&2
+        apt-get install -y --no-install-recommends doxygen >&2
+        cd "$(mktemp -d)"
+        cat > searchdata.xml
+        doxyindexer searchdata.xml >&2
+        REQUEST_METHOD=GET QUERY_STRING=test doxysearch.cgi | grep -Fq "Test successful."
+        tar -cf - doxysearch.db
+      ' < build/searchdata.xml > "$search_index"
+      ssh -T -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+        -o "UserKnownHostsFile=$DOXYSEARCH_SSH_KNOWN_HOSTS" \
+        -i "$DOXYSEARCH_SSH_PRIVATE_KEY" doxysearch-publish@gitlab.opengeosys.org \
+        "publish $CI_COMMIT_REF_NAME $CI_PIPELINE_ID" < "$search_index"
 
 check docs links:
   stage: check
