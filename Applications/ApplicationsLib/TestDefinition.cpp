@@ -18,6 +18,7 @@
 #include "BaseLib/ConfigTree.h"
 #include "BaseLib/Error.h"
 #include "BaseLib/FileTools.h"
+#include "BaseLib/Logging.h"
 #include "BaseLib/MPI.h"
 
 #ifdef USE_PETSC
@@ -26,6 +27,14 @@
 
 namespace
 {
+/// Runs the command after flushing the buffered log, so the log and the
+/// command's output appear in order.
+int runSystemCommand(std::string const& command)
+{
+    BaseLib::console->flush();
+    return std::system(command.c_str());
+}
+
 /// Test if the given string is convertible to a valid double value, not a NaN.
 bool isConvertibleToDouble(std::string const& s)
 {
@@ -111,7 +120,7 @@ std::string findDiffTool(std::string const& executable_name,
             // Reference for POSIX and Windows:
             // https://wiki.sei.cmu.edu/confluence/pages/viewpage.action?pageId=87152177
             // Take care when using fork, which might copy resources.
-            std::system((diff_tool_exe + " --version").c_str());
+            runSystemCommand(diff_tool_exe + " --version");
         if (return_value == 0)
         {
             return diff_tool_exe;
@@ -123,18 +132,17 @@ std::string findDiffTool(std::string const& executable_name,
     }
 
     std::vector<std::string> const paths = {"", "bin"};
-    auto const path =
-        find_if(begin(paths), end(paths),
-                [&executable_name](std::string const& path)
-                {
-                    int const return_value =
-                        // TODO (naumov) replace system call with output
-                        // consuming call as in an above todo comment.
-                        std::system((BaseLib::joinPaths(path, executable_name) +
-                                     " --version")
-                                        .c_str());
-                    return return_value == 0;
-                });
+    auto const path = find_if(
+        begin(paths), end(paths),
+        [&executable_name](std::string const& path)
+        {
+            int const return_value =
+                // TODO (naumov) replace system call with output
+                // consuming call as in an above todo comment.
+                runSystemCommand(BaseLib::joinPaths(path, executable_name) +
+                                 " --version");
+            return return_value == 0;
+        });
     if (path == end(paths))
     {
         OGS_FATAL("{:s} not found.", executable_name);
@@ -426,7 +434,7 @@ bool TestDefinition::runCommandLines(
                   INFO("---------- {:s} begin ----------",
                        command_line.diff_tool_name);
                   int const return_value =
-                      std::system(command_line.command_line.c_str());
+                      runSystemCommand(command_line.command_line);
                   if (return_value != 0)
                   {
                       WARN("Value {:d} was returned by '{:s}'.", return_value,

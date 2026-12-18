@@ -96,6 +96,8 @@ function(NotebookTest)
     )
 
     set(TEST_NAME "nb-${NotebookTest_DIR}/${NotebookTest_NAME_WE}")
+    string(SHA256 _log_hash "${TEST_NAME}")
+    string(SUBSTRING "${_log_hash}" 0 12 _log_hash)
 
     if(OGS_USE_PIP AND DEFINED NotebookTest_PYTHON_PACKAGES)
         list(APPEND labels additional_python_modules)
@@ -134,9 +136,11 @@ function(NotebookTest)
             -DEXECUTABLE=${UV_TOOL_PATH} "-DEXECUTABLE_ARGS=${_exe_args}"
             -DWORKING_DIRECTORY=${Data_SOURCE_DIR}
             "-DLOG_ROOT=${PROJECT_BINARY_DIR}/logs"
-            "-DLOG_FILE_BASENAME=${NotebookTest_NAME_WE}.txt"
+            "-DLOG_FILE_BASENAME=${NotebookTest_NAME_WE}_${_log_hash}.txt"
             "-DTEST_COMMAND_IS_EXPECTED_TO_SUCCEED=${TEST_COMMAND_IS_EXPECTED_TO_SUCCEED}"
-            -P ${PROJECT_SOURCE_DIR}/scripts/cmake/test/AddTestWrapper.cmake
+            # Always relayed for the SKIP_REGULAR_EXPRESSION below.
+            -DECHO_LOG=ON -P
+            ${PROJECT_SOURCE_DIR}/scripts/cmake/test/AddTestWrapper.cmake
     )
 
     set_tests_properties(
