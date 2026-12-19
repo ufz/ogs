@@ -206,3 +206,15 @@ endif()
 unset(CMAKE_FOLDER)
 
 add_subdirectory(Dlopen)
+
+# Benchmark ctests call vtkdiff and xdmfdiff, dlopen ctests ogs_test_dlopen.
+# Building testrunner builds them, too; otherwise these ctests fail with a
+# missing executable.
+foreach(tool vtkdiff xdmfdiff ogs_test_dlopen)
+    if(TARGET ${tool})
+        get_target_property(_imported ${tool} IMPORTED)
+        if(NOT _imported)
+            add_dependencies(testrunner ${tool})
+        endif()
+    endif()
+endforeach()
