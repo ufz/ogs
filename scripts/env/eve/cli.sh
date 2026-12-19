@@ -4,7 +4,6 @@ export CTEST_PARALLEL_LEVEL="${CTEST_PARALLEL_LEVEL:-4}"
 module use /global/apps/modulefiles
 
 module load gompi/2026b
-module load CMake/3.31.8
 module load Ninja/1.13.2
 
 # Tools
@@ -15,4 +14,4 @@ module load Python/3.14.2
 # Python dependencies
 python -m venv .venv
 source .venv/bin/activate
-pip install "numpy<2"
+pip install "cmake>=4.2" "numpy<2"

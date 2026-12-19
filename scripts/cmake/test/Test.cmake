@@ -33,6 +33,14 @@ endif()
 
 enable_testing() # Enable CTest
 
+if(CMAKE_GENERATOR STREQUAL "Ninja")
+    add_test(NAME cmake-external-project-cache
+             COMMAND "${CMAKE_COMMAND}" -P
+                     "${CMAKE_CURRENT_LIST_DIR}/ExternalProjectCache.cmake"
+    )
+    set_tests_properties(cmake-external-project-cache PROPERTIES LABELS default)
+endif()
+
 # processes supporting OpenMP parallel assembly
 set(OGS_OPENMP_PARALLEL_ASM_PROCESSES
     ComponentTransport

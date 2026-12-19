@@ -2,12 +2,11 @@ message(STATUS "┌─ Dependencies.cmake")
 list(APPEND CMAKE_MESSAGE_INDENT "│    ")
 set(CMAKE_FOLDER ThirdParty)
 
-if(NOT CPM_SOURCE_CACHE)
-    message(
-        WARNING "CPM_SOURCE_CACHE is not set. We highly recommend to set it, "
-                "see https://www.opengeosys.org/docs/devguide/packages/cpm/."
-    )
-endif()
+# Provide a target for dependencies distributed without CMake targets.
+function(ogs_import_headers target)
+    add_library(${target} INTERFACE IMPORTED)
+    target_include_directories(${target} SYSTEM INTERFACE ${ARGN})
+endfunction()
 
 if(OGS_BUILD_TESTING)
     if(GUIX_BUILD)
@@ -43,10 +42,7 @@ if(OGS_BUILD_TESTING)
             DOWNLOAD_ONLY YES SYSTEM TRUE
         )
         if(autocheck_ADDED)
-            add_library(autocheck INTERFACE IMPORTED)
-            target_include_directories(
-                autocheck SYSTEM INTERFACE ${autocheck_SOURCE_DIR}/include
-            )
+            ogs_import_headers(autocheck ${autocheck_SOURCE_DIR}/include)
         endif()
     endif()
 endif()
@@ -66,10 +62,7 @@ endif()
 
 if(GUIX_BUILD OR CONDA_BUILD)
     find_path(_tclap_include UnlabeledValueArg.h PATH_SUFFIXES tclap REQUIRED)
-    add_library(tclap INTERFACE IMPORTED)
-    target_include_directories(
-        tclap SYSTEM INTERFACE ${_tclap_include} ${_tclap_include}/..
-    )
+    ogs_import_headers(tclap ${_tclap_include} ${_tclap_include}/..)
 else()
     CPMFindPackage(
         NAME tclap
@@ -78,10 +71,7 @@ else()
         DOWNLOAD_ONLY YES SYSTEM TRUE
     )
     if(tclap_ADDED)
-        add_library(tclap INTERFACE IMPORTED)
-        target_include_directories(
-            tclap SYSTEM INTERFACE ${tclap_SOURCE_DIR}/include
-        )
+        ogs_import_headers(tclap ${tclap_SOURCE_DIR}/include)
     endif()
 endif()
 
@@ -131,17 +121,13 @@ endif()
 
 if(GUIX_BUILD)
     find_package(Eigen3 REQUIRED)
-    if("${Eigen3_VERSION}" VERSION_GREATER 3.4)
-        set(OGS_USE_EIGEN_UNSUPPORTED ON CACHE BOOL "" FORCE)
+    if(Eigen3_VERSION VERSION_GREATER 3.4)
+        set(CACHE{OGS_USE_EIGEN_UNSUPPORTED} TYPE BOOL FORCE VALUE ON)
     else()
-        set(OGS_USE_EIGEN_UNSUPPORTED OFF CACHE BOOL "" FORCE)
+        set(CACHE{OGS_USE_EIGEN_UNSUPPORTED} TYPE BOOL FORCE VALUE OFF)
     endif()
 endif()
 
-set(_eigen_version ${ogs.minimum_version.eigen})
-set(_eigen_url
-    https://gitlab.com/libeigen/eigen/-/archive/${_eigen_version}/eigen-${_eigen_version}.tar.gz
-)
 if(OGS_EIGEN_PARALLEL_BACKEND STREQUAL "MKL" AND NOT OGS_USE_EIGEN_UNSUPPORTED)
     message(
         FATAL_ERROR
@@ -149,34 +135,28 @@ if(OGS_EIGEN_PARALLEL_BACKEND STREQUAL "MKL" AND NOT OGS_USE_EIGEN_UNSUPPORTED)
     )
 endif()
 
-if(OGS_USE_EIGEN_UNSUPPORTED)
-    set(_eigen_version 3.4.90)
-    set(_eigen_url
-        https://gitlab.com/libeigen/eigen/-/archive/${ogs.minimum_version.eigen-unsupported}/eigen-${ogs.minimum_version.eigen-unsupported}.tar.gz
-    )
-endif()
-
-CPMFindPackage(
-    NAME Eigen3
-    # Error as in
-    # https://gitlab.com/gitlab-com/gl-infra/reliability/-/issues/8475
-    # GITLAB_REPOSITORY libeigen/eigen
-    URL ${_eigen_url}
-    VERSION ${_eigen_version}
-    DOWNLOAD_ONLY YES SYSTEM TRUE
-)
-if(Eigen3_ADDED)
-    add_library(Eigen3::Eigen INTERFACE IMPORTED)
-    target_include_directories(
-        Eigen3::Eigen SYSTEM INTERFACE ${Eigen3_SOURCE_DIR}
-    )
-    if(${OGS_EIGEN_PARALLEL_BACKEND} STREQUAL "OpenMP")
-        target_include_directories(
-            Eigen3::Eigen SYSTEM INTERFACE ${OpenMP_CXX_INCLUDE_DIRS}
-        )
+if(NOT GUIX_BUILD)
+    if(OGS_USE_EIGEN_UNSUPPORTED)
+        set(_eigen_version 3.4.90)
+        set(_eigen_ref ${ogs.minimum_version.eigen-unsupported})
     else()
-        target_include_directories(
-            Eigen3::Eigen SYSTEM INTERFACE ${MKL_INCLUDE}
+        set(_eigen_version ${ogs.minimum_version.eigen})
+        set(_eigen_ref ${_eigen_version})
+    endif()
+    CPMFindPackage(
+        NAME Eigen3
+        URL https://gitlab.com/libeigen/eigen/-/archive/${_eigen_ref}/eigen-${_eigen_ref}.tar.gz
+        VERSION ${_eigen_version}
+        DOWNLOAD_ONLY YES SYSTEM TRUE
+    )
+    if(Eigen3_ADDED)
+        if(OGS_EIGEN_PARALLEL_BACKEND STREQUAL "OpenMP")
+            set(_backend_includes ${OpenMP_CXX_INCLUDE_DIRS})
+        else()
+            set(_backend_includes ${MKL_INCLUDE})
+        endif()
+        ogs_import_headers(
+            Eigen3::Eigen ${Eigen3_SOURCE_DIR} ${_backend_includes}
         )
     endif()
 endif()
@@ -201,21 +181,6 @@ if(OGS_USE_MFRONT)
         add_library(MFrontGenericInterface ALIAS mgis::MFrontGenericInterface)
     else()
         set(CMAKE_REQUIRE_FIND_PACKAGE_TFEL TRUE)
-        # Patch only works when CPM_SOURCE_CACHE is set. Following conditional
-        # logic can be removed if
-        # https://github.com/cpm-cmake/CPM.cmake/issues/577 is resolved.
-        if(NOT CPM_SOURCE_CACHE)
-            message(
-                FATAL_ERROR
-                    "CPM_SOURCE_CACHE not set but is required when "
-                    "patched third-party libraries are use, see "
-                    "https://www.opengeosys.org/docs/devguide/packages/cpm/."
-            )
-        endif()
-        set(_mgis_patch_args
-            PATCHES ${PROJECT_SOURCE_DIR}/scripts/cmake/mgis-flags.patch
-        )
-        message(STATUS "Adding mgis-flags.patch.")
         if(OGS_CPU_ARCHITECTURE STREQUAL "generic")
             set(_enable_portable_build_option "enable-portable-build ON")
         endif()
@@ -226,7 +191,8 @@ if(OGS_USE_MFRONT)
             OPTIONS "enable-doxygen-doc OFF" "enable-fortran-bindings OFF"
                     "enable-website OFF" "CMAKE_POLICY_VERSION_MINIMUM 3.10"
                     ${_enable_portable_build_option}
-            EXCLUDE_FROM_ALL YES SYSTEM TRUE ${_mgis_patch_args}
+            EXCLUDE_FROM_ALL YES SYSTEM TRUE PATCHES
+                                 ${CMAKE_CURRENT_LIST_DIR}/mgis-flags.patch
         )
         list(
             APPEND
@@ -272,38 +238,39 @@ if(Boost_ADDED)
          boost_wserialization
     )
 else()
-    # Boost from system found. There are only Boost::headers and Boost::boost
-    # targets.
-    foreach(lib ${BOOST_INCLUDE_LIBRARIES})
-        add_library(Boost::${lib} ALIAS Boost::headers)
+    # Some Boost installations export only Boost::headers and Boost::boost.
+    foreach(lib IN LISTS BOOST_INCLUDE_LIBRARIES)
+        if(NOT TARGET Boost::${lib})
+            add_library(Boost::${lib} ALIAS Boost::headers)
+        endif()
     endforeach()
 endif()
 
-CPMFindPackage(
-    NAME LibXml2
-    GITHUB_REPOSITORY GNOME/libxml2
-    VERSION ${ogs.minimum_version.libxml2}
-    OPTIONS "BUILD_SHARED_LIBS OFF"
-            "LIBXML2_WITH_TESTS OFF"
-            "LIBXML2_WITH_PROGRAMS OFF"
-            "LIBXML2_WITH_ICONV OFF"
-            "LIBXML2_WITH_ICU OFF"
-            "LIBXML2_WITH_LZMA OFF"
-            "LIBXML2_WITH_PYTHON OFF"
-            "LIBXML2_WITH_ZLIB OFF"
-    EXCLUDE_FROM_ALL YES SYSTEM TRUE
-)
-if(LibXml2_ADDED)
-    add_library(LibXml2::LibXml2 ALIAS LibXml2)
-    set(LIBXML2_INCLUDE_DIR ${LibXml2_SOURCE_DIR})
-endif()
-
 if(GUIX_BUILD)
+    find_package(LibXml2 ${ogs.minimum_version.libxml2} REQUIRED)
     find_library(XMLPATCH_LIB xmlpatch REQUIRED)
     add_library(xmlpatch INTERFACE)
-    find_package(LibXml2 REQUIRED)
     target_link_libraries(xmlpatch INTERFACE ${XMLPATCH_LIB} LibXml2::LibXml2)
 else()
+    CPMFindPackage(
+        NAME LibXml2
+        GITHUB_REPOSITORY GNOME/libxml2
+        VERSION ${ogs.minimum_version.libxml2}
+        OPTIONS "BUILD_SHARED_LIBS OFF"
+                "LIBXML2_WITH_TESTS OFF"
+                "LIBXML2_WITH_PROGRAMS OFF"
+                "LIBXML2_WITH_ICONV OFF"
+                "LIBXML2_WITH_ICU OFF"
+                "LIBXML2_WITH_LZMA OFF"
+                "LIBXML2_WITH_PYTHON OFF"
+                "LIBXML2_WITH_ZLIB OFF"
+        EXCLUDE_FROM_ALL YES SYSTEM TRUE
+    )
+    if(LibXml2_ADDED)
+        add_library(LibXml2::LibXml2 ALIAS LibXml2)
+        set(LIBXML2_INCLUDE_DIR ${LibXml2_SOURCE_DIR})
+    endif()
+
     CPMAddPackage(
         NAME xmlpatch
         VERSION 0.4.2
@@ -335,20 +302,22 @@ if(OGS_BUILD_SWMM)
     list(APPEND DISABLE_WARNINGS_TARGETS SWMM SwmmInterface)
 endif()
 
-CPMFindPackage(
-    NAME nlohmann_json
-    VERSION ${ogs.minimum_version.json}
-    # the git repo is incredibly large, so we download the archived include
-    # directory
-    URL https://github.com/nlohmann/json/releases/download/v${ogs.minimum_version.json}/include.zip
-    URL_HASH SHA256=${ogs.minimum_version.json_sha} SYSTEM TRUE
-)
-if(nlohmann_json_ADDED)
-    add_library(nlohmann_json::nlohmann_json INTERFACE IMPORTED)
-    target_include_directories(
-        nlohmann_json::nlohmann_json SYSTEM
-        INTERFACE ${nlohmann_json_SOURCE_DIR}/include
+if(GUIX_BUILD)
+    find_package(nlohmann_json ${ogs.minimum_version.json} REQUIRED)
+else()
+    CPMFindPackage(
+        NAME nlohmann_json
+        VERSION ${ogs.minimum_version.json}
+        # the git repo is incredibly large, so we download the archived include
+        # directory
+        URL https://github.com/nlohmann/json/releases/download/v${ogs.minimum_version.json}/include.zip
+        URL_HASH SHA256=${ogs.minimum_version.json_sha} SYSTEM TRUE
     )
+    if(nlohmann_json_ADDED)
+        ogs_import_headers(
+            nlohmann_json::nlohmann_json ${nlohmann_json_SOURCE_DIR}/include
+        )
+    endif()
 endif()
 
 if(OGS_BUILD_GUI)
@@ -360,20 +329,12 @@ if(OGS_BUILD_GUI)
         EXCLUDE_FROM_ALL YES SYSTEM TRUE
     )
     if(rapidxml_ADDED)
-        add_library(rapidxml INTERFACE IMPORTED)
-        target_include_directories(
-            rapidxml SYSTEM INTERFACE ${rapidxml_SOURCE_DIR}
-        )
+        ogs_import_headers(rapidxml ${rapidxml_SOURCE_DIR})
     endif()
-endif()
 
-if(OGS_BUILD_GUI)
     find_package(Shapelib QUIET)
     if(Shapelib_FOUND)
-        add_library(shp INTERFACE IMPORTED)
-        target_include_directories(
-            shp SYSTEM INTERFACE ${Shapelib_INCLUDE_DIRS}
-        )
+        ogs_import_headers(shp ${Shapelib_INCLUDE_DIRS})
         target_link_libraries(shp INTERFACE ${Shapelib_LIBRARIES})
     else()
         CPMAddPackage(
@@ -389,14 +350,9 @@ if(OGS_BUILD_GUI)
     endif()
 endif()
 
-# VTK ###
-# ~~~
-# if(OGS_USE_INSITU)
-#     find_package(ParaView REQUIRED)
-# endif()
-# ~~~
 if(GUIX_BUILD OR CONDA_BUILD)
     add_library(exprtk INTERFACE IMPORTED)
+    find_package(range-v3 REQUIRED)
 else()
     CPMAddPackage(
         NAME exprtk
@@ -406,14 +362,9 @@ else()
         DOWNLOAD_ONLY YES SYSTEM TRUE
     )
     if(exprtk_ADDED)
-        add_library(exprtk INTERFACE IMPORTED)
-        target_include_directories(exprtk SYSTEM INTERFACE ${exprtk_SOURCE_DIR})
+        ogs_import_headers(exprtk ${exprtk_SOURCE_DIR})
     endif()
-endif()
 
-if(GUIX_BUILD OR CONDA_BUILD)
-    find_package(range-v3 REQUIRED)
-else()
     CPMFindPackage(
         NAME range-v3
         GITHUB_REPOSITORY ericniebler/range-v3
@@ -443,28 +394,27 @@ if(CMAKE_CXX_COMPILER_ID STREQUAL "AppleClang")
     endif()
 endif()
 
-if(NOT (GUIX_BUILD OR CONDA_BUILD))
-    if((OGS_BUILD_TESTING OR OGS_BUILD_UTILS))
-        CPMAddPackage(
-            NAME vtkdiff GITHUB_REPOSITORY ufz/vtkdiff
-            GIT_TAG 628c4694783f865d7f0ab3ba9bdd5530ce4567e9 SYSTEM TRUE
-        )
-        if(vtkdiff_ADDED)
-            list(APPEND DISABLE_WARNINGS_TARGETS vtkdiff)
-            install(PROGRAMS $<TARGET_FILE:vtkdiff> DESTINATION bin)
-        endif()
+if(NOT (GUIX_BUILD OR CONDA_BUILD) AND (OGS_BUILD_TESTING OR OGS_BUILD_UTILS))
+    CPMAddPackage(
+        NAME vtkdiff GITHUB_REPOSITORY ufz/vtkdiff
+        GIT_TAG 628c4694783f865d7f0ab3ba9bdd5530ce4567e9 SYSTEM TRUE
+    )
+    if(vtkdiff_ADDED)
+        list(APPEND DISABLE_WARNINGS_TARGETS vtkdiff)
+        install(PROGRAMS $<TARGET_FILE:vtkdiff> DESTINATION bin)
     endif()
 endif()
 
 if(OGS_USE_PETSC)
     include(CheckCXXSymbolExists)
+    include(CMakePushCheckState)
+    cmake_push_check_state()
     set(CMAKE_REQUIRED_INCLUDES "${HDF5_INCLUDE_DIRS}")
     set(CMAKE_REQUIRED_LIBRARIES "${HDF5_LIBRARIES}")
     check_cxx_symbol_exists(H5Pset_fapl_mpio hdf5.h HAVE_H5Pset_fapl_mpio)
-    unset(CMAKE_REQUIRED_INCLUDES)
-    unset(CMAKE_REQUIRED_LIBRARIES)
+    cmake_pop_check_state()
     if(NOT HAVE_H5Pset_fapl_mpio)
-        message(FATAL_ERROR "HDF5 was not build with MPI support! "
+        message(FATAL_ERROR "HDF5 was not built with MPI support! "
                             "(Enable with HDF5_ENABLE_PARALLEL)"
         )
     endif()
@@ -472,17 +422,15 @@ endif()
 
 if(GUIX_BUILD)
     find_package(Xdmf REQUIRED)
-    add_library(OgsXdmf::OgsXdmf INTERFACE IMPORTED)
-    target_include_directories(
-        OgsXdmf::OgsXdmf SYSTEM INTERFACE ${XDMF_INCLUDE_DIRS}
-                                          ${XDMF_LIBXML2_INCLUDE_DIR}
+    ogs_import_headers(
+        OgsXdmf::OgsXdmf ${XDMF_INCLUDE_DIRS} ${XDMF_LIBXML2_INCLUDE_DIR}
     )
     target_link_libraries(
         OgsXdmf::OgsXdmf INTERFACE Xdmf XdmfCore ${XDMF_LIBXML2_LIBRARY}
                                    ${HDF5_LIBRARIES}
     )
 else()
-    set(XDMF_LIBNAME OgsXdmf CACHE STRING "")
+    set(CACHE{XDMF_LIBNAME} TYPE STRING VALUE OgsXdmf)
     CPMAddPackage(
         NAME xdmf
         VERSION 3.0.0
@@ -547,11 +495,9 @@ if(OGS_BUILD_UTILS)
             )
         endif()
         if(OGS_CPU_ARCHITECTURE STREQUAL "generic")
-            set(_gklib_patch_args
-                PATCHES ${PROJECT_SOURCE_DIR}/scripts/cmake/gklib.patch
-            )
-            set(_metis_genric_patch
-                ${PROJECT_SOURCE_DIR}/scripts/cmake/metis-generic-build.patch
+            set(_gklib_patch_args PATCHES ${CMAKE_CURRENT_LIST_DIR}/gklib.patch)
+            set(_metis_generic_patch
+                ${CMAKE_CURRENT_LIST_DIR}/metis-generic-build.patch
             )
             message(STATUS "Adding gklib.patch.")
             message(STATUS "Adding metis-generic-build.patch.")
@@ -572,8 +518,7 @@ if(OGS_BUILD_UTILS)
             EXCLUDE_FROM_ALL
                 YES
                 UPDATE_DISCONNECTED ON PATCHES
-                ${PROJECT_SOURCE_DIR}/scripts/cmake/metis.patch
-                ${_metis_genric_patch}
+                ${CMAKE_CURRENT_LIST_DIR}/metis.patch ${_metis_generic_patch}
             OPTIONS ${_metis_options} "CMAKE_POLICY_VERSION_MINIMUM 3.10"
                     SYSTEM TRUE
         )
@@ -600,52 +545,43 @@ if(OGS_BUILD_UTILS)
         find_path(METIS_INC "metis.h" REQUIRED)
         find_program(MPMETIS_TOOL mpmetis REQUIRED)
         message(STATUS "Metis: ${METIS_LIB} | ${METIS_INC} | ${MPMETIS_TOOL}")
-        add_library(metis INTERFACE IMPORTED)
-        target_include_directories(metis SYSTEM INTERFACE ${METIS_INC})
+        ogs_import_headers(metis ${METIS_INC})
         target_link_libraries(metis INTERFACE ${METIS_LIB})
     endif()
 endif()
 
 if(OGS_USE_NETCDF)
-    if(NOT GUIX_BUILD AND NOT CONDA_BUILD)
+    if(GUIX_BUILD OR CONDA_BUILD)
+        set(_netcdf_lookup REQUIRED)
+    else()
         find_package(netCDF CONFIG REQUIRED)
-        find_library(NETCDF_LIBRARIES_CXX NAMES netcdf_c++4 netcdf-cxx4)
-        if(NOT NETCDF_LIBRARIES_CXX)
-            CPMAddPackage(
-                NAME netcdf-cxx4
-                GIT_REPOSITORY https://github.com/Unidata/netcdf-cxx4
-                VERSION 4.3.1
-                EXCLUDE_FROM_ALL YES SOURCE_SUBDIR cxx4
-                OPTIONS "NCXX_ENABLE_TESTS OFF" SYSTEM TRUE
-            )
-            set_target_properties(
-                netCDF::netcdf PROPERTIES INTERFACE_LINK_LIBRARIES ""
-            ) # fix win installed config
-            target_link_libraries(netcdf-cxx4 netCDF::netcdf)
-        else()
-            find_path(NETCDF_INCLUDES_CXX NAMES netcdf)
-            add_library(netcdf-cxx4 INTERFACE IMPORTED)
-            target_include_directories(
-                netcdf-cxx4 SYSTEM INTERFACE ${NETCDF_INCLUDES_CXX}
-            )
-            target_link_libraries(
-                netcdf-cxx4 INTERFACE ${NETCDF_LIBRARIES_CXX} netCDF::netcdf
-            )
+        set(_netcdf_lookup OPTIONAL)
+    endif()
+    find_library(
+        NETCDF_LIBRARIES_CXX NAMES netcdf_c++4 netcdf-cxx4 ${_netcdf_lookup}
+    )
+    if(NETCDF_LIBRARIES_CXX)
+        find_path(NETCDF_INCLUDES_CXX NAMES netcdf ncVar.h REQUIRED)
+        ogs_import_headers(netcdf-cxx4 ${NETCDF_INCLUDES_CXX})
+        target_link_libraries(netcdf-cxx4 INTERFACE ${NETCDF_LIBRARIES_CXX})
+        if(NOT GUIX_BUILD AND NOT CONDA_BUILD)
+            target_link_libraries(netcdf-cxx4 INTERFACE netCDF::netcdf)
         endif()
     else()
-        find_library(
-            NETCDF_LIBRARIES_CXX NAMES netcdf_c++4 netcdf-cxx4 REQUIRED
+        CPMAddPackage(
+            NAME netcdf-cxx4
+            GIT_REPOSITORY https://github.com/Unidata/netcdf-cxx4
+            VERSION 4.3.1
+            EXCLUDE_FROM_ALL YES SOURCE_SUBDIR cxx4
+            OPTIONS "NCXX_ENABLE_TESTS OFF" SYSTEM TRUE
         )
-        find_path(NETCDF_INCLUDES_CXX "ncVar.h" REQUIRED)
-        message(
-            STATUS
-                "NetCDF-cxx4: ${NETCDF_LIBRARIES_CXX} | ${NETCDF_INCLUDES_CXX}"
-        )
-        add_library(netcdf-cxx4 INTERFACE IMPORTED)
-        target_include_directories(
-            netcdf-cxx4 SYSTEM INTERFACE ${NETCDF_INCLUDES_CXX}
-        )
-        target_link_libraries(netcdf-cxx4 INTERFACE ${NETCDF_LIBRARIES_CXX})
+        # The installed Windows config contains invalid link dependencies.
+        if(WIN32)
+            set_target_properties(
+                netCDF::netcdf PROPERTIES INTERFACE_LINK_LIBRARIES ""
+            )
+        endif()
+        target_link_libraries(netcdf-cxx4 netCDF::netcdf)
     endif()
 endif()
 
@@ -653,20 +589,24 @@ endif()
 if(WIN32 AND VTK_ADDED)
     list(APPEND DISABLE_WARNINGS_TARGETS vtksys)
 endif()
-foreach(target ${DISABLE_WARNINGS_TARGETS})
-    if(TARGET ${target})
-        target_compile_options(
-            ${target} PRIVATE $<$<CXX_COMPILER_ID:Clang,AppleClang,GNU>:-w>
-                              $<$<CXX_COMPILER_ID:MSVC>:/W0>
-        )
-        # Also disable clang-tidy on third-party targets
-        set_target_properties(${target} PROPERTIES CXX_CLANG_TIDY "")
+foreach(target IN LISTS DISABLE_WARNINGS_TARGETS)
+    if(NOT TARGET ${target})
+        continue()
     endif()
+    get_target_property(_imported ${target} IMPORTED)
+    if(_imported)
+        continue()
+    endif()
+    target_compile_options(
+        ${target} PRIVATE $<$<CXX_COMPILER_ID:Clang,AppleClang,GNU>:-w>
+                          $<$<CXX_COMPILER_ID:MSVC>:/W0>
+    )
+    set_target_properties(${target} PROPERTIES CXX_CLANG_TIDY "")
 endforeach()
 
 # Hack: Disable tests from dependencies
 configure_file(
-    ${PROJECT_SOURCE_DIR}/scripts/cmake/test/CTestCustom.in.cmake
+    ${CMAKE_CURRENT_LIST_DIR}/test/CTestCustom.in.cmake
     ${PROJECT_BINARY_DIR}/CTestCustom.cmake @ONLY
 )
 
@@ -715,8 +655,7 @@ if(NOT EXISTS ${_licenses_file})
         endif()
     endforeach()
 
-    file(READ
-         ${PROJECT_SOURCE_DIR}/scripts/cmake/packaging/additional-licenses.txt
+    file(READ ${CMAKE_CURRENT_LIST_DIR}/packaging/additional-licenses.txt
          _additional_licenses
     )
 

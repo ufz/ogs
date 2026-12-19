@@ -9,7 +9,7 @@
 (not raw loops). Follow
 [style guide](https://ufz.github.io/styleguide/cppguide.xml).
 
-**CMake**: 3.31+, target-based commands, no global variables.
+**CMake**: 4.2+, target-based commands, no global variables.
 
 **Python**: black-based formatting. ruff check linter.
 

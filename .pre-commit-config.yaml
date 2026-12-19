@@ -48,9 +48,9 @@ repos:
     hooks:
       - id: cmake-format
         args: [--config=.cmake-format.yaml, --in-place]
-        exclude: "CPM.cmake|JSONParser.cmake|Tests.cmake|FindTFEL.cmake|FindMFrontGenericInterface.cmake"
+        exclude: "CPM.cmake|Tests.cmake|FindTFEL.cmake|FindMFrontGenericInterface.cmake"
       - id: cmake-lint
-        exclude: "CPM.cmake|JSONParser.cmake|BuildExternalProject.cmake|FindTFEL.cmake|FindMFrontGenericInterface.cmake|FindFastFloat.cmake"
+        exclude: "CPM.cmake|BuildExternalProject.cmake|FindTFEL.cmake|FindMFrontGenericInterface.cmake|FindFastFloat.cmake"
   - repo: https://github.com/igorshubovych/markdownlint-cli
     rev: v0.49.1
     hooks:

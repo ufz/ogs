@@ -69,9 +69,9 @@
                      (specification->package "sed")
 
                      ;; Toolchain
-                     (specification->package "gcc-toolchain@13.3.0")
+                     gcc-toolchain-15
                      (specification->package "ninja")
-                     (specification->package "cmake")
+                     cmake-minimal-4
                      (specification->package "git")
                      (specification->package "pkg-config")
 
@@ -96,6 +96,7 @@
                      (specification->package "tetgen")
                      (specification->package "tfel")
                      (specification->package "zlib")
+                     (specification->package "xdmf")
                      (specification->package "xmlpatch")
                      metis-int64
                      (specification->package "googletest")

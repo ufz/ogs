@@ -1,6 +1,5 @@
 # ---- OGS-6 Project ----
-cmake_minimum_required(VERSION 3.31)
-cmake_policy(SET CMP0155 OLD) # Disable module import scanning.
+cmake_minimum_required(VERSION 4.2)
 
 if(APPLE AND NOT (DEFINED CMAKE_OSX_DEPLOYMENT_TARGET
                   OR DEFINED ENV{MACOSX_DEPLOYMENT_TARGET})
@@ -15,17 +14,19 @@ endif()
 
 project(OGS-6)
 
+# OGS does not use C++ modules.
+if(NOT DEFINED CMAKE_CXX_SCAN_FOR_MODULES)
+    set(CMAKE_CXX_SCAN_FOR_MODULES OFF)
+endif()
+
 include(scripts/cmake/CMakeSetup.cmake)
 include(ParseCMakeArgs)
 include(Options)
 
-include(scripts/cmake/UseCompilerCache.cmake)
 if(NOT OGS_DISABLE_COMPILER_CACHE)
+    include(UseCompilerCache)
     useCompilerCache()
 endif()
-# Suppress dev-warning in CPMFindPackage(NAME Boost)
-set(CMAKE_POLICY_DEFAULT_CMP0167 NEW)
-include(scripts/cmake/CPM.cmake)
 if(DEFINED ENV{CI})
     message(STATUS "CMake arguments: ${CMAKE_ARGS}")
 endif()
@@ -35,9 +36,23 @@ include(CTest)
 include(Versions)
 include(GitSetup)
 include(GuixSetup)
+
+# CPM needs a source cache for patches, including MGIS in isolated pip builds.
+if(NOT GUIX_BUILD AND NOT CPM_SOURCE_CACHE)
+    set(_cpm_source_cache "$ENV{CPM_SOURCE_CACHE}")
+    if(NOT _cpm_source_cache)
+        set(_cpm_source_cache "${PROJECT_BINARY_DIR}/_deps/sources")
+    endif()
+    set(CPM_SOURCE_CACHE "${_cpm_source_cache}"
+        CACHE PATH "Directory to download CPM dependencies" FORCE
+    )
+endif()
+# Suppress dev-warning in CPMFindPackage(NAME Boost)
+set(CMAKE_POLICY_DEFAULT_CMP0167 NEW)
+include(scripts/cmake/CPM.cmake)
+
 include(PythonSetup)
 include(ProcessesSetup)
-include(ProjectSetup)
 include(Functions)
 include(CompilerSetup)
 include(JobPools)
@@ -100,8 +115,10 @@ list(REMOVE_ITEM _OGS_EXECUTABLES testrunner SWMMConverter)
 
 if(OGS_BUILD_WHEEL)
     execute_process(
-        COMMAND ${Python_EXECUTABLE} scripts/python/compare_binaries.py
-                "${_OGS_EXECUTABLES}" ECHO_OUTPUT_VARIABLE ECHO_ERROR_VARIABLE
+        COMMAND
+            "${Python_EXECUTABLE}"
+            "${PROJECT_SOURCE_DIR}/scripts/python/compare_binaries.py"
+            "${_OGS_EXECUTABLES}" ECHO_OUTPUT_VARIABLE ECHO_ERROR_VARIABLE
         RESULT_VARIABLE result
     )
     if(NOT result EQUAL 0)

@@ -250,7 +250,10 @@ if(NOT (OGS_USE_PETSC OR OGS_USE_LIS))
 endif()
 
 if(OGS_USE_PETSC)
-    NotebookTest(NOTEBOOKFILE Parabolic/ComponentTransport/ReactiveTransport/DecayChain/DecayChain.py RUNTIME 160)
+    NotebookTest(NOTEBOOKFILE Parabolic/ComponentTransport/ReactiveTransport/DecayChain/DecayChain.py
+        RUNTIME 160
+        PROPERTIES PROCESSORS 8
+    )
     NotebookTest(NOTEBOOKFILE Parabolic/ComponentTransport/ReactiveTransport/Acidification/PorosityIncrease.py RUNTIME 250)
 endif()
 

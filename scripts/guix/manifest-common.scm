@@ -1,6 +1,7 @@
 (use-modules (guix gexp)
              (guix packages)
              (guix utils)
+             (gnu packages cmake)
              (gnu packages maths))
 
 (define gcc-toolchain-15
@@ -28,14 +29,15 @@
     (propagated-inputs (modify-inputs (package-propagated-inputs pkg)
                          (replace "metis" metis-int64)))))
 
-(define (package-with-gcc-toolchain-15 pkg)
+(define (package-with-ogs-toolchain pkg)
   (package
     (inherit pkg)
+    (arguments (cons* #:cmake cmake-minimal-4 (package-arguments pkg)))
     (native-inputs (modify-inputs (package-native-inputs pkg)
                     (append gcc-toolchain-15)))))
 
 (define (manifest-runtime-packages package)
-  (list (package-with-metis-int64 (package-with-gcc-toolchain-15 package))
+  (list (package-with-metis-int64 (package-with-ogs-toolchain package))
         (specification->package "python-wrapper")
         (specification->package "vtkdiff")
         (specification->package "which")

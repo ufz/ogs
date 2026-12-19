@@ -1,24 +1,27 @@
+# Job pools are only supported by Ninja generators.
+if(NOT CMAKE_GENERATOR MATCHES "Ninja")
+    return()
+endif()
+
 # From https://www.youtube.com/watch?v=8y7UuAG3Z0g (minute 52)
 cmake_host_system_information(RESULT _memfree QUERY AVAILABLE_PHYSICAL_MEMORY)
 cmake_host_system_information(RESULT _cores QUERY NUMBER_OF_PHYSICAL_CORES)
 message(
-    STATUS "Number of (logical) cores: ${_cores}, Free memory: ${_memfree} MB"
+    STATUS "Number of physical cores: ${_cores}, Free memory: ${_memfree} MB"
 )
-# respect CMAKE_BUILD_PARALLEL_LEVEL as upper bound
-if(DEFINED ENV{CMAKE_BUILD_PARALLEL_LEVEL})
-    if(${_cores} GREATER $ENV{CMAKE_BUILD_PARALLEL_LEVEL})
-        set(_cores $ENV{CMAKE_BUILD_PARALLEL_LEVEL})
-    endif()
+# An empty CMAKE_BUILD_PARALLEL_LEVEL requests the generator default.
+if("$ENV{CMAKE_BUILD_PARALLEL_LEVEL}" MATCHES "^[1-9][0-9]*$"
+   AND _cores GREATER "$ENV{CMAKE_BUILD_PARALLEL_LEVEL}"
+)
+    set(_cores "$ENV{CMAKE_BUILD_PARALLEL_LEVEL}")
 endif()
 
-# Sets number of jobs between 1 and number of logical cores depending on the
-# available memory.
+# Bound concurrent jobs by available memory and CPU capacity.
 function(setup_job_pool name mem_per_task)
     math(EXPR res "${_memfree} / ${mem_per_task}")
     if(res LESS 1)
         set(res 1)
-    endif()
-    if(res GREATER ${_cores})
+    elseif(res GREATER _cores AND _cores GREATER 0)
         set(res ${_cores})
     endif()
     message(STATUS "  Job pool ${name} using ${res} cores.")
