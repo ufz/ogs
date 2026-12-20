@@ -2,7 +2,8 @@
 # Checks the commits of a merge request, which `pre-commit run --from-ref`
 # cannot see: it checks only the net diff.
 #
-# - every commit message and the MR title against the commit-msg hook;
+# - every commit message against the commit-msg hook; the MR title is free
+#   form, it only ends up in the body of the merge commit;
 # - no fixup!/amend!/squash!/WIP/DROP/drop/Draft: subjects unless the MR is a
 #   draft;
 # - no files under Tests/Data/ added and removed again inside the MR:
@@ -52,12 +53,6 @@ for commit in $(git rev-list --no-merges "$base..HEAD"); do
     git log -1 --format=%B "$commit" >"$msg"
     check_message "Commit $(git rev-parse --short "$commit")"
 done
-
-if [[ -n $title ]]; then
-    # GitLab's draft prefixes are not part of the commit message format.
-    sed -E "s/$draft_title//I" <<<"$title" >"$msg"
-    check_message "Merge request title"
-fi
 
 # Files added by some commit of the MR but absent at HEAD.
 added_then_removed=$(comm -23 \

@@ -91,7 +91,8 @@ Every process must have:
 Conventional commits: `type(scope): subject` — imperative, lower-case subject,
 no trailing period; body explains *why*.
 `pre-commit install` adds a `commit-msg` hook that checks this format; CI
-checks every commit of an MR and its title.
+checks every commit of an MR. The MR title is free form: it goes only into the
+body of the merge commit.
 
 **Types**: `feat`, `fix`, `refactor`, `perf`, `test`, `docs`, `build`, `ci`,
 `style` (formatting only), `chore`.
