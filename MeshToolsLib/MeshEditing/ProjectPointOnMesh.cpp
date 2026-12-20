@@ -15,7 +15,8 @@ MeshLib::Element const* getProjectedElement(
     std::vector<const MeshLib::Element*> const& elements,
     MathLib::Point3d const& node)
 {
-    auto is_right_of = [&node](MeshLib::Node const& a, MeshLib::Node const& b)
+    auto const is_right_of =
+        [&node](MeshLib::Node const& a, MeshLib::Node const& b)
     { return GeoLib::getOrientation(node, a, b) == GeoLib::Orientation::CW; };
 
     for (auto const* e : elements)

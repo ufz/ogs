@@ -651,7 +651,7 @@ SolidEhlers<DisplacementDim>::integrateStress(
                     mp.G * solution.template segment<KelvinVectorSize>(0)};
             };
 
-            auto newton_solver = NumLib::NewtonRaphson(
+            auto const newton_solver = NumLib::NewtonRaphson(
                 linear_solver, update_jacobian, update_residual,
                 update_solution, _nonlinear_solver_parameters);
 
@@ -710,7 +710,7 @@ SolidEhlers<DisplacementDim>::integrateStress(
         }
     }
 
-    KelvinVector sigma_final = mp.G * sigma;
+    KelvinVector const sigma_final = mp.G * sigma;
 
     return {std::make_tuple(
         sigma_final,

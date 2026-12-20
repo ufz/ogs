@@ -29,7 +29,7 @@ struct GeoLibMarkUsedPoints : public testing::Test
 
 TEST_F(GeoLibMarkUsedPoints, InvalidInputVector)
 {
-    auto polyline = GeoLib::createPolyline(*point_vec, {});
+    auto const polyline = GeoLib::createPolyline(*point_vec, {});
     std::vector<bool> empty_used_points{};
     ASSERT_THROW(GeoLib::markUsedPoints(*(polyline.get()), empty_used_points),
                  std::runtime_error);
@@ -40,7 +40,7 @@ TEST_F(GeoLibMarkUsedPoints, AllPoints)
     // create polyline using all points
     std::vector<std::size_t> ids(point_vec->size());
     std::iota(ids.begin(), ids.end(), 0ul);
-    auto polyline = GeoLib::createPolyline(*point_vec, std::move(ids));
+    auto const polyline = GeoLib::createPolyline(*point_vec, std::move(ids));
 
     std::vector<bool> used_points(point_vec->size(), false);
 
@@ -89,7 +89,7 @@ struct GeoLibMarkUsedPointsInSurface : public testing::Test
 TEST_F(GeoLibMarkUsedPointsInSurface, EmptySurface)
 {
     // create empty surface
-    auto surface = GeoLib::Surface(point_vec);
+    auto const surface = GeoLib::Surface(point_vec);
 
     GeoLib::markUsedPoints(surface, used_points);
 

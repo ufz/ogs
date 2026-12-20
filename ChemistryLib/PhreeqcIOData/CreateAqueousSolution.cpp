@@ -34,7 +34,7 @@ std::unique_ptr<AqueousSolution> createAqueousSolution(
 
     auto components = createSolutionComponents(config);
 
-    auto charge_balance = createChargeBalance(config);
+    auto const charge_balance = createChargeBalance(config);
 
     return std::make_unique<AqueousSolution>(fixing_pe, temperature, pressure,
                                              pe, pe0, std::move(components),

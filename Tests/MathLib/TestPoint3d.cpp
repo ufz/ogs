@@ -26,7 +26,7 @@ struct MathLibPoint3d : public ::testing::Test
 TEST_F(MathLibPoint3d, ComparisonOperatorLessEqSamePoint)
 {
     // A point is always less or equal to itself and its copy.
-    auto samePointLessEqualCompare = [](MathLib::Point3d const& p)
+    auto const samePointLessEqualCompare = [](MathLib::Point3d const& p)
     {
         const auto& q = p;
         return lessEq(p, p) && lessEq(p, q) && lessEq(q, p);
@@ -42,9 +42,9 @@ TEST_F(MathLibPoint3d, ComparisonOperatorLessEqualLargePerturbation)
     // A point with any big, positive value added to one of its coordinates is
     // never smaller or equal to the original point.
     // And the original point is always smaller or equal to the perturbed point.
-    auto pointWithLargeAddedValue = [](MathLib::Point3d const& p,
-                                       double const perturbation,
-                                       unsigned const coordinate)
+    auto const pointWithLargeAddedValue = [](MathLib::Point3d const& p,
+                                             double const perturbation,
+                                             unsigned const coordinate)
     {
         auto q = p;
         q[coordinate] = q[coordinate] + perturbation;
@@ -69,16 +69,16 @@ TEST_F(MathLibPoint3d, ComparisonOperatorLessEqualSmallPerturbation)
     // A point with any non-zero value smaller than epsilon/2 added to one of
     // its
     // coordinates is always less or equal to the original point.
-    auto pointWithSmallAddedValue = [](MathLib::Point3d const& p,
-                                       double const perturbation,
-                                       unsigned const coordinate)
+    auto const pointWithSmallAddedValue = [](MathLib::Point3d const& p,
+                                             double const perturbation,
+                                             unsigned const coordinate)
     {
         auto q = p;
         q[coordinate] = q[coordinate] + perturbation;
         return lessEq(p, q) && lessEq(q, p);
     };
 
-    auto eps = std::numeric_limits<double>::epsilon();
+    auto const eps = std::numeric_limits<double>::epsilon();
 
     ac::check<MathLib::Point3d, double, unsigned>(
         pointWithSmallAddedValue, 10000,
@@ -91,7 +91,7 @@ TEST_F(MathLibPoint3d, ComparisonOperatorLessEqualSmallPerturbation)
 TEST_F(MathLibPoint3d, ComparisonOperatorEqualSamePoint)
 {
     // A point is always equal to itself and its copy.
-    auto samePointEqualCompare = [](MathLib::Point3d const& p)
+    auto const samePointEqualCompare = [](MathLib::Point3d const& p)
     {
         const auto& q = p;
         return (p == p) && (p == q) && (q == p);
@@ -106,9 +106,9 @@ TEST_F(MathLibPoint3d, ComparisonOperatorEqualLargePerturbation)
 {
     // A point with any big, non-zero value added to one of its coordinates is
     // never equal to the original point.
-    auto pointWithLargeAddedValue = [](MathLib::Point3d const& p,
-                                       double const perturbation,
-                                       unsigned const coordinate)
+    auto const pointWithLargeAddedValue = [](MathLib::Point3d const& p,
+                                             double const perturbation,
+                                             unsigned const coordinate)
     {
         auto q = p;
         q[coordinate] = q[coordinate] + perturbation;
@@ -132,16 +132,16 @@ TEST_F(MathLibPoint3d, ComparisonOperatorEqualSmallPerturbation)
     // A point with any non-zero value smaller than epsilon/2 added to one of
     // its
     // coordinates is always equal to the original point.
-    auto pointWithSmallAddedValue = [](MathLib::Point3d const& p,
-                                       double const perturbation,
-                                       unsigned const coordinate)
+    auto const pointWithSmallAddedValue = [](MathLib::Point3d const& p,
+                                             double const perturbation,
+                                             unsigned const coordinate)
     {
         auto q = p;
         q[coordinate] = q[coordinate] + perturbation;
         return (p == q) && (q == p);
     };
 
-    auto eps = std::numeric_limits<double>::epsilon();
+    auto const eps = std::numeric_limits<double>::epsilon();
 
     ac::check<MathLib::Point3d, double, unsigned>(
         pointWithSmallAddedValue, 1000,
@@ -155,7 +155,7 @@ TEST_F(MathLibPoint3d, ComparisonOperatorEqualSmallPerturbation)
 TEST_F(MathLibPoint3d, ComparisonOperatorLessSamePoint)
 {
     // A point is never less than itself or its copy.
-    auto samePointLessCompare = [](MathLib::Point3d const& p)
+    auto const samePointLessCompare = [](MathLib::Point3d const& p)
     {
         const auto& q = p;
         return !(p < p) && !(p < q) && !(q < p);
@@ -170,8 +170,9 @@ TEST_F(MathLibPoint3d, ComparisonOperatorLessLargePerturbation)
 {
     // A point with any positive value added to one of its coordinates is
     // always larger then the original point.
-    auto pointWithAddedValue = [](MathLib::Point3d const& p, double const eps,
-                                  unsigned const coordinate)
+    auto const pointWithAddedValue = [](MathLib::Point3d const& p,
+                                        double const eps,
+                                        unsigned const coordinate)
     {
         auto q = p;
         q[coordinate] = q[coordinate] + eps;
@@ -192,9 +193,9 @@ TEST_F(MathLibPoint3d, ComparisonOperatorLessSmallPerturbation)
 {
     // A point with any positive value subtracted from one of its coordinates is
     // always smaller then the original point.
-    auto pointWithSubtractedValue = [](MathLib::Point3d const& p,
-                                       double const eps,
-                                       unsigned const coordinate)
+    auto const pointWithSubtractedValue = [](MathLib::Point3d const& p,
+                                             double const eps,
+                                             unsigned const coordinate)
     {
         auto q = p;
         q[coordinate] = q[coordinate] - eps;

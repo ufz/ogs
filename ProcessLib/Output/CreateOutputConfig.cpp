@@ -82,7 +82,7 @@ OutputConfig createOutputConfig(
                 {"VTK", OutputType::vtk},
                 //! \ogs_file_param_special{prj__time_loop__output__XDMF}
                 {"XDMF", OutputType::xdmf}};
-            auto type = outputType_to_enum.at(output_type);
+            auto const type = outputType_to_enum.at(output_type);
 
             return type;
         }
@@ -160,7 +160,7 @@ OutputConfig createOutputConfig(
     if (output_config.fixed_output_times.empty())
     {
         //! \ogs_file_param{prj__time_loop__output__fixed_output_times_from_file}
-        std::string filename = config.getConfigParameter<std::string>(
+        std::string const filename = config.getConfigParameter<std::string>(
             "fixed_output_times_from_file", "no_file");
 
         if (filename != "no_file")
@@ -179,12 +179,13 @@ OutputConfig createOutputConfig(
     if (auto const timesteps = config.getConfigSubtreeOptional("timesteps"))
     {
         //! \ogs_file_param{prj__time_loop__output__timesteps__pair}
-        for (auto pair : timesteps->getConfigSubtreeList("pair"))
+        for (auto const pair : timesteps->getConfigSubtreeList("pair"))
         {
             //! \ogs_file_param{prj__time_loop__output__timesteps__pair__repeat}
-            auto repeat = pair.getConfigParameter<unsigned>("repeat");
+            auto const repeat = pair.getConfigParameter<unsigned>("repeat");
             //! \ogs_file_param{prj__time_loop__output__timesteps__pair__each_steps}
-            auto each_steps = pair.getConfigParameter<unsigned>("each_steps");
+            auto const each_steps =
+                pair.getConfigParameter<unsigned>("each_steps");
 
             assert(repeat != 0 && each_steps != 0);
             repeats_each_steps.emplace_back(repeat, each_steps);
@@ -280,7 +281,8 @@ OutputConfig createOutputConfig(
                 "for different meshes.");
         }
         //! \ogs_file_param{prj__time_loop__output__meshes__mesh}
-        for (auto mesh_config : meshes_config->getConfigParameterList("mesh"))
+        for (auto const mesh_config :
+             meshes_config->getConfigParameterList("mesh"))
         {
             mesh_names_for_output.push_back(
                 parseOutputMeshConfig(mesh_config, meshes));
@@ -294,7 +296,7 @@ OutputConfig createOutputConfig(
         config.getConfigSubtreeOptional("geometrical_sets"))
     {
         for (
-            auto geometrical_set_config :
+            auto const geometrical_set_config :
             //! \ogs_file_param{prj__time_loop__output__geometrical_sets__geometrical_set}
             geometrical_sets_config->getConfigSubtreeList("geometrical_set"))
         {

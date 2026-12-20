@@ -33,7 +33,7 @@ void convertMeshNodesToGeometry(std::vector<MeshLib::Node*> const& nodes,
     std::vector<GeoLib::Point*> pnts;
     GeoLib::PointVec::NameIdMap pnt_names;
     std::size_t cnt(0);
-    for (std::size_t id : node_ids)
+    for (std::size_t const id : node_ids)
     {
         pnts.push_back(new GeoLib::Point(*(nodes[id]), cnt));
         pnt_names[geo_name + "-PNT-" + std::to_string(cnt)] = cnt;
@@ -139,8 +139,8 @@ int main(int argc, char* argv[])
         true, "", "BASE_FILENAME_OUTPUT");
     cmd.add(output_base_fname);
 
-    std::vector<std::string> allowed_types_vector{"LIQUID_FLOW",
-                                                  "GROUNDWATER_FLOW"};
+    std::vector<std::string> const allowed_types_vector{"LIQUID_FLOW",
+                                                        "GROUNDWATER_FLOW"};
     TCLAP::ValuesConstraint<std::string> allowed_types(allowed_types_vector);
     TCLAP::ValueArg<std::string> bc_type(
         "t", "type",
@@ -177,7 +177,7 @@ int main(int argc, char* argv[])
     cmd.add(log_level_arg);
     cmd.parse(argc, argv);
 
-    BaseLib::MPI::Setup mpi_setup(argc, argv);
+    BaseLib::MPI::Setup const mpi_setup(argc, argv);
     BaseLib::initOGSLogger(log_level_arg.getValue());
 
     // *** read mesh
@@ -221,7 +221,7 @@ int main(int argc, char* argv[])
     }
 
     GeoLib::GEOObjects geometry_sets;
-    MeshGeoToolsLib::MeshNodeSearcher mesh_searcher(
+    MeshGeoToolsLib::MeshNodeSearcher const mesh_searcher(
         *surface_mesh, std::move(search_length_strategy),
         MeshGeoToolsLib::SearchAllNodes::Yes);
     for (std::size_t k(0); k < plys->size(); k++)

@@ -284,7 +284,7 @@ int GMSHInterface::writeGMSHInputFile(std::ostream& out)
     out << _gmsh_pnts;
 
     std::size_t pnt_id_offset(_gmsh_pnts.size());
-    for (auto* polygon_tree : _polygon_tree_list)
+    for (auto const* polygon_tree : _polygon_tree_list)
     {
         polygon_tree->writeLineLoop(_n_lines, _n_plane_sfc, out,
                                     _write_physical_groups);

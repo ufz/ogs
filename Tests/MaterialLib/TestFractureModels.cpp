@@ -47,7 +47,7 @@ TEST(MaterialLib_Fracture, LinearElasticIsotropic)
     Eigen::Vector2d sigma;
     Eigen::Matrix2d C;
 
-    ParameterLib::SpatialPosition x;
+    ParameterLib::SpatialPosition const x;
     fractureModel.computeConstitutiveRelation(0, x, aperture0, sigma0, w_prev,
                                               w, sigma_prev, sigma, C, *state);
 
@@ -98,7 +98,7 @@ TEST(MaterialLib_Fracture, Coulomb2D_elastic)
     Eigen::Vector2d sigma;
     Eigen::Matrix2d C;
 
-    ParameterLib::SpatialPosition x;
+    ParameterLib::SpatialPosition const x;
     fractureModel.computeConstitutiveRelation(0, x, aperture0, sigma0, w_prev,
                                               w, sigma_prev, sigma, C, *state);
 
@@ -150,7 +150,7 @@ TEST(MaterialLib_Fracture, Coulomb2D_negative_t)
     Eigen::Vector2d sigma;
     Eigen::Matrix2d C;
 
-    ParameterLib::SpatialPosition x;
+    ParameterLib::SpatialPosition const x;
     fractureModel.computeConstitutiveRelation(0, x, aperture0, sigma0, w_prev,
                                               w, sigma_prev, sigma, C, *state);
 
@@ -191,7 +191,7 @@ TEST(MaterialLib_Fracture, Coulomb2D_positive_t)
     Eigen::Vector2d sigma;
     Eigen::Matrix2d C;
 
-    ParameterLib::SpatialPosition x;
+    ParameterLib::SpatialPosition const x;
     fractureModel.computeConstitutiveRelation(0, x, aperture0, sigma0, w_prev,
                                               w, sigma_prev, sigma, C, *state);
 
@@ -232,7 +232,7 @@ TEST(MaterialLib_Fracture, Coulomb3D_negative_t1)
     Eigen::Vector3d sigma;
     Eigen::Matrix3d C;
 
-    ParameterLib::SpatialPosition x;
+    ParameterLib::SpatialPosition const x;
     fractureModel.computeConstitutiveRelation(0, x, aperture0, sigma0, w_prev,
                                               w, sigma_prev, sigma, C, *state);
 
@@ -279,7 +279,7 @@ TEST(MaterialLib_Fracture, Coulomb3D_positive_t1)
     Eigen::Vector3d sigma;
     Eigen::Matrix3d C;
 
-    ParameterLib::SpatialPosition x;
+    ParameterLib::SpatialPosition const x;
     fractureModel.computeConstitutiveRelation(0, x, aperture0, sigma0, w_prev,
                                               w, sigma_prev, sigma, C, *state);
 
@@ -326,7 +326,7 @@ TEST(MaterialLib_Fracture, Coulomb3D_positive_t2)
     Eigen::Vector3d sigma;
     Eigen::Matrix3d C;
 
-    ParameterLib::SpatialPosition x;
+    ParameterLib::SpatialPosition const x;
     fractureModel.computeConstitutiveRelation(0, x, aperture0, sigma0, w_prev,
                                               w, sigma_prev, sigma, C, *state);
 
@@ -374,7 +374,7 @@ TEST(MaterialLib_Fracture, Coulomb3D_negative_t1t2)
     Eigen::Vector3d sigma;
     Eigen::Matrix3d C;
 
-    ParameterLib::SpatialPosition x;
+    ParameterLib::SpatialPosition const x;
     fractureModel.computeConstitutiveRelation(0, x, aperture0, sigma0, w_prev,
                                               w, sigma_prev, sigma, C, *state);
 
@@ -424,7 +424,7 @@ TEST(MaterialLib_Fracture, Coulomb3D_negative_t1_positive_t2)
     Eigen::Vector3d sigma;
     Eigen::Matrix3d C;
 
-    ParameterLib::SpatialPosition x;
+    ParameterLib::SpatialPosition const x;
     fractureModel.computeConstitutiveRelation(0, x, aperture0, sigma0, w_prev,
                                               w, sigma_prev, sigma, C, *state);
 

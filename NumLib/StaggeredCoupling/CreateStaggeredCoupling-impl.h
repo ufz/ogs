@@ -106,10 +106,11 @@ std::vector<CouplingNodeVariant> createRootCouplingNodes(
         for (auto const& local_process_name :
              local_coupling_parameters.process_names)
         {
-            if (auto it = std::find_if(
+            if (auto const it = std::find_if(
                     per_process_data.begin(),
                     per_process_data.end(),
-                    [&local_process_name](auto const& process_data) {
+                    [&local_process_name](auto const& process_data)
+                    {
                         return process_data->process_name == local_process_name;
                     });
                 it != per_process_data.end())

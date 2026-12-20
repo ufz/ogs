@@ -97,7 +97,7 @@ int main(int argc, char* argv[])
 
     cmd.parse(argc, argv);
 
-    BaseLib::MPI::Setup mpi_setup(argc, argv);
+    BaseLib::MPI::Setup const mpi_setup(argc, argv);
     BaseLib::initOGSLogger(log_level_arg.getValue());
 
     BaseLib::RunTime timer;
@@ -113,7 +113,7 @@ int main(int argc, char* argv[])
     initial_value_dict.insert({"szz", szz.getValue()});
     initial_value_dict.insert({"mat_id", mat_id.getValue()});
 
-    auto read_mesh = [](std::string const& mesh_file_name)
+    auto const read_mesh = [](std::string const& mesh_file_name)
     {
         std::unique_ptr<MeshLib::Mesh> mesh(MeshLib::IO::readMeshFromFile(
             mesh_file_name, true /* compute_element_neighbors */));
@@ -131,7 +131,7 @@ int main(int argc, char* argv[])
     auto bulk_mesh = read_mesh(bulk_mesh_in.getValue());
     auto const mesh_to_be_merged = read_mesh(mesh_in.getValue());
 
-    auto merged_mesh = MeshToolsLib::mergeMeshToBulkMesh(
+    auto const merged_mesh = MeshToolsLib::mergeMeshToBulkMesh(
         *bulk_mesh, *mesh_to_be_merged, initial_value_dict);
 
     if (MeshLib::IO::writeMeshToFile(*merged_mesh.get(), mesh_out.getValue()) !=

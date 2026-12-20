@@ -18,7 +18,7 @@ void adjustExtent(std::pair<MathLib::Point3d, MathLib::Point3d>& extent,
                   MeshLib::Mesh const& mesh)
 {
     auto const& nodes = mesh.getNodes();
-    GeoLib::AABB aabb(nodes.cbegin(), nodes.cend());
+    GeoLib::AABB const aabb(nodes.cbegin(), nodes.cend());
     for (std::size_t i = 0; i < 3; ++i)
     {
         extent.first[i] = std::min(extent.first[i], aabb.getMinPoint()[i]);

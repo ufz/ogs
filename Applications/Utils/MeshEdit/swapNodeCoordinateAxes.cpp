@@ -68,7 +68,7 @@ static bool parseNewOrder(std::string const& str_order,
     }
 
     bool isAxisSet[3] = {false};
-    for (int new_axes_indice : new_axes_indices)
+    for (int const new_axes_indice : new_axes_indices)
     {
         if (isAxisSet[new_axes_indice])
         {
@@ -110,7 +110,7 @@ int main(int argc, char* argv[])
     cmd.add(log_level_arg);
     cmd.parse(argc, argv);
 
-    BaseLib::MPI::Setup mpi_setup(argc, argv);
+    BaseLib::MPI::Setup const mpi_setup(argc, argv);
     BaseLib::initOGSLogger(log_level_arg.getValue());
 
     const std::string str_order = new_order_arg.getValue();

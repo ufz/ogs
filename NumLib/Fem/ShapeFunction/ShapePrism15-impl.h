@@ -101,7 +101,7 @@ void ShapePrism15::computeGradShapeFunction(const T_X& x, T_N& dN)
     //---dN/dt
     v1 = 2.0 * L0 - 1;
     v2 = 2.0 * L1 - 1;
-    double v3 = 2.0 * L2 - 1;
+    double const v3 = 2.0 * L2 - 1;
     // Vertex, bottom
     dN[30] = 0.5 * L0 * (-v1 + 2.0 * t);
     dN[31] = 0.5 * L1 * (-v2 + 2.0 * t);

@@ -23,7 +23,7 @@ std::size_t NodeSearch::searchNodesConnectedToOnlyGivenElements(
     // algorithm might be more memory efficient.
     std::vector<std::size_t> node_marked_counts(_mesh.getNumberOfNodes(), 0);
 
-    for (std::size_t eid : elements)
+    for (std::size_t const eid : elements)
     {
         auto* e = _mesh.getElement(eid);
         for (unsigned i = 0; i < e->getNumberOfNodes(); i++)
@@ -99,7 +99,8 @@ std::size_t NodeSearch::searchBoundaryNodes()
                 {
                     continue;
                 }
-                std::unique_ptr<MeshLib::Element const> edge(elem->getEdge(i));
+                std::unique_ptr<MeshLib::Element const> const edge(
+                    elem->getEdge(i));
                 for (unsigned j = 0; j < edge->getNumberOfNodes(); j++)
                 {
                     vec_boundary_nodes.push_back(edge->getNode(j)->getID());
@@ -127,7 +128,8 @@ std::size_t NodeSearch::searchBoundaryNodes()
                 {
                     continue;
                 }
-                std::unique_ptr<MeshLib::Element const> face(elem->getFace(i));
+                std::unique_ptr<MeshLib::Element const> const face(
+                    elem->getFace(i));
                 for (unsigned j = 0; j < face->getNumberOfNodes(); j++)
                 {
                     vec_boundary_nodes.push_back(face->getNode(j)->getID());
@@ -147,8 +149,9 @@ std::size_t NodeSearch::searchBoundaryNodes()
 void NodeSearch::updateUnion(const std::vector<std::size_t>& vec)
 {
     std::vector<std::size_t> vec_temp(vec.size() + _marked_nodes.size());
-    auto it = std::set_union(vec.begin(), vec.end(), _marked_nodes.begin(),
-                             _marked_nodes.end(), vec_temp.begin());
+    auto const it =
+        std::set_union(vec.begin(), vec.end(), _marked_nodes.begin(),
+                       _marked_nodes.end(), vec_temp.begin());
     vec_temp.resize(it - vec_temp.begin());
     _marked_nodes.assign(vec_temp.begin(), vec_temp.end());
 }

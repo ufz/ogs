@@ -24,7 +24,7 @@ std::ostream& operator<<(std::ostream& os, Property const& p)
 Property parseGocadPropertyMetaData(std::string& line, std::istream& in,
                                     std::string const& path)
 {
-    boost::char_separator<char> sep("\t ");
+    boost::char_separator<char> const sep("\t ");
     boost::tokenizer<boost::char_separator<char>> tokens(line, sep);
     auto tok_it(tokens.begin());
     // A property section in Gocad file starts with a line
@@ -50,7 +50,7 @@ Property parseGocadPropertyMetaData(std::string& line, std::istream& in,
     }
     BaseLib::trim(prop._property_name, '\"');
 
-    auto checkPropertyID =
+    auto const checkPropertyID =
         [](boost::tokenizer<boost::char_separator<char>>::iterator const&
                tok_it,
            Property const& prop)

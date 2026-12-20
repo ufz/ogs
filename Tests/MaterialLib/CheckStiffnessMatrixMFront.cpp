@@ -17,8 +17,8 @@ namespace MSM = MaterialLib::Solids::MFront;
 template <typename ExtStateVars>
 auto createMFront(std::string const& behaviour)
 {
-    std::vector<std::unique_ptr<ParameterLib::ParameterBase>> parameters;
-    auto local_coordinate_system = std::nullopt;
+    std::vector<std::unique_ptr<ParameterLib::ParameterBase>> const parameters;
+    auto const local_coordinate_system = std::nullopt;
 
     auto const xml = fmt::format(R"XML(
         <type>MFront</type>
@@ -28,9 +28,9 @@ auto createMFront(std::string const& behaviour)
         )XML",
                                  behaviour);
     auto ptree = Tests::readXml(xml.c_str());
-    BaseLib::ConfigTree config_tree(std::move(ptree), "FILENAME",
-                                    &BaseLib::ConfigTree::onerror,
-                                    &BaseLib::ConfigTree::onwarning);
+    BaseLib::ConfigTree const config_tree(std::move(ptree), "FILENAME",
+                                          &BaseLib::ConfigTree::onerror,
+                                          &BaseLib::ConfigTree::onwarning);
 
     return MSM::createMFrontGeneric<
         3, boost::mp11::mp_list<MSM::Strain, MSM::LiquidPressure>,
@@ -136,7 +136,7 @@ protected:
 
             auto const t = ts[i];
             auto const dt = t - ts[i - 1];
-            ParameterLib::SpatialPosition pos{};
+            ParameterLib::SpatialPosition const pos{};
 
             // Integrate
             auto solution = mfront_model->integrateStress(

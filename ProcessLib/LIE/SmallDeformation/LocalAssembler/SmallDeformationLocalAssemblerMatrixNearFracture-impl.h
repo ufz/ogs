@@ -97,7 +97,7 @@ SmallDeformationLocalAssemblerMatrixNearFracture<ShapeFunction,
         _secondary_data.N[ip] = sm.N;
     }
 
-    for (auto fid : process_data.vec_ele_connected_fractureIDs[e.getID()])
+    for (auto const fid : process_data.vec_ele_connected_fractureIDs[e.getID()])
     {
         _fracID_to_local.insert({fid, _fracture_props.size()});
         _fracture_props.push_back(&_process_data.fracture_properties[fid]);
@@ -159,17 +159,17 @@ void SmallDeformationLocalAssemblerMatrixNearFracture<
     std::vector<std::vector<BlockMatrixType>> vec_local_J_gg(n_enrich_var);
     for (unsigned i = 0; i < n_enrich_var; i++)
     {
-        auto sub_ug = local_J.block<N_DOF_PER_VAR, N_DOF_PER_VAR>(
+        auto const sub_ug = local_J.block<N_DOF_PER_VAR, N_DOF_PER_VAR>(
             0, N_DOF_PER_VAR * (i + 1));
         vec_local_J_ug.push_back(sub_ug);
 
-        auto sub_gu = local_J.block<N_DOF_PER_VAR, N_DOF_PER_VAR>(
+        auto const sub_gu = local_J.block<N_DOF_PER_VAR, N_DOF_PER_VAR>(
             N_DOF_PER_VAR * (i + 1), 0);
         vec_local_J_gu.push_back(sub_gu);
 
         for (unsigned j = 0; j < n_enrich_var; j++)
         {
-            auto sub_gg = local_J.block<N_DOF_PER_VAR, N_DOF_PER_VAR>(
+            auto const sub_gg = local_J.block<N_DOF_PER_VAR, N_DOF_PER_VAR>(
                 N_DOF_PER_VAR * (i + 1), N_DOF_PER_VAR * (j + 1));
             vec_local_J_gg[i].push_back(sub_gg);
         }
@@ -179,8 +179,9 @@ void SmallDeformationLocalAssemblerMatrixNearFracture<
     std::vector<BlockVectorType> vec_nodal_g;
     for (unsigned i = 0; i < n_enrich_var; i++)
     {
-        auto sub = const_cast<Eigen::VectorXd&>(local_u).segment<N_DOF_PER_VAR>(
-            N_DOF_PER_VAR * (i + 1));
+        auto const sub =
+            const_cast<Eigen::VectorXd&>(local_u).segment<N_DOF_PER_VAR>(
+                N_DOF_PER_VAR * (i + 1));
         vec_nodal_g.push_back(sub);
     }
 

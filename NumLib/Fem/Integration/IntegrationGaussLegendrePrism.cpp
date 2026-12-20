@@ -28,7 +28,8 @@ MathLib::WeightedPoint getWeightedPointConcrete(unsigned const igp)
     const unsigned gp_r = igp % GLT::NPoints;
     const unsigned gp_t = igp / GLT::NPoints;
 
-    std::array<double, 3> rst{GLT::X[gp_r][0], GLT::X[gp_r][1], GL::X[gp_t]};
+    std::array<double, 3> const rst{GLT::X[gp_r][0], GLT::X[gp_r][1],
+                                    GL::X[gp_t]};
 
     double const weight = GLT::W[gp_r] * 0.5 * GL::W[gp_t];
 

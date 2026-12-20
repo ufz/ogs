@@ -77,7 +77,7 @@ bool substituteKeyword(std::string& result,
     {
         if (keyword == "converged")
         {
-            std::string r = data ? "" : "_not_converged";
+            std::string const r = data ? "" : "_not_converged";
             result.replace(begin, end - begin + 1, r);
             return true;
         }
@@ -121,7 +121,7 @@ std::string constructFormattedFileName(std::string const& format_specification,
 
     while (begin != std::string::npos)
     {
-        auto length_before_substitution = result.length();
+        auto const length_before_substitution = result.length();
         // find next parenthesized string
         std::string str = "";
         std::tie(str, begin, end) =
@@ -175,7 +175,7 @@ std::string extractBaseName(std::string const& pathname)
 
 std::string extractBaseNameWithoutExtension(std::string const& pathname)
 {
-    std::string basename = extractBaseName(pathname);
+    std::string const basename = extractBaseName(pathname);
     return dropFileExtension(basename);
 }
 
@@ -242,7 +242,8 @@ bool createOutputDirectory(std::string const& dir)
 std::vector<double> readDoublesFromBinaryFile(
     const std::string& filename, const std::string& project_directory)
 {
-    std::string path_to_file = BaseLib::joinPaths(project_directory, filename);
+    std::string const path_to_file =
+        BaseLib::joinPaths(project_directory, filename);
     std::string file_extension = BaseLib::getFileExtension(filename);
     if (file_extension != ".bin")
     {
@@ -278,7 +279,7 @@ std::vector<T> readBinaryVector(std::string const& filename,
 
     // Determine file size
     std::uintmax_t file_size = std::filesystem::file_size(filename);
-    std::size_t total_elements = file_size / sizeof(T);
+    std::size_t const total_elements = file_size / sizeof(T);
 
     if (start_element >= total_elements)
     {
@@ -294,15 +295,15 @@ std::vector<T> readBinaryVector(std::string const& filename,
     std::size_t const size_to_map = elements_to_read * sizeof(T);
 
     // Create a file mapping
-    boost::interprocess::file_mapping file(filename.c_str(),
-                                           boost::interprocess::read_only);
+    boost::interprocess::file_mapping const file(
+        filename.c_str(), boost::interprocess::read_only);
 
     // Map the specified region
-    boost::interprocess::mapped_region region(
+    boost::interprocess::mapped_region const region(
         file, boost::interprocess::read_only, offset, size_to_map);
 
     // Get the address of the mapped region
-    auto* addr = region.get_address();
+    auto const* addr = region.get_address();
 
     // Create vector and copy data
     std::vector<T> result(elements_to_read);

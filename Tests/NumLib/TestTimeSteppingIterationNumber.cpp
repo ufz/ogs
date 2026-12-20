@@ -25,7 +25,7 @@ TEST(NumLib, TimeSteppingIterationNumberBasedConstructor_emptyInput)
     NumLib::MultiplyerInterpolationType const multiplier_interpolation_type =
         NumLib::MultiplyerInterpolationType::PiecewiseConstant;
     EXPECT_THROW(
-        NumLib::IterationNumberBasedTimeStepping alg(
+        NumLib::IterationNumberBasedTimeStepping const alg(
             1, 31, 1, 10, 1, multiplier_interpolation_type,
             std::move(nonlinear_iteration_numbers), std::move(multipliers)),
         std::runtime_error);
@@ -39,7 +39,7 @@ TEST(NumLib,
     NumLib::MultiplyerInterpolationType const multiplier_interpolation_type =
         NumLib::MultiplyerInterpolationType::PiecewiseConstant;
     EXPECT_THROW(
-        NumLib::IterationNumberBasedTimeStepping alg(
+        NumLib::IterationNumberBasedTimeStepping const alg(
             1, 31, 1, 10, 1, multiplier_interpolation_type,
             std::move(nonlinear_iteration_numbers), std::move(multipliers)),
         std::runtime_error);
@@ -52,7 +52,7 @@ TEST(NumLib, TimeSteppingIterationNumberBasedConstructor_equalIterationNumbers)
     NumLib::MultiplyerInterpolationType const multiplier_interpolation_type =
         NumLib::MultiplyerInterpolationType::PiecewiseConstant;
     EXPECT_THROW(
-        NumLib::IterationNumberBasedTimeStepping alg(
+        NumLib::IterationNumberBasedTimeStepping const alg(
             1, 31, 1, 10, 1, multiplier_interpolation_type,
             std::move(nonlinear_iteration_numbers), std::move(multipliers)),
         std::runtime_error);
@@ -66,7 +66,7 @@ TEST(NumLib,
     NumLib::MultiplyerInterpolationType const multiplier_interpolation_type =
         NumLib::MultiplyerInterpolationType::PiecewiseConstant;
     EXPECT_THROW(
-        NumLib::IterationNumberBasedTimeStepping alg(
+        NumLib::IterationNumberBasedTimeStepping const alg(
             1, 31, 1, 10, 1, multiplier_interpolation_type,
             std::move(nonlinear_iteration_numbers), std::move(multipliers)),
         std::runtime_error);
@@ -311,7 +311,7 @@ TEST(NumLib, TimeSteppingIterationNumberBased1)
     ASSERT_EQ(1., current_timestep.dt());
     ASSERT_TRUE(current_timestep.isAccepted());
 
-    auto timestepper_dt6 =
+    auto const timestepper_dt6 =
         alg.next(solution_error, 4, previous_timestep, current_timestep);
     ASSERT_TRUE(current_timestep.isAccepted());
     NumLib::updateTimeSteps(timestepper_dt6, previous_timestep,
@@ -348,7 +348,7 @@ TEST(NumLib, TimeSteppingIterationNumberBased2FixedOutputTimes)
 {
     std::vector<int> iter_times_vector = {0, 3, 5, 7};
     std::vector<double> multiplier_vector = {2.0, 1.0, 0.5, 0.25};
-    std::vector<double> fixed_output_times = {5, 20};
+    std::vector<double> const fixed_output_times = {5, 20};
     NumLib::MultiplyerInterpolationType const multiplier_interpolation_type =
         NumLib::MultiplyerInterpolationType::PiecewiseConstant;
     NumLib::IterationNumberBasedTimeStepping alg(
@@ -426,7 +426,7 @@ TEST(NumLib, TimeSteppingIterationNumberBased_simple2)
         ranges::views::iota(1, static_cast<int>(multiplier_vector.size() + 1)) |
         ranges::to<std::vector>;
 
-    std::vector<double> fixed_output_times = {};
+    std::vector<double> const fixed_output_times = {};
 
     NumLib::MultiplyerInterpolationType const multiplier_interpolation_type =
         NumLib::MultiplyerInterpolationType::PiecewiseConstant;
@@ -469,7 +469,7 @@ TEST(NumLib, TimeSteppingIterationNumberBasedSandwich_0c)
         ranges::views::iota(1, static_cast<int>(multiplier_vector.size() + 1)) |
         ranges::to<std::vector>;
 
-    std::vector<double> fixed_output_times = {
+    std::vector<double> const fixed_output_times = {
         0,       432000,  440640,  950400,  959040,  3024000, 3032640,
         5961600, 6480000, 7689600, 7776000, 7819200, 12528000};
 
@@ -574,7 +574,7 @@ TEST(NumLib, TimeSteppingIterationNumberBasedSandwich_0c_ChangedMultiplier)
         ranges::views::iota(1, static_cast<int>(multiplier_vector.size() + 1)) |
         ranges::to<std::vector>;
 
-    std::vector<double> fixed_output_times = {
+    std::vector<double> const fixed_output_times = {
         0,       23759.9136,   23760,   28080,   32399.9136,
         32400,   86399.9136,   86400,   98280,   110159.9136,
         110160,  436319.9136,  436320,  440640,  444959.9136,

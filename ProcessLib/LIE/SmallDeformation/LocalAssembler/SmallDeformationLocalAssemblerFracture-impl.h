@@ -49,10 +49,10 @@ SmallDeformationLocalAssemblerFracture<ShapeFunction, DisplacementDim>::
     _ip_data.reserve(n_integration_points);
     _secondary_data.N.resize(n_integration_points);
 
-    auto mat_id = (*_process_data.mesh_prop_materialIDs)[e.getID()];
-    auto frac_id = _process_data.map_materialID_to_fractureID[mat_id];
+    auto const mat_id = (*_process_data.mesh_prop_materialIDs)[e.getID()];
+    auto const frac_id = _process_data.map_materialID_to_fractureID[mat_id];
     _fracture_property = &_process_data.fracture_properties[frac_id];
-    for (auto fid : process_data.vec_ele_connected_fractureIDs[e.getID()])
+    for (auto const fid : process_data.vec_ele_connected_fractureIDs[e.getID()])
     {
         _fracID_to_local.insert({fid, _fracture_props.size()});
         _fracture_props.push_back(&_process_data.fracture_properties[fid]);
@@ -142,7 +142,7 @@ void SmallDeformationLocalAssemblerFracture<ShapeFunction, DisplacementDim>::
     {
         for (unsigned j = 0; j < n_enrich_var; j++)
         {
-            auto sub_gg = local_J.block<N_DOF_PER_VAR, N_DOF_PER_VAR>(
+            auto const sub_gg = local_J.block<N_DOF_PER_VAR, N_DOF_PER_VAR>(
                 N_DOF_PER_VAR * i, N_DOF_PER_VAR * j);
             vec_local_J_gg[i].push_back(sub_gg);
         }
@@ -151,8 +151,9 @@ void SmallDeformationLocalAssemblerFracture<ShapeFunction, DisplacementDim>::
     std::vector<Eigen::VectorXd> vec_nodal_g;
     for (unsigned i = 0; i < n_enrich_var; i++)
     {
-        auto sub = const_cast<Eigen::VectorXd&>(local_u).segment<N_DOF_PER_VAR>(
-            N_DOF_PER_VAR * i);
+        auto const sub =
+            const_cast<Eigen::VectorXd&>(local_u).segment<N_DOF_PER_VAR>(
+                N_DOF_PER_VAR * i);
         vec_nodal_g.push_back(sub);
     }
 
@@ -261,8 +262,9 @@ void SmallDeformationLocalAssemblerFracture<ShapeFunction, DisplacementDim>::
     std::vector<Eigen::VectorXd> vec_nodal_g;
     for (unsigned i = 0; i < n_enrich_var; i++)
     {
-        auto sub = const_cast<Eigen::VectorXd&>(local_u).segment<N_DOF_PER_VAR>(
-            N_DOF_PER_VAR * i);
+        auto const sub =
+            const_cast<Eigen::VectorXd&>(local_u).segment<N_DOF_PER_VAR>(
+                N_DOF_PER_VAR * i);
         vec_nodal_g.push_back(sub);
     }
 

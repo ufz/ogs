@@ -116,7 +116,7 @@ test_MaterialLib_ThermodynamicForcesView_ReadAccess_STensorScalar_3D_impl()
         7                  // saturation
     }};
 
-    MSM::OGSMFrontThermodynamicForcesView<3, TDynForces> view;
+    MSM::OGSMFrontThermodynamicForcesView<3, TDynForces> const view;
 
     auto const stress = view.block(Stress{}, data);
 
@@ -155,7 +155,7 @@ test_MaterialLib_ThermodynamicForcesView_ReadAccess_VectorTensor_2D_impl()
         3, 4, 5, 6, 7  // tensor data
     }};
 
-    MSM::OGSMFrontThermodynamicForcesView<2, TDynForces> view;
+    MSM::OGSMFrontThermodynamicForcesView<2, TDynForces> const view;
 
     auto const vector = view.block(Vector{}, data);
 
@@ -195,7 +195,7 @@ test_MaterialLib_ThermodynamicForcesView_WriteAccess_ScalarVector_2D_impl()
         2, 3  // vector data
     }};
 
-    MSM::OGSMFrontThermodynamicForcesView<2, TDynForces> view;
+    MSM::OGSMFrontThermodynamicForcesView<2, TDynForces> const view;
 
     view.block(Saturation{}, data) = 5;
     view.block(Vector{}, data)[1] = 7;
@@ -230,7 +230,7 @@ test_MaterialLib_ThermodynamicForcesView_WriteAccess_TensorSTensor_3D_impl()
         10, 11, 12, 13, 14, 15      // strain
     }};
 
-    MSM::OGSMFrontThermodynamicForcesView<3, TDynForces> view;
+    MSM::OGSMFrontThermodynamicForcesView<3, TDynForces> const view;
 
     view.block(STensor{}, data).template segment<3>(1) =
         Eigen::Vector3d(21, 22, 23);

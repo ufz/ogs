@@ -42,7 +42,7 @@ struct MeshGeoToolsLibGeoMapper : public ::testing::Test
 // it is assumed that the mapping is correct.
 TEST_F(MeshGeoToolsLibGeoMapper, PointsOnSurfaceMesh)
 {
-    auto testMapPointsOnMeshSurface =
+    auto const testMapPointsOnMeshSurface =
         [this](std::vector<GeoLib::Point>& pnts) -> bool
     {
         GeoLib::GEOObjects geo_obj;

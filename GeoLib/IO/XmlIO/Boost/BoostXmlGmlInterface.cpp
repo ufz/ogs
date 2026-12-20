@@ -27,7 +27,8 @@ BoostXmlGmlInterface::BoostXmlGmlInterface(GeoLib::GEOObjects& geo_objs)
 bool BoostXmlGmlInterface::readFile(const std::string& fname)
 {
     //! \todo Reading geometries is always strict.
-    auto doc = BaseLib::makeConfigTreeFromFile(fname, true, "OpenGeoSysGLI");
+    auto const doc =
+        BaseLib::makeConfigTreeFromFile(fname, true, "OpenGeoSysGLI");
 
     // ignore attributes related to XML schema
     doc.ignoreConfigAttribute("xmlns:xsi");
@@ -42,7 +43,7 @@ bool BoostXmlGmlInterface::readFile(const std::string& fname)
     }
 
     //! \ogs_file_param{gml__points}
-    for (auto st : doc.getConfigSubtreeList("points"))
+    for (auto const st : doc.getConfigSubtreeList("points"))
     {
         std::vector<GeoLib::Point*> points;
         GeoLib::PointVec::NameIdMap pnt_names;
@@ -54,7 +55,7 @@ bool BoostXmlGmlInterface::readFile(const std::string& fname)
     std::vector<GeoLib::Polyline*> polylines;
     GeoLib::PolylineVec::NameIdMap ply_names;
     //! \ogs_file_param{gml__polylines}
-    for (auto st : doc.getConfigSubtreeList("polylines"))
+    for (auto const st : doc.getConfigSubtreeList("polylines"))
     {
         readPolylines(st,
                       polylines,
@@ -67,7 +68,7 @@ bool BoostXmlGmlInterface::readFile(const std::string& fname)
     SurfaceVec::NameIdMap sfc_names;
 
     //! \ogs_file_param{gml__surfaces}
-    for (auto st : doc.getConfigSubtreeList("surfaces"))
+    for (auto const st : doc.getConfigSubtreeList("surfaces"))
     {
         readSurfaces(st, surfaces, *_geo_objects.getPointVec(geo_name),
                      _geo_objects.getPointVecObj(geo_name)->getIDMap(),
@@ -157,9 +158,9 @@ void BoostXmlGmlInterface::readPolylines(
                 ply_names, *p_name, polylines.size() - 1,
                 "The polyline name is not unique.");
 
-            auto accessOrError = [this, &p_name](auto pt_idx)
+            auto const accessOrError = [this, &p_name](auto pt_idx)
             {
-                auto search = _idx_map.find(pt_idx);
+                auto const search = _idx_map.find(pt_idx);
                 if (search == _idx_map.end())
                 {
                     OGS_FATAL(
@@ -230,9 +231,9 @@ void BoostXmlGmlInterface::readSurfaces(
                     //! \ogs_file_attr{gml__surfaces__surface__element__p3}
                     element.getConfigAttribute<std::size_t>("p3");
 
-                auto accessOrError = [this, &s_name](std::size_t pt_idx)
+                auto const accessOrError = [this, &s_name](std::size_t pt_idx)
                 {
-                    auto search = _idx_map.find(pt_idx);
+                    auto const search = _idx_map.find(pt_idx);
                     if (search == _idx_map.end())
                     {
                         OGS_FATAL(
@@ -311,7 +312,8 @@ bool BoostXmlGmlInterface::write()
     addPolylinesToPropertyTree(geometry_set);
     addSurfacesToPropertyTree(geometry_set);
 
-    boost::property_tree::xml_writer_settings<std::string> settings('\t', 1);
+    boost::property_tree::xml_writer_settings<std::string> const settings('\t',
+                                                                          1);
     write_xml(out, pt, settings);
     return true;
 }

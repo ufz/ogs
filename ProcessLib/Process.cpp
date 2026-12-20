@@ -19,11 +19,11 @@ namespace
 void setLocalAccessibleVectors(std::vector<GlobalVector*> const& x,
                                std::vector<GlobalVector*> const& x_prev)
 {
-    for (auto* const solution : x)
+    for (auto const* const solution : x)
     {
         MathLib::LinAlg::setLocalAccessibleVector(*solution);
     }
-    for (auto* const solution : x_prev)
+    for (auto const* const solution : x_prev)
     {
         MathLib::LinAlg::setLocalAccessibleVector(*solution);
     }
@@ -222,7 +222,7 @@ void Process::updateDeactivatedSubdomains(double const time,
 
     _ids_of_active_elements.clear();
 
-    auto active_elements_ids = ranges::views::transform(
+    auto const active_elements_ids = ranges::views::transform(
         [](auto const& variable)
         { return variable.get().getActiveElementIDs(); });
 
@@ -437,7 +437,7 @@ void Process::computeSparsityPattern()
 void Process::preTimestep(std::vector<GlobalVector*> const& x, const double t,
                           const double delta_t, const int process_id)
 {
-    for (auto* const solution : x)
+    for (auto const* const solution : x)
     {
         MathLib::LinAlg::setLocalAccessibleVector(*solution);
     }
@@ -538,7 +538,7 @@ Process::getIndicesOfResiduumWithoutInitialCompensation() const
                 for (auto const& l : MeshLib::views::meshLocations(
                          mesh_subset, MeshLib::MeshItemType::Node))
                 {
-                    auto global_index =
+                    auto const global_index =
                         std::abs(dof_table_of_process.getGlobalIndex(
                             l, variable_id, component_id));
 

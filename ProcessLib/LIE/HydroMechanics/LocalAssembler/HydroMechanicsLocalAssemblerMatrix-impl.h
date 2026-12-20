@@ -124,8 +124,8 @@ void HydroMechanicsLocalAssemblerMatrix<
                                  Eigen::VectorXd& local_rhs,
                                  Eigen::MatrixXd& local_Jac)
 {
-    auto p = const_cast<Eigen::VectorXd&>(local_x).segment(pressure_index,
-                                                           pressure_size);
+    auto const p = const_cast<Eigen::VectorXd&>(local_x).segment(pressure_index,
+                                                                 pressure_size);
     auto const p_prev = local_x_prev.segment(pressure_index, pressure_size);
 
     if (_process_data.deactivate_matrix_in_flow)
@@ -133,21 +133,26 @@ void HydroMechanicsLocalAssemblerMatrix<
         setPressureOfInactiveNodes(t, p);
     }
 
-    auto u = local_x.segment(displacement_index, displacement_size);
-    auto u_prev = local_x_prev.segment(displacement_index, displacement_size);
+    auto const u = local_x.segment(displacement_index, displacement_size);
+    auto const u_prev =
+        local_x_prev.segment(displacement_index, displacement_size);
 
-    auto rhs_p = local_rhs.template segment<pressure_size>(pressure_index);
-    auto rhs_u =
+    auto const rhs_p =
+        local_rhs.template segment<pressure_size>(pressure_index);
+    auto const rhs_u =
         local_rhs.template segment<displacement_size>(displacement_index);
 
-    auto J_pp = local_Jac.template block<pressure_size, pressure_size>(
+    auto const J_pp = local_Jac.template block<pressure_size, pressure_size>(
         pressure_index, pressure_index);
-    auto J_pu = local_Jac.template block<pressure_size, displacement_size>(
-        pressure_index, displacement_index);
-    auto J_uu = local_Jac.template block<displacement_size, displacement_size>(
-        displacement_index, displacement_index);
-    auto J_up = local_Jac.template block<displacement_size, pressure_size>(
-        displacement_index, pressure_index);
+    auto const J_pu =
+        local_Jac.template block<pressure_size, displacement_size>(
+            pressure_index, displacement_index);
+    auto const J_uu =
+        local_Jac.template block<displacement_size, displacement_size>(
+            displacement_index, displacement_index);
+    auto const J_up =
+        local_Jac.template block<displacement_size, pressure_size>(
+            displacement_index, pressure_index);
 
     assembleBlockMatricesWithJacobian(t, dt, p, p_prev, u, u_prev, rhs_p, rhs_u,
                                       J_pp, J_pu, J_uu, J_up);
@@ -363,13 +368,13 @@ void HydroMechanicsLocalAssemblerMatrix<
     postTimestepConcreteWithVector(double const t, double const dt,
                                    Eigen::VectorXd const& local_x)
 {
-    auto p = const_cast<Eigen::VectorXd&>(local_x).segment(pressure_index,
-                                                           pressure_size);
+    auto const p = const_cast<Eigen::VectorXd&>(local_x).segment(pressure_index,
+                                                                 pressure_size);
     if (_process_data.deactivate_matrix_in_flow)
     {
         setPressureOfInactiveNodes(t, p);
     }
-    auto u = local_x.segment(displacement_index, displacement_size);
+    auto const u = local_x.segment(displacement_index, displacement_size);
 
     postTimestepConcreteWithBlockVectors(t, dt, p, u);
 }

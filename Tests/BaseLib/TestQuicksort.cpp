@@ -37,7 +37,7 @@ TEST_F(BaseLibQuicksort, SortsAsSTLSort)
                  { return std::is_sorted(xs.begin(), xs.end()); },
                  "sorted");
 
-    auto quicksortSortsAsSTLSort = [](std::vector<int>& xs) -> bool
+    auto const quicksortSortsAsSTLSort = [](std::vector<int>& xs) -> bool
     {
         std::vector<std::size_t> perm(xs.size());
         if (!xs.empty())
@@ -64,7 +64,7 @@ struct OrderedUniqueListGen
         // applying unique.
         result_type xs(source(2 * size));
         std::sort(xs.begin(), xs.end());
-        auto last = std::unique(xs.begin(), xs.end());
+        auto const last = std::unique(xs.begin(), xs.end());
         xs.erase(last, xs.end());
         return xs;
     }
@@ -75,7 +75,7 @@ TEST_F(BaseLibQuicksort, ReportCorrectPermutations)
 {
     auto gen = ac::make_arbitrary(OrderedUniqueListGen<int>());
 
-    auto quicksortCheckPermutations = [](std::vector<int>& xs)
+    auto const quicksortCheckPermutations = [](std::vector<int>& xs)
     {
         std::vector<std::size_t> perm(xs.size());
         std::iota(perm.begin(), perm.end(), 0);
@@ -104,7 +104,7 @@ TEST_F(BaseLibQuicksort, ReportCorrectPermutationsWithPointer)
 {
     auto gen = ac::make_arbitrary(OrderedUniqueListGen<int>());
 
-    auto quicksortCheckPermutations = [](std::vector<int>& xs)
+    auto const quicksortCheckPermutations = [](std::vector<int>& xs)
     {
         std::vector<std::size_t> perm(xs.size());
         std::iota(perm.begin(), perm.end(), 0);
@@ -137,8 +137,8 @@ TEST_F(BaseLibQuicksort, ReportCorrectPermutationsWithPointer)
 // Permutations of non-empty, reverse sorted, unique vector is also reversed.
 TEST_F(BaseLibQuicksort, ReportCorrectPermutationsReverse)
 {
-    auto reverse = [](std::vector<int>&& xs,
-                      std::size_t /*unused*/) -> std::vector<int>
+    auto const reverse = [](std::vector<int>&& xs,
+                            std::size_t /*unused*/) -> std::vector<int>
     {
         std::reverse(xs.begin(), xs.end());
         return std::move(xs);
@@ -147,7 +147,7 @@ TEST_F(BaseLibQuicksort, ReportCorrectPermutationsReverse)
     auto gen =
         ac::make_arbitrary(ac::map(reverse, OrderedUniqueListGen<int>()));
 
-    auto quicksortCheckPermutations = [](std::vector<int>& xs)
+    auto const quicksortCheckPermutations = [](std::vector<int>& xs)
     {
         std::vector<std::size_t> perm(xs.size());
         std::iota(perm.begin(), perm.end(), 0);
@@ -173,8 +173,8 @@ TEST_F(BaseLibQuicksort, ReportCorrectPermutationsReverse)
 // Permutations of non-empty, reverse sorted, unique vector is also reversed.
 TEST_F(BaseLibQuicksort, ReportCorrectPermutationsReverseWithPointer)
 {
-    auto reverse = [](std::vector<int>&& xs,
-                      std::size_t /*unused*/) -> std::vector<int>
+    auto const reverse = [](std::vector<int>&& xs,
+                            std::size_t /*unused*/) -> std::vector<int>
     {
         std::reverse(xs.begin(), xs.end());
         return std::move(xs);
@@ -183,7 +183,7 @@ TEST_F(BaseLibQuicksort, ReportCorrectPermutationsReverseWithPointer)
     auto gen =
         ac::make_arbitrary(ac::map(reverse, OrderedUniqueListGen<int>()));
 
-    auto quicksortCheckPermutations = [](std::vector<int>& xs)
+    auto const quicksortCheckPermutations = [](std::vector<int>& xs)
     {
         std::vector<std::size_t> perm(xs.size());
         std::iota(perm.begin(), perm.end(), 0);
@@ -232,7 +232,7 @@ struct randomSortedPairGenerator
 
 TEST_F(BaseLibQuicksort, SortsRangeAsSTLSort)
 {
-    auto quicksortSortsRangeAsSTLSort =
+    auto const quicksortSortsRangeAsSTLSort =
         [](std::vector<int>& xs,
            std::tuple<std::size_t, std::size_t> const& range) -> bool
     {

@@ -21,7 +21,7 @@ void* load(char const* lib)
     return handle;
 }
 
-int main(int argc, char** argv)
+int main(int argc, char* const* argv)
 {
     if (argc < 2)
     {
@@ -31,7 +31,7 @@ int main(int argc, char** argv)
 
     for (int i = 1; i < argc; ++i)
     {
-        void* handle = load(argv[i]);
+        void const* handle = load(argv[i]);
         std::cout << "lib address of " << argv[i] << " is: " << handle
                   << std::endl;
     }

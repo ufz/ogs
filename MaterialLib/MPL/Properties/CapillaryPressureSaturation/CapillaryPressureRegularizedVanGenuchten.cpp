@@ -110,7 +110,7 @@ double CapillaryPressureRegularizedVanGenuchten::getPcvGSg(
 double CapillaryPressureRegularizedVanGenuchten::getdPcdSvGBar(
     double const Sg) const
 {
-    double S_bar = getSBar(Sg);
+    double const S_bar = getSBar(Sg);
     return getdPcdSvG(S_bar) * (1 - xi_);
 }
 

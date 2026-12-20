@@ -91,7 +91,7 @@ int main(int argc, char* argv[])
     cmd.add(log_level_arg);
     cmd.parse(argc, argv);
 
-    BaseLib::MPI::Setup mpi_setup(argc, argv);
+    BaseLib::MPI::Setup const mpi_setup(argc, argv);
     BaseLib::initOGSLogger(log_level_arg.getValue());
 
     // Started only here: with PETSc RunTime uses MPI_Wtime(), which is
@@ -106,7 +106,7 @@ int main(int argc, char* argv[])
     //
     BaseLib::RunTime mesh_reading_time;
     mesh_reading_time.start();
-    std::unique_ptr<MeshLib::Mesh> bulk_mesh{
+    std::unique_ptr<MeshLib::Mesh> const bulk_mesh{
         MeshLib::IO::readMeshFromFile(bulk_mesh_arg.getValue())};
     if (bulk_mesh == nullptr)
     {

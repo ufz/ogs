@@ -234,13 +234,13 @@ MeshLib::Mesh const& Output::prepareSubmesh(
     // Currently (Jan '23) there is a difference between the logic using this
     // lambda and doNotProjectFromBulkMeshToSubmeshes(): The latter is
     // considered regardless of submesh dimension.
-    auto is_residuum_field = [](std::string const& name) -> bool
+    auto const is_residuum_field = [](std::string const& name) -> bool
     {
         using namespace std::literals::string_view_literals;
         static constexpr std::string_view endings[] = {
             "FlowRate"sv, "heat_flux"sv, "MaterialForces"sv, "NodalForces"sv,
             "NodalForcesJump"sv};
-        auto ends_with = [&](std::string_view const& ending)
+        auto const ends_with = [&](std::string_view const& ending)
         { return name.ends_with(ending); };
         return std::find_if(std::begin(endings), std::end(endings),
                             ends_with) != std::end(endings);
@@ -435,7 +435,7 @@ bool Output::isOutputStep(int const timestep, NumLib::Time const& t) const
 
 std::vector<std::string> Output::getFileNamesForOutput() const
 {
-    auto construct_filename = ranges::views::transform(
+    auto const construct_filename = ranges::views::transform(
         [&](auto const& output_name)
         {
             return _output_format->constructFilename(output_name, 0, 0, 0,

@@ -45,7 +45,7 @@ TEST(MathLib, DirichletShortcut)
         std::ranges::sample(ids, std::back_inserter(selected_col_ids), sparsity,
                             gen);
 
-        for (auto col : selected_col_ids)
+        for (auto const col : selected_col_ids)
         {
             A.setValue(row, col, dist(gen));
         }
@@ -240,7 +240,7 @@ TEST(MathLib, DirichletCompleteMatchesTransposition)
         selected_col_ids.clear();
         ranges::sample(ids, std::back_inserter(selected_col_ids), sparsity,
                        gen);
-        for (auto col : selected_col_ids)
+        for (auto const col : selected_col_ids)
         {
             A.setValue(row, col, dist(gen));
         }
@@ -383,7 +383,7 @@ TEST(MathLib, DISABLED_DirichletCompletePerformance)
         known_x = dist(gen);
     }
 
-    auto time = [&](auto&& apply)
+    auto const time = [&](auto&& apply)
     {
         double best = std::numeric_limits<double>::max();
         for (int r = 0; r < repetitions; ++r)

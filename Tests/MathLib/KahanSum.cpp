@@ -19,7 +19,7 @@ struct NonNegativeDoubleListGenerator
     {
         result_type r;
         r.reserve(size);
-        auto positive_double_gen =
+        auto const positive_double_gen =
             ac::map(&ac::absoluteValue, ac::generator<double>{});
         std::generate_n(std::back_inserter(r), size,
                         ac::fix(size, positive_double_gen));
@@ -34,7 +34,7 @@ struct MathLibKahanSumPropertyTest : public ::testing::Test
 
 TEST_F(MathLibKahanSumPropertyTest, SortedSequences)
 {
-    auto property = [](const std::vector<double>& sequence)
+    auto const property = [](const std::vector<double>& sequence)
     {
         // Sort to get an optimal behaviour for sum computation.
         std::vector<double> sorted{sequence};

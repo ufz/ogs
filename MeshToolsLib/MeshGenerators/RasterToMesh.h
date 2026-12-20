@@ -102,10 +102,10 @@ private:
             std::size_t const layer_idx = (k * header.n_rows * header.n_cols);
             for (std::size_t i = 0; i < header.n_cols; i++)
             {
-                std::size_t idx(i * header.n_rows + layer_idx);
+                std::size_t const idx(i * header.n_rows + layer_idx);
                 for (std::size_t j = 0; j < header.n_rows; j++)
                 {
-                    auto val(static_cast<T>(img[idx + j]));
+                    auto const val(static_cast<T>(img[idx + j]));
                     *out++ = val;
                     if (two_elements_per_cell)
                     {

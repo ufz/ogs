@@ -9,7 +9,7 @@
 TEST(MathLib, TestDividedByPlane)
 {
     // xy plane
-    MathLib::Point3d a(std::array<double, 3>{{0, 0, 0}});
+    MathLib::Point3d const a(std::array<double, 3>{{0, 0, 0}});
     MathLib::Point3d b(std::array<double, 3>{{1, 0, 0}});
     MathLib::Point3d c(std::array<double, 3>{{0, 1, 0}});
     MathLib::Point3d d(std::array<double, 3>{{1, 1, 0}});

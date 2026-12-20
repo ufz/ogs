@@ -58,12 +58,13 @@ TEST(MaterialPropertyLib, RelPermUdellNonwettingPhaseDerivative)
 
         variable_array.liquid_saturation = s_L;
 
-        auto k_rel = medium
-                         ->property(MaterialPropertyLib::PropertyType::
-                                        relative_permeability_nonwetting_phase)
-                         .template value<double>(variable_array, pos, time, dt);
+        auto const k_rel =
+            medium
+                ->property(MaterialPropertyLib::PropertyType::
+                               relative_permeability_nonwetting_phase)
+                .template value<double>(variable_array, pos, time, dt);
 
-        auto dk_rel_ds_L =
+        auto const dk_rel_ds_L =
             medium
                 ->property(MaterialPropertyLib::PropertyType::
                                relative_permeability_nonwetting_phase)
@@ -76,14 +77,14 @@ TEST(MaterialPropertyLib, RelPermUdellNonwettingPhaseDerivative)
 
         variable_array.liquid_saturation = s_L + eps;
 
-        auto k_rel_plus =
+        auto const k_rel_plus =
             medium
                 ->property(MaterialPropertyLib::PropertyType::
                                relative_permeability_nonwetting_phase)
                 .template value<double>(variable_array, pos, time, dt);
 
         variable_array.liquid_saturation = s_L - eps;
-        auto k_rel_minus =
+        auto const k_rel_minus =
             medium
                 ->property(MaterialPropertyLib::PropertyType::
                                relative_permeability_nonwetting_phase)
@@ -147,12 +148,13 @@ TEST(MaterialPropertyLib, RelPermUdellNonwettingPhaseRefValues)
 
         variable_array.liquid_saturation = ref_saturation[idx];
 
-        auto k_rel = medium
-                         ->property(MaterialPropertyLib::PropertyType::
-                                        relative_permeability_nonwetting_phase)
-                         .template value<double>(variable_array, pos, time, dt);
+        auto const k_rel =
+            medium
+                ->property(MaterialPropertyLib::PropertyType::
+                               relative_permeability_nonwetting_phase)
+                .template value<double>(variable_array, pos, time, dt);
 
-        auto dk_rel_ds_L =
+        auto const dk_rel_ds_L =
             medium
                 ->property(MaterialPropertyLib::PropertyType::
                                relative_permeability_nonwetting_phase)

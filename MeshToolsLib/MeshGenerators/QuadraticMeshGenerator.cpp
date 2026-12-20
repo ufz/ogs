@@ -217,7 +217,7 @@ std::unique_ptr<MeshLib::Mesh> createQuadraticOrderMesh(
             MeshLib::Node* original_node =
                 const_cast<MeshLib::Node*>(quadratic_element->getNode(i));
 
-            auto it = unique_nodes.insert(original_node);
+            auto const it = unique_nodes.insert(original_node);
             if (!it.second)  // same node was already inserted before, no
                              // insertion
             {

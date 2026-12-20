@@ -42,7 +42,8 @@ public:
         }
 
         // Capsule ties lifetime of the numpy array to the PropertyVector
-        auto capsule = pybind11::capsule(property, [](void* /*ignored*/) {});
+        auto const capsule =
+            pybind11::capsule(property, [](void* /*ignored*/) {});
 
         auto const n_components = property->getNumberOfGlobalComponents();
         if (n_components == 1)

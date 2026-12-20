@@ -29,7 +29,7 @@ BHE_1P::BHE_1P(BoreholeGeometry const& borehole,
       _pipe(pipes)
 {
     // Initialize thermal resistances.
-    auto values = visit(
+    auto const values = visit(
         [&](auto const& control)
         {
             return control(refrigerant.reference_temperature,
@@ -81,7 +81,7 @@ BHE_1P::pipeAdvectionVectors(Eigen::Vector3d const& elem_direction) const
     double const& Cp_r = refrigerant.specific_heat_capacity;
 
     double const velocity = flow_velocity_;
-    Eigen::Vector3d adv_vector = rho_r * Cp_r * velocity * elem_direction;
+    Eigen::Vector3d const adv_vector = rho_r * Cp_r * velocity * elem_direction;
 
     return {// pipe
             adv_vector,
@@ -182,7 +182,7 @@ std::array<double, BHE_1P::number_of_unknowns> BHE_1P::crossSectionAreas(
 double BHE_1P::updateFlowRateAndTemperature(double const T_out,
                                             double const current_time)
 {
-    auto values =
+    auto const values =
         visit([&](auto const& control) { return control(T_out, current_time); },
               flowAndTemperatureControl);
     updateHeatTransferCoefficients(values.flow_rate);

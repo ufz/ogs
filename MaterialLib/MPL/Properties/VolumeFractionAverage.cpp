@@ -143,7 +143,7 @@ PropertyDataType VolumeFractionAverage::dValue(
             properties_.frozen->value(variable_array, pos, t, dt));
     }
 
-    double prop_value_liquid =
+    double const prop_value_liquid =
         std::get<double>(properties_.liquid->value(variable_array, pos, t, dt));
 
     // Only the frozen liquid saturation S_fr is treated as temperature

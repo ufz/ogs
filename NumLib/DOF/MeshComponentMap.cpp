@@ -121,7 +121,7 @@ MeshComponentMap MeshComponentMap::getSubset(
     }
 
     // Mapping of the nodes in the new_mesh_subset to the bulk mesh nodes
-    auto bulk_node_ids = [](auto const& mesh)
+    auto const bulk_node_ids = [](auto const& mesh)
     {
         auto const* bulk_node_ids_ptr = MeshLib::bulkNodeIDs(mesh);
         if (bulk_node_ids_ptr == nullptr)
@@ -140,7 +140,7 @@ MeshComponentMap MeshComponentMap::getSubset(
     std::size_t const new_mesh_id = new_mesh_subset.getMeshID();
     // Lookup the locations in the current mesh component map and
     // insert the full lines into the new subset dictionary.
-    for (auto* const node : new_mesh_subset.getNodes())
+    for (auto const* const node : new_mesh_subset.getNodes())
     {
         auto const node_id = node->getID();
         bool const is_base_node = MeshLib::isBaseNode(
@@ -253,7 +253,7 @@ std::vector<GlobalIndexType> MeshComponentMap::getGlobalIndicesByComponent(
             [](auto const& e) { return CIPair{e.comp_id, e.global_index}; }) |
         ranges::to<std::vector>();
 
-    auto CIPairLess = [](CIPair const& a, CIPair const& b)
+    auto const CIPairLess = [](CIPair const& a, CIPair const& b)
     { return a.first < b.first; };
 
     // Sort by component; stable to keep the location order within each.

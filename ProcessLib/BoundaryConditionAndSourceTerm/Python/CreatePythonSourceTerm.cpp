@@ -34,7 +34,7 @@ std::unique_ptr<SourceTerm> createPythonSourceTerm(
     auto const flush_stdout = config.getConfigParameter("flush_stdout", false);
 
     // Evaluate Python code in scope of main module
-    pybind11::object scope =
+    pybind11::object const scope =
         pybind11::module::import("__main__").attr("__dict__");
 
     if (!scope.contains(source_term_object))

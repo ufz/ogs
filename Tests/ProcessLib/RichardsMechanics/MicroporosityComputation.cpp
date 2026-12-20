@@ -90,8 +90,8 @@ TEST(RichardsMechanics, computeMicroPorosity)
             lower_saturation_limit, upper_saturation_limit, nullptr};
 
     // LinearElastic
-    ParameterLib::ConstantParameter<double> E{"YoungsModulus", 150e6};
-    ParameterLib::ConstantParameter<double> nu{"PoissonsRatio", 0.25};
+    ParameterLib::ConstantParameter<double> const E{"YoungsModulus", 150e6};
+    ParameterLib::ConstantParameter<double> const nu{"PoissonsRatio", 0.25};
     auto const solid_material =
         MaterialLib::Solids::LinearElasticIsotropic<DisplacementDim>{{E, nu}};
 
@@ -119,7 +119,7 @@ TEST(RichardsMechanics, computeMicroPorosity)
     double const alpha_B = 1;
     double const phi_M = 0.45;
 
-    auto saturation = [&](double const p_L)
+    auto const saturation = [&](double const p_L)
     {
         MPL::VariableArray v;
         v.capillary_pressure = -p_L;

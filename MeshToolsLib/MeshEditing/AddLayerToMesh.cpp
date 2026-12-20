@@ -58,7 +58,8 @@ MeshLib::Element* extrudeElement(
         std::size_t const subsfc_id(
             sfc_to_subsfc_id_map[sfc_elem.getNode(j)->getID()]);
         new_nodes[j] = subsfc_nodes[subsfc_id];
-        std::size_t new_idx = (nElemNodes == 2) ? (3 - j) : (nElemNodes + j);
+        std::size_t const new_idx =
+            (nElemNodes == 2) ? (3 - j) : (nElemNodes + j);
         new_nodes[new_idx] = subsfc_nodes[subsfc_sfc_id_map.at(subsfc_id)];
     }
 

@@ -45,7 +45,8 @@ std::vector<double> GradualSubdivision::operator()() const
 
     if (vec_x.back() < length_)
     {
-        double last_dx = vec_x[vec_x.size() - 1] - vec_x[vec_x.size() - 2];
+        double const last_dx =
+            vec_x[vec_x.size() - 1] - vec_x[vec_x.size() - 2];
         if (length_ - vec_x.back() < last_dx)
         {
             vec_x[vec_x.size() - 1] = length_;

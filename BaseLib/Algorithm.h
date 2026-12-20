@@ -77,7 +77,7 @@ ranges::range_reference_t<Range> findElementOrError(
     std::predicate<ranges::range_reference_t<Range>> auto&& predicate,
     std::invocable auto error_callback)
 {
-    auto it =
+    auto const it =
         ranges::find_if(range, std::forward<decltype(predicate)>(predicate));
     if (it == ranges::end(range))
     {
@@ -112,7 +112,7 @@ template <typename Map, typename Key>
 OGS_NO_DANGLING typename Map::mapped_type& getOrError(
     Map& map, Key const& key, std::string const& error_message)
 {
-    auto it = map.find(key);
+    auto const it = map.find(key);
     if (it == map.end())
     {
         if constexpr (std::is_convertible<Key, std::string>::value)
@@ -133,7 +133,7 @@ template <typename Map, typename Key>
 OGS_NO_DANGLING typename Map::mapped_type const& getOrError(
     Map const& map, Key const& key, std::string const& error_message)
 {
-    auto it = map.find(key);
+    auto const it = map.find(key);
     if (it == map.end())
     {
         if constexpr (std::is_convertible<Key, std::string>::value)
@@ -159,7 +159,7 @@ OGS_NO_DANGLING typename Container::value_type const& getIfOrError(
     Predicate&& predicate,
     std::string const& error_message)
 {
-    auto it = std::find_if(begin(container), end(container), predicate);
+    auto const it = std::find_if(begin(container), end(container), predicate);
     if (it == end(container))
     {
         OGS_FATAL("Could not find element matching the predicate: {:s}",
@@ -198,7 +198,7 @@ template <typename T>
 void makeVectorUnique(std::vector<T>& v)
 {
     std::sort(v.begin(), v.end());
-    auto it = std::unique(v.begin(), v.end());
+    auto const it = std::unique(v.begin(), v.end());
     v.erase(it, v.end());
 }
 
@@ -208,7 +208,7 @@ template <typename T, class Compare>
 void makeVectorUnique(std::vector<T>& v, Compare comp)
 {
     std::sort(v.begin(), v.end(), comp);
-    auto it = std::unique(v.begin(), v.end());
+    auto const it = std::unique(v.begin(), v.end());
     v.erase(it, v.end());
 }
 

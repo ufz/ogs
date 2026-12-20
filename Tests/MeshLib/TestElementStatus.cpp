@@ -38,23 +38,23 @@ TEST(MeshLib, ElementStatus)
 
     {
         // all elements and nodes active
-        MeshLib::ElementStatus status(mesh.get());
+        MeshLib::ElementStatus const status(mesh.get());
         ASSERT_EQ(elements.size(), status.getNumberOfActiveElements());
         ASSERT_EQ(mesh->getNumberOfNodes(), status.getNumberOfActiveNodes());
     }
 
     {
         // set material 1 to false
-        std::vector<int> inactiveMat{1};
-        MeshLib::ElementStatus status(mesh.get(), inactiveMat);
+        std::vector<int> const inactiveMat{1};
+        MeshLib::ElementStatus const status(mesh.get(), inactiveMat);
         ASSERT_EQ(elements.size() - elements_per_side,
                   status.getNumberOfActiveElements());
     }
 
     {
         // set material 0 and 1 to false
-        std::vector<int> inactiveMat{0, 1};
-        MeshLib::ElementStatus status(mesh.get(), inactiveMat);
+        std::vector<int> const inactiveMat{0, 1};
+        MeshLib::ElementStatus const status(mesh.get(), inactiveMat);
         ASSERT_EQ(elements.size() - (2 * elements_per_side),
                   status.getNumberOfActiveElements());
 

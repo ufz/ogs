@@ -15,7 +15,7 @@ using namespace MaterialLib::Fluid;
 
 TEST(MaterialGibbsFreeEnergy, checkDimensionLessGibbsFreeEnergyRegion1)
 {
-    DimensionLessGibbsFreeEnergyRegion1 gfeR1;
+    DimensionLessGibbsFreeEnergyRegion1 const gfeR1;
     const double T = 473.15;
     const double p = 4.e+7;
     const double T_ref = 1386;

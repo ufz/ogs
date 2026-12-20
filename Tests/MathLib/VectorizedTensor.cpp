@@ -32,9 +32,9 @@ template <int DisplacementDim>
 auto vectorizedTensorToMatrixMapping()
 {
     static constexpr int size = VectorizedTensor::size(DisplacementDim);
-    ac::randomEigenMatrixGenerator<double, size, 1> generator{};
+    ac::randomEigenMatrixGenerator<double, size, 1> const generator{};
 
-    auto to_tensor_and_back =
+    auto const to_tensor_and_back =
         [](VectorizedTensor::Type<DisplacementDim> const& v)
     {
         return (v == VectorizedTensor::toVector<DisplacementDim>(
@@ -49,7 +49,7 @@ auto vectorizedTensorToMatrixMapping()
 template <int DisplacementDim, typename Generator>
 auto matrixToVectorizedTensorMapping(Generator const& generator)
 {
-    auto to_vector_and_back = [](Eigen::Matrix3d const& t)
+    auto const to_vector_and_back = [](Eigen::Matrix3d const& t)
     {
         return (t == VectorizedTensor::toTensor<DisplacementDim>(
                          VectorizedTensor::toVector<DisplacementDim>(t)));
@@ -190,9 +190,9 @@ template <int DisplacementDim>
 auto vectorizedTensorDeterminant()
 {
     static constexpr int size = VectorizedTensor::size(DisplacementDim);
-    ac::randomEigenMatrixGenerator<double, size, 1> generator{};
+    ac::randomEigenMatrixGenerator<double, size, 1> const generator{};
 
-    auto f = [](VectorizedTensor::Type<DisplacementDim> const& v)
+    auto const f = [](VectorizedTensor::Type<DisplacementDim> const& v)
     {
         return std::abs(VectorizedTensor::determinant(v) -
                         VectorizedTensor::toTensor<DisplacementDim>(v)

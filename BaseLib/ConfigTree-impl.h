@@ -185,7 +185,7 @@ Range<ConfigTree::ValueIterator<T>> ConfigTree::getConfigParameterList(
     checkUnique(param);
     markVisited<T>(param, Attr::TAG, true);
 
-    auto p = tree_->equal_range(param);
+    auto const p = tree_->equal_range(param);
     return Range<ValueIterator<T>>(ValueIterator<T>(p.first, param, *this),
                                    ValueIterator<T>(p.second, param, *this));
 }
@@ -195,7 +195,7 @@ T ConfigTree::peekConfigParameter(std::string const& param) const
 {
     checkKeyname(param);
 
-    if (auto p = tree_->get_child_optional(param))
+    if (auto const p = tree_->get_child_optional(param))
     {
         try
         {
@@ -261,9 +261,9 @@ std::optional<T> ConfigTree::getConfigAttributeOptional(
     checkUniqueAttr(attr);
     auto& ct = markVisited<T>(attr, Attr::ATTR, true);
 
-    if (auto attrs = tree_->get_child_optional("<xmlattr>"))
+    if (auto const attrs = tree_->get_child_optional("<xmlattr>"))
     {
-        if (auto a = attrs->get_child_optional(attr))
+        if (auto const a = attrs->get_child_optional(attr))
         {
             ++ct.count;  // count only if attribute has been found
             if (auto v = a->get_value_optional<T>())
@@ -286,8 +286,8 @@ ConfigTree::CountType& ConfigTree::markVisited(std::string const& key,
 {
     auto const type = std::type_index(typeid(T));
 
-    auto p = visited_params_.emplace(std::make_pair(is_attr, key),
-                                     CountType{peek_only ? 0 : 1, type});
+    auto const p = visited_params_.emplace(std::make_pair(is_attr, key),
+                                           CountType{peek_only ? 0 : 1, type});
 
     if (!p.second)
     {  // no insertion happened

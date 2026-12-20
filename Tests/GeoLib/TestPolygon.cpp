@@ -203,7 +203,7 @@ TEST_F(PolygonTest, isPolylineInPolygon)
 
 TEST_F(PolygonTest, CopyConstructor)
 {
-    GeoLib::Polygon polygon_copy(*_polygon);
+    GeoLib::Polygon const polygon_copy(*_polygon);
     ASSERT_EQ(_polygon->getNumberOfSegments(),
               polygon_copy.getNumberOfSegments());
 

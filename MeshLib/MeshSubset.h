@@ -38,10 +38,11 @@ public:
             sort(begin(sorted_nodes), end(sorted_nodes));
 
             // Then proceed with the search function.
-            auto node_is_part_of_mesh =
+            auto const node_is_part_of_mesh =
                 [&mesh_nodes = sorted_nodes](MeshLib::Node* const& n)
             {
-                auto it = lower_bound(begin(mesh_nodes), end(mesh_nodes), n);
+                auto const it =
+                    lower_bound(begin(mesh_nodes), end(mesh_nodes), n);
                 if (it == end(mesh_nodes))
                 {
                     ERR("A node {:d} ({:g}, {:g}, {:g}) in mesh subset is not "

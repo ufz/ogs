@@ -67,7 +67,7 @@ createChemicalSolverInterface<ChemicalSolver::Phreeqc>(
         linear_solvers,
     BaseLib::ConfigTree const& config, std::string const& output_directory)
 {
-    auto mesh_name =
+    auto const mesh_name =
         //! \ogs_file_param{prj__chemical_system__mesh}
         config.getConfigParameter<std::string>("mesh");
 
@@ -102,7 +102,7 @@ createChemicalSolverInterface<ChemicalSolver::Phreeqc>(
     auto const& exchangers = chemical_system->exchangers;
 
     // whether to use stream for data exchange
-    auto use_stream_for_data_exchange =
+    auto const use_stream_for_data_exchange =
         //! \ogs_file_param{prj__chemical_system__use_stream_for_data_exchange}
         config.getConfigParameter<bool>("use_stream_for_data_exchange", true);
 
@@ -188,7 +188,7 @@ createChemicalSolverInterface<ChemicalSolver::PhreeqcKernel>(
         linear_solvers,
     BaseLib::ConfigTree const& config, std::string const& /*output_directory*/)
 {
-    auto mesh = *meshes[0];
+    auto const mesh = *meshes[0];
 
     auto const ls_name =
         //! \ogs_file_param{prj__chemical_system__linear_solver}
@@ -197,10 +197,11 @@ createChemicalSolverInterface<ChemicalSolver::PhreeqcKernel>(
         linear_solvers, ls_name,
         "A linear solver with the given name does not exist.");
 
-    auto path_to_database = parseDatabasePath(config);
+    auto const path_to_database = parseDatabasePath(config);
 
     // TODO (renchao): remove mapping process id to component name.
-    std::vector<std::pair<int, std::string>> process_id_to_component_name_map;
+    std::vector<std::pair<int, std::string>> const
+        process_id_to_component_name_map;
     // solution
     auto aqueous_solution = PhreeqcKernelData::createAqueousSolution(
         //! \ogs_file_param{prj__chemical_system__solution}
@@ -224,7 +225,7 @@ createChemicalSolverInterface<ChemicalSolver::PhreeqcKernel>(
 
     return std::make_unique<PhreeqcKernelData::PhreeqcKernel>(
         mesh, *linear_solver, mesh.computeNumberOfBaseNodes(),
-        process_id_to_component_name_map, std::move(path_to_database),
+        process_id_to_component_name_map, path_to_database,
         std::move(aqueous_solution), std::move(equilibrium_reactants),
         std::move(kinetic_reactants), std::move(reaction_rates));
 }
@@ -237,7 +238,7 @@ createChemicalSolverInterface<ChemicalSolver::SelfContained>(
         linear_solvers,
     BaseLib::ConfigTree const& config, std::string const& /*output_directory*/)
 {
-    auto mesh_name =
+    auto const mesh_name =
         //! \ogs_file_param{prj__chemical_system__mesh}
         config.getConfigParameter<std::string>("mesh");
 

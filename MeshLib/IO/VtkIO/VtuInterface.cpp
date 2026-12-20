@@ -72,7 +72,7 @@ VtuInterface::readVtuFileToVtkUnstructuredGrid(std::string const& file_name)
         return nullptr;
     }
 
-    vtkSmartPointer<vtkXMLUnstructuredGridReader> reader =
+    vtkSmartPointer<vtkXMLUnstructuredGridReader> const reader =
         vtkSmartPointer<vtkXMLUnstructuredGridReader>::New();
     reader->SetFileName(file_name.c_str());
     {
@@ -80,7 +80,7 @@ VtuInterface::readVtuFileToVtkUnstructuredGrid(std::string const& file_name)
         // we are not debugging VTK (or other libraries) at this point, the
         // floating point exceptions are temporarily disabled and are restored
         // at the end of the scope.
-        [[maybe_unused]] DisableFPE disable_fpe;
+        [[maybe_unused]] DisableFPE const disable_fpe;
         reader->Update();
     }
 
@@ -96,7 +96,7 @@ VtuInterface::readVtuFileToVtkUnstructuredGrid(std::string const& file_name)
 MeshLib::Mesh* VtuInterface::readVTUFile(std::string const& file_name,
                                          bool const compute_element_neighbors)
 {
-    vtkSmartPointer<vtkUnstructuredGrid> vtkGrid =
+    vtkSmartPointer<vtkUnstructuredGrid> const vtkGrid =
         VtuInterface::readVtuFileToVtkUnstructuredGrid(file_name);
     if (vtkGrid == nullptr)
     {
@@ -118,7 +118,7 @@ MeshLib::Mesh* VtuInterface::readVTKFile(std::string const& file_name,
         return nullptr;
     }
 
-    vtkSmartPointer<vtkGenericDataObjectReader> reader =
+    vtkSmartPointer<vtkGenericDataObjectReader> const reader =
         vtkSmartPointer<vtkGenericDataObjectReader>::New();
     reader->SetFileName(file_name.c_str());
     reader->Update();

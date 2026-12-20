@@ -11,5 +11,5 @@
 namespace ProcessLib
 {
 //! Creates Python bindings for the Python BC class.
-OGS_EXPORT_SYMBOL void pythonBindBoundaryCondition(pybind11::module& m);
+OGS_EXPORT_SYMBOL void pythonBindBoundaryCondition(pybind11::module const& m);
 }  // namespace ProcessLib

@@ -63,7 +63,7 @@ std::unique_ptr<MeshLib::Element> createElement(
     std::array<std::size_t, ElementType::n_all_nodes> const local_ids)
 {
     using namespace MeshLib::views;
-    auto lookup_in = [](auto const& values)
+    auto const lookup_in = [](auto const& values)
     {
         return ranges::views::transform([&values](std::size_t const n)
                                         { return values[n]; });
@@ -99,7 +99,7 @@ unsigned subdividePrism(MeshLib::Element const* const prism,
                         std::vector<MeshLib::Node*> const& nodes,
                         std::vector<MeshLib::Element*>& new_elements)
 {
-    auto addTetrahedron =
+    auto const addTetrahedron =
         [&prism, &nodes, &new_elements](std::array<std::size_t, 4> const ids)
     {
         new_elements.push_back(
@@ -118,11 +118,11 @@ unsigned subdivideHex(MeshLib::Element const* const hex,
                       std::vector<MeshLib::Node*> const& nodes,
                       std::vector<MeshLib::Element*>& new_elements)
 {
-    auto prism1 =
+    auto const prism1 =
         createElement<MeshLib::Prism>(hex->nodes(), nodes, {0, 2, 1, 4, 6, 5});
     subdividePrism(prism1.get(), nodes, new_elements);
 
-    auto prism2 =
+    auto const prism2 =
         createElement<MeshLib::Prism>(hex->nodes(), nodes, {4, 6, 7, 0, 2, 3});
     subdividePrism(prism2.get(), nodes, new_elements);
 
@@ -134,7 +134,7 @@ unsigned subdividePyramid(MeshLib::Element const* const pyramid,
                           std::vector<MeshLib::Node*> const& nodes,
                           std::vector<MeshLib::Element*>& new_elements)
 {
-    auto addTetrahedron =
+    auto const addTetrahedron =
         [&pyramid, &nodes, &new_elements](std::array<std::size_t, 4> const ids)
     {
         new_elements.push_back(
@@ -298,7 +298,7 @@ unsigned reducePrism(MeshLib::Element const* const org_elem,
                      std::vector<MeshLib::Element*>& new_elements,
                      unsigned const min_elem_dim)
 {
-    auto addTetrahedron =
+    auto const addTetrahedron =
         [&org_elem, &nodes, &new_elements](std::array<std::size_t, 4> const ids)
     {
         new_elements.push_back(
@@ -706,8 +706,10 @@ unsigned reduceHex(MeshLib::Element const* const org_elem,
                                     back.first,       cutting_plane[0],
                                     cutting_plane[3], back.second,
                                     cutting_plane[1], cutting_plane[2]};
-                                auto prism1 = createElement<MeshLib::Prism>(
-                                    org_elem->nodes(), nodes, pris1_node_ids);
+                                auto const prism1 =
+                                    createElement<MeshLib::Prism>(
+                                        org_elem->nodes(), nodes,
+                                        pris1_node_ids);
                                 unsigned nNewElements =
                                     reducePrism(prism1.get(), 5, nodes,
                                                 new_elements, min_elem_dim);
@@ -719,8 +721,10 @@ unsigned reduceHex(MeshLib::Element const* const org_elem,
                                     lutHexDiametralNode(back.second),
                                     cutting_plane[1],
                                     cutting_plane[2]};
-                                auto prism2 = createElement<MeshLib::Prism>(
-                                    org_elem->nodes(), nodes, pris2_node_ids);
+                                auto const prism2 =
+                                    createElement<MeshLib::Prism>(
+                                        org_elem->nodes(), nodes,
+                                        pris2_node_ids);
                                 nNewElements +=
                                     reducePrism(prism2.get(), 5, nodes,
                                                 new_elements, min_elem_dim);

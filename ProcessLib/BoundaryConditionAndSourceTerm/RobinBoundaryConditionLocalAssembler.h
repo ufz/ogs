@@ -49,7 +49,7 @@ public:
         _local_K.setZero();
         _local_rhs.setZero();
 
-        auto& x = *xs[process_id];
+        auto const& x = *xs[process_id];
 
         auto const indices = NumLib::getIndices(id, dof_table_boundary);
         auto const local_x = x.get(indices);

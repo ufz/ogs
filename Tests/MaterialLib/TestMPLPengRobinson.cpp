@@ -97,7 +97,7 @@ TEST(MaterialPropertyLib, checkPengRobinsonEOS)
         double const dt = std::numeric_limits<double>::quiet_NaN();
 
         // Compute the density rho(p,T) using the Peng-Robinson model
-        double rho =
+        double const rho =
             std::get<double>(density_model.value(variable_array, pos, t, dt));
 
         // Check if the calculated d(rho)/dT matches the expected value
@@ -106,7 +106,7 @@ TEST(MaterialPropertyLib, checkPengRobinsonEOS)
             << data.temperature << ")";
 
         // Compute the derivative d(rho)/dT using the Peng-Robinson model
-        double drho_dT = std::get<double>(density_model.dValue(
+        double const drho_dT = std::get<double>(density_model.dValue(
             variable_array, MPL::Variable::temperature, pos, t, dt));
 
         // Check if the calculated d(rho)/dT matches the expected value
@@ -115,7 +115,7 @@ TEST(MaterialPropertyLib, checkPengRobinsonEOS)
             << data.temperature << ")";
 
         // Compute the derivative d(rho)/dp using the Peng-Robinson model
-        double drho_dp = std::get<double>(density_model.dValue(
+        double const drho_dp = std::get<double>(density_model.dValue(
             variable_array, MPL::Variable::gas_phase_pressure, pos, t, dt));
 
         // Check if the calculated d(rho)/dp matches the expected value

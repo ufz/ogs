@@ -198,7 +198,7 @@ void solidMaterialInternalToSecondaryVariables(
     std::map<int, std::shared_ptr<SolidMaterial>> const& solid_materials,
     AddSecondaryVariableCallback const& add_secondary_variable)
 {
-    auto register_secondary_variable =
+    auto const register_secondary_variable =
         [&add_secondary_variable](
             std::string const& name,
             InternalVariablesCollection<
@@ -261,7 +261,7 @@ void solidMaterialInternalVariablesToIntegrationPointWriter(
         integration_point_writer,
     int const integration_order)
 {
-    auto add_integration_point_writer =
+    auto const add_integration_point_writer =
         [&local_assemblers, &integration_point_writer, integration_order](
             std::string const& name,
             InternalVariablesCollection<

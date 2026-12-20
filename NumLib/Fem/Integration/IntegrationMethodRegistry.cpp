@@ -19,7 +19,7 @@ template <typename IntegrationPolicy_>
 static NumLib::GenericIntegrationMethod createGenericIntegrationMethod(
     unsigned const order)
 {
-    typename IntegrationPolicy_::IntegrationMethod meth{order};
+    typename IntegrationPolicy_::IntegrationMethod const meth{order};
     unsigned const np = meth.getNumberOfPoints();
 
     std::vector<MathLib::WeightedPoint> wps;
@@ -194,7 +194,7 @@ GenericIntegrationMethod const& getIntegrationMethod(
         std::vector<NumLib::GenericIntegrationMethod>>
         integration_methods_by_mesh_element_type = initIntegrationMethods();
 
-    if (auto it =
+    if (auto const it =
             integration_methods_by_mesh_element_type.find(mesh_element_type);
         it != integration_methods_by_mesh_element_type.end())
     {

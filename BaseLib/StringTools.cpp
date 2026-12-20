@@ -81,7 +81,7 @@ std::string format(const char* format_str, ...)
     // get the number of chars to write
     va_list args_tmp;
     va_copy(args_tmp, args);
-    int char_length = std::vsnprintf(nullptr, 0, format_str, args_tmp);
+    int const char_length = std::vsnprintf(nullptr, 0, format_str, args_tmp);
     va_end(args_tmp);
     // allocate buffer and store formatted output there
     std::vector<char> buffer(char_length + 1);  // note +1 for null terminator

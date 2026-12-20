@@ -95,11 +95,11 @@ void LayeredVolume::addLayerToMesh(const MeshLib::Mesh& dem_mesh,
 
     const std::vector<MeshLib::Element*>& layer_elements(
         dem_mesh.getElements());
-    for (MeshLib::Element* elem : layer_elements)
+    for (MeshLib::Element const* elem : layer_elements)
     {
         if (elem->getGeomType() == MeshLib::MeshElemType::TRIANGLE)
         {
-            std::array<MeshLib::Node*, 3> tri_nodes = {
+            std::array<MeshLib::Node*, 3> const tri_nodes = {
                 {_nodes[node_id_offset + getNodeIndex(*elem, 0)],
                  _nodes[node_id_offset + getNodeIndex(*elem, 1)],
                  _nodes[node_id_offset + getNodeIndex(*elem, 2)]}};
@@ -108,7 +108,7 @@ void LayeredVolume::addLayerToMesh(const MeshLib::Mesh& dem_mesh,
         }
         else if (elem->getGeomType() == MeshLib::MeshElemType::QUAD)
         {
-            std::array<MeshLib::Node*, 4> quad_nodes = {
+            std::array<MeshLib::Node*, 4> const quad_nodes = {
                 {_nodes[node_id_offset + getNodeIndex(*elem, 0)],
                  _nodes[node_id_offset + getNodeIndex(*elem, 1)],
                  _nodes[node_id_offset + getNodeIndex(*elem, 2)],
@@ -125,7 +125,7 @@ void LayeredVolume::addLayerBoundaries(const MeshLib::Mesh& layer,
     const unsigned nLayerBoundaries(nLayers - 1);
     const std::size_t nNodes(layer.getNumberOfNodes());
     const std::vector<MeshLib::Element*>& layer_elements(layer.getElements());
-    for (MeshLib::Element* elem : layer_elements)
+    for (MeshLib::Element const* elem : layer_elements)
     {
         const std::size_t nElemNodes(elem->getNumberOfBaseNodes());
         for (unsigned i = 0; i < nElemNodes; ++i)
@@ -211,9 +211,10 @@ void LayeredVolume::removeCongruentElements(std::size_t nLayers,
         }
     }
     // delete marked entries
-    auto elem_vec_end =
+    auto const elem_vec_end =
         std::remove(_elements.begin(), _elements.end(), nullptr);
     _elements.erase(elem_vec_end, _elements.end());
-    auto mat_vec_end = std::remove(_materials.begin(), _materials.end(), -1);
+    auto const mat_vec_end =
+        std::remove(_materials.begin(), _materials.end(), -1);
     _materials.erase(mat_vec_end, _materials.end());
 }

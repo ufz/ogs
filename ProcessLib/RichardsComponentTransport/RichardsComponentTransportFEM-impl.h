@@ -73,7 +73,7 @@ void LocalAssemblerData<ShapeFunction, GlobalDim>::assemble(
     unsigned const n_integration_points =
         _integration_method.getNumberOfPoints();
 
-    auto p_nodal_values = Eigen::Map<const NodalVectorType>(
+    auto const p_nodal_values = Eigen::Map<const NodalVectorType>(
         &local_x[pressure_index], pressure_size);
 
     auto const& b = _process_data.specific_body_force;
@@ -107,7 +107,7 @@ void LocalAssemblerData<ShapeFunction, GlobalDim>::assemble(
         auto const& dNdx = ip_data.dNdx;
         auto const& w = ip_data.integration_weight;
 
-        ParameterLib::SpatialPosition pos = {
+        ParameterLib::SpatialPosition const pos = {
             std::nullopt, _element.getID(),
             MathLib::Point3d(NumLib::interpolateCoordinates<ShapeFunction,
                                                             ShapeMatricesType>(
@@ -262,7 +262,7 @@ LocalAssemblerData<ShapeFunction, GlobalDim>::getIntPtDarcyVelocity(
         auto const& N = ip_data.N;
         auto const& dNdx = ip_data.dNdx;
 
-        ParameterLib::SpatialPosition pos = {
+        ParameterLib::SpatialPosition const pos = {
             std::nullopt, _element.getID(),
             MathLib::Point3d(NumLib::interpolateCoordinates<ShapeFunction,
                                                             ShapeMatricesType>(
@@ -347,7 +347,7 @@ LocalAssemblerData<ShapeFunction, GlobalDim>::getIntPtSaturation(
         auto const& ip_data = _ip_data[ip];
         auto const& N = ip_data.N;
 
-        ParameterLib::SpatialPosition pos = {
+        ParameterLib::SpatialPosition const pos = {
             std::nullopt, _element.getID(),
             MathLib::Point3d(NumLib::interpolateCoordinates<ShapeFunction,
                                                             ShapeMatricesType>(

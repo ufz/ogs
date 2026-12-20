@@ -181,7 +181,7 @@ void ComponentTransportProcess::initializeConcreteProcess(
     {
         auto const& pv = transport_process_variables[component_id].get();
 
-        auto integration_point_values_accessor =
+        auto const integration_point_values_accessor =
             [component_id](
                 ComponentTransportLocalAssemblerInterface const& loc_asm,
                 const double t,
@@ -295,8 +295,8 @@ Eigen::Vector3d ComponentTransportProcess::getFlux(
     auto const r_c_indices = NumLib::getRowColumnIndices(
         element_id, *_local_to_global_index_map, indices_cache);
 
-    std::vector<std::vector<GlobalIndexType>> indices_of_all_coupled_processes{
-        x.size(), r_c_indices.rows};
+    std::vector<std::vector<GlobalIndexType>> const
+        indices_of_all_coupled_processes{x.size(), r_c_indices.rows};
     auto const local_xs =
         getCoupledLocalSolutions(x, indices_of_all_coupled_processes);
 
@@ -406,7 +406,7 @@ void ComponentTransportProcess::solveReactionEquation(
 
     using Tag = NumLib::NonlinearSolverTag;
     using EqSys = NumLib::NonlinearSystem<Tag::Picard>;
-    auto& equation_system = static_cast<EqSys&>(ode_sys);
+    auto const& equation_system = static_cast<EqSys&>(ode_sys);
     equation_system.applyKnownSolutionsPicard(
         A, rhs, *x[process_id],
         MathLib::DirichletBCApplicationMode::COMPLETE_MATRIX_UPDATE);
@@ -458,7 +458,7 @@ ComponentTransportProcess::initializeAssemblyOnSubmeshes(
     namespace R = ranges;
     namespace RV = ranges::views;
 
-    auto get_residuum_name =
+    auto const get_residuum_name =
         [](ProcessLib::ProcessVariable const& pv) -> std::string
     {
         std::string const& pv_name = pv.getName();
@@ -473,7 +473,7 @@ ComponentTransportProcess::initializeAssemblyOnSubmeshes(
         return pv_name + "FlowRate";
     };
 
-    auto get_residuum_names = [get_residuum_name](auto const& pvs)
+    auto const get_residuum_names = [get_residuum_name](auto const& pvs)
     { return pvs | RV::transform(get_residuum_name); };
 
     auto residuum_names = _process_variables |

@@ -168,7 +168,7 @@ GlobalSparsityPattern computeSparsityPatternNonPETSc(
             cbegin(an), cend(an), 0, [&](auto const result, auto const i)
             { return result + global_idcs[i].size(); });
         auto const n_dof = n_self_dof + n_connected_dof;
-        for (auto global_index : global_idcs[n])
+        for (auto const global_index : global_idcs[n])
         {
             sparsity_pattern.number_non_zeros_per_row[global_index] = n_dof;
         }

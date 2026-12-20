@@ -89,7 +89,7 @@ bool createPropertyVector(
                                                        pv_num_components));
     }
 
-    auto createNewCellOrNodePropertyVector =
+    auto const createNewCellOrNodePropertyVector =
         [&](std::vector<MeshEntityMapInfo> const& mesh_entity_map)
     {
         auto new_pv = MeshLib::getOrCreateMeshProperty<T>(
@@ -141,7 +141,7 @@ bool createPropertyVector(
             MeshLib::getIntegrationPointMetaDataSingleField(
                 MeshLib::getIntegrationPointMetaData(properties), pv_name);
 
-        auto number_of_integration_points = [&](auto const* element)
+        auto const number_of_integration_points = [&](auto const* element)
         {
             return MeshToolsLib::getNumberOfElementIntegrationPoints(
                 ip_meta_data, *element);
@@ -197,7 +197,7 @@ std::vector<std::string> readVtuFileNames(std::string const& pvtu_file_name)
 
     std::vector<std::string> vtu_file_names;
 
-    std::string file_path = BaseLib::extractPath(pvtu_file_name);
+    std::string const file_path = BaseLib::extractPath(pvtu_file_name);
 
     for (ptree::value_type const& v : root.get_child("PUnstructuredGrid"))
     {
@@ -262,7 +262,7 @@ getRegularElements(std::vector<std::unique_ptr<MeshLib::Mesh>> const& meshes)
         auto const last_element_id_of_previous_partition =
             regular_elements.size();
 
-        auto is_regular_element = [&](MeshLib::Element const* element)
+        auto const is_regular_element = [&](MeshLib::Element const* element)
         { return (*ghost_id_vector)[element->getID()] == 0; };
 
         auto regular_mesh_elements =
@@ -286,8 +286,9 @@ getRegularElements(std::vector<std::unique_ptr<MeshLib::Mesh>> const& meshes)
 }
 
 MeshLib::Node* getExistingNodeFromOctTree(
-    GeoLib::OctTree<MeshLib::Node, 16>& oct_tree, Eigen::Vector3d const& extent,
-    MeshLib::Node const& node, std::size_t const element_id)
+    GeoLib::OctTree<MeshLib::Node, 16> const& oct_tree,
+    Eigen::Vector3d const& extent, MeshLib::Node const& node,
+    std::size_t const element_id)
 {
     std::vector<MeshLib::Node*> query_nodes;
     auto const eps =
@@ -395,7 +396,8 @@ std::unique_ptr<MeshLib::Mesh> mergeSubdomainMeshes(
 
     BaseLib::RunTime merged_nodes_timer;
     merged_nodes_timer.start();
-    GeoLib::AABB aabb(all_merged_nodes_tmp.begin(), all_merged_nodes_tmp.end());
+    GeoLib::AABB const aabb(all_merged_nodes_tmp.begin(),
+                            all_merged_nodes_tmp.end());
     auto oct_tree = std::unique_ptr<GeoLib::OctTree<MeshLib::Node, 16>>(
         GeoLib::OctTree<MeshLib::Node, 16>::createOctTree(
             aabb.getMinPoint(), aabb.getMaxPoint(), 1e-16));
@@ -598,7 +600,7 @@ int main(int argc, char* argv[])
     cmd.add(log_level_arg);
     cmd.parse(argc, argv);
 
-    BaseLib::MPI::Setup mpi_setup(argc, argv);
+    BaseLib::MPI::Setup const mpi_setup(argc, argv);
     BaseLib::initOGSLogger(log_level_arg.getValue());
 
     if (BaseLib::getFileExtension(input_arg.getValue()) != ".pvtu")

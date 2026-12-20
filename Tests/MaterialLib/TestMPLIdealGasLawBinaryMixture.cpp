@@ -133,7 +133,7 @@ TEST(MaterialPropertyLib, IdealGasLawBinaryMixture)
                     vars, MPL::Variable::temperature, pos, t, dt));
 
                 // Check derivatives via central differences
-                auto central_difference =
+                auto const central_difference =
                     [&](double plus, double minus, double eps)
                 { return (plus - minus) / (2 * eps); };
 

@@ -26,8 +26,8 @@ std::unique_ptr<SourceTerm> createAnchorTerm(
         config.getConfigParameter<std::string>("anchor_force_constant");
     DBUG("Using parameter {:s} as anchor stiffness constant.", param_name);
 
-    auto& param = ParameterLib::findParameter<double>(param_name, parameters, 1,
-                                                      &st_mesh);
+    auto const& param = ParameterLib::findParameter<double>(
+        param_name, parameters, 1, &st_mesh);
 
     for (MeshLib::Element const* const element : st_mesh.getElements())
     {

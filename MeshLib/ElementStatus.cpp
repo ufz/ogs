@@ -28,7 +28,7 @@ ElementStatus::ElementStatus(Mesh const* const mesh,
     {
         auto* const materialIds =
             mesh->getProperties().getPropertyVector<int>("MaterialIDs");
-        for (auto material_id : vec_inactive_matIDs)
+        for (auto const material_id : vec_inactive_matIDs)
         {
             for (auto e : _mesh->getElements())
             {

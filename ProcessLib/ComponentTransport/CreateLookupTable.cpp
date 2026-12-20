@@ -108,14 +108,14 @@ std::unique_ptr<LookupTable> createLookupTable(
     input_fields.reserve(input_field_names.size());
     for (auto const& field_name : input_field_names)
     {
-        auto pv = std::find_if(process_variables.begin(),
-                               process_variables.end(),
-                               [&field_name](auto const& v) -> bool
-                               {
-                                   return v[0].get().getName() == field_name ||
-                                          v[0].get().getName() + "_prev" ==
-                                              field_name;
-                               });
+        auto const pv = std::find_if(
+            process_variables.begin(),
+            process_variables.end(),
+            [&field_name](auto const& v) -> bool
+            {
+                return v[0].get().getName() == field_name ||
+                       v[0].get().getName() + "_prev" == field_name;
+            });
 
         if (pv == process_variables.end())
         {

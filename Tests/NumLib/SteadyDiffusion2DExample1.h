@@ -79,7 +79,7 @@ template<typename IndexType>struct SteadyDiffusion2DExample1
     {
         msh = MeshToolsLib::MeshGenerator::generateRegularQuadMesh(
             2.0, mesh_subdivs);
-        for (auto* node : msh->getNodes())
+        for (auto const* node : msh->getNodes())
         {
             vec_nodeIDs.push_back(node->getID());
         }

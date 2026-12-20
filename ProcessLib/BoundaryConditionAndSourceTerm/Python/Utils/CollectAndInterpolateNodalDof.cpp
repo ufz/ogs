@@ -84,7 +84,7 @@ Eigen::MatrixXd collectDofsToMatrix(
         {
             auto const global_component =
                 dof_table.getGlobalComponent(var, comp);
-            auto all_nodal_dof_for_this_component =
+            auto const all_nodal_dof_for_this_component =
                 primary_variables_mat.col(global_component);
 
             collectDofsToMatrixSingleComponentForSomeNodes(

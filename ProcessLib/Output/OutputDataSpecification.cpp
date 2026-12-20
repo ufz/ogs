@@ -43,14 +43,14 @@ OutputDataSpecification::OutputDataSpecification(
 bool OutputDataSpecification::isOutputStep(int timestep,
                                            NumLib::Time const& time) const
 {
-    auto isFixedOutputStep = [this](NumLib::Time const time) -> bool
+    auto const isFixedOutputStep = [this](NumLib::Time const time) -> bool
     {
         return std::any_of(cbegin(fixed_output_times), cend(fixed_output_times),
                            [&](auto fixed_output_time)
                            { return NumLib::Time(fixed_output_time) == time; });
     };
 
-    auto isPairRepeatsEachTimeStepOutput = [this](int timestep) -> bool
+    auto const isPairRepeatsEachTimeStepOutput = [this](int timestep) -> bool
     {
         int each_steps = 1;
 

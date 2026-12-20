@@ -32,9 +32,9 @@ TEST(NodeSearch, UnusedNodes)
     std::vector<MeshLib::Node*> nodes =
         MeshLib::copyNodeVector(mesh->getNodes());
     nodes.push_back(new MeshLib::Node(-1, -1, -1));
-    std::vector<MeshLib::Element*> elems =
+    std::vector<MeshLib::Element*> const elems =
         MeshLib::copyElementVector(mesh->getElements(), nodes);
-    MeshLib::Mesh mesh2("mesh2", nodes, elems);
+    MeshLib::Mesh const mesh2("mesh2", nodes, elems);
     MeshLib::NodeSearch ns2(mesh2);
     ns2.searchUnused();
     u_nodes = ns2.getSearchedNodeIDs();
@@ -44,7 +44,7 @@ TEST(NodeSearch, UnusedNodes)
 
 TEST(NodeSearch, BoundaryNodes1D)
 {
-    std::unique_ptr<MeshLib::Mesh> mesh(
+    std::unique_ptr<MeshLib::Mesh> const mesh(
         MeshToolsLib::MeshGenerator::generateLineMesh(5, 1.0));
     MeshLib::NodeSearch ns(*mesh);
     ns.searchBoundaryNodes();
@@ -60,9 +60,9 @@ TEST(NodeSearch, BoundaryNodes2D)
         MeshToolsLib::MeshGenerator::generateRegularQuadMesh(5, 5, 1.0, 1.0));
     MeshLib::NodeSearch ns(*mesh);
     ns.searchBoundaryNodes();
-    std::vector<std::size_t> searched_nodes = ns.getSearchedNodeIDs();
+    std::vector<std::size_t> const searched_nodes = ns.getSearchedNodeIDs();
     ASSERT_EQ(20, searched_nodes.size());
-    for (auto nodeid : searched_nodes)
+    for (auto const nodeid : searched_nodes)
     {
         auto& node = *mesh->getNode(nodeid);
         bool isOnBnd = false;
@@ -86,9 +86,9 @@ TEST(NodeSearch, BoundaryNodes3D)
                                                             1.0));
     MeshLib::NodeSearch ns(*mesh);
     ns.searchBoundaryNodes();
-    std::vector<std::size_t> searched_nodes = ns.getSearchedNodeIDs();
+    std::vector<std::size_t> const searched_nodes = ns.getSearchedNodeIDs();
     ASSERT_EQ(152u, searched_nodes.size());
-    for (auto nodeid : searched_nodes)
+    for (auto const nodeid : searched_nodes)
     {
         auto& node = *mesh->getNode(nodeid);
         bool isOnBnd = false;

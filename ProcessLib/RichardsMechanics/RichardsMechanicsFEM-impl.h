@@ -160,7 +160,7 @@ RichardsMechanicsLocalAssembler<ShapeFunctionDisplacement,
         ip_data.N_u = sm_u.N;
         ip_data.dNdx_u = sm_u.dNdx;
 
-        ParameterLib::SpatialPosition x_position = {
+        ParameterLib::SpatialPosition const x_position = {
             std::nullopt, this->element_.getID(),
             MathLib::Point3d(
                 NumLib::interpolateCoordinates<ShapeFunctionDisplacement,
@@ -231,7 +231,7 @@ void RichardsMechanicsLocalAssembler<ShapeFunctionDisplacement,
     {
         auto const& N_p = ip_data_[ip].N_p;
 
-        ParameterLib::SpatialPosition x_position = {
+        ParameterLib::SpatialPosition const x_position = {
             std::nullopt, this->element_.getID(),
             MathLib::Point3d(
                 NumLib::interpolateCoordinates<ShapeFunctionPressure,
@@ -1038,7 +1038,7 @@ void RichardsMechanicsLocalAssembler<ShapeFunctionDisplacement,
     //
 
     {
-        auto& sigma_sw =
+        auto const& sigma_sw =
             std::get<ProcessLib::ThermoRichardsMechanics::
                          ConstitutiveStress_StrainTemperature::
                              SwellingDataStateful<DisplacementDim>>(SD)
@@ -1170,7 +1170,7 @@ void RichardsMechanicsLocalAssembler<ShapeFunctionDisplacement,
         ConstitutiveData<DisplacementDim> CD;
         auto& SD = this->current_states_[ip];
         auto const& SD_prev = this->prev_states_[ip];
-        [[maybe_unused]] auto models = createConstitutiveModels(
+        [[maybe_unused]] auto const models = createConstitutiveModels(
             this->process_data_, this->solid_material_);
 
         auto const& w = ip_data_[ip].integration_weight;
@@ -1181,7 +1181,7 @@ void RichardsMechanicsLocalAssembler<ShapeFunctionDisplacement,
         auto const& N_p = ip_data_[ip].N_p;
         auto const& dNdx_p = ip_data_[ip].dNdx_p;
 
-        ParameterLib::SpatialPosition x_position = {
+        ParameterLib::SpatialPosition const x_position = {
             std::nullopt, this->element_.getID(),
             MathLib::Point3d(
                 NumLib::interpolateCoordinates<ShapeFunctionDisplacement,
@@ -1582,7 +1582,7 @@ void RichardsMechanicsLocalAssembler<ShapeFunctionDisplacement,
         auto const& N_u = ip_data_[ip].N_u;
         auto const& dNdx_u = ip_data_[ip].dNdx_u;
 
-        ParameterLib::SpatialPosition x_position = {
+        ParameterLib::SpatialPosition const x_position = {
             std::nullopt, this->element_.getID(),
             MathLib::Point3d(
                 NumLib::interpolateCoordinates<ShapeFunctionDisplacement,

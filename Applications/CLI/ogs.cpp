@@ -119,7 +119,7 @@ int main(int argc, char* argv[])
     // Initialize MPI
     // also in python hook
     // check tools
-    BaseLib::MPI::Setup mpi_setup(argc, argv);
+    BaseLib::MPI::Setup const mpi_setup(argc, argv);
     BaseLib::initOGSLogger(cli_arg.log_level);
     initializeLogger(cli_arg.log_parallel);
 
@@ -146,7 +146,7 @@ int main(int argc, char* argv[])
 
     try
     {
-        pybind11::scoped_interpreter py_interpreter{
+        pybind11::scoped_interpreter const py_interpreter{
             ApplicationsLib::setupEmbeddedPython()};
         ApplicationsLib::setupEmbeddedPythonVenvPaths();
 

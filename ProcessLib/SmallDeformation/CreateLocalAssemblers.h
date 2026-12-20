@@ -39,7 +39,7 @@ void createLocalAssemblers(
         LocalAssemblerInterface, LocalAssemblerImplementation, IntMethProv,
         GlobalDim, ExtraCtorArgs...>;
 
-    LocAsmFactory factory(dof_table, integration_method_provider);
+    LocAsmFactory const factory(dof_table, integration_method_provider);
     local_assemblers.resize(mesh_elements.size());
 
     DBUG("Calling local assembler builder for all mesh elements.");

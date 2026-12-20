@@ -55,19 +55,19 @@ int main(int argc, char* argv[])
     cmd.add(log_level_arg);
     cmd.parse(argc, argv);
 
-    BaseLib::MPI::Setup mpi_setup(argc, argv);
+    BaseLib::MPI::Setup const mpi_setup(argc, argv);
     BaseLib::initOGSLogger(log_level_arg.getValue());
 
     // *** read mesh
     INFO("Reading {:s}.", feflow_mesh_arg.getValue());
 #ifndef WIN32
     BaseLib::MemWatch mem_watch;
-    unsigned long mem_without_mesh(mem_watch.getVirtMemUsage());
+    unsigned long const mem_without_mesh(mem_watch.getVirtMemUsage());
 #endif
     BaseLib::RunTime run_time;
     run_time.start();
     FileIO::FEFLOWMeshInterface feflowIO;
-    std::unique_ptr<MeshLib::Mesh const> mesh(
+    std::unique_ptr<MeshLib::Mesh const> const mesh(
         feflowIO.readFEFLOWFile(feflow_mesh_arg.getValue()));
 
     if (mesh == nullptr)
@@ -76,7 +76,7 @@ int main(int argc, char* argv[])
         return EXIT_FAILURE;
     }
 #ifndef WIN32
-    unsigned long mem_with_mesh(mem_watch.getVirtMemUsage());
+    unsigned long const mem_with_mesh(mem_watch.getVirtMemUsage());
     INFO("Mem for mesh: {} MiB",
          (mem_with_mesh - mem_without_mesh) / (1024 * 1024));
 #endif

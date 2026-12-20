@@ -74,8 +74,9 @@ bool GMSHPolygonTree::insertStation(GeoLib::Point const* station)
         {
             if (child->polygon().isPntInPolygon(*station))
             {
-                bool rval(dynamic_cast<GMSHPolygonTree*>(child)->insertStation(
-                    station));
+                bool const rval(
+                    dynamic_cast<GMSHPolygonTree*>(child)->insertStation(
+                        station));
                 // stop recursion if sub SimplePolygonTree is a leaf
                 if (rval && child->getNumberOfChildren() == 0)
                 {
@@ -132,7 +133,7 @@ void GMSHPolygonTree::insertPolyline(GeoLib::PolylineWithSegmentMarker* ply)
             // insert the intersection point to point vector of GEOObjects
             // instance
             const std::size_t pnt_vec_size(pnt_vec.size());
-            std::size_t pnt_id(
+            std::size_t const pnt_id(
                 pnt_vec.push_back(new GeoLib::Point(intersection_pnt)));
             if (pnt_vec_size < pnt_vec.size())
             {  // case: new point

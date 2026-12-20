@@ -315,7 +315,7 @@ void LocalMatrixOutput::operator()(double const t, int const process_id,
         return;
     }
 
-    std::lock_guard lock_guard{mutex_};
+    std::lock_guard const lock_guard{mutex_};
 
     auto& fh = outputFile_;
 
@@ -354,7 +354,7 @@ void LocalMatrixOutput::operator()(double const t, int const process_id,
         return;
     }
 
-    std::lock_guard lock_guard{mutex_};
+    std::lock_guard const lock_guard{mutex_};
 
     auto& fh = outputFile_;
 

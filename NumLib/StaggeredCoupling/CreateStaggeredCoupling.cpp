@@ -61,7 +61,7 @@ std::vector<LocalCouplingParameters> parseLocalCoupling(
 
         INFO("There are {:d} locally coupled processes.", process_names.size());
 
-        int max_iterations =
+        int const max_iterations =
             local_coupling_config
                 //! \ogs_file_param{prj__time_loop__global_process_coupling__local_coupling_processes__max_iter}
                 .getConfigParameter<int>("max_iter");
@@ -77,8 +77,8 @@ std::vector<LocalCouplingParameters> parseLocalCoupling(
         all_local_process_names;
     std::sort(copy_all_local_process_names.begin(),
               copy_all_local_process_names.end());
-    if (auto it = std::adjacent_find(copy_all_local_process_names.begin(),
-                                     copy_all_local_process_names.end());
+    if (auto const it = std::adjacent_find(copy_all_local_process_names.begin(),
+                                           copy_all_local_process_names.end());
         it != copy_all_local_process_names.end())
     {
         OGS_FATAL(
@@ -116,7 +116,7 @@ parseCoupling(BaseLib::ConfigTree const& config)
             //! \ogs_file_param{prj__time_loop__global_process_coupling__convergence_criteria}
             coupling_config->getConfigSubtree("convergence_criteria");
 
-        auto coupling_convergence_criterion_config =
+        auto const coupling_convergence_criterion_config =
             //! \ogs_file_param{prj__time_loop__global_process_coupling__convergence_criteria__convergence_criterion}
             coupling_convergence_criteria_config.getConfigSubtreeList(
                 "convergence_criterion");

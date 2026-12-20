@@ -74,7 +74,7 @@ PermeabilityMohrCoulombFailureIndexModel<DisplacementDim>::value(
     auto const& stress_tensor =
         formEigenTensor<3>(static_cast<PropertyDataType>(stress_vector));
 
-    Eigen::SelfAdjointEigenSolver<Eigen::Matrix<double, 3, 3>>
+    Eigen::SelfAdjointEigenSolver<Eigen::Matrix<double, 3, 3>> const
         eigenvalue_solver(stress_tensor);
 
     // Principle stress

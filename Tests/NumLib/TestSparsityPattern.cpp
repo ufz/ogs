@@ -32,13 +32,14 @@ TEST(NumLib_SparsityPattern, DISABLED_SingleComponentLinearMesh)
 {
     std::unique_ptr<MeshLib::Mesh> mesh(
         MeshToolsLib::MeshGenerator::generateLineMesh(3u, 1.));
-    MeshLib::MeshSubset nodesSubset{*mesh, mesh->getNodes()};
+    MeshLib::MeshSubset const nodesSubset{*mesh, mesh->getNodes()};
 
     std::vector<MeshLib::MeshSubset> components{nodesSubset};
-    NumLib::LocalToGlobalIndexMap dof_map(std::move(components),
-                                          NumLib::ComponentOrder::BY_COMPONENT);
+    NumLib::LocalToGlobalIndexMap const dof_map(
+        std::move(components), NumLib::ComponentOrder::BY_COMPONENT);
 
-    GlobalSparsityPattern sp = NumLib::computeSparsityPattern(dof_map, *mesh);
+    GlobalSparsityPattern const sp =
+        NumLib::computeSparsityPattern(dof_map, *mesh);
 
     ASSERT_EQ(4, sp.numberOfRows());
     EXPECT_EQ(3, sp.nnzInRow(0));
@@ -53,17 +54,18 @@ TEST(NumLib_SparsityPattern, SingleComponentQuadraticMesh)
 TEST(NumLib_SparsityPattern, DISABLED_SingleComponentQuadraticMesh)
 #endif
 {
-    std::unique_ptr<MeshLib::Mesh> linear_mesh(
+    std::unique_ptr<MeshLib::Mesh> const linear_mesh(
         MeshToolsLib::MeshGenerator::generateLineMesh(3u, 1.));
     std::unique_ptr<MeshLib::Mesh> mesh(MeshToolsLib::createQuadraticOrderMesh(
         *linear_mesh, false /* add centre node */));
-    MeshLib::MeshSubset nodesSubset{*mesh, mesh->getNodes()};
+    MeshLib::MeshSubset const nodesSubset{*mesh, mesh->getNodes()};
 
     std::vector<MeshLib::MeshSubset> components{nodesSubset};
-    NumLib::LocalToGlobalIndexMap dof_map(std::move(components),
-                                          NumLib::ComponentOrder::BY_COMPONENT);
+    NumLib::LocalToGlobalIndexMap const dof_map(
+        std::move(components), NumLib::ComponentOrder::BY_COMPONENT);
 
-    GlobalSparsityPattern sp = NumLib::computeSparsityPattern(dof_map, *mesh);
+    GlobalSparsityPattern const sp =
+        NumLib::computeSparsityPattern(dof_map, *mesh);
 
     ASSERT_EQ(7, sp.numberOfRows());
     EXPECT_EQ(4, sp.nnzInRow(0));
@@ -83,13 +85,14 @@ TEST(NumLib_SparsityPattern, DISABLED_MultipleComponentsLinearMesh)
 {
     std::unique_ptr<MeshLib::Mesh> mesh(
         MeshToolsLib::MeshGenerator::generateLineMesh(3u, 1.));
-    MeshLib::MeshSubset nodesSubset{*mesh, mesh->getNodes()};
+    MeshLib::MeshSubset const nodesSubset{*mesh, mesh->getNodes()};
 
     std::vector<MeshLib::MeshSubset> components{nodesSubset, nodesSubset};
-    NumLib::LocalToGlobalIndexMap dof_map(std::move(components),
-                                          NumLib::ComponentOrder::BY_COMPONENT);
+    NumLib::LocalToGlobalIndexMap const dof_map(
+        std::move(components), NumLib::ComponentOrder::BY_COMPONENT);
 
-    GlobalSparsityPattern sp = NumLib::computeSparsityPattern(dof_map, *mesh);
+    GlobalSparsityPattern const sp =
+        NumLib::computeSparsityPattern(dof_map, *mesh);
 
     ASSERT_EQ(8, sp.numberOfRows());
     auto const n = static_cast<GlobalIndexType>(mesh->getNumberOfNodes());
@@ -108,22 +111,23 @@ TEST(NumLib_SparsityPattern, MultipleComponentsLinearQuadraticMesh)
 TEST(NumLib_SparsityPattern, DISABLED_MultipleComponentsLinearQuadraticMesh)
 #endif
 {
-    std::unique_ptr<MeshLib::Mesh> linear_mesh(
+    std::unique_ptr<MeshLib::Mesh> const linear_mesh(
         MeshToolsLib::MeshGenerator::generateLineMesh(3u, 1.));
     std::unique_ptr<MeshLib::Mesh> mesh(MeshToolsLib::createQuadraticOrderMesh(
         *linear_mesh, false /* add centre node */));
-    auto base_nodes = MeshLib::getBaseNodes(mesh->getElements());
-    auto baseNodesSubset =
+    auto const base_nodes = MeshLib::getBaseNodes(mesh->getElements());
+    auto const baseNodesSubset =
         std::make_unique<MeshLib::MeshSubset const>(*mesh, base_nodes);
-    auto allNodesSubset =
+    auto const allNodesSubset =
         std::make_unique<MeshLib::MeshSubset const>(*mesh, mesh->getNodes());
 
     std::vector<MeshLib::MeshSubset> components{*baseNodesSubset,
                                                 *allNodesSubset};
-    NumLib::LocalToGlobalIndexMap dof_map(std::move(components),
-                                          NumLib::ComponentOrder::BY_COMPONENT);
+    NumLib::LocalToGlobalIndexMap const dof_map(
+        std::move(components), NumLib::ComponentOrder::BY_COMPONENT);
 
-    GlobalSparsityPattern sp = NumLib::computeSparsityPattern(dof_map, *mesh);
+    GlobalSparsityPattern const sp =
+        NumLib::computeSparsityPattern(dof_map, *mesh);
 
     ASSERT_EQ(11, sp.numberOfRows());
     // 1st component

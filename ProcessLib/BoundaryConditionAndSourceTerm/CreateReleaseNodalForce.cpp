@@ -87,7 +87,7 @@ std::unique_ptr<BoundaryCondition> createReleaseNodalForce(
     // Create component ids vector for the current variable.
     auto const& number_of_components =
         dof_table_bulk.getNumberOfVariableComponents(variable_id);
-    std::vector<int> component_ids =
+    std::vector<int> const component_ids =
         ranges::views::iota(0, number_of_components) | ranges::to_vector;
 
     // BC mesh subset creation
@@ -100,7 +100,7 @@ std::unique_ptr<BoundaryCondition> createReleaseNodalForce(
     // Create local DOF table from the BC mesh subset for the given variable
     // and component ids.
     auto dof_table_boundary = dof_table_bulk.deriveBoundaryConstrainedMap(
-        variable_id, std::move(component_ids), std::move(bc_mesh_subset));
+        variable_id, component_ids, std::move(bc_mesh_subset));
 
     ParameterLib::SpatialPosition pos;
     pos.setNodeID(0);

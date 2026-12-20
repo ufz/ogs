@@ -16,7 +16,7 @@ const Element* PrismRule6::getFace(const Element* e, unsigned i)
 {
     if (i < n_faces)
     {
-        unsigned nFaceNodes(PrismRule6::n_face_nodes[i]);
+        unsigned const nFaceNodes(PrismRule6::n_face_nodes[i]);
         auto** nodes = new Node*[nFaceNodes];
         for (unsigned j = 0; j < nFaceNodes; j++)
         {

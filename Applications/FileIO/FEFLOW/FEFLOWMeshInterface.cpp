@@ -223,7 +223,7 @@ MeshLib::Mesh* FEFLOWMeshInterface::readFEFLOWFile(const std::string& filename)
     in.close();
 
     INFO("Create mesh");
-    std::string project_name(
+    std::string const project_name(
         BaseLib::extractBaseNameWithoutExtension(filename));
     auto mesh(
         std::make_unique<MeshLib::Mesh>(project_name, vec_nodes, vec_elements));
@@ -283,11 +283,11 @@ MeshLib::Mesh* FEFLOWMeshInterface::readFEFLOWFile(const std::string& filename)
             }
         }
     }
-    for (auto* pt : points)
+    for (auto const* pt : points)
     {
         delete pt;
     }
-    for (auto* line : lines)
+    for (auto const* line : lines)
     {
         delete line;
     }
@@ -306,7 +306,7 @@ void FEFLOWMeshInterface::readNodeCoordinates(
         if (!std::getline(in, line_string))
         {
             ERR("Could not read the node '{:d}'.", k);
-            for (auto* n : vec_nodes)
+            for (auto const* n : vec_nodes)
             {
                 delete n;
             }
@@ -320,7 +320,7 @@ void FEFLOWMeshInterface::readNodeCoordinates(
             if (!(line_stream >> (*vec_nodes[k])[i]))
             {
                 ERR("Could not parse coordinate {:d} of node '{:d}'.", i, k);
-                for (auto* n : vec_nodes)
+                for (auto const* n : vec_nodes)
                 {
                     delete n;
                 }
@@ -329,7 +329,7 @@ void FEFLOWMeshInterface::readNodeCoordinates(
             if (!(line_stream >> dummy_char) && i < 2)  // read comma
             {
                 ERR("Could not parse node '{:d}'.", k);
-                for (auto* n : vec_nodes)
+                for (auto const* n : vec_nodes)
                 {
                     delete n;
                 }
@@ -397,7 +397,7 @@ std::vector<std::size_t> FEFLOWMeshInterface::getIndexList(
     // insert space before and after minus for splitting
     std::string str_ranges2(BaseLib::replaceString("-", " # ", str_ranges));
     BaseLib::trim(str_ranges2);
-    auto splitted_str = BaseLib::splitString(str_ranges2, ' ');
+    auto const splitted_str = BaseLib::splitString(str_ranges2, ' ');
     bool is_range = false;
     for (auto str : splitted_str)
     {
@@ -451,7 +451,7 @@ void FEFLOWMeshInterface::readElevation(std::ifstream& in,
         boost::trim_right(line_string);
 
         // check mode
-        auto columns = BaseLib::splitString(line_string, ' ');
+        auto const columns = BaseLib::splitString(line_string, ' ');
         if (!in || std::isalpha(line_string[0]))
         {
             mode = 0;
@@ -477,8 +477,8 @@ void FEFLOWMeshInterface::readElevation(std::ifstream& in,
         if (mode != 3 && !str_nodeList.empty())
         {
             // process previous lines
-            auto vec_nodeIDs = getIndexList(str_nodeList);
-            for (auto n0 : vec_nodeIDs)
+            auto const vec_nodeIDs = getIndexList(str_nodeList);
+            for (auto const n0 : vec_nodeIDs)
             {
                 const std::size_t n = n0 - 1 + l * no_nodes_per_layer;
                 (*vec_nodes[n])[2] = z;
@@ -643,7 +643,7 @@ MeshLib::Element* FEFLOWMeshInterface::readElement(
 void FEFLOWMeshInterface::readELEMENTALSETS(
     std::ifstream& in, std::vector<std::vector<std::size_t>>& vec_elementsets)
 {
-    auto compressSpaces = [](std::string const& str)
+    auto const compressSpaces = [](std::string const& str)
     {
         std::stringstream ss(str);
         std::string new_str;
@@ -710,13 +710,13 @@ void FEFLOWMeshInterface::readELEMENTALSETS(
             BaseLib::trim(line_string, ' ');
             if (line_string[0] == '"')
             {  // multiple words
-                auto pos = line_string.find_last_of('"');
+                auto const pos = line_string.find_last_of('"');
                 set_name = line_string.substr(1, pos - 1);  // without quotation
                 ids = line_string.substr(pos + 1);
             }
             else
             {  // single word
-                auto pos = line_string.find_first_of(' ');
+                auto const pos = line_string.find_first_of(' ');
                 set_name = line_string.substr(0, pos);
                 ids = line_string.substr(pos + 1);
             }
@@ -780,8 +780,8 @@ std::vector<double> FEFLOWMeshInterface::readMaterialPropertyValues(
         if (mode != 2 && !str_elementList.empty())
         {
             // process previous lines
-            auto vec_elementIDs = getIndexList(str_elementList);
-            for (auto elementID : vec_elementIDs)
+            auto const vec_elementIDs = getIndexList(str_elementList);
+            for (auto const elementID : vec_elementIDs)
             {
                 vec_element_values[elementID - 1] = property_value;
             }
@@ -819,9 +819,10 @@ void FEFLOWMeshInterface::readMAT_I_FLOW(
     std::vector<std::vector<double>>& vec_element_property_values)
 {
     std::string line_string;
-    std::stringstream line_stream;
+    std::stringstream const line_stream;
 
-    auto is_header_of_material_property = [](const std::string& line_string)
+    auto const is_header_of_material_property =
+        [](const std::string& line_string)
     {
         if (line_string.empty())
         {
@@ -830,14 +831,14 @@ void FEFLOWMeshInterface::readMAT_I_FLOW(
         return static_cast<bool>(isdigit(line_string.at(0)));
     };
 
-    auto is_end_of_MAT_I_FLOW = [](const std::string& line_string)
+    auto const is_end_of_MAT_I_FLOW = [](const std::string& line_string)
     { return (isalpha(line_string.at(0))); };
 
-    auto get_material_property_name = [](const std::string& line_string)
+    auto const get_material_property_name = [](const std::string& line_string)
     {
         using Tok = boost::tokenizer<boost::escaped_list_separator<char>>;
-        Tok tok(line_string,
-                boost::escaped_list_separator<char>('\\', ' ', '"'));
+        Tok const tok(line_string,
+                      boost::escaped_list_separator<char>('\\', ' ', '"'));
         std::vector<std::string> vec_str;
         for (auto const& t : tok)
         {
@@ -900,7 +901,7 @@ void FEFLOWMeshInterface::setMaterialIDs(
         for (std::size_t matid = 0; matid < vec_elementsets.size(); ++matid)
         {
             auto& eids = vec_elementsets[matid];
-            for (auto eid : eids)
+            for (auto const eid : eids)
             {
                 material_ids[eid - 1] =
                     matid;  // Element IDs given by FEFLOW starts from one!
@@ -921,7 +922,7 @@ void FEFLOWMeshInterface::setMaterialIDs(
                     continue;
                 }
 
-                GeoLib::Polygon polygon(poly, true);
+                GeoLib::Polygon const polygon(poly, true);
                 if (polygon.isPntInPolygon(gpt))
                 {
                     matId = j;
@@ -937,13 +938,13 @@ void FEFLOWMeshInterface::setMaterialIDs(
             fem_dim.n_nodes / (fem_class.n_layers3d + 1);
         for (std::size_t i = 0; i < vec_elements.size(); i++)
         {
-            MeshLib::Element* e = vec_elements[i];
+            MeshLib::Element const* e = vec_elements[i];
             std::size_t e_min_nodeID = std::numeric_limits<std::size_t>::max();
             for (std::size_t j = 0; j < e->getNumberOfBaseNodes(); j++)
             {
                 e_min_nodeID = std::min(e_min_nodeID, getNodeIndex(*e, j));
             }
-            std::size_t layer_id = e_min_nodeID / no_nodes_per_layer;
+            std::size_t const layer_id = e_min_nodeID / no_nodes_per_layer;
             material_ids[i] = layer_id;
         }
     }

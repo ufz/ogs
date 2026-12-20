@@ -41,7 +41,7 @@ public:
 
         GeoLib::PointVec::NameIdMap cpy_name_id_map;
         std::size_t pos(0);
-        for (auto& p : test_pnts)
+        for (auto const& p : test_pnts)
         {
             points.push_back(new GeoLib::Point(p));
             std::string const position_name = 'p' + std::to_string(pos);
@@ -81,15 +81,16 @@ public:
 
     void createPolylines()
     {
-        auto createPolyline = [](GeoLib::PointVec const& pnt_vec,
-            std::vector<GeoLib::Polyline*> & lines, std::size_t line_id,
-            std::vector<std::size_t> pnt_ids,
-            std::map<std::string,std::size_t> & line_name_map,
-            std::string const& name)
+        auto const createPolyline =
+            [](GeoLib::PointVec const& pnt_vec,
+               std::vector<GeoLib::Polyline*>& lines, std::size_t line_id,
+               std::vector<std::size_t> pnt_ids,
+               std::map<std::string, std::size_t>& line_name_map,
+               std::string const& name)
         {
             auto const & pnt_id_map(pnt_vec.getIDMap());
             lines[line_id] = new GeoLib::Polyline(pnt_vec.getVector());
-            for (auto pnt_id : pnt_ids)
+            for (auto const pnt_id : pnt_ids)
             {
                 lines[line_id]->addPoint(pnt_id_map[pnt_id]);
             }
@@ -120,12 +121,12 @@ public:
         auto const readerLines = geo_objects.getPolylineVec(geo_name);
         EXPECT_EQ(5u, readerLines->size());
 
-        auto checkPolylineProperty = [this](GeoLib::PolylineVec const* line_vec,
-            std::size_t ply_id, std::vector<std::size_t> pnt_ids,
-            std::string const& name)
+        auto const checkPolylineProperty =
+            [this](GeoLib::PolylineVec const* line_vec, std::size_t ply_id,
+                   std::vector<std::size_t> pnt_ids, std::string const& name)
         {
             auto const lines = geo_objects.getPolylineVec(geo_name);
-            GeoLib::Polyline* line = (*lines)[ply_id];
+            GeoLib::Polyline const* line = (*lines)[ply_id];
             EXPECT_EQ(pnt_ids.size(), line->getNumberOfPoints());
             for (std::size_t k(0); k < pnt_ids.size(); ++k)
             {
@@ -176,7 +177,7 @@ public:
             EXPECT_EQ(ids[2], tri[2]);
         };
 
-        auto checkSurface =
+        auto const checkSurface =
             [&checkTriangleIDs](GeoLib::SurfaceVec const& sfcs,
                                 std::size_t sfc_id,
                                 std::vector<std::array<std::size_t, 3>>

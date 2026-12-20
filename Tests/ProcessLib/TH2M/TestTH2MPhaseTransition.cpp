@@ -198,9 +198,9 @@ TEST(ProcessLib, TH2MPhaseTransition)
     bool const density_is_constant = false;
     std::shared_ptr<MaterialPropertyLib::Medium> const& medium =
         Tests::createTestMaterial(MediumDefinition(density_is_constant));
-    CR::MediaData media_data{*medium};
+    CR::MediaData const media_data{*medium};
 
-    std::map<int, std::shared_ptr<MaterialPropertyLib::Medium>> media{
+    std::map<int, std::shared_ptr<MaterialPropertyLib::Medium>> const media{
         {0, medium}};
 
     auto ptm = std::make_unique<CR::PhaseTransition>(media);
@@ -222,7 +222,7 @@ TEST(ProcessLib, TH2MPhaseTransition)
     auto const eps_T = T_max * 2.e-5;
 
     CR::PureLiquidDensityData rhoWLR;
-    CR::PureLiquidDensityModel rhoWLR_model;
+    CR::PureLiquidDensityModel const rhoWLR_model;
 
     CR::FluidEnthalpyData enthalpy;
     CR::MassMoleFractionsData mass_mole_fractions;
@@ -230,18 +230,18 @@ TEST(ProcessLib, TH2MPhaseTransition)
     CR::VapourPartialPressureData vapour_pressure;
     CR::ConstituentDensityData constituent_density;
     CR::PhaseTransitionData cv;
-    CR::SpaceTimeData x_t{{},
-                          std::numeric_limits<double>::quiet_NaN(),
-                          std::numeric_limits<double>::quiet_NaN()};
+    CR::SpaceTimeData const x_t{{},
+                                std::numeric_limits<double>::quiet_NaN(),
+                                std::numeric_limits<double>::quiet_NaN()};
 
     for (std::size_t i = 0; i <= count; i++)
     {
-        auto pGR = pGR_min + i * dpGR;
-        auto pCap = pCap_min + i * dpCap;
-        auto T = T_min + i * dT;
-        CR::GasPressureData p_GR_data{pGR};
-        CR::CapillaryPressureData p_cap_data{pCap};
-        CR::TemperatureData T_data{T, T};
+        auto const pGR = pGR_min + i * dpGR;
+        auto const pCap = pCap_min + i * dpCap;
+        auto const T = T_min + i * dT;
+        CR::GasPressureData const p_GR_data{pGR};
+        CR::CapillaryPressureData const p_cap_data{pCap};
+        CR::TemperatureData const T_data{T, T};
 
         // Perturb gas pressure
         rhoWLR_model.eval(x_t, media_data, CR::GasPressureData{pGR + eps_pGR},
@@ -460,9 +460,9 @@ TEST(ProcessLib, TH2MPhaseTransitionConstRho)
     bool const density_is_constant = true;
     std::shared_ptr<MaterialPropertyLib::Medium> const& medium =
         Tests::createTestMaterial(MediumDefinition(density_is_constant));
-    CR::MediaData media_data{*medium};
+    CR::MediaData const media_data{*medium};
 
-    std::map<int, std::shared_ptr<MaterialPropertyLib::Medium>> media{
+    std::map<int, std::shared_ptr<MaterialPropertyLib::Medium>> const media{
         {0, medium}};
 
     auto ptm = std::make_unique<CR::PhaseTransition>(media);
@@ -484,7 +484,7 @@ TEST(ProcessLib, TH2MPhaseTransitionConstRho)
     auto const eps_T = T_max * 2.e-5;
 
     CR::PureLiquidDensityData rhoWLR;
-    CR::PureLiquidDensityModel rhoWLR_model;
+    CR::PureLiquidDensityModel const rhoWLR_model;
 
     CR::FluidEnthalpyData enthalpy;
     CR::MassMoleFractionsData mass_mole_fractions;
@@ -492,18 +492,18 @@ TEST(ProcessLib, TH2MPhaseTransitionConstRho)
     CR::VapourPartialPressureData vapour_pressure;
     CR::ConstituentDensityData constituent_density;
     CR::PhaseTransitionData cv;
-    CR::SpaceTimeData x_t{{},
-                          std::numeric_limits<double>::quiet_NaN(),
-                          std::numeric_limits<double>::quiet_NaN()};
+    CR::SpaceTimeData const x_t{{},
+                                std::numeric_limits<double>::quiet_NaN(),
+                                std::numeric_limits<double>::quiet_NaN()};
 
     for (std::size_t i = 0; i <= count; i++)
     {
-        auto pGR = pGR_min + i * dpGR;
-        auto pCap = pCap_min + i * dpCap;
-        auto T = T_min + i * dT;
-        CR::GasPressureData p_GR_data{pGR};
-        CR::CapillaryPressureData p_cap_data{pCap};
-        CR::TemperatureData T_data{T, T};
+        auto const pGR = pGR_min + i * dpGR;
+        auto const pCap = pCap_min + i * dpCap;
+        auto const T = T_min + i * dT;
+        CR::GasPressureData const p_GR_data{pGR};
+        CR::CapillaryPressureData const p_cap_data{pCap};
+        CR::TemperatureData const T_data{T, T};
 
         // Perturb gas pressure
         rhoWLR_model.eval(x_t, media_data, CR::GasPressureData{pGR + eps_pGR},

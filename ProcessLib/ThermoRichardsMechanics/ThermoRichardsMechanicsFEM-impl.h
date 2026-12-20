@@ -385,7 +385,7 @@ void ThermoRichardsMechanicsLocalAssembler<ShapeFunctionDisplacement,
         double const p_cap_prev_ip = -N * p_L_prev;
         GlobalDimVectorType const grad_p_cap_ip = -dNdx * p_L;
 
-        KelvinVectorType eps = B * u;
+        KelvinVectorType const eps = B * u;
 
         CS.eval(models, t, dt, x_position,                 //
                 medium,                                    //
@@ -547,7 +547,7 @@ void ThermoRichardsMechanicsLocalAssembler<ShapeFunctionDisplacement,
     unsigned const n_integration_points =
         this->integration_method_.getNumberOfPoints();
 
-    typename ConstitutiveTraits::ConstitutiveSetting constitutive_setting;
+    typename ConstitutiveTraits::ConstitutiveSetting const constitutive_setting;
 
     auto models = ConstitutiveTraits::createConstitutiveModels(
         process_data, this->solid_material_);
@@ -590,7 +590,7 @@ void ThermoRichardsMechanicsLocalAssembler<ShapeFunctionDisplacement,
         double const p_cap_prev_ip = -N * p_L_prev;
         GlobalDimVectorType const grad_p_cap_ip = -dNdx * p_L;
 
-        KelvinVectorType eps = B * u;
+        KelvinVectorType const eps = B * u;
 
         constitutive_setting.eval(models,                                    //
                                   t, dt, x_position,                         //

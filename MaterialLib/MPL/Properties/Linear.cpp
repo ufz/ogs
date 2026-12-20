@@ -80,7 +80,7 @@ PropertyDataType Linear::value(VariableArray const& variable_array,
                                ParameterLib::SpatialPosition const& pos,
                                double const t, double const /*dt*/) const
 {
-    auto calculate_linearized_ratio =
+    auto const calculate_linearized_ratio =
         [&variable_array, pos, t](double const initial_linearized_ratio,
                                   auto const& iv)
     {

@@ -37,7 +37,7 @@ bool LayeredMeshGenerator::createLayers(
         return false;
     }
 
-    bool result = createRasterLayers(
+    bool const result = createRasterLayers(
         mesh, rasters, minimum_thickness, noDataReplacementValue);
     std::for_each(rasters.begin(),
                   rasters.end(),

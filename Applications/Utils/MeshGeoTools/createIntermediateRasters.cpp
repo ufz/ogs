@@ -50,7 +50,7 @@ int main(int argc, char* argv[])
 
     cmd.parse(argc, argv);
 
-    BaseLib::MPI::Setup mpi_setup(argc, argv);
+    BaseLib::MPI::Setup const mpi_setup(argc, argv);
     BaseLib::initOGSLogger(log_level_arg.getValue());
 
     std::unique_ptr<GeoLib::Raster> dem1(
@@ -146,7 +146,7 @@ int main(int argc, char* argv[])
         std::string const basename = BaseLib::dropFileExtension(filename);
         std::string const ext = BaseLib::getFileExtension(filename);
 
-        GeoLib::Raster r(h1, raster[i].begin(), raster[i].end());
+        GeoLib::Raster const r(h1, raster[i].begin(), raster[i].end());
         FileIO::AsciiRasterInterface::writeRasterAsASC(
             r, basename + std::to_string(i) + ext);
         INFO("Layer {:d} written.", i + 1);

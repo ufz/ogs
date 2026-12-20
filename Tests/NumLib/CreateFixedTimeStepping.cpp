@@ -15,6 +15,6 @@ TEST(NumLibCreateFixedTimeStepping, InitialTimeGreaterThanEndTime)
 
     NumLib::FixedTimeSteppingParameters const parameters{t_initial, t_end,
                                                          repeat_dt_pair};
-    EXPECT_ANY_THROW(auto fixed_time_step_algorithm =
+    EXPECT_ANY_THROW(auto const fixed_time_step_algorithm =
                          NumLib::createFixedTimeStepping(parameters, {}));
 }

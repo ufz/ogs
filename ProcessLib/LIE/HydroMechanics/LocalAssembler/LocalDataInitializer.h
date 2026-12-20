@@ -150,10 +150,10 @@ public:
                 auto const mesh_id = ms.getMeshID();
                 for (unsigned k = 0; k < n_var_element_nodes; k++)
                 {
-                    MeshLib::Location l(mesh_id,
-                                        MeshLib::MeshItemType::Node,
-                                        getNodeIndex(mesh_item, k));
-                    auto global_index =
+                    MeshLib::Location const l(mesh_id,
+                                              MeshLib::MeshItemType::Node,
+                                              getNodeIndex(mesh_item, k));
+                    auto const global_index =
                         _dof_table.getGlobalIndex(l, var_id, var_comp_id);
                     if (global_index != NumLib::MeshComponentMap::nop &&
                         dof_id < n_local_dof)

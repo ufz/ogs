@@ -49,12 +49,12 @@ void postVTU(std::string const& int_vtu_filename,
         vec_fracture_matrix_elements, vec_fracture_nodes,
         vec_branch_nodeID_matIDs, vec_junction_nodeID_matIDs);
 
-    ProcessLib::LIE::PostProcessTool post(*mesh,
-                                          vec_fracture_mat_IDs,
-                                          vec_fracture_nodes,
-                                          vec_fracture_matrix_elements,
-                                          vec_branch_nodeID_matIDs,
-                                          vec_junction_nodeID_matIDs);
+    ProcessLib::LIE::PostProcessTool const post(*mesh,
+                                                vec_fracture_mat_IDs,
+                                                vec_fracture_nodes,
+                                                vec_fracture_matrix_elements,
+                                                vec_branch_nodeID_matIDs,
+                                                vec_junction_nodeID_matIDs);
 
     // create a new VTU file
     INFO("create {:s}", out_vtu_filename);
@@ -116,7 +116,8 @@ void postPVD(std::string const& in_pvd_filename,
 
     // save into the new PVD file
     INFO("save into the new PVD file {:s}", out_pvd_filename);
-    boost::property_tree::xml_writer_settings<std::string> settings('\t', 1);
+    boost::property_tree::xml_writer_settings<std::string> const settings('\t',
+                                                                          1);
     write_xml(out_pvd_filename, pt, std::locale(), settings);
 }
 
@@ -152,7 +153,7 @@ int main(int argc, char* argv[])
 
     cmd.parse(argc, argv);
 
-    BaseLib::MPI::Setup mpi_setup(argc, argv);
+    BaseLib::MPI::Setup const mpi_setup(argc, argv);
     BaseLib::initOGSLogger(log_level_arg.getValue());
 
     auto const in_file_ext = BaseLib::getFileExtension(arg_in_file.getValue());

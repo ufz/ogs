@@ -32,12 +32,13 @@ public:
 // given to the algorithm.
 TEST_F(GeoLibSortLineSegments, SortSubSegments)
 {
-    auto partitionSegment = [](GeoLib::LineSegment const& s0,
-                               std::vector<std::size_t> const& sub_seg_ids,
-                               double const dt,
-                               std::vector<GeoLib::LineSegment>& sub_segments)
+    auto const partitionSegment =
+        [](GeoLib::LineSegment const& s0,
+           std::vector<std::size_t> const& sub_seg_ids,
+           double const dt,
+           std::vector<GeoLib::LineSegment>& sub_segments)
     {
-        for (auto sub_seg_id : sub_seg_ids)
+        for (auto const sub_seg_id : sub_seg_ids)
         {
             double t(dt * sub_seg_id);
             auto* sub_seg_begin_pnt(new GeoLib::Point{
@@ -53,11 +54,11 @@ TEST_F(GeoLibSortLineSegments, SortSubSegments)
         }
     };
 
-    auto checkSortedSubSegments =
+    auto const checkSortedSubSegments =
         [](GeoLib::LineSegment const& s0,
            std::vector<GeoLib::LineSegment> const& sub_segments)
     {
-        double eps(std::numeric_limits<double>::epsilon());
+        double const eps(std::numeric_limits<double>::epsilon());
         if (MathLib::sqrDist(s0.getBeginPoint(),
                              sub_segments.front().getBeginPoint()) >= eps)
         {
@@ -79,8 +80,8 @@ TEST_F(GeoLibSortLineSegments, SortSubSegments)
         return true;
     };
 
-    auto testSortSegments = [partitionSegment, checkSortedSubSegments](
-                                GeoLib::LineSegment const& s0)
+    auto const testSortSegments = [partitionSegment, checkSortedSubSegments](
+                                      GeoLib::LineSegment const& s0)
     {
         std::size_t const n_sub_segments(4);
         double const dt(1.0 / static_cast<double>(n_sub_segments));

@@ -120,7 +120,7 @@ std::vector<std::unique_ptr<ProcessData>> createPerProcessData(
     int process_id = 0;
 
     //! \ogs_file_param{prj__time_loop__processes__process}
-    for (auto pcs_config : config.getConfigSubtreeList("process"))
+    for (auto const pcs_config : config.getConfigSubtreeList("process"))
     {
         //! \ogs_file_attr{prj__time_loop__processes__process__ref}
         auto const pcs_name = pcs_config.getConfigAttribute<std::string>("ref");
@@ -169,7 +169,7 @@ std::vector<std::unique_ptr<ProcessData>> createPerProcessData(
             pcs_config.getConfigSubtree("convergence_criterion"));
 
         //! \ogs_file_param{prj__time_loop__processes__process__output}
-        auto output = pcs_config.getConfigSubtreeOptional("output");
+        auto const output = pcs_config.getConfigSubtreeOptional("output");
         if (output)
         {
             OGS_FATAL(

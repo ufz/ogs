@@ -66,7 +66,7 @@ public:
     }
 };
 
-void bheInflowpythonBindBoundaryCondition(pybind11::module& m)
+void bheInflowpythonBindBoundaryCondition(pybind11::module const& m)
 {
     namespace py = pybind11;
 

@@ -127,7 +127,7 @@ TEST_F(GeoLibRaster, MoveAssignmentOperator)
     GeoLib::Raster raster{header, data.begin(), data.end()};
     GeoLib::Raster const raster_copy{header, data.begin(), data.end()};
 
-    GeoLib::Raster raster_move = std::move(raster);
+    GeoLib::Raster const raster_move = std::move(raster);
     ASSERT_EQ(raster_copy, raster_move);
 }
 
@@ -136,6 +136,6 @@ TEST_F(GeoLibRaster, MoveConstructor)
     GeoLib::Raster raster{header, data.begin(), data.end()};
     GeoLib::Raster const raster_copy{header, data.begin(), data.end()};
 
-    GeoLib::Raster raster_move{std::move(raster)};
+    GeoLib::Raster const raster_move{std::move(raster)};
     ASSERT_EQ(raster_copy, raster_move);
 }

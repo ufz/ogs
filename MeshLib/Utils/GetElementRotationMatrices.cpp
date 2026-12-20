@@ -26,7 +26,7 @@ std::vector<Eigen::MatrixXd> getElementRotationMatrices(
         }
         else
         {
-            MeshLib::ElementCoordinatesMappingLocal coordinates_mapping(
+            MeshLib::ElementCoordinatesMappingLocal const coordinates_mapping(
                 *element, mesh_dimension);
 
             element_rotation_matrices.emplace_back(

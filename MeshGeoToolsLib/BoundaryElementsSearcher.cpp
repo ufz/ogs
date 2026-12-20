@@ -76,7 +76,7 @@ BoundaryElementsSearcher::getBoundaryElements(GeoLib::GeoObject const& geoObj,
     {
         case GeoLib::GEOTYPE::POINT:
         {
-            std::function<GeoLib::Point(BoundaryElementsAtPoint const&)>
+            std::function<GeoLib::Point(BoundaryElementsAtPoint const&)> const
                 get_cached_item = &BoundaryElementsAtPoint::getPoint;
             return MeshGeoToolsLib::getBoundaryElements(
                 _boundary_elements_at_point, get_cached_item,
@@ -87,8 +87,8 @@ BoundaryElementsSearcher::getBoundaryElements(GeoLib::GeoObject const& geoObj,
         case GeoLib::GEOTYPE::POLYLINE:
         {
             std::function<GeoLib::Polyline(
-                BoundaryElementsAlongPolyline const&)>
-                get_cached_item = &BoundaryElementsAlongPolyline::getPolyline;
+                BoundaryElementsAlongPolyline const&)> const get_cached_item =
+                &BoundaryElementsAlongPolyline::getPolyline;
             return MeshGeoToolsLib::getBoundaryElements(
                 _boundary_elements_along_polylines, get_cached_item,
                 *dynamic_cast<const GeoLib::Polyline*>(&geoObj), mesh,
@@ -97,8 +97,9 @@ BoundaryElementsSearcher::getBoundaryElements(GeoLib::GeoObject const& geoObj,
         break;
         case GeoLib::GEOTYPE::SURFACE:
         {
-            std::function<GeoLib::Surface(BoundaryElementsOnSurface const&)>
-                get_cached_item = &BoundaryElementsOnSurface::getSurface;
+            std::function<GeoLib::Surface(
+                BoundaryElementsOnSurface const&)> const get_cached_item =
+                &BoundaryElementsOnSurface::getSurface;
             return MeshGeoToolsLib::getBoundaryElements(
                 _boundary_elements_along_surfaces, get_cached_item,
                 *dynamic_cast<const GeoLib::Surface*>(&geoObj), mesh,

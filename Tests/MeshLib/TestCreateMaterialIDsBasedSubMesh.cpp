@@ -16,7 +16,7 @@ using namespace MeshLib;
 
 TEST(MeshLib, createMaterialIDsBasedSubMesh)
 {
-    auto input_mesh = std::unique_ptr<Mesh>(
+    auto const input_mesh = std::unique_ptr<Mesh>(
         MeshToolsLib::MeshGenerator::generateLineMesh(1.0, 11));
     auto* material_ids = getOrCreateMeshProperty<int>(
         *input_mesh.get(), "MaterialIDs", MeshItemType::Cell, 1);

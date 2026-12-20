@@ -33,7 +33,7 @@ int main(int argc, char* argv[])
                                               "Output (.vtu | .msh) mesh file ",
                                               true, "", "OUTPUT_FILE");
     cmd.add(mesh_out_arg);
-    std::vector<std::string> allowed_element_criterions{
+    std::vector<std::string> const allowed_element_criterions{
         "ElementSize", "EdgeRatio", "EquiAngleSkew", "RadiusEdgeRatio",
         "SizeDifference"};
     TCLAP::ValuesConstraint<std::string> element_criterions{
@@ -50,7 +50,7 @@ int main(int argc, char* argv[])
     cmd.add(log_level_arg);
     cmd.parse(argc, argv);
 
-    BaseLib::MPI::Setup mpi_setup(argc, argv);
+    BaseLib::MPI::Setup const mpi_setup(argc, argv);
     BaseLib::initOGSLogger(log_level_arg.getValue());
 
     // read the mesh file
@@ -67,7 +67,7 @@ int main(int argc, char* argv[])
     // Geometric information
     MeshLib::MeshQualityType const type =
         MeshLib::String2MeshQualityType(criterion_arg.getValue());
-    MeshToolsLib::ElementQualityInterface element_quality(*mesh, type);
+    MeshToolsLib::ElementQualityInterface const element_quality(*mesh, type);
     auto const element_quality_vector = element_quality.getQualityVector();
     MeshLib::addPropertyToMesh<double>(*mesh, criterion_arg.getValue(),
                                        MeshLib::MeshItemType::Cell, 1,

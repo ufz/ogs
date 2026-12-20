@@ -161,7 +161,8 @@ void overwriteMeshFieldDataByMaterialIDs(
 
         if (!initial_condition.property_copy)
         {
-            auto* pv = properties.getPropertyVector<double>(property_name);
+            auto const* pv =
+                properties.getPropertyVector<double>(property_name);
             initial_condition.property_copy.reset(
                 static_cast<MeshLib::PropertyVector<double> const*>(
                     pv->clone({})));

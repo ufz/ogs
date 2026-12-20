@@ -175,7 +175,8 @@ public:
             t_, pos, T_ref_);
 
         // Create an isotropic elastic model by using LinearElasticIsotropic:
-        auto parameters_iso = setParametersForLinearElasticIsotropic(E, nu);
+        auto const parameters_iso =
+            setParametersForLinearElasticIsotropic(E, nu);
         auto const elastic_model_linear_elastic_isotropic =
             Tests::createTestConstitutiveRelation<
                 MaterialLib::Solids::LinearElasticIsotropic<Dimension>>(
@@ -322,15 +323,15 @@ private:
             // direction of anisotropy as the second base (base2) of the 2D
             // local coordinate system, the following data are computed from
             // that for the  model LinearElasticTransverseIsotropic:
-            std::vector<double> E0{8.0e9, 4.0e9, 8.0e9};
-            std::vector<double> nu0{0.25, 0.125, 0.35};
-            std::vector<double> G0{1.2e9, 0.0, 0.0};
+            std::vector<double> const E0{8.0e9, 4.0e9, 8.0e9};
+            std::vector<double> const nu0{0.25, 0.125, 0.35};
+            std::vector<double> const G0{1.2e9, 0.0, 0.0};
             return setParametersForLinearElasticOrthotropic(E0, nu0, G0);
         }
 
-        std::vector<double> E0{8.0e9, 8.0e9, 4.0e9};
-        std::vector<double> nu0{0.35, 0.25, 0.25};
-        std::vector<double> G0{2.962962962963e+09, 1.2e9, 1.2e9};
+        std::vector<double> const E0{8.0e9, 8.0e9, 4.0e9};
+        std::vector<double> const nu0{0.35, 0.25, 0.25};
+        std::vector<double> const G0{2.962962962963e+09, 1.2e9, 1.2e9};
         return setParametersForLinearElasticOrthotropic(E0, nu0, G0);
     }
 
@@ -338,12 +339,12 @@ private:
     {
         Tensor4R c_rot = {};
 
-        auto outer_indices =
+        auto const outer_indices =
             ranges::views::cartesian_product(ranges::views::iota(0, 3),
                                              ranges::views::iota(0, 3),
                                              ranges::views::iota(0, 3),
                                              ranges::views::iota(0, 3));
-        auto inner_indices = outer_indices;
+        auto const inner_indices = outer_indices;
 
         for (const auto& [i, j, k, l] : outer_indices)
         {
@@ -468,7 +469,7 @@ TEST_F(LinearElasticTransverseIsotropic,
 
 TEST_F(LinearElasticTransverseIsotropic, test_agaist_LinearElasticIsotropic)
 {
-    std::optional<ParameterLib::CoordinateSystem> coordinate_system = {};
+    std::optional<ParameterLib::CoordinateSystem> const coordinate_system = {};
     compareWithLinearElasticIsotropic<2>(coordinate_system);
     compareWithLinearElasticIsotropic<3>(coordinate_system);
 }

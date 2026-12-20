@@ -20,8 +20,8 @@ TEST(TestEarClipping, TestEarClippingPolygons)
     GeoLib::GEOObjects geo_objects;
     GeoLib::IO::BoostXmlGmlInterface xml(geo_objects);
     ASSERT_TRUE(xml.readFile(name));
-    auto geo_name = geo_objects.getGeometryNames()[0];
-    auto polygons = *geo_objects.getPolylineVec(geo_name);
+    auto const geo_name = geo_objects.getGeometryNames()[0];
+    auto const polygons = *geo_objects.getPolylineVec(geo_name);
     ASSERT_EQ(4, polygons.size());
     for (auto polygon : polygons)
     {

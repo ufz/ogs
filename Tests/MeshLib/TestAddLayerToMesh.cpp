@@ -286,9 +286,9 @@ TEST(MeshLib, AddTopLayerToPrismMesh)
     ASSERT_EQ(100, n_elems.at(MeshLib::MeshElemType::PRISM));
 
     Eigen::Vector3d const dir({0, 0, -1});
-    std::unique_ptr<MeshLib::Mesh> test_input(
+    std::unique_ptr<MeshLib::Mesh> const test_input(
         MeshToolsLib::MeshSurfaceExtraction::getMeshSurface(*mesh2, dir, 90));
-    std::unique_ptr<MeshLib::Mesh> test_output(
+    std::unique_ptr<MeshLib::Mesh> const test_output(
         MeshToolsLib::MeshSurfaceExtraction::getMeshSurface(*result, dir, 90));
     AddLayerValidation::testZCoords3D(*test_input, *test_output, height);
     AddLayerValidation::validate(*result, true);
@@ -332,9 +332,9 @@ TEST(MeshLib, AddBottomLayerToPrismMesh)
               std::count(new_mats->cbegin(), new_mats->cend(), 1));
 
     Eigen::Vector3d const dir({0, 0, 1});
-    std::unique_ptr<MeshLib::Mesh> test_input(
+    std::unique_ptr<MeshLib::Mesh> const test_input(
         MeshToolsLib::MeshSurfaceExtraction::getMeshSurface(*mesh2, dir, 90));
-    std::unique_ptr<MeshLib::Mesh> test_output(
+    std::unique_ptr<MeshLib::Mesh> const test_output(
         MeshToolsLib::MeshSurfaceExtraction::getMeshSurface(*result, dir, 90));
     AddLayerValidation::testZCoords3D(*test_input, *test_output, -1 * height);
     AddLayerValidation::validate(*result, true);

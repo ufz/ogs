@@ -109,7 +109,7 @@ public:
         std::vector<double>& cache) const override
     {
         cache.clear();
-        for (auto value : _int_pt_values)
+        for (auto const value : _int_pt_values)
         {
             cache.push_back(2.0 * value);
         }
@@ -164,9 +164,9 @@ public:
     void interpolateNodalValuesToIntegrationPoints(
         GlobalVector const& global_nodal_values) const
     {
-        auto cb = [](std::size_t id, LocalAssembler& loc_asm,
-                     NumLib::LocalToGlobalIndexMap const& dof_table,
-                     GlobalVector const& x)
+        auto const cb = [](std::size_t id, LocalAssembler& loc_asm,
+                           NumLib::LocalToGlobalIndexMap const& dof_table,
+                           GlobalVector const& x)
         {
             auto const indices = NumLib::getIndices(id, dof_table);
             auto const local_x = x.get(indices);
@@ -264,7 +264,7 @@ TEST(NumLib, DISABLED_Extrapolation)
         MeshToolsLib::MeshGenerator::generateRegularHexMesh(
             mesh_length, mesh_elements_in_each_direction));
 
-    for (unsigned integration_order : {2, 3, 4})
+    for (unsigned const integration_order : {2, 3, 4})
     {
         namespace LinAlg = MathLib::LinAlg;
 
@@ -273,11 +273,12 @@ TEST(NumLib, DISABLED_Extrapolation)
         DBUG("number of nodes: {:d}, number of elements: {:d}", nnodes,
              nelements);
 
-        ExtrapolationTest::ExtrapolationTestProcess pcs(*mesh,
-                                                        integration_order);
+        ExtrapolationTest::ExtrapolationTestProcess const pcs(
+            *mesh, integration_order);
 
         // generate random nodal values
-        MathLib::MatrixSpecifications spec{nnodes, nnodes, nullptr, nullptr};
+        MathLib::MatrixSpecifications const spec{nnodes, nnodes, nullptr,
+                                                 nullptr};
         auto const x =
             MathLib::MatrixVectorTraits<GlobalVector>::newInstance(spec);
 
@@ -287,7 +288,7 @@ TEST(NumLib, DISABLED_Extrapolation)
 
         // test extrapolation of a quantity that is stored in the local
         // assembler
-        std::vector<GlobalVector*> xs{x.get()};
+        std::vector<GlobalVector*> const xs{x.get()};
         ExtrapolationTest::extrapolate(
             pcs,
             &ExtrapolationTest::LocalAssemblerDataInterface::getStoredQuantity,
@@ -299,7 +300,7 @@ TEST(NumLib, DISABLED_Extrapolation)
 
         // test extrapolation of a quantity that is derived from some
         // integration point values
-        std::vector<GlobalVector*> two_xs{two_x.get()};
+        std::vector<GlobalVector*> const two_xs{two_x.get()};
         ExtrapolationTest::extrapolate(
             pcs,
             &ExtrapolationTest::LocalAssemblerDataInterface::getDerivedQuantity,

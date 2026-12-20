@@ -70,11 +70,12 @@ int main(int argc, char* argv[])
     cmd.add(log_level_arg);
     cmd.parse(argc, argv);
 
-    BaseLib::MPI::Setup mpi_setup(argc, argv);
+    BaseLib::MPI::Setup const mpi_setup(argc, argv);
     BaseLib::initOGSLogger(log_level_arg.getValue());
 
-    std::unique_ptr<MeshLib::Mesh const> mesh(MeshLib::IO::readMeshFromFile(
-        mesh_in.getValue(), true /* compute_element_neighbors */));
+    std::unique_ptr<MeshLib::Mesh const> const mesh(
+        MeshLib::IO::readMeshFromFile(mesh_in.getValue(),
+                                      true /* compute_element_neighbors */));
 
     if (!mesh)
     {
@@ -94,7 +95,7 @@ int main(int argc, char* argv[])
     // extract surface
     Eigen::Vector3d const dir({x.getValue(), y.getValue(), z.getValue()});
     double const angle(angle_arg.getValue());
-    std::unique_ptr<MeshLib::Mesh> surface_mesh(
+    std::unique_ptr<MeshLib::Mesh> const surface_mesh(
         MeshToolsLib::MeshSurfaceExtraction::getMeshSurface(
             *mesh, dir, angle, getBulkIDString(MeshLib::MeshItemType::Node),
             getBulkIDString(MeshLib::MeshItemType::Cell),

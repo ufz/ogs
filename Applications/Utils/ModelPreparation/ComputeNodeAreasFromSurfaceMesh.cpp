@@ -68,7 +68,7 @@ int main(int argc, char* argv[])
         "", "INPUT_FILE");
     cmd.add(mesh_in);
 
-    std::vector<std::string> allowed_types_vector{
+    std::vector<std::string> const allowed_types_vector{
         "bulk_node_ids", "bulk_element_ids", "bulk_edge_ids", "bulk_face_ids"};
     TCLAP::ValuesConstraint<std::string> allowed_types(allowed_types_vector);
     TCLAP::ValueArg<std::string> id_prop_name(
@@ -87,7 +87,7 @@ int main(int argc, char* argv[])
     cmd.add(log_level_arg);
     cmd.parse(argc, argv);
 
-    BaseLib::MPI::Setup mpi_setup(argc, argv);
+    BaseLib::MPI::Setup const mpi_setup(argc, argv);
     BaseLib::initOGSLogger(log_level_arg.getValue());
 
     std::unique_ptr<MeshLib::Mesh> surface_mesh(
@@ -120,7 +120,7 @@ int main(int argc, char* argv[])
                 id_prop_name.getValue());
     }
 
-    std::vector<double> areas(
+    std::vector<double> const areas(
         MeshToolsLib::MeshSurfaceExtraction::getSurfaceAreaForNodes(
             *surface_mesh));
 

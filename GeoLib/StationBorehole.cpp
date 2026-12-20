@@ -76,10 +76,10 @@ void StationBorehole::addSoilLayer(double thickness,
         addSoilLayer((*this)[0], (*this)[1], (*this)[2], soil_name);
     }
 
-    std::size_t idx(_profilePntVec.size());
-    double x((*_profilePntVec[idx - 1])[0]);
-    double y((*_profilePntVec[idx - 1])[1]);
-    double z((*_profilePntVec[0])[2] - thickness);
+    std::size_t const idx(_profilePntVec.size());
+    double const x((*_profilePntVec[idx - 1])[0]);
+    double const y((*_profilePntVec[idx - 1])[1]);
+    double const z((*_profilePntVec[0])[2] - thickness);
     addSoilLayer(x, y, z, soil_name);
 }
 

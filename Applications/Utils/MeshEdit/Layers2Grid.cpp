@@ -80,7 +80,7 @@ int main(int argc, char* argv[])
 
     cmd.parse(argc, argv);
 
-    BaseLib::MPI::Setup mpi_setup(argc, argv);
+    BaseLib::MPI::Setup const mpi_setup(argc, argv);
     BaseLib::initOGSLogger(log_level_arg.getValue());
 
     if ((y_arg.isSet() && !z_arg.isSet()) ||
@@ -128,7 +128,7 @@ int main(int argc, char* argv[])
                    std::back_inserter(layers_ptr),
                    [](auto const& layer) { return layer.get(); });
     bool const dilate = dilate_arg.getValue();
-    auto mesh = MeshToolsLib::MeshGenerators::VoxelFromLayeredMeshes::
+    auto const mesh = MeshToolsLib::MeshGenerators::VoxelFromLayeredMeshes::
         createVoxelFromLayeredMesh(extent, layers_ptr, cellsize, dilate);
     if (mesh == nullptr)
     {

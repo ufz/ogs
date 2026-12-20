@@ -18,9 +18,9 @@ std::string defaultLogLevel()
 
 TCLAP::ValueArg<std::string> makeLogLevelArg()
 {
-    static std::vector<std::string> allowed_log_levels{"none", "error", "warn",
-                                                       "info", "debug", "all"};
-    static auto* allowed_log_levels_vals =
+    static std::vector<std::string> const allowed_log_levels{
+        "none", "error", "warn", "info", "debug", "all"};
+    static auto const* allowed_log_levels_vals =
         new TCLAP::ValuesConstraint<std::string>(allowed_log_levels);
 
     return TCLAP::ValueArg<std::string>(

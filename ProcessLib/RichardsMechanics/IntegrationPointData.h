@@ -40,7 +40,7 @@ struct IntegrationPointData final
     {
         namespace MPL = MaterialPropertyLib;
 
-        MPL::VariableArray variable_array_prev = variable_array;
+        MPL::VariableArray const variable_array_prev = variable_array;
 
         auto&& solution = solid_material.integrateStress(
             variable_array_prev, variable_array, t, x_position, dt,

@@ -37,10 +37,11 @@ public:
                 new BaseLib::UniformSubdivision(lengths[i], n_subdivisions[i]));
         }
 
-        std::unique_ptr<MeshLib::Mesh> mesh(
+        std::unique_ptr<MeshLib::Mesh> const mesh(
             MeshToolsLib::MeshGenerator::generateRegularPyramidMesh(
                 *vec_div[0], *vec_div[1], *vec_div[2]));
-        MeshToolsLib::ElementQualityInterface element_quality(*mesh, type);
+        MeshToolsLib::ElementQualityInterface const element_quality(*mesh,
+                                                                    type);
         return element_quality.getQualityVector();
     }
 

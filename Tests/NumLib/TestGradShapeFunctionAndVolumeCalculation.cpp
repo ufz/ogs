@@ -177,7 +177,7 @@ TYPED_TEST(GradShapeFunctionTest,
          i++)
     {
         auto const& shape = shape_matrices[i];
-        auto wp = this->integration_method.getWeightedPoint(i);
+        auto const wp = this->integration_method.getWeightedPoint(i);
         computed_element_volume += shape.detJ * wp.getWeight();
     }
 

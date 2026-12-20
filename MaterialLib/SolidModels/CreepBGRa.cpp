@@ -104,7 +104,7 @@ CreepBGRa<DisplacementDim>::integrateStress(
     auto const update_solution = [&](ResidualVectorType const& increment)
     { solution += increment; };
 
-    auto newton_solver =
+    auto const newton_solver =
         NumLib::NewtonRaphson(linear_solver, update_jacobian, update_residual,
                               update_solution, _nonlinear_solver_parameters);
 
@@ -119,7 +119,7 @@ CreepBGRa<DisplacementDim>::integrateStress(
     // If *success_iterations>0, tangentStiffness = J_(sigma)^{-1}C
     // where J_(sigma) is the Jacobian of the last local Newton-Raphson
     // iteration, which is already LU decomposed.
-    KelvinMatrix tangentStiffness =
+    KelvinMatrix const tangentStiffness =
         (*success_iterations == 0) ? C : linear_solver.solve(C);
 
     return {std::make_tuple(solution, createMaterialStateVariables(),

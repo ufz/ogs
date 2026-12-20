@@ -43,7 +43,7 @@ EarClippingTriangulation::EarClippingTriangulation(
     }
     else
     {
-        std::size_t n_pnts(_pnts.size() - 1);
+        std::size_t const n_pnts(_pnts.size() - 1);
         for (auto const& t : _triangles)
         {
             const std::size_t i0(polygon.getPointID(n_pnts - t[0]));
@@ -65,7 +65,7 @@ EarClippingTriangulation::~EarClippingTriangulation()
 void EarClippingTriangulation::copyPolygonPoints(GeoLib::Polygon const& polygon)
 {
     // copy points - last point is identical to the first
-    std::size_t n_pnts(polygon.getNumberOfPoints() - 1);
+    std::size_t const n_pnts(polygon.getNumberOfPoints() - 1);
     for (std::size_t k(0); k < n_pnts; k++)
     {
         _pnts.push_back(new GeoLib::Point(*(polygon.getPoint(k))));
@@ -74,7 +74,7 @@ void EarClippingTriangulation::copyPolygonPoints(GeoLib::Polygon const& polygon)
 
 void EarClippingTriangulation::ensureCWOrientation()
 {
-    std::size_t n_pnts(_pnts.size());
+    std::size_t const n_pnts(_pnts.size());
     // get the left most upper point
     std::size_t min_x_max_y_idx(0);  // for orientation check
     for (std::size_t k(0); k < n_pnts; k++)
@@ -202,7 +202,7 @@ void EarClippingTriangulation::clipEars()
     while (_vertex_list.size() > 3)
     {
         // pop ear from list
-        std::size_t ear = _ear_list.front();
+        std::size_t const ear = _ear_list.front();
         _ear_list.pop_front();
         // remove ear tip from _convex_vertex_list
         _convex_vertex_list.remove(ear);
@@ -328,13 +328,13 @@ void EarClippingTriangulation::clipEars()
 void EarClippingTriangulation::addLastTriangle()
 {
     auto next = _vertex_list.begin();
-    auto prev = next;
+    auto const prev = next;
     ++next;
     if (next == _vertex_list.end())
     {
         return;
     }
-    auto it = next;
+    auto const it = next;
     ++next;
     if (next == _vertex_list.end())
     {

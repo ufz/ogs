@@ -63,7 +63,7 @@ int main(int argc, char* argv[])
     cmd.add(log_level_arg);
     cmd.parse(argc, argv);
 
-    BaseLib::MPI::Setup mpi_setup(argc, argv);
+    BaseLib::MPI::Setup const mpi_setup(argc, argv);
     BaseLib::initOGSLogger(log_level_arg.getValue());
 
     std::string const input_name = input_arg.getValue();
@@ -118,7 +118,8 @@ int main(int argc, char* argv[])
     for (int i = min_id; i <= max_id; ++i)
     {
         INFO("Extracting material group {:d}...", i);
-        std::unique_ptr<MeshLib::Mesh> mat_group(extractMatGroup(*mesh, i));
+        std::unique_ptr<MeshLib::Mesh> const mat_group(
+            extractMatGroup(*mesh, i));
         if (mat_group == nullptr)
         {
             WARN("No elements with material group {:d} found.", i);

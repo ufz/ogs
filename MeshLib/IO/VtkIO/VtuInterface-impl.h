@@ -57,7 +57,7 @@ bool VtuInterface::writeVTU(std::string const& file_name,
     vtkSource->SetMesh(_mesh);
     vtkSource->setOutputVariableNames(_output_variable_names);
 
-    vtkSmartPointer<UnstructuredGridWriter> vtuWriter =
+    vtkSmartPointer<UnstructuredGridWriter> const vtuWriter =
         vtkSmartPointer<UnstructuredGridWriter>::New();
 
     vtkSource->Update();
@@ -80,7 +80,7 @@ bool VtuInterface::writeVTU(std::string const& file_name,
     if (_data_mode == vtkXMLWriter::Ascii)
     {
         vtkSource->Update();
-        vtkSmartPointer<vtkUnstructuredGrid> tempGrid =
+        vtkSmartPointer<vtkUnstructuredGrid> const tempGrid =
             vtkSmartPointer<vtkUnstructuredGrid>::New();
         tempGrid->DeepCopy(vtkSource->GetOutput());
         vtuWriter->SetInputDataObject(tempGrid);

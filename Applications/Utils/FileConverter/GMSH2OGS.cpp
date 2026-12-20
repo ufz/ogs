@@ -34,7 +34,7 @@ static std::unique_ptr<MeshLib::Mesh> createMeshFromElements(
 {
     // Create boundary mesh.
     auto nodes = copyNodeVector(mesh.getNodes());
-    auto elements = copyElementVector(selected_elements, nodes);
+    auto const elements = copyElementVector(selected_elements, nodes);
 
     // Cleanup unused nodes
     MeshToolsLib::removeMarkedNodes(
@@ -64,7 +64,7 @@ static std::vector<std::unique_ptr<MeshLib::Mesh>> extractBoundaryMeshes(
         // Partition in two blocks, with elements for the material id at
         // the end, s.t. one can erase them easily.
         int const material_id = (*material_ids)[selected_element_ids.back()];
-        auto split = std::partition(
+        auto const split = std::partition(
             begin(selected_element_ids), end(selected_element_ids),
             [&material_id, &material_ids](int const id)
             { return (*material_ids)[id] != material_id; });
@@ -104,9 +104,9 @@ static void identifyAndWriteBoundaryMeshes(
         identifySubdomainMesh(*boundary_mesh, mesh, mesh_node_searcher);
 
         // Save the boundary mesh.
-        auto boundary_mesh_file_name = BaseLib::dropFileExtension(file_name) +
-                                       '_' + boundary_mesh->getName() +
-                                       BaseLib::getFileExtension(file_name);
+        auto const boundary_mesh_file_name =
+            BaseLib::dropFileExtension(file_name) + '_' +
+            boundary_mesh->getName() + BaseLib::getFileExtension(file_name);
 
         if (MeshLib::IO::writeMeshToFile(*boundary_mesh,
                                          boundary_mesh_file_name) != 0)
@@ -169,14 +169,14 @@ int main(int argc, char* argv[])
 
     cmd.parse(argc, argv);
 
-    BaseLib::MPI::Setup mpi_setup(argc, argv);
+    BaseLib::MPI::Setup const mpi_setup(argc, argv);
     BaseLib::initOGSLogger(log_level_arg.getValue());
 
     // *** read mesh
     INFO("Reading {:s}.", gmsh_mesh_arg.getValue());
 #ifndef WIN32
     BaseLib::MemWatch mem_watch;
-    unsigned long mem_without_mesh(mem_watch.getVirtMemUsage());
+    unsigned long const mem_without_mesh(mem_watch.getVirtMemUsage());
 #endif
     BaseLib::RunTime run_time;
     run_time.start();

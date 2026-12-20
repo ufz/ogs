@@ -114,7 +114,7 @@ Eigen::Matrix<double, 2, 2> evaluate(
     double const liquid_dynamic_viscosity)
 {
     auto const medium = Tests::createTestMaterial(makeMedium(spec), 2);
-    MaterialPropertyLib::VariableArray variable_array;
+    MaterialPropertyLib::VariableArray const variable_array;
     ParameterLib::SpatialPosition const pos;
     return ProcessLib::getThermoOsmoticCoefficient<2>(
         *medium, variable_array, pos,

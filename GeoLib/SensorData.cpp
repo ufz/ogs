@@ -33,7 +33,7 @@ SensorData::SensorData(std::vector<std::size_t> time_steps)
 
 SensorData::~SensorData()
 {
-    for (std::vector<float>* vec : _data_vecs)
+    for (std::vector<float> const* vec : _data_vecs)
     {
         delete vec;
     }

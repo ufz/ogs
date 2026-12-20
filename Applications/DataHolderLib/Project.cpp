@@ -35,13 +35,13 @@ std::vector<std::unique_ptr<MeshLib::Mesh>>::iterator Project::findMeshByName(
 
 const MeshLib::Mesh* Project::getMesh(const std::string& name) const
 {
-    auto it = findMeshByName(name);
+    auto const it = findMeshByName(name);
     return (it == _mesh_vec.end() ? nullptr : it->get());
 }
 
 bool Project::removeMesh(const std::string& name)
 {
-    auto it = findMeshByName(name);
+    auto const it = findMeshByName(name);
     if (it != _mesh_vec.end())
     {
         delete it->release();

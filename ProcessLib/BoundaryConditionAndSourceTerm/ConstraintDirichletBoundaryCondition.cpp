@@ -126,7 +126,7 @@ void ConstraintDirichletBoundaryCondition::getEssentialBCValues(
 
     std::vector<std::pair<GlobalIndexType, double>> tmp_bc_values;
 
-    auto isFlux = [&](const std::size_t element_id)
+    auto const isFlux = [&](const std::size_t element_id)
     {
         return _lower ? _flux_values[element_id] < _constraint_threshold
                       : _flux_values[element_id] > _constraint_threshold;
@@ -149,8 +149,8 @@ void ConstraintDirichletBoundaryCondition::getEssentialBCValues(
             ParameterLib::SpatialPosition const pos{
                 id, boundary_element->getID(), node};
 
-            MeshLib::Location l(_bc_mesh.getID(), MeshLib::MeshItemType::Node,
-                                id);
+            MeshLib::Location const l(_bc_mesh.getID(),
+                                      MeshLib::MeshItemType::Node, id);
             // TODO: that might be slow, but only done once
             const auto g_idx = _dof_table_boundary->getGlobalIndex(
                 l, _variable_id, _component_id);
@@ -271,7 +271,7 @@ createConstraintDirichletBoundaryCondition(
     const int process_id = 0;
     auto process_variables =
         constraining_process.getProcessVariables(process_id);
-    auto constraining_pv = std::find_if(
+    auto const constraining_pv = std::find_if(
         process_variables.cbegin(), process_variables.cend(),
         [&config](ProcessVariable const& pv)
         { return pv.getName() == config.constraining_process_variable; });
@@ -297,8 +297,8 @@ createConstraintDirichletBoundaryCondition(
     }
     bool const lower = config.constraint_direction == "lower";
 
-    auto& param = ParameterLib::findParameter<double>(config.parameter_name,
-                                                      parameters, 1, &bc_mesh);
+    auto const& param = ParameterLib::findParameter<double>(
+        config.parameter_name, parameters, 1, &bc_mesh);
 
     // In case of partitioned mesh the boundary could be empty, i.e. there is no
     // boundary condition.

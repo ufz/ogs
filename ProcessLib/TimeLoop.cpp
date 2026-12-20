@@ -122,7 +122,7 @@ setInitialConditions(
     for (auto const& process_data : per_process_data)
     {
         auto const process_id = process_data->process_id;
-        auto& ode_sys = *process_data->tdisc_ode_sys;
+        auto const& ode_sys = *process_data->tdisc_ode_sys;
 
         // append a solution vector of suitable size
         process_solutions.emplace_back(
@@ -445,7 +445,7 @@ void TimeLoop::initialize()
 
     for (auto const& process_data : _per_process_data)
     {
-        auto& pcs = process_data->process;
+        auto const& pcs = process_data->process;
         for (auto& output : _outputs)
         {
             output.addProcess(pcs);
@@ -731,11 +731,11 @@ void TimeLoop::outputSolutions(unsigned timestep, const double t,
 
 TimeLoop::~TimeLoop()
 {
-    for (auto* x : _process_solutions)
+    for (auto const* x : _process_solutions)
     {
         NumLib::GlobalVectorProvider::provider.releaseVector(*x);
     }
-    for (auto* x : _process_solutions_prev)
+    for (auto const* x : _process_solutions_prev)
     {
         NumLib::GlobalVectorProvider::provider.releaseVector(*x);
     }

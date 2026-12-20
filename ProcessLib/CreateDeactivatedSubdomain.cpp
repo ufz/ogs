@@ -71,10 +71,10 @@ static std::vector<std::vector<std::size_t>> extractElementsAlongOuterNodes(
             MeshLib::getBulkIDString(MeshLib::MeshItemType::Node),
             MeshLib::MeshItemType::Node, 1);
 
-    auto to_bulk_node_id =
+    auto const to_bulk_node_id =
         ranges::views::transform([&bulk_node_ids](std::size_t const node_id)
                                  { return bulk_node_ids[node_id]; });
-    auto connected_elements = ranges::views::transform(
+    auto const connected_elements = ranges::views::transform(
         [&mesh](std::size_t const node_id)
         {
             return mesh.getElementsConnectedToNode(node_id) |
@@ -91,7 +91,7 @@ static DeactivatedSubdomainMesh createDeactivatedSubdomainMesh(
 {
     // An element is active if its material id matches one of the deactivated
     // subdomain material ids.
-    auto is_active =
+    auto const is_active =
         [&deactivated_subdomain_material_ids,
          &material_ids = *materialIDs(mesh)](std::size_t element_id)
     {
@@ -287,7 +287,7 @@ DeactivatedSubdomain createDeactivatedSubdomain(
         ball = parseBall(*ball_config);
     }
 
-    ParameterLib::Parameter<double>* boundary_value_parameter = nullptr;
+    ParameterLib::Parameter<double> const* boundary_value_parameter = nullptr;
     auto boundary_value_parameter_name =
         //! \ogs_file_param{prj__process_variables__process_variable__deactivated_subdomains__deactivated_subdomain__boundary_parameter}
         config.getConfigParameterOptional<std::string>("boundary_parameter");
@@ -298,7 +298,7 @@ DeactivatedSubdomain createDeactivatedSubdomain(
             *boundary_value_parameter_name, parameters, 1, &mesh);
     }
 
-    auto deactivated_subdomain_material_ids =
+    auto const deactivated_subdomain_material_ids =
         //! \ogs_file_param{prj__process_variables__process_variable__deactivated_subdomains__deactivated_subdomain__material_ids}
         config.getConfigParameter("material_ids", std::vector<int>{}) |
         ranges::to<std::unordered_set>();

@@ -54,7 +54,7 @@ public:
 // consequence the center of the circle is the intersection point.
 TEST_F(LineSegmentIntersect2dTest, RandomSegmentOrientationIntersecting)
 {
-    auto intersect =
+    auto const intersect =
         [](GeoLib::LineSegment const& s0, GeoLib::LineSegment const& s1)
     {
         auto ipnts = GeoLib::lineSegmentIntersect2d(s0, s1);
@@ -79,10 +79,10 @@ TEST_F(LineSegmentIntersect2dTest, RandomSegmentOrientationIntersecting)
 // chords of non-intersecting circles.
 TEST_F(LineSegmentIntersect2dTest, RandomSegmentOrientationNonIntersecting)
 {
-    auto intersect =
+    auto const intersect =
         [](GeoLib::LineSegment const& s0, GeoLib::LineSegment const& s1)
     {
-        auto ipnts = GeoLib::lineSegmentIntersect2d(s0, s1);
+        auto const ipnts = GeoLib::lineSegmentIntersect2d(s0, s1);
         return ipnts.empty();
     };
 
@@ -97,12 +97,12 @@ TEST_F(LineSegmentIntersect2dTest, RandomSegmentOrientationNonIntersecting)
 // line segment is created by translating the first line segment.
 TEST_F(LineSegmentIntersect2dTest, ParallelNonIntersectingSegmentOrientation)
 {
-    auto intersect =
+    auto const intersect =
         [](std::pair<GeoLib::LineSegment const&,
                      GeoLib::LineSegment const&> const& segment_pair)
     {
-        auto ipnts = GeoLib::lineSegmentIntersect2d(segment_pair.first,
-                                                    segment_pair.second);
+        auto const ipnts = GeoLib::lineSegmentIntersect2d(segment_pair.first,
+                                                          segment_pair.second);
         return ipnts.empty();
     };
 
@@ -115,12 +115,12 @@ TEST_F(LineSegmentIntersect2dTest, ParallelNonIntersectingSegmentOrientation)
 // Test the intersection of parallel, interfering line segments.
 TEST_F(LineSegmentIntersect2dTest, ParallelIntersectingSegmentOrientation)
 {
-    auto intersect =
+    auto const intersect =
         [](std::pair<GeoLib::LineSegment const&,
                      GeoLib::LineSegment const&> const& segment_pair)
     {
-        auto ipnts = GeoLib::lineSegmentIntersect2d(segment_pair.first,
-                                                    segment_pair.second);
+        auto const ipnts = GeoLib::lineSegmentIntersect2d(segment_pair.first,
+                                                          segment_pair.second);
         return ipnts.size() == 2;
     };
 

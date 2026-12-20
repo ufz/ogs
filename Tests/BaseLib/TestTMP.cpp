@@ -66,7 +66,7 @@ TEST(BaseLibTMP, Filter)
     {
         using Expected = T::List<>;
         using List = std::tuple<>;
-        auto pred = [](auto*) { return true; };
+        auto const pred = [](auto*) { return true; };
         using Actual = decltype(T::filter<List>(pred));
         static_assert(std::is_same_v<Expected, Actual>);
     }
@@ -75,7 +75,7 @@ TEST(BaseLibTMP, Filter)
     {
         using Expected = T::List<int, double, std::string>;
         using List = std::tuple<int, double, std::string>;
-        auto pred = [](auto*) { return true; };
+        auto const pred = [](auto*) { return true; };
         using Actual = decltype(T::filter<List>(pred));
         static_assert(std::is_same_v<Expected, Actual>);
     }
@@ -84,7 +84,7 @@ TEST(BaseLibTMP, Filter)
     {
         using Expected = T::List<>;
         using List = std::tuple<int, double, std::string>;
-        auto pred = [](auto*) { return false; };
+        auto const pred = [](auto*) { return false; };
         using Actual = decltype(T::filter<List>(pred));
         static_assert(std::is_same_v<Expected, Actual>);
     }
@@ -93,7 +93,7 @@ TEST(BaseLibTMP, Filter)
     {
         using Expected = T::List<int, unsigned, char>;
         using List = std::tuple<int, double, unsigned, std::string, char>;
-        auto pred = []<typename T>(T*) { return std::is_integral_v<T>; };
+        auto const pred = []<typename T>(T*) { return std::is_integral_v<T>; };
         using Actual = decltype(T::filter<List>(pred));
         static_assert(std::is_same_v<Expected, Actual>);
     }
@@ -128,17 +128,18 @@ TEST(BaseLibTMP, MapToArray)
     {
         using Expected = std::array<std::nullptr_t, 0>;
         using List = std::tuple<>;
-        auto mapping = [](auto*) { return 0; };
-        auto actual = T::map_to_array<List>(mapping);
-        static_assert(std::is_same_v<Expected, decltype(actual)>);
+        auto const mapping = [](auto*) { return 0; };
+        auto const actual = T::map_to_array<List>(mapping);
+        static_assert(std::is_same_v<Expected const, decltype(actual)>);
     }
 
     // non-empty list
     {
-        std::array<bool, 5> expected{true, false, true, false, true};
+        std::array<bool, 5> const expected{true, false, true, false, true};
         using List = std::tuple<int, double, unsigned, std::string, char>;
-        auto mapping = []<typename T>(T*) { return std::is_integral_v<T>; };
-        auto actual = T::map_to_array<List>(mapping);
+        auto const mapping = []<typename T>(T*)
+        { return std::is_integral_v<T>; };
+        auto const actual = T::map_to_array<List>(mapping);
         EXPECT_THAT(actual, testing::ContainerEq(expected));
     }
 }
@@ -149,11 +150,11 @@ TEST(BaseLibTMP, ForEach)
 
     // empty list
     {
-        std::vector<bool> expected{};
+        std::vector<bool> const expected{};
 
         using List = std::tuple<>;
         std::vector<bool> actual{};
-        auto callback = [&actual](auto*) { actual.push_back(true); };
+        auto const callback = [&actual](auto*) { actual.push_back(true); };
 
         T::foreach<List>(callback);
 
@@ -162,11 +163,11 @@ TEST(BaseLibTMP, ForEach)
 
     // non-empty list
     {
-        std::vector<bool> expected{true, false, true, false, true};
+        std::vector<bool> const expected{true, false, true, false, true};
 
         using List = std::tuple<int, double, unsigned, std::string, char>;
         std::vector<bool> actual{};
-        auto callback = [&actual]<typename T>(T*)
+        auto const callback = [&actual]<typename T>(T*)
         { actual.push_back(std::is_integral_v<T>); };
 
         T::foreach<List>(callback);

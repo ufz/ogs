@@ -110,7 +110,7 @@ public:
             dofIndex_to_localIndex.resize(n_local_dof);
             unsigned dof_id = 0;
             unsigned local_id = 0;
-            for (auto i : varIDs)
+            for (auto const i : varIDs)
             {
                 for (int j = 0; j < _dof_table.getNumberOfVariableComponents(i);
                      j++)
@@ -119,10 +119,11 @@ public:
                     auto const mesh_id = ms.getMeshID();
                     for (unsigned k = 0; k < mesh_item.getNumberOfNodes(); k++)
                     {
-                        MeshLib::Location l(mesh_id,
-                                            MeshLib::MeshItemType::Node,
-                                            getNodeIndex(mesh_item, k));
-                        auto global_index = _dof_table.getGlobalIndex(l, i, j);
+                        MeshLib::Location const l(mesh_id,
+                                                  MeshLib::MeshItemType::Node,
+                                                  getNodeIndex(mesh_item, k));
+                        auto const global_index =
+                            _dof_table.getGlobalIndex(l, i, j);
                         if (global_index != NumLib::MeshComponentMap::nop)
                         {
                             dofIndex_to_localIndex[dof_id++] = local_id;

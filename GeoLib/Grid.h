@@ -472,7 +472,7 @@ POINT* Grid<POINT>::getNearestPoint(P const& pnt) const
 
     if (calcNearestPointInGridCell(pnt, coords, sqr_min_dist, nearest_pnt))
     {
-        double min_dist(std::sqrt(sqr_min_dist));
+        double const min_dist(std::sqrt(sqr_min_dist));
         if (dists[0] >= min_dist && dists[1] >= min_dist &&
             dists[2] >= min_dist && dists[3] >= min_dist &&
             dists[4] >= min_dist && dists[5] >= min_dist)
@@ -581,7 +581,8 @@ void Grid<POINT>::initNumberOfSteps(std::size_t n_per_cell, std::size_t n_pnts,
     //              extensions[2]/extensions[0],
     // => _n_steps[0] = cbrt(n_cells * extensions[0]^2 /
     //                       (extensions[1]*extensions[2]))
-    auto sc_ceil = [](double v) { return static_cast<std::size_t>(ceil(v)); };
+    auto const sc_ceil = [](double v)
+    { return static_cast<std::size_t>(ceil(v)); };
 
     switch (dim.count())
     {
@@ -671,7 +672,7 @@ template <typename P>
 std::vector<std::size_t> Grid<POINT>::getPointsInEpsilonEnvironment(
     P const& pnt, double eps) const
 {
-    std::vector<std::vector<POINT*> const*> vec_pnts(
+    std::vector<std::vector<POINT*> const*> const vec_pnts(
         getPntVecsOfGridCellsIntersectingCube(pnt, eps));
 
     double const sqr_eps(eps * eps);

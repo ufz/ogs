@@ -50,8 +50,8 @@ OctTree<POINT, MAX_POINTS>* OctTree<POINT, MAX_POINTS>::createOctTree(
             ur[k] += eps;
         }
     }
-    Eigen::Vector3d lower_left{ll[0], ll[1], ll[2]};
-    Eigen::Vector3d upper_right{ur[0], ur[1], ur[2]};
+    Eigen::Vector3d const lower_left{ll[0], ll[1], ll[2]};
+    Eigen::Vector3d const upper_right{ur[0], ur[1], ur[2]};
     return new OctTree<POINT, MAX_POINTS>(lower_left, upper_right, eps);
 }
 

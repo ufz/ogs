@@ -64,7 +64,7 @@ MeshLib::Mesh* VtkMeshConverter::convertUnstructuredGrid(
     // set mesh nodes
     const std::size_t nNodes = grid->GetPoints()->GetNumberOfPoints();
     std::vector<MeshLib::Node*> nodes(nNodes);
-    double* coords = nullptr;
+    double const* coords = nullptr;
     for (std::size_t i = 0; i < nNodes; i++)
     {
         coords = grid->GetPoints()->GetPoint(i);
@@ -75,7 +75,7 @@ MeshLib::Mesh* VtkMeshConverter::convertUnstructuredGrid(
     const std::size_t nElems = grid->GetNumberOfCells();
     std::vector<MeshLib::Element*> elements;
     elements.reserve(nElems);
-    auto node_ids = vtkSmartPointer<vtkIdList>::New();
+    auto const node_ids = vtkSmartPointer<vtkIdList>::New();
     for (std::size_t i = 0; i < nElems; i++)
     {
         MeshLib::Element* elem;

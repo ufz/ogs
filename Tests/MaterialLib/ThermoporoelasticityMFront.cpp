@@ -63,7 +63,7 @@ static auto createParams()
 {
     std::vector<std::unique_ptr<ParameterLib::ParameterBase>> parameters;
 
-    auto add_param = [&parameters](const char* name, double value)
+    auto const add_param = [&parameters](const char* name, double value)
     {
         parameters.push_back(
             std::make_unique<ParameterLib::ConstantParameter<double>>(name,
@@ -97,7 +97,7 @@ static double sigma_xx_analytical(double const t)
 static auto createMFront(
     std::vector<std::unique_ptr<ParameterLib::ParameterBase>> const& parameters)
 {
-    auto local_coordinate_system = std::nullopt;
+    auto const local_coordinate_system = std::nullopt;
 
     const char* xml = R"XML(
         <type>MFront</type>
@@ -115,9 +115,9 @@ static auto createMFront(
         </material_properties>
         )XML";
     auto ptree = Tests::readXml(xml);
-    BaseLib::ConfigTree config_tree(std::move(ptree), "FILENAME",
-                                    &BaseLib::ConfigTree::onerror,
-                                    &BaseLib::ConfigTree::onwarning);
+    BaseLib::ConfigTree const config_tree(std::move(ptree), "FILENAME",
+                                          &BaseLib::ConfigTree::onerror,
+                                          &BaseLib::ConfigTree::onwarning);
 
     namespace MSM = MaterialLib::Solids::MFront;
 
@@ -180,7 +180,7 @@ TEST(MaterialLib_ThermoPoroElasticityMFront, IsochoricDrainedHeating)
 
         auto const t = ts[i];
         auto const dt = t - ts[i - 1];
-        ParameterLib::SpatialPosition pos{};
+        ParameterLib::SpatialPosition const pos{};
 
         // Integrate
         auto solution = mfront_model->integrateStress(

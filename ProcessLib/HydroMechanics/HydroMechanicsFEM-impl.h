@@ -105,19 +105,21 @@ void HydroMechanicsLocalAssembler<ShapeFunctionDisplacement,
 {
     assert(local_x.size() == pressure_size + displacement_size);
 
-    auto p = Eigen::Map<typename ShapeMatricesTypePressure::template VectorType<
-        pressure_size> const>(local_x.data() + pressure_index, pressure_size);
+    auto const p =
+        Eigen::Map<typename ShapeMatricesTypePressure::template VectorType<
+            pressure_size> const>(local_x.data() + pressure_index,
+                                  pressure_size);
 
-    auto u =
+    auto const u =
         Eigen::Map<typename ShapeMatricesTypeDisplacement::template VectorType<
             displacement_size> const>(local_x.data() + displacement_index,
                                       displacement_size);
 
-    auto p_prev =
+    auto const p_prev =
         Eigen::Map<typename ShapeMatricesTypePressure::template VectorType<
             pressure_size> const>(local_x_prev.data() + pressure_index,
                                   pressure_size);
-    auto u_prev =
+    auto const u_prev =
         Eigen::Map<typename ShapeMatricesTypeDisplacement::template VectorType<
             displacement_size> const>(local_x_prev.data() + displacement_index,
                                       displacement_size);
@@ -276,8 +278,8 @@ void HydroMechanicsLocalAssembler<ShapeFunctionDisplacement,
 
         auto const K_over_mu = K / mu;
 
-        auto C = _ip_data[ip].updateConstitutiveRelation(vars, t, x_position,
-                                                         dt, u, T_ref);
+        auto const C = _ip_data[ip].updateConstitutiveRelation(
+            vars, t, x_position, dt, u, T_ref);
 
         //
         // displacement equation, displacement part
@@ -389,8 +391,10 @@ std::vector<double> const& HydroMechanicsLocalAssembler<
         double, DisplacementDim, Eigen::Dynamic, Eigen::RowMajor>>(
         cache, DisplacementDim, n_integration_points);
 
-    auto p = Eigen::Map<typename ShapeMatricesTypePressure::template VectorType<
-        pressure_size> const>(local_x.data() + pressure_index, pressure_size);
+    auto const p =
+        Eigen::Map<typename ShapeMatricesTypePressure::template VectorType<
+            pressure_size> const>(local_x.data() + pressure_index,
+                                  pressure_size);
 
     ParameterLib::SpatialPosition x_position;
     x_position.setElementID(_element.getID());
@@ -741,8 +745,8 @@ void HydroMechanicsLocalAssembler<ShapeFunctionDisplacement,
             .emplace<MathLib::KelvinVector::KelvinVectorType<DisplacementDim>>(
                 eps);
 
-        auto C = _ip_data[ip].updateConstitutiveRelation(vars, t, x_position,
-                                                         dt, u, T_ref);
+        auto const C = _ip_data[ip].updateConstitutiveRelation(
+            vars, t, x_position, dt, u, T_ref);
 
         local_Jac.noalias() += B.transpose() * C * B * w;
 
@@ -1073,7 +1077,7 @@ void HydroMechanicsLocalAssembler<ShapeFunctionDisplacement,
         auto const& eps = _ip_data[ip].eps;
         sigma_eff_sum += _ip_data[ip].sigma_eff;
 
-        ParameterLib::SpatialPosition x_position = {
+        ParameterLib::SpatialPosition const x_position = {
             std::nullopt, _element.getID(),
             MathLib::Point3d(
                 NumLib::interpolateCoordinates<ShapeFunctionDisplacement,
@@ -1116,7 +1120,8 @@ void HydroMechanicsLocalAssembler<ShapeFunctionDisplacement,
         MathLib::KelvinVector::kelvinVectorToTensor(sigma_eff_sum) /
         n_integration_points;
 
-    Eigen::SelfAdjointEigenSolver<Eigen::Matrix<double, 3, 3>> e_s(sigma_avg);
+    Eigen::SelfAdjointEigenSolver<Eigen::Matrix<double, 3, 3>> const e_s(
+        sigma_avg);
 
     Eigen::Map<Eigen::Vector3d>(
         &(*_process_data.principal_stress_values)[elem_id * 3], 3) =

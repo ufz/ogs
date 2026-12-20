@@ -1191,7 +1191,7 @@ void ThermoRichardsFlowLocalAssembler<ShapeFunction, GlobalDim>::
 
     auto const p_L = local_x.template segment<pressure_size>(pressure_index);
 
-    auto p_L_prev =
+    auto const p_L_prev =
         local_x_prev.template segment<pressure_size>(pressure_index);
 
     auto const& medium = *_process_data.media_map.getMedium(_element.getID());
@@ -1263,7 +1263,7 @@ void ThermoRichardsFlowLocalAssembler<ShapeFunction, GlobalDim>::
             medium[MPL::PropertyType::biot_coefficient].template value<double>(
                 variables, x_position, t, dt);
 
-        auto& solid_elasticity = *_process_data.simplified_elasticity;
+        auto const& solid_elasticity = *_process_data.simplified_elasticity;
         auto const beta_S =
             solid_elasticity.bulkCompressibilityFromYoungsModulus(
                 solid_phase, variables, x_position, t, dt);

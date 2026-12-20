@@ -25,7 +25,7 @@ PropertyVector<T>* getOrCreateMeshProperty(Mesh& mesh,
             "Trying to get or to create a mesh property with empty name.");
     }
 
-    auto numberOfMeshItems = [&mesh, &item_type]() -> std::size_t
+    auto const numberOfMeshItems = [&mesh, &item_type]() -> std::size_t
     {
         switch (item_type)
         {

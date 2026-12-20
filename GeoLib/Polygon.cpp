@@ -338,7 +338,7 @@ bool Polygon::isPartOfPolylineInPolygon(const Polyline& ply) const
         }
     }
 
-    auto polygon_segment_intersects_line = [&](auto const& polygon_seg)
+    auto const polygon_segment_intersects_line = [&](auto const& polygon_seg)
     {
         GeoLib::Point s;
         return std::any_of(ply.begin(), ply.end(),
@@ -391,7 +391,7 @@ void Polygon::ensureCCWOrientation()
 {
     // *** pre processing: rotate points to xy-plan
     // *** copy points to vector - last point is identical to the first
-    std::size_t n_pnts(this->getNumberOfPoints() - 1);
+    std::size_t const n_pnts(this->getNumberOfPoints() - 1);
     std::vector<GeoLib::Point*> tmp_polygon_pnts;
     for (std::size_t k(0); k < n_pnts; k++)
     {
@@ -511,9 +511,9 @@ void Polygon::splitPolygonAtIntersection(
         delete *polygon_it;
     }
     // erase polygon_it and add two new polylines
-    auto polygon1_it = _simple_polygon_list.insert(
+    auto const polygon1_it = _simple_polygon_list.insert(
         _simple_polygon_list.erase(polygon_it), new GeoLib::Polygon(polyline1));
-    auto polygon0_it = _simple_polygon_list.insert(
+    auto const polygon0_it = _simple_polygon_list.insert(
         polygon1_it, new GeoLib::Polygon(polyline0));
 
     splitPolygonAtIntersection(polygon0_it);
@@ -571,9 +571,9 @@ void Polygon::splitPolygonAtPoint(
                 delete *polygon_it;
             }
             // erase polygon_it and add two new polygons
-            auto polygon1_it = _simple_polygon_list.insert(
+            auto const polygon1_it = _simple_polygon_list.insert(
                 _simple_polygon_list.erase(polygon_it), new Polygon(polyline1));
-            auto polygon0_it = _simple_polygon_list.insert(
+            auto const polygon0_it = _simple_polygon_list.insert(
                 polygon1_it, new Polygon(polyline0));
 
             splitPolygonAtPoint(polygon0_it);

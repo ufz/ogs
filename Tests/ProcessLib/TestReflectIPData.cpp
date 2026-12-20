@@ -377,7 +377,7 @@ public:
         std::random_device ran_dev;
         std::mt19937 ran_gen(ran_dev());
         std::uniform_real_distribution<> ran_dist(1.0, 2.0);
-        auto start_value = [&]() { return ran_dist(ran_gen); };
+        auto const start_value = [&]() { return ran_dist(ran_gen); };
 
         ReferenceData<dim> ref;
 
@@ -588,10 +588,10 @@ TYPED_TEST(ProcessLib_ReflectIPData, ReadTest)
 
     // checks //////////////////////////////////////////////////////////////////
 
-    auto check = [&map_name_to_num_comp_and_function, &loc_asm](
-                     std::string const& name,
-                     unsigned const num_comp_expected,
-                     std::vector<double> const& values_expected)
+    auto const check = [&map_name_to_num_comp_and_function, &loc_asm](
+                           std::string const& name,
+                           unsigned const num_comp_expected,
+                           std::vector<double> const& values_expected)
     {
         auto const it = map_name_to_num_comp_and_function.find(name);
 
@@ -642,9 +642,9 @@ TYPED_TEST(ProcessLib_ReflectIPData, WriteTest)
 
     // checks //////////////////////////////////////////////////////////////////
 
-    auto check = [&map_name_to_num_comp_and_function, &loc_asm](
-                     std::string const& name, unsigned const num_comp,
-                     std::vector<double> const& values_plain)
+    auto const check = [&map_name_to_num_comp_and_function, &loc_asm](
+                           std::string const& name, unsigned const num_comp,
+                           std::vector<double> const& values_plain)
     {
         auto const it = map_name_to_num_comp_and_function.find(name);
 
@@ -770,9 +770,9 @@ TYPED_TEST(ProcessLib_ReflectIPData, IPWriterTest)
 
     // checks //////////////////////////////////////////////////////////////////
 
-    auto check = [&mesh](std::string const& name,
-                         unsigned const num_comp,
-                         std::vector<double> const& values_expected)
+    auto const check = [&mesh](std::string const& name,
+                               unsigned const num_comp,
+                               std::vector<double> const& values_expected)
     {
         auto const& props = mesh->getProperties();
 
@@ -832,9 +832,9 @@ TYPED_TEST(ProcessLib_ReflectIPData, CellAverageTest)
 
     // checks //////////////////////////////////////////////////////////////////
 
-    auto check = [&mesh](std::string const& name,
-                         unsigned const num_comp_expected,
-                         std::vector<double> const& ip_data)
+    auto const check = [&mesh](std::string const& name,
+                               unsigned const num_comp_expected,
+                               std::vector<double> const& ip_data)
     {
         ASSERT_EQ(num_int_pts * num_comp_expected, ip_data.size());
 

@@ -84,7 +84,7 @@ void HeatTransportBHELocalAssemblerSoil<ShapeFunction>::assemble(
 
     for (unsigned ip = 0; ip < n_integration_points; ip++)
     {
-        auto& ip_data = _ip_data[ip];
+        auto const& ip_data = _ip_data[ip];
         auto const& N = ip_data.N;
         auto const& dNdx = ip_data.dNdx;
         auto const& w = ip_data.integration_weight;
@@ -203,10 +203,10 @@ void HeatTransportBHELocalAssemblerSoil<ShapeFunction>::assembleWithJacobian(
     assert(local_x.size() == ShapeFunction::NPOINTS);
     auto const local_matrix_size = local_x.size();
     // initialize x and x_prev
-    auto x =
+    auto const x =
         Eigen::Map<NodalVectorType const>(local_x.data(), local_matrix_size);
-    auto x_prev = Eigen::Map<NodalVectorType const>(local_x_prev.data(),
-                                                    local_matrix_size);
+    auto const x_prev = Eigen::Map<NodalVectorType const>(local_x_prev.data(),
+                                                          local_matrix_size);
     // initialize local_Jac and local_rhs
     auto local_Jac = MathLib::createZeroedMatrix<NodalMatrixType>(
         local_Jac_data, local_matrix_size, local_matrix_size);

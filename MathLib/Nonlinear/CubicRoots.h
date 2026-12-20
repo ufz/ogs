@@ -38,7 +38,7 @@ public:
 
         double last_valid = std::numeric_limits<double>::quiet_NaN();
 
-        for (auto root : roots)
+        for (auto const root : roots)
         {
             if (std::isnan(root))
             {

@@ -265,14 +265,14 @@ void EmbeddedAnchor<GlobalDim>::integrate(const double /*t*/,
             anchor_element, nodes_per_element, shape_matrices, global_indices,
             local_x, x, pos);
 
-        auto node_coords = [anchor_element](int const i)
+        auto const node_coords = [anchor_element](int const i)
         { return anchor_element->getNode(i)->asEigenVector3d(); };
         GlobalDimVector const l_original =
             (node_coords(1) - node_coords(0)).template head<GlobalDim>();
         double const l_original_norm = l_original.norm();
 
         // Displacement in the two nodes.
-        auto u = [&local_x](int const i)
+        auto const u = [&local_x](int const i)
         { return local_x(nodeLocalIndices<GlobalDim>(i)); };
         GlobalDimVector const l = l_original + u(1) - u(0);
 

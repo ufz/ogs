@@ -226,7 +226,8 @@ TEST(BaseLib, ContainerToolsNoUpCast)
 
     {
         // Dog -> Dog
-        auto f = [](PRACView<Dog> const& dogs_) { assertDogsNames(dogs_); };
+        auto const f = [](PRACView<Dog> const& dogs_)
+        { assertDogsNames(dogs_); };
 
         // pass mutable vector
         f(dogs);
@@ -240,7 +241,7 @@ TEST(BaseLib, ContainerToolsNoUpCast)
 
     {
         // Dog -> const Dog
-        auto f = [](PRACView<const Dog> const& dogs_)
+        auto const f = [](PRACView<const Dog> const& dogs_)
         { assertDogsNames(dogs_); };
 
         // pass mutable vector
@@ -258,7 +259,7 @@ TEST(BaseLib, ContainerToolsUpCast)
 
     {
         // Dog -> Animal
-        auto f = [](PRACView<Animal> const& animals_)
+        auto const f = [](PRACView<Animal> const& animals_)
         { assertDogsLegs(animals_); };
 
         // pass mutable vector
@@ -273,7 +274,7 @@ TEST(BaseLib, ContainerToolsUpCast)
 
     {
         // Dog -> const Animal
-        auto f = [](PRACView<const Animal> const& animals_)
+        auto const f = [](PRACView<const Animal> const& animals_)
         { assertDogsLegs(animals_); };
 
         // pass mutable vector
@@ -293,7 +294,8 @@ TEST(BaseLib, ContainerToolsUniquePtrNoUpCast)
 
     {
         // Pet -> Pet
-        auto f = [](PRACView<Pet> const& pets_) { assertPetsNames(pets_); };
+        auto const f = [](PRACView<Pet> const& pets_)
+        { assertPetsNames(pets_); };
 
         // pass mutable vector
         f(pets);
@@ -305,7 +307,7 @@ TEST(BaseLib, ContainerToolsUniquePtrNoUpCast)
 
     {
         // Pet -> const Pet
-        auto f = [](PRACView<const Pet> const& pets_)
+        auto const f = [](PRACView<const Pet> const& pets_)
         { assertPetsNames(pets_); };
 
         // pass mutable vector
@@ -325,7 +327,7 @@ TEST(BaseLib, ContainerToolsUniquePtrUpCast)
 
     {
         // Pet -> Animal
-        auto f = [](PRACView<Animal> const& animals_)
+        auto const f = [](PRACView<Animal> const& animals_)
         { assertPetsLegs(animals_); };
 
         // pass mutable vector
@@ -338,7 +340,7 @@ TEST(BaseLib, ContainerToolsUniquePtrUpCast)
 
     {
         // Pet -> const Animal
-        auto f = [](PRACView<const Animal> const& animals_)
+        auto const f = [](PRACView<const Animal> const& animals_)
         { assertPetsLegs(animals_); };
 
         // pass mutable vector
@@ -358,7 +360,7 @@ TEST(BaseLib, ContainerToolsUniquePtrConstNoUpCast)
 
     {
         // const Pet -> const Pet
-        auto f = [](PRACView<const Pet> const& pets_)
+        auto const f = [](PRACView<const Pet> const& pets_)
         { assertPetsNames(pets_); };
 
         // pass mutable vector
@@ -378,7 +380,7 @@ TEST(BaseLib, ContainerToolsUniquePtrConstUpCast)
 
     {
         // const Pet -> const Animal
-        auto f = [](PRACView<const Animal> const& animals_)
+        auto const f = [](PRACView<const Animal> const& animals_)
         { assertPetsLegs(animals_); };
 
         // pass mutable vector
@@ -398,11 +400,11 @@ TEST(BaseLib, ContainerToolsRangeFor)
         pets.push_back(std::make_unique<Dog>());
 
         // Pet -> Animal
-        auto f = [](PRACView<Animal> const& animals_)
+        auto const f = [](PRACView<Animal> const& animals_)
         {
             ASSERT_EQ(2, animals_.size());
 
-            for (auto& animal : animals_)
+            for (auto const& animal : animals_)
             {
                 EXPECT_LE(2, animal.legs());
                 EXPECT_GE(4, animal.legs());
@@ -421,7 +423,7 @@ TEST(BaseLib, ContainerToolsRangeFor)
         std::vector<Dog> dogs{{}, {}};
 
         // Dog -> const Animal
-        auto f = [](PRACView<const Animal> const& animals_)
+        auto const f = [](PRACView<const Animal> const& animals_)
         {
             ASSERT_EQ(2, animals_.size());
 
@@ -474,7 +476,7 @@ TEST(BaseLib, ContainerToolsModify)
         std::vector<Dog> dogs{{}, {}};
 
         // Pet -> Animal
-        auto f = [](PRACView<Animal> const& animals_)
+        auto const f = [](PRACView<Animal> const& animals_)
         {
             ASSERT_EQ(2, animals_.size());
 
@@ -488,7 +490,7 @@ TEST(BaseLib, ContainerToolsModify)
         // pass mutable vector
         f(dogs);
 
-        for (auto& dog : dogs)
+        for (auto const& dog : dogs)
         {
             EXPECT_EQ("red", dog.color);
         }
@@ -499,7 +501,7 @@ TEST(BaseLib, ContainerToolsModify)
         std::vector<Dog> dogs{{}, {}};
 
         // Pet -> Animal
-        auto f = [](PRACView<Animal> const& animals_)
+        auto const f = [](PRACView<Animal> const& animals_)
         {
             ASSERT_EQ(2, animals_.size());
 
@@ -526,7 +528,7 @@ TEST(BaseLib, ContainerToolsUniquePtrModify)
         pets[1] = std::make_shared<Dog>();
 
         // Pet -> Animal
-        auto f = [](PRACView<Animal> const& animals_)
+        auto const f = [](PRACView<Animal> const& animals_)
         {
             ASSERT_EQ(2, animals_.size());
 
@@ -540,7 +542,7 @@ TEST(BaseLib, ContainerToolsUniquePtrModify)
         // pass mutable vector
         f(pets);
 
-        for (auto& pet : pets)
+        for (auto const& pet : pets)
         {
             EXPECT_EQ("red", pet->color);
             pet->color = "blue";
@@ -551,7 +553,7 @@ TEST(BaseLib, ContainerToolsUniquePtrModify)
         auto const& pets_const = pets;
         f(pets_const);
 
-        for (auto& pet : pets)
+        for (auto const& pet : pets)
         {
             EXPECT_EQ("red", pet->color);
         }
@@ -564,7 +566,7 @@ TEST(BaseLib, ContainerToolsUniquePtrModify)
         pets.push_back(std::make_unique<Dog>());
 
         // Pet -> Animal
-        auto f = [](PRACView<Animal> const& animals_)
+        auto const f = [](PRACView<Animal> const& animals_)
         {
             ASSERT_EQ(2, animals_.size());
 

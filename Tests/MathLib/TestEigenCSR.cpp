@@ -54,7 +54,7 @@ TEST(MathLibEigen, Eigen2CSR)
     {
         for (int col = -1; col <= 1; ++col)
         {
-            int cidx = row + col;
+            int const cidx = row + col;
             if (cidx < 0 || cidx >= ncols)
             {
                 continue;
@@ -72,7 +72,7 @@ TEST(MathLibEigen, Eigen2CSR)
     {
         for (int col = -1; col <= 1; ++col)
         {
-            int cidx = row + col;
+            int const cidx = row + col;
             if (cidx < 0 || cidx >= ncols)
             {
                 continue;
@@ -93,9 +93,9 @@ TEST(MathLibEigen, Eigen2CSR)
     ASSERT_EQ(nnz, values.size());
     ASSERT_EQ(nnz, ja.size());
 
-    int* ptr = mat.outerIndexPtr();
-    int* col = mat.innerIndexPtr();
-    double* data = mat.valuePtr();
+    int const* ptr = mat.outerIndexPtr();
+    int const* col = mat.innerIndexPtr();
+    double const* data = mat.valuePtr();
 
     for (int r = 0; r < nrows; ++r)
     {

@@ -114,7 +114,7 @@ TH2MLocalAssembler<ShapeFunctionDisplacement, ShapeFunctionPressure,
 
     auto const& medium =
         *this->process_data_.media_map.getMedium(this->element_.getID());
-    ConstitutiveRelations::MediaData media_data{medium};
+    ConstitutiveRelations::MediaData const media_data{medium};
 
     unsigned const n_integration_points =
         this->integration_method_.getNumberOfPoints();
@@ -126,7 +126,7 @@ TH2MLocalAssembler<ShapeFunctionDisplacement, ShapeFunctionPressure,
 
     for (unsigned ip = 0; ip < n_integration_points; ip++)
     {
-        auto& ip_data = _ip_data[ip];
+        auto const& ip_data = _ip_data[ip];
         auto& ip_cv = ip_constitutive_variables[ip];
         auto& ip_cd = ip_constitutive_data[ip];
         auto& ip_out = this->output_data_[ip];
@@ -545,7 +545,7 @@ TH2MLocalAssembler<ShapeFunctionDisplacement, ShapeFunctionPressure,
 
     auto const& medium =
         *this->process_data_.media_map.getMedium(this->element_.getID());
-    ConstitutiveRelations::MediaData media_data{medium};
+    ConstitutiveRelations::MediaData const media_data{medium};
 
     unsigned const n_integration_points =
         this->integration_method_.getNumberOfPoints();
@@ -876,7 +876,7 @@ void TH2MLocalAssembler<ShapeFunctionDisplacement, ShapeFunctionPressure,
     {
         MPL::VariableArray vars;
 
-        auto& ip_data = _ip_data[ip];
+        auto const& ip_data = _ip_data[ip];
         auto& ip_out = this->output_data_[ip];
         auto& prev_state = this->prev_states_[ip];
         auto const& Np = ip_data.N_p;
@@ -1088,11 +1088,11 @@ void TH2MLocalAssembler<
 
     for (unsigned int_point = 0; int_point < n_integration_points; int_point++)
     {
-        auto& ip = _ip_data[int_point];
+        auto const& ip = _ip_data[int_point];
         auto& ip_cv = ip_constitutive_variables[int_point];
         auto& ip_cd = ip_constitutive_data[int_point];
 
-        auto& current_state = this->current_states_[int_point];
+        auto const& current_state = this->current_states_[int_point];
         auto const& prev_state = this->prev_states_[int_point];
 
         auto const& Np = ip.N_p;
@@ -1396,11 +1396,11 @@ void TH2MLocalAssembler<ShapeFunctionDisplacement, ShapeFunctionPressure,
 
     for (unsigned int_point = 0; int_point < n_integration_points; int_point++)
     {
-        auto& ip = _ip_data[int_point];
+        auto const& ip = _ip_data[int_point];
         auto& ip_cd = ip_constitutive_data[int_point];
         auto& ip_dd = ip_d_data[int_point];
         auto& ip_cv = ip_constitutive_variables[int_point];
-        auto& current_state = this->current_states_[int_point];
+        auto const& current_state = this->current_states_[int_point];
         auto& prev_state = this->prev_states_[int_point];
 
         auto const& Np = ip.N_p;

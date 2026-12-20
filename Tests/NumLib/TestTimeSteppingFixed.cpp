@@ -116,10 +116,10 @@ TEST_F(NumLibTimeSteppingFixed_TimeSteps, DtVectorGreaterThanSum)
 
 TEST(NumLibTimeSteppingFixed_FixedOutputTimes, incorporateFixedTimesForOutput_2)
 {
-    NumLib::Time t_initial{1e-10};
+    NumLib::Time const t_initial{1e-10};
     std::vector<double> dts{};
     dts.insert(dts.end(), 10, 1e-1);
-    std::vector<double> fixed_times_for_output{{0.5, 1}};
+    std::vector<double> const fixed_times_for_output{{0.5, 1}};
 
     auto const expected_time =
         std::accumulate(dts.begin(), dts.end(), NumLib::Time(0.0));
@@ -150,7 +150,7 @@ TEST(NumLibTimeSteppingFixed_FixedOutputTimes, incorporateFixedTimesForOutput_2)
 // unit test related to ThermoRichardsMechanics/LiakopoulosHM/liakopoulos.prj
 TEST(NumLibTimeSteppingFixed_FixedOutputTimes, incorporateFixedTimesForOutput_3)
 {
-    NumLib::Time t_initial{0.0};
+    NumLib::Time const t_initial{0.0};
     std::vector<double> dts{};
 
     // <pair> <repeat>10</repeat> <delta_t>1</delta_t> </pair>
@@ -166,9 +166,9 @@ TEST(NumLibTimeSteppingFixed_FixedOutputTimes, incorporateFixedTimesForOutput_3)
     // <pair> <repeat>7</repeat> <delta_t>600</delta_t> </pair>
     dts.insert(dts.end(), 7, 600);
 
-    std::vector<double> fixed_times_for_output{{0.06, 60., 120., 300.0, 600.0,
-                                                1200.0, 2400.0, 4800.0, 6000.0,
-                                                7200.0}};
+    std::vector<double> const fixed_times_for_output{{0.06, 60., 120., 300.0,
+                                                      600.0, 1200.0, 2400.0,
+                                                      4800.0, 6000.0, 7200.0}};
 
     auto const expected_time =
         std::accumulate(dts.begin(), dts.end(), NumLib::Time(0.0));
@@ -216,7 +216,7 @@ TEST(NumLibTimeSteppingFixed_FixedOutputTimes, incorporateFixedTimesForOutput_3)
 // ogs-ThermoMechanics_CreepBGRa_Verification_m2_3Dload_m2_3Dload
 TEST(NumLibTimeSteppingFixed_FixedOutputTimes, incorporateFixedTimesForOutput_4)
 {
-    NumLib::Time t_initial{0.0};
+    NumLib::Time const t_initial{0.0};
     std::vector<double> dts{t_initial()};
 
     // <pair> <repeat>1</repeat> <delta_t>1e-10</delta_t> </pair>
@@ -228,7 +228,7 @@ TEST(NumLibTimeSteppingFixed_FixedOutputTimes, incorporateFixedTimesForOutput_4)
     // <pair> <repeat>100</repeat> <delta_t>0.01</delta_t> </pair>
     dts.insert(dts.end(), 100, 1e-2);
 
-    std::vector<double> fixed_times_for_output{{0.5, 1.}};
+    std::vector<double> const fixed_times_for_output{{0.5, 1.}};
 
     auto const expected_end_time =
         std::accumulate(dts.begin(), dts.end(), t_initial);
@@ -243,9 +243,9 @@ TEST(NumLibTimeSteppingFixed_FixedOutputTimes, incorporateFixedTimesForOutput_4)
 
 TEST(NumLibTimeSteppingFixed_FixedOutputTimes, incorporateFixedTimesForOutput)
 {
-    NumLib::Time t_initial{1.0};
+    NumLib::Time const t_initial{1.0};
     std::vector<double> dts{{10, 10, 10}};
-    std::vector<double> fixed_times_for_output{{9, 12, 28}};
+    std::vector<double> const fixed_times_for_output{{9, 12, 28}};
 
     auto const expected_time =
         std::accumulate(dts.begin(), dts.end(), NumLib::Time(0.0));
@@ -266,9 +266,9 @@ TEST(NumLibTimeSteppingFixed_FixedOutputTimes, incorporateFixedTimesForOutput)
 TEST(NumLibTimeSteppingFixed_FixedOutputTimes,
      incorporateFixedTimesForOutput_Matching)
 {
-    NumLib::Time t_initial{1.0};
+    NumLib::Time const t_initial{1.0};
     std::vector<double> timesteps{{10, 10, 10}};
-    std::vector<double> fixed_times_for_output{{9, 11, 31}};
+    std::vector<double> const fixed_times_for_output{{9, 11, 31}};
 
     auto const expected_time =
         std::accumulate(timesteps.begin(), timesteps.end(), NumLib::Time(0.0));
@@ -285,9 +285,9 @@ TEST(NumLibTimeSteppingFixed_FixedOutputTimes,
 TEST(NumLibTimeSteppingFixed_FixedOutputTimes,
      OutputTimeBeforeSimulationStartTime)
 {
-    NumLib::Time t_initial{10.0};
+    NumLib::Time const t_initial{10.0};
     std::vector<double> timesteps{{10, 10, 10}};
-    std::vector<double> fixed_times_for_output{{9, 12, 28}};
+    std::vector<double> const fixed_times_for_output{{9, 12, 28}};
 
     auto const expected_time =
         std::accumulate(timesteps.begin(), timesteps.end(), t_initial);
@@ -307,7 +307,7 @@ TEST(NumLibTimeSteppingFixed_FixedOutputTimes, OutputTimeAfterSimulationEndTime)
 {
     NumLib::Time const t_initial{1.0};
     std::vector<double> timesteps{{10, 10, 10}};
-    std::vector<double> fixed_times_for_output{{9, 12, 28, 33}};
+    std::vector<double> const fixed_times_for_output{{9, 12, 28, 33}};
 
     auto const expected_time =
         std::accumulate(timesteps.begin(), timesteps.end(), t_initial);

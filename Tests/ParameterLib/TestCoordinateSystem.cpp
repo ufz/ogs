@@ -26,8 +26,9 @@ std::optional<ParameterLib::CoordinateSystem> createCoordinateSystem(
     std::vector<std::unique_ptr<ParameterLib::ParameterBase>> const& parameters)
 {
     auto ptree = Tests::readXml(xml.c_str());
-    BaseLib::ConfigTree conf(std::move(ptree), "", BaseLib::ConfigTree::onerror,
-                             BaseLib::ConfigTree::onwarning);
+    BaseLib::ConfigTree const conf(std::move(ptree), "",
+                                   BaseLib::ConfigTree::onerror,
+                                   BaseLib::ConfigTree::onwarning);
     auto const& config =
         conf.getConfigSubtreeOptional("local_coordinate_system");
 
@@ -78,7 +79,7 @@ void CoordinateSystemWithImplicitBase::test<2>(
     auto const coordinate_system =
         *(Tests::createCoordinateSystem(xml, parameters));
 
-    ParameterLib::SpatialPosition pos;
+    ParameterLib::SpatialPosition const pos;
 
     // Check CoordinateSystem::transformation<2>
     auto const transform_matrix = coordinate_system.transformation<2>(pos);
@@ -112,7 +113,7 @@ void CoordinateSystemWithImplicitBase::test<3>(
     auto const coordinate_system =
         *(Tests::createCoordinateSystem(xml, parameters));
 
-    ParameterLib::SpatialPosition pos;
+    ParameterLib::SpatialPosition const pos;
     auto const transform_matrix = coordinate_system.transformation<3>(pos);
 
     double const tol = 10.0 * std::numeric_limits<double>::epsilon();
@@ -176,10 +177,10 @@ TEST(CoordinateSystem, test2D)
     std::vector<std::unique_ptr<ParameterLib::ParameterBase>> parameters;
 
     double const alpha = 0.2;
-    std::vector<double> e0{std::cos(alpha), std::sin(alpha)};
+    std::vector<double> const e0{std::cos(alpha), std::sin(alpha)};
     parameters.emplace_back(
         std::make_unique<ParameterLib::ConstantParameter<double>>("e0", e0));
-    std::vector<double> e1{-std::sin(alpha), std::cos(alpha)};
+    std::vector<double> const e1{-std::sin(alpha), std::cos(alpha)};
     parameters.emplace_back(
         std::make_unique<ParameterLib::ConstantParameter<double>>("e1", e1));
 
@@ -191,7 +192,7 @@ TEST(CoordinateSystem, test2D)
     auto const coordinate_system =
         *(Tests::createCoordinateSystem(xml, parameters));
 
-    ParameterLib::SpatialPosition pos;
+    ParameterLib::SpatialPosition const pos;
     auto const transform_matrix = coordinate_system.transformation<2>(pos);
 
     ASSERT_NEAR((transform_matrix.transpose() * transform_matrix -
@@ -207,13 +208,13 @@ TEST(CoordinateSystem, test3D)
 {
     std::vector<std::unique_ptr<ParameterLib::ParameterBase>> parameters;
 
-    std::vector<double> e0{0.8191520442889918, 0.0, 0.573576436351046};
+    std::vector<double> const e0{0.8191520442889918, 0.0, 0.573576436351046};
     parameters.emplace_back(
         std::make_unique<ParameterLib::ConstantParameter<double>>("e0", e0));
-    std::vector<double> e1{0.0, 1.0, 0.0};
+    std::vector<double> const e1{0.0, 1.0, 0.0};
     parameters.emplace_back(
         std::make_unique<ParameterLib::ConstantParameter<double>>("e1", e1));
-    std::vector<double> e2{-0.573576436351046, 0.0, 0.8191520442889918};
+    std::vector<double> const e2{-0.573576436351046, 0.0, 0.8191520442889918};
     parameters.emplace_back(
         std::make_unique<ParameterLib::ConstantParameter<double>>("e2", e2));
 
@@ -226,7 +227,7 @@ TEST(CoordinateSystem, test3D)
     auto const coordinate_system =
         *(Tests::createCoordinateSystem(xml, parameters));
 
-    ParameterLib::SpatialPosition pos;
+    ParameterLib::SpatialPosition const pos;
     auto const transform_matrix = coordinate_system.transformation<3>(pos);
 
     ASSERT_NEAR((transform_matrix.transpose() * transform_matrix -
@@ -274,7 +275,7 @@ TEST(CoordinateSystem, testWrongBase0ComponentNumberException)
 {
     std::vector<std::unique_ptr<ParameterLib::ParameterBase>> parameters;
 
-    std::vector<double> e0{1.0, 0.0, 0.0, 0.0};
+    std::vector<double> const e0{1.0, 0.0, 0.0, 0.0};
     parameters.emplace_back(
         std::make_unique<ParameterLib::ConstantParameter<double>>("e0", e0));
 
@@ -296,10 +297,10 @@ TEST(CoordinateSystem, test2DBase2Exception)
 {
     std::vector<std::unique_ptr<ParameterLib::ParameterBase>> parameters;
 
-    std::vector<double> e0{1.0, 0.0};
+    std::vector<double> const e0{1.0, 0.0};
     parameters.emplace_back(
         std::make_unique<ParameterLib::ConstantParameter<double>>("e0", e0));
-    std::vector<double> e1{0.0, 1.0};
+    std::vector<double> const e1{0.0, 1.0};
     parameters.emplace_back(
         std::make_unique<ParameterLib::ConstantParameter<double>>("e1", e1));
 
@@ -331,10 +332,10 @@ TEST(CoordinateSystem, test2DWrongComponentNumberException)
 {
     std::vector<std::unique_ptr<ParameterLib::ParameterBase>> parameters;
 
-    std::vector<double> e0{1.0, 0.0};
+    std::vector<double> const e0{1.0, 0.0};
     parameters.emplace_back(
         std::make_unique<ParameterLib::ConstantParameter<double>>("e0", e0));
-    std::vector<double> e1{0.0, 1.0, 0.0};
+    std::vector<double> const e1{0.0, 1.0, 0.0};
     parameters.emplace_back(
         std::make_unique<ParameterLib::ConstantParameter<double>>("e1", e1));
 
@@ -365,18 +366,18 @@ TEST(CoordinateSystem, test2DWrongComponentNumberException)
 
 TEST(CoordinateSystem, test3DWrongComponentNumberException)
 {
-    std::vector<double> e0{1.0, 0.0, 0.0};
+    std::vector<double> const e0{1.0, 0.0, 0.0};
     {  // Wrong component number in base 1
         std::vector<std::unique_ptr<ParameterLib::ParameterBase>> parameters;
 
         parameters.emplace_back(
             std::make_unique<ParameterLib::ConstantParameter<double>>("e0",
                                                                       e0));
-        std::vector<double> e1{0.0, 1.0};
+        std::vector<double> const e1{0.0, 1.0};
         parameters.emplace_back(
             std::make_unique<ParameterLib::ConstantParameter<double>>("e1",
                                                                       e1));
-        std::vector<double> e2{0.0, 1.0, 1.0};
+        std::vector<double> const e2{0.0, 1.0, 1.0};
         parameters.emplace_back(
             std::make_unique<ParameterLib::ConstantParameter<double>>("e2",
                                                                       e2));
@@ -401,11 +402,11 @@ TEST(CoordinateSystem, test3DWrongComponentNumberException)
             std::make_unique<ParameterLib::ConstantParameter<double>>("e0",
                                                                       e0));
 
-        std::vector<double> e1{0.0, 1.0, 0.0};
+        std::vector<double> const e1{0.0, 1.0, 0.0};
         parameters.emplace_back(
             std::make_unique<ParameterLib::ConstantParameter<double>>("e1",
                                                                       e1));
-        std::vector<double> e2{0.0, 1.0};
+        std::vector<double> const e2{0.0, 1.0};
         parameters.emplace_back(
             std::make_unique<ParameterLib::ConstantParameter<double>>("e2",
                                                                       e2));
@@ -442,7 +443,8 @@ TEST(CoordinateSystem, test3DWrongComponentNumberException)
 TEST(CoordinateSystem, test2DWrongImplicitBaseException)
 {
     {  // Two bases are implicit
-        std::vector<std::unique_ptr<ParameterLib::ParameterBase>> parameters;
+        std::vector<std::unique_ptr<ParameterLib::ParameterBase>> const
+            parameters;
 
         std::string const xml =
             "<local_coordinate_system>"
@@ -462,7 +464,7 @@ TEST(CoordinateSystem, test2DWrongImplicitBaseException)
 
         std::vector<std::unique_ptr<ParameterLib::ParameterBase>> parameters;
 
-        std::vector<double> e0{1.0, 0.0};
+        std::vector<double> const e0{1.0, 0.0};
         parameters.emplace_back(
             std::make_unique<ParameterLib::ConstantParameter<double>>("e0",
                                                                       e0));
@@ -485,11 +487,11 @@ TEST(CoordinateSystem, test3DWrongImplicitBaseException)
 
         std::vector<std::unique_ptr<ParameterLib::ParameterBase>> parameters;
 
-        std::vector<double> e0{1.0, 0.0, 0.0};
+        std::vector<double> const e0{1.0, 0.0, 0.0};
         parameters.emplace_back(
             std::make_unique<ParameterLib::ConstantParameter<double>>("e0",
                                                                       e0));
-        std::vector<double> e1{0.0, 1.0, 0.0};
+        std::vector<double> const e1{0.0, 1.0, 0.0};
         parameters.emplace_back(
             std::make_unique<ParameterLib::ConstantParameter<double>>("e1",
                                                                       e1));
@@ -508,11 +510,11 @@ TEST(CoordinateSystem, test3DWrongImplicitBaseException)
     {
         std::vector<std::unique_ptr<ParameterLib::ParameterBase>> parameters;
 
-        std::vector<double> e0{1.0, 0.0, 0.0};
+        std::vector<double> const e0{1.0, 0.0, 0.0};
         parameters.emplace_back(
             std::make_unique<ParameterLib::ConstantParameter<double>>("e0",
                                                                       e0));
-        std::vector<double> e2{0.0, 0.0, 1.0};
+        std::vector<double> const e2{0.0, 0.0, 1.0};
         parameters.emplace_back(
             std::make_unique<ParameterLib::ConstantParameter<double>>("e2",
                                                                       e2));
@@ -530,7 +532,7 @@ TEST(CoordinateSystem, test3DWrongImplicitBaseException)
     {
         std::vector<std::unique_ptr<ParameterLib::ParameterBase>> parameters;
 
-        std::vector<double> e0{1.0, 0.0, 0.0};
+        std::vector<double> const e0{1.0, 0.0, 0.0};
         parameters.emplace_back(
             std::make_unique<ParameterLib::ConstantParameter<double>>("e0",
                                                                       e0));
@@ -546,7 +548,8 @@ TEST(CoordinateSystem, test3DWrongImplicitBaseException)
 
     // case: i i i
     {  // all bases are implicit
-        std::vector<std::unique_ptr<ParameterLib::ParameterBase>> parameters;
+        std::vector<std::unique_ptr<ParameterLib::ParameterBase>> const
+            parameters;
 
         std::string const xml =
             "<local_coordinate_system>"
@@ -562,7 +565,7 @@ TEST(CoordinateSystem, test3DWrongImplicitBaseException)
     {  // all bases are implicit
         std::vector<std::unique_ptr<ParameterLib::ParameterBase>> parameters;
 
-        std::vector<double> e1{0.0, 1.0, 0.0};
+        std::vector<double> const e1{0.0, 1.0, 0.0};
         parameters.emplace_back(
             std::make_unique<ParameterLib::ConstantParameter<double>>("e1",
                                                                       e1));
@@ -580,11 +583,11 @@ TEST(CoordinateSystem, test3DWrongImplicitBaseException)
     {
         std::vector<std::unique_ptr<ParameterLib::ParameterBase>> parameters;
 
-        std::vector<double> e1{0.0, 1.0, 0.0};
+        std::vector<double> const e1{0.0, 1.0, 0.0};
         parameters.emplace_back(
             std::make_unique<ParameterLib::ConstantParameter<double>>("e1",
                                                                       e1));
-        std::vector<double> e2{0.0, 0.0, 1.0};
+        std::vector<double> const e2{0.0, 0.0, 1.0};
         parameters.emplace_back(
             std::make_unique<ParameterLib::ConstantParameter<double>>("e2",
                                                                       e2));

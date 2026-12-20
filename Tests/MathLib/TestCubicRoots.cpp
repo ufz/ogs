@@ -42,8 +42,8 @@ TEST(MathLibCubicSolver, CubicEquationWithTripleRoot)
 TEST(MathLibCubicSolver, SmallestPositiveRoot)
 {
     MathLib::CubicSolver solver(1.0, 7.0, -12.0, -30.0);
-    auto roots = solver.solve();
-    auto positive_root = solver.smallestPositiveRealRoot();
+    auto const roots = solver.solve();
+    auto const positive_root = solver.smallestPositiveRealRoot();
 
     ASSERT_EQ(roots.size(), 3);  // There should be 3 roots in the result
 
@@ -67,7 +67,7 @@ TEST(MathLibCubicSolver, CubicEquationWithComplexRoots)
 // exception
 TEST(MathLibCubicSolver, DegenerateCase)
 {
-    EXPECT_THROW(MathLib::CubicSolver solver(0.0, -6.0, 11.0, -6.0),
+    EXPECT_THROW(MathLib::CubicSolver const solver(0.0, -6.0, 11.0, -6.0),
                  std::runtime_error);
 }
 
@@ -95,7 +95,7 @@ void performCubicSolverTest(
 
         // Instantiate the solver
         MathLib::CubicSolver solver(a, b, c, d);
-        auto roots = solver.solve();
+        auto const roots = solver.solve();
 
         // There should always be 3 roots (even if some are repeated)
         ASSERT_EQ(roots.size(), 3);
@@ -119,7 +119,7 @@ void performCubicSolverTest(
 TEST(MathLibCubicSolver, DefinedCubicEquations)
 {
     // Define a vector of tuples representing sets of desired roots (r1, r2, r3)
-    std::vector<std::tuple<double, double, double>> defined_root_sets = {
+    std::vector<std::tuple<double, double, double>> const defined_root_sets = {
         {1.0, 2.0, 3.0},     // Example 1: Three distinct roots
         {1.0, 1.0, 2.0},     // Example 2: One double root and one single root
         {1.0, 1.0, 1.0},     // Example 3: Triple root
@@ -149,9 +149,9 @@ TEST(MathLibCubicSolver, RandomCubicEquations)
     // Generate 100k sets of random roots
     for (int i = 0; i < 100000; ++i)
     {
-        double r1 = dis(gen);
-        double r2 = dis(gen);
-        double r3 = dis(gen);
+        double const r1 = dis(gen);
+        double const r2 = dis(gen);
+        double const r3 = dis(gen);
 
         // Sort the roots in ascending order
         std::array<double, 3> roots = {r1, r2, r3};

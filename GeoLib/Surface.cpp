@@ -105,7 +105,8 @@ bool operator==(Surface const& lhs, Surface const& rhs)
     return &lhs == &rhs;
 }
 
-void resetPointIDs(Surface& surface, std::vector<std::size_t> const& mapping)
+void resetPointIDs(Surface const& surface,
+                   std::vector<std::size_t> const& mapping)
 {
     if (surface.getPointVec()->size() != mapping.size())
     {

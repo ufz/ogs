@@ -20,7 +20,7 @@ namespace MeshLib
 std::unique_ptr<MeshLib::Mesh> createMeshFromElementSelection(
     std::string mesh_name, std::vector<MeshLib::Element*> const& elements)
 {
-    auto ids_vector = views::ids | ranges::to<std::vector>();
+    auto const ids_vector = views::ids | ranges::to<std::vector>();
 
     DBUG("Found {:d} elements in the mesh", elements.size());
 

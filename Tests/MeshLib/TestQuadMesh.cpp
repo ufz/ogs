@@ -205,12 +205,12 @@ TEST_F(MeshLibQuadMesh, ElementNeighbors)
                                 std::size_t const j,
                                 std::pair<Indices, Indices> const& neighbors)
     {
-        for (auto i_neighbor : neighbors.first)
+        for (auto const i_neighbor : neighbors.first)
         {
             ASSERT_TRUE(areNeighbors(e, getElement(i_neighbor, j)));
         }
 
-        for (auto j_neighbor : neighbors.second)
+        for (auto const j_neighbor : neighbors.second)
         {
             ASSERT_TRUE(areNeighbors(e, getElement(i, j_neighbor)));
         }

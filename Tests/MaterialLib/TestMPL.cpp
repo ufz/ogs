@@ -19,11 +19,12 @@ std::unique_ptr<MPL::Medium> createTestMaterial(
     ParameterLib::CoordinateSystem const* const local_coordinate_system)
 {
     auto ptree = Tests::readXml(xml.c_str());
-    BaseLib::ConfigTree conf(std::move(ptree), "", BaseLib::ConfigTree::onerror,
-                             BaseLib::ConfigTree::onwarning);
+    BaseLib::ConfigTree const conf(std::move(ptree), "",
+                                   BaseLib::ConfigTree::onerror,
+                                   BaseLib::ConfigTree::onwarning);
     auto const& config = conf.getConfigSubtree("medium");
     std::vector<std::unique_ptr<ParameterLib::ParameterBase>> parameters;
-    std::map<std::string, std::unique_ptr<MathLib::Curve>> curves;
+    std::map<std::string, std::unique_ptr<MathLib::Curve>> const curves;
 
     return MPL::createMedium(0 /*material id*/, geometry_dimension, config,
                              parameters, local_coordinate_system, curves);
@@ -36,8 +37,9 @@ std::unique_ptr<MaterialPropertyLib::Property> createTestProperty(
         createProperty)
 {
     auto ptree = Tests::readXml(xml);
-    BaseLib::ConfigTree conf(std::move(ptree), "", BaseLib::ConfigTree::onerror,
-                             BaseLib::ConfigTree::onwarning);
+    BaseLib::ConfigTree const conf(std::move(ptree), "",
+                                   BaseLib::ConfigTree::onerror,
+                                   BaseLib::ConfigTree::onwarning);
     auto const& sub_config = conf.getConfigSubtree("property");
     // Parsing the property name:
     auto const property_name =

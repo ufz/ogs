@@ -131,14 +131,14 @@ static double getLastNumberFromList(const std::list<std::string>& str_list)
 
 void PetrelInterface::readPetrelWellTrace(std::istream& in)
 {
-    std::string line = readLine(in);
+    std::string const line = readLine(in);
 
     if (line.find("# WELL TRACE FROM PETREL") == std::string::npos)
     {
         return;
     }
 
-    auto printInfo = [](auto const& list, std::string_view const message)
+    auto const printInfo = [](auto const& list, std::string_view const message)
     { printListInfo(list, "readPetrelWellTrace", message); };
 
     {

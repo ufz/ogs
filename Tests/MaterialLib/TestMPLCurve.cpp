@@ -40,7 +40,7 @@ TEST(MaterialPropertyLib, CurveTime)
         std::vector<double>({300, 500})                             // values
     };
 
-    MaterialPropertyLib::VariableArray variable_array;
+    MaterialPropertyLib::VariableArray const variable_array;
     MaterialPropertyLib::Property const& curve_property =
         MaterialPropertyLib::Curve{"test_curve", "t", curves};
     ParameterLib::SpatialPosition const pos;
@@ -65,14 +65,14 @@ TEST(MaterialPropertyLib, CurvePos)
         std::vector<double>({300, 500})                             // values
     };
 
-    MaterialPropertyLib::VariableArray variable_array;
+    MaterialPropertyLib::VariableArray const variable_array;
     MaterialPropertyLib::Property const& curve_property_x =
         MaterialPropertyLib::Curve{"test_curve", "x", curves};
     MaterialPropertyLib::Property const& curve_property_y =
         MaterialPropertyLib::Curve{"test_curve", "y", curves};
     MaterialPropertyLib::Property const& curve_property_z =
         MaterialPropertyLib::Curve{"test_curve", "z", curves};
-    std::array<double, 3> coords = {50, 25, 75};
+    std::array<double, 3> const coords = {50, 25, 75};
     ParameterLib::SpatialPosition const pos =
         ParameterLib::SpatialPosition{{0}, {0}, MathLib::Point3d{coords}};
     double const time = std::numeric_limits<double>::quiet_NaN();

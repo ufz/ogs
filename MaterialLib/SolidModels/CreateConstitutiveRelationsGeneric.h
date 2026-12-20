@@ -33,10 +33,10 @@ createConstitutiveRelationsGeneric(
     for (auto const& constitutive_relation_config :
          constitutive_relation_configs)
     {
-        auto create = [&create_constitutive_relation,
-                       &parameters,
-                       &local_coordinate_system,
-                       &constitutive_relation_config](int const /*id*/)
+        auto const create = [&create_constitutive_relation,
+                             &parameters,
+                             &local_coordinate_system,
+                             &constitutive_relation_config](int const /*id*/)
         {
             return create_constitutive_relation(parameters,
                                                 local_coordinate_system,

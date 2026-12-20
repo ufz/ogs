@@ -89,7 +89,7 @@ void PythonBoundaryCondition::getEssentialBCValues(
     const double t, GlobalVector const& x,
     NumLib::IndexValueVector<GlobalIndexType>& bc_values) const
 {
-    FlushStdoutGuard guard(_flush_stdout);
+    FlushStdoutGuard const guard(_flush_stdout);
     (void)guard;
 
     auto const& boundary_mesh = _bc_data.bc_or_st_mesh;
@@ -240,7 +240,7 @@ void PythonBoundaryCondition::applyNaturalBC(
     const double t, std::vector<GlobalVector*> const& x, int const process_id,
     GlobalMatrix* K, GlobalVector& b, GlobalMatrix* Jac)
 {
-    FlushStdoutGuard guard(_flush_stdout);
+    FlushStdoutGuard const guard(_flush_stdout);
 
     try
     {
@@ -284,7 +284,7 @@ std::unique_ptr<PythonBoundaryCondition> createPythonBoundaryCondition(
         all_process_variables_for_this_process)
 {
     // Evaluate Python code in scope of main module
-    pybind11::object scope =
+    pybind11::object const scope =
         pybind11::module::import("__main__").attr("__dict__");
 
     if (!scope.contains(config.bc_object))

@@ -57,9 +57,10 @@ int main(int argc, char* argv[])
     cmd.add(newIDArg);
 
     // TODO: FIND A BETTER SOLUTION FOR ALLOWED ELEM TYPES DEFINITION
-    std::vector<std::string> eleList(MeshLib::getMeshElemTypeStringsShort());
-    TCLAP::ValuesConstraint<std::string> allowedVals(eleList);
-    std::vector<std::string> allowed_elems_vector{
+    std::vector<std::string> const eleList(
+        MeshLib::getMeshElemTypeStringsShort());
+    TCLAP::ValuesConstraint<std::string> const allowedVals(eleList);
+    std::vector<std::string> const allowed_elems_vector{
         "point", "line", "quad", "hex", "tri", "tet", "pris", "pyra"};
     TCLAP::ValuesConstraint<std::string> allowed_elems(allowed_elems_vector);
     TCLAP::ValueArg<std::string> eleTypeArg("e", "element-type", "element type",
@@ -70,7 +71,7 @@ int main(int argc, char* argv[])
 
     cmd.parse(argc, argv);
 
-    BaseLib::MPI::Setup mpi_setup(argc, argv);
+    BaseLib::MPI::Setup const mpi_setup(argc, argv);
     BaseLib::initOGSLogger(log_level_arg.getValue());
 
     if (!replaceArg.isSet() && !condenseArg.isSet() && !specifyArg.isSet())

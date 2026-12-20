@@ -62,7 +62,7 @@ TEST(MaterialPropertyLib, AverageMolarMass)
     m_end << "    </phases>\n";
     m_end << "</medium>\n";
 
-    std::array<double, 24> ref_molar_fraction_A = {
+    std::array<double, 24> const ref_molar_fraction_A = {
         0.0000000000000000, 0.0173972718775814, 0.1144192284181090,
         0.1630553923269180, 0.2031396804982220, 0.2518083568978420,
         0.2990064121013330, 0.3275246133944790, 0.3863807424698890,
@@ -72,7 +72,7 @@ TEST(MaterialPropertyLib, AverageMolarMass)
         0.8487258523827500, 0.9158857855082890, 0.9212465868752240,
         0.9846022661096390, 0.9976737941621020, 1.0000000000000000};
 
-    for (double f : ref_molar_fraction_A)
+    for (double const f : ref_molar_fraction_A)
     {
         std::stringstream m_composition;
 
@@ -86,12 +86,12 @@ TEST(MaterialPropertyLib, AverageMolarMass)
         auto const& medium = Tests::createTestMaterial(m.str());
         auto const& gas_phase =
             medium->phase(MaterialPropertyLib::PhaseName::Gas);
-        MaterialPropertyLib::VariableArray variable_array;
+        MaterialPropertyLib::VariableArray const variable_array;
         ParameterLib::SpatialPosition const pos;
         double const time = std::numeric_limits<double>::quiet_NaN();
         double const dt = std::numeric_limits<double>::quiet_NaN();
 
-        auto M =
+        auto const M =
             gas_phase.property(MaterialPropertyLib::PropertyType::molar_mass)
                 .template value<double>(variable_array, pos, time, dt);
 

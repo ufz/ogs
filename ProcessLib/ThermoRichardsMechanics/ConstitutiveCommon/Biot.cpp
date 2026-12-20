@@ -9,7 +9,7 @@ void BiotModel::eval(SpaceTimeData const& x_t, MediaData const& media_data,
                      BiotData& out) const
 {
     namespace MPL = MaterialPropertyLib;
-    MPL::VariableArray variables;
+    MPL::VariableArray const variables;
 
     *out = media_data.medium.property(MPL::PropertyType::biot_coefficient)
                .template value<double>(variables, x_t.x, x_t.t, x_t.dt);

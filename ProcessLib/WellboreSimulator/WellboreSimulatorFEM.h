@@ -91,10 +91,10 @@ public:
 
             MaterialPropertyLib::VariableArray vars;
 
-            NodalVectorType ref_p =
+            NodalVectorType const ref_p =
                 _process_data.well_ref_pressure.getNodalValuesOnElement(
                     _element, 0);
-            NodalVectorType ref_h =
+            NodalVectorType const ref_h =
                 _process_data.well_ref_enthalpy.getNodalValuesOnElement(
                     _element, 0);
 

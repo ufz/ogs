@@ -25,8 +25,9 @@ std::unique_ptr<ConstitutiveLaw> createTestConstitutiveRelation(
         createConstitutiveRelation)
 {
     auto ptree = Tests::readXml(xml);
-    BaseLib::ConfigTree conf(std::move(ptree), "", BaseLib::ConfigTree::onerror,
-                             BaseLib::ConfigTree::onwarning);
+    BaseLib::ConfigTree const conf(std::move(ptree), "",
+                                   BaseLib::ConfigTree::onerror,
+                                   BaseLib::ConfigTree::onwarning);
 
     auto const& sub_config = conf.getConfigSubtree("constitutive_relation");
 
@@ -48,8 +49,9 @@ std::unique_ptr<ConstitutiveLaw> createTestConstitutiveRelation(
         createConstitutiveRelation)
 {
     auto ptree = Tests::readXml(xml);
-    BaseLib::ConfigTree conf(std::move(ptree), "", BaseLib::ConfigTree::onerror,
-                             BaseLib::ConfigTree::onwarning);
+    BaseLib::ConfigTree const conf(std::move(ptree), "",
+                                   BaseLib::ConfigTree::onerror,
+                                   BaseLib::ConfigTree::onwarning);
 
     auto const& sub_config = conf.getConfigSubtree("constitutive_relation");
 

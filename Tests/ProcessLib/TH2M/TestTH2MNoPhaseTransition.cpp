@@ -87,15 +87,15 @@ TEST(ProcessLib, TH2MNoPhaseTransition)
 
     std::shared_ptr<MaterialPropertyLib::Medium> const& medium =
         Tests::createTestMaterial(m.str());
-    CR::MediaData media_data{*medium};
+    CR::MediaData const media_data{*medium};
 
-    std::map<int, std::shared_ptr<MaterialPropertyLib::Medium>> media{
+    std::map<int, std::shared_ptr<MaterialPropertyLib::Medium>> const media{
         {0, medium}};
 
     MaterialPropertyLib::VariableArray variable_array;
-    CR::SpaceTimeData x_t{{},
-                          std::numeric_limits<double>::quiet_NaN(),
-                          std::numeric_limits<double>::quiet_NaN()};
+    CR::SpaceTimeData const x_t{{},
+                                std::numeric_limits<double>::quiet_NaN(),
+                                std::numeric_limits<double>::quiet_NaN()};
 
     auto ptm = std::make_unique<CR::NoPhaseTransition>(media);
 
@@ -108,7 +108,7 @@ TEST(ProcessLib, TH2MNoPhaseTransition)
     variable_array.temperature = T;
 
     CR::PureLiquidDensityData rhoWLR;
-    CR::PureLiquidDensityModel rhoWLR_model;
+    CR::PureLiquidDensityModel const rhoWLR_model;
     rhoWLR_model.eval(x_t, media_data, CR::GasPressureData{pGR},
                       CR::CapillaryPressureData{pGR}, CR::TemperatureData{T, T},
                       rhoWLR);

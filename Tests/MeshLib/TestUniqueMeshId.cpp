@@ -22,21 +22,21 @@ TEST(MeshLib, UniqueMeshId)
                                      std::vector<Element*>());
     ASSERT_EQ(counter_value + std::size_t(1), m1->getID());
 
-    Mesh m2("third", std::vector<Node*>(), std::vector<Element*>());
+    Mesh const m2("third", std::vector<Node*>(), std::vector<Element*>());
     ASSERT_EQ(counter_value + std::size_t(2), m2.getID());
 
     m1.reset();
     ASSERT_EQ(counter_value + std::size_t(2), m2.getID());
 
-    Mesh m3("fourth", std::vector<Node*>(), std::vector<Element*>());
+    Mesh const m3("fourth", std::vector<Node*>(), std::vector<Element*>());
     ASSERT_EQ(counter_value + std::size_t(3), m3.getID());
 
     // Copy mesh keeps also increments the counter.
-    Mesh m4 = m0;
+    Mesh const m4 = m0;
     ASSERT_EQ(counter_value + std::size_t(4), m4.getID());
 
     // Moving a mesh keeps the counter (and all other properties)
-    Mesh m5 = std::move(m0);
+    Mesh const m5 = std::move(m0);
     ASSERT_EQ(counter_value, m5.getID());
     ASSERT_EQ("first", m5.getName());
 }

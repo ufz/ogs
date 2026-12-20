@@ -25,21 +25,21 @@ createLinearElasticIsotropic(
     }
 
     // Youngs modulus
-    auto& youngs_modulus = ParameterLib::findParameter<double>(
+    auto const& youngs_modulus = ParameterLib::findParameter<double>(
         //! \ogs_file_param_special{material__solid__constitutive_relation__LinearElasticIsotropic__youngs_modulus}
         config, "youngs_modulus", parameters, 1);
 
     DBUG("Use '{:s}' as youngs_modulus parameter.", youngs_modulus.name);
 
     // Poissons ratio
-    auto& poissons_ratio = ParameterLib::findParameter<double>(
+    auto const& poissons_ratio = ParameterLib::findParameter<double>(
         //! \ogs_file_param_special{material__solid__constitutive_relation__LinearElasticIsotropic__poissons_ratio}
         config, "poissons_ratio", parameters, 1);
 
     DBUG("Use '{:s}' as poissons_ratio parameter.", poissons_ratio.name);
 
-    typename LinearElasticIsotropic<DisplacementDim>::MaterialProperties mp{
-        youngs_modulus, poissons_ratio};
+    typename LinearElasticIsotropic<DisplacementDim>::MaterialProperties const
+        mp{youngs_modulus, poissons_ratio};
 
     return std::make_unique<LinearElasticIsotropic<DisplacementDim>>(mp);
 }

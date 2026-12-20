@@ -66,10 +66,10 @@ int main(int argc, char* argv[])
     cmd.add(log_level_arg);
     cmd.parse(argc, argv);
 
-    BaseLib::MPI::Setup mpi_setup(argc, argv);
+    BaseLib::MPI::Setup const mpi_setup(argc, argv);
     BaseLib::initOGSLogger(log_level_arg.getValue());
 
-    GeoLib::RasterHeader header{
+    GeoLib::RasterHeader const header{
         n_cols.getValue(),
         n_rows.getValue(),
         0,

@@ -327,7 +327,7 @@ TEST(MaterialPropertyLib, EffectiveThermalConductivityPorosityMixingRot90deg)
     ParameterLib::ConstantParameter<double> const c{"a", {0., 0., 1.}};
     ParameterLib::CoordinateSystem const coordinate_system{b, c, a};
 
-    std::string m =
+    std::string const m =
         "<medium>"
         "<phases><phase><type>AqueousLiquid</type>"
         "<properties>"
@@ -360,8 +360,7 @@ TEST(MaterialPropertyLib, EffectiveThermalConductivityPorosityMixingRot90deg)
         "</properties>"
         "</medium>";
 
-    auto const& medium =
-        Tests::createTestMaterial(std::move(m), 3, &coordinate_system);
+    auto const& medium = Tests::createTestMaterial(m, 3, &coordinate_system);
 
     MaterialPropertyLib::VariableArray variable_array;
     ParameterLib::SpatialPosition const pos;

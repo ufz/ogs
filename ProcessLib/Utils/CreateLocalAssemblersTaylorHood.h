@@ -57,7 +57,7 @@ void createLocalAssemblersTaylorHood(
         LocalAssemblerInterface, LocalAssemblerImplementation,
         IntegrationMethodProvider, GlobalDim, ExtraCtorArgs...>;
 
-    LocAsmFac factory(dof_table, integration_method_provider);
+    LocAsmFac const factory(dof_table, integration_method_provider);
     local_assemblers.resize(mesh_elements.size());
 
     DBUG("Calling local assembler builder for all mesh elements.");

@@ -255,7 +255,7 @@ TYPED_TEST(NumLibNumericalDifferentiationTest, CustomStruct)
 
 TYPED_TEST(NumLibNumericalDifferentiationTest, NegativePerturbation)
 {
-    typename TypeParam::Derivative deriv{
+    typename TypeParam::Derivative const deriv{
         NumLib::RelativeEpsilon{-this->rel_eps},
         NumLib::MinimumPerturbation{-this->min_pert}};
 
@@ -274,7 +274,7 @@ TYPED_TEST(NumLibNumericalDifferentiationTest, CloseToZero)
 {
     auto const run = [this](double const rel_eps, double const min_pert)
     {
-        typename TypeParam::Derivative deriv{
+        typename TypeParam::Derivative const deriv{
             NumLib::RelativeEpsilon{rel_eps},
             NumLib::MinimumPerturbation{min_pert}};
 
@@ -283,7 +283,8 @@ TYPED_TEST(NumLibNumericalDifferentiationTest, CloseToZero)
         double y = this->randomValue();
         double z = this->randomValue();
 
-        std::array<std::reference_wrapper<double>, 4> all_inputs{t, x, y, z};
+        std::array<std::reference_wrapper<double>, 4> const all_inputs{t, x, y,
+                                                                       z};
 
         for (auto const& input : all_inputs)
         {

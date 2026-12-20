@@ -169,7 +169,7 @@ TEST(MaterialPropertyLib, PropertyFromVectorInvalidElemCount)
                              6.626e-34, 2.99e8,   1. / 137.,  //
                              1.38e-23,  9.11e-31, 2.002};
 
-    for (std::size_t invalid_size : {0, 5, 7, 8})
+    for (std::size_t const invalid_size : {0, 5, 7, 8})
     {
         std::vector const vs(values.begin(), values.begin() + invalid_size);
         EXPECT_ANY_THROW(MPL::fromVector(vs))

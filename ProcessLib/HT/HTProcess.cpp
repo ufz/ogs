@@ -175,8 +175,8 @@ Eigen::Vector3d HTProcess::getFlux(std::size_t element_id,
     std::vector<GlobalIndexType> indices_cache;
     auto const r_c_indices = NumLib::getRowColumnIndices(
         element_id, *_local_to_global_index_map, indices_cache);
-    std::vector<std::vector<GlobalIndexType>> indices_of_all_coupled_processes{
-        x.size(), r_c_indices.rows};
+    std::vector<std::vector<GlobalIndexType>> const
+        indices_of_all_coupled_processes{x.size(), r_c_indices.rows};
     auto const local_x =
         getCoupledLocalSolutions(x, indices_of_all_coupled_processes);
 

@@ -33,9 +33,9 @@ LinearElasticOrthotropic<DisplacementDim>::integrateStress(
         variable_array_prev.stress);
     auto const& T = variable_array_prev.temperature;
 
-    KelvinMatrix C = getElasticTensor(t, x, T);
+    KelvinMatrix const C = getElasticTensor(t, x, T);
 
-    KelvinVector sigma = sigma_prev + C * (eps_m - eps_m_prev);
+    KelvinVector const sigma = sigma_prev + C * (eps_m - eps_m_prev);
 
     return {std::make_tuple(
         sigma,

@@ -35,8 +35,8 @@ protected:
 TEST_F(RasterDataToMeshTest, readRasterValuesToNodes)
 {
     std::string const vec_name = "imgvalues";
-    bool ret = MeshToolsLib::RasterDataToMesh::projectToNodes(*_mesh, *_raster,
-                                                              0, vec_name);
+    bool const ret = MeshToolsLib::RasterDataToMesh::projectToNodes(
+        *_mesh, *_raster, 0, vec_name);
     ASSERT_TRUE(ret);
 
     std::string const compare_path = TestInfoLib::TestInfo::data_path +
@@ -48,7 +48,7 @@ TEST_F(RasterDataToMeshTest, readRasterValuesToNodes)
     auto org_vec =
         compare->getProperties().getPropertyVector<double>("RasterValues");
 
-    bool is_equal =
+    bool const is_equal =
         std::equal(org_vec->cbegin(), org_vec->cend(), new_vec->cbegin());
 
     ASSERT_TRUE(is_equal);
@@ -57,7 +57,7 @@ TEST_F(RasterDataToMeshTest, readRasterValuesToNodes)
 TEST_F(RasterDataToMeshTest, readRasterValuesToElements)
 {
     std::string const vec_name = "imgvalues";
-    bool ret = MeshToolsLib::RasterDataToMesh::projectToElements(
+    bool const ret = MeshToolsLib::RasterDataToMesh::projectToElements(
         *_mesh, *_raster, 0, vec_name);
     ASSERT_TRUE(ret);
 
@@ -70,7 +70,7 @@ TEST_F(RasterDataToMeshTest, readRasterValuesToElements)
     auto org_vec =
         compare->getProperties().getPropertyVector<double>("RasterValues");
 
-    bool is_equal =
+    bool const is_equal =
         std::equal(org_vec->cbegin(), org_vec->cend(), new_vec->cbegin());
 
     ASSERT_TRUE(is_equal);

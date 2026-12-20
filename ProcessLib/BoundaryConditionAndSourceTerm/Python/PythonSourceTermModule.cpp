@@ -35,7 +35,7 @@ public:
     }
 };
 
-void pythonBindSourceTerm(pybind11::module& m)
+void pythonBindSourceTerm(pybind11::module const& m)
 {
     namespace py = pybind11;
 

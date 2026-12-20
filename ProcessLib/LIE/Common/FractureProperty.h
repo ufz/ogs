@@ -79,9 +79,10 @@ inline BranchProperty createBranchProperty(MeshLib::Node const& branchNode,
                           slave_frac.fracture_id};
 
     // set a normal vector from the master to the slave fracture
-    Eigen::Vector3d branch_vector =
+    Eigen::Vector3d const branch_vector =
         slave_frac.point_on_fracture - branch.coords;
-    double sign = (branch_vector.dot(master_frac.normal_vector) < 0) ? -1 : 1;
+    double const sign =
+        (branch_vector.dot(master_frac.normal_vector) < 0) ? -1 : 1;
     branch.normal_vector_branch = sign * master_frac.normal_vector;
     return branch;
 }

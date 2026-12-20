@@ -89,7 +89,7 @@ std::vector<std::size_t> MeshNodeSearcher::getMeshNodeIDs(
     {
         case GeoLib::GEOTYPE::POINT:
         {
-            std::function<GeoLib::Point(MeshNodesOnPoint const&)>
+            std::function<GeoLib::Point(MeshNodesOnPoint const&)> const
                 get_cached_item_function = &MeshNodesOnPoint::getPoint;
             return MeshGeoToolsLib::getMeshNodeIDs(
                 _mesh_nodes_on_points, get_cached_item_function,
@@ -98,7 +98,7 @@ std::vector<std::size_t> MeshNodeSearcher::getMeshNodeIDs(
         }
         case GeoLib::GEOTYPE::POLYLINE:
         {
-            std::function<GeoLib::Polyline(MeshNodesAlongPolyline const&)>
+            std::function<GeoLib::Polyline(MeshNodesAlongPolyline const&)> const
                 get_cached_item_function = &MeshNodesAlongPolyline::getPolyline;
             return MeshGeoToolsLib::getMeshNodeIDs(
                 _mesh_nodes_along_polylines, get_cached_item_function,
@@ -108,7 +108,7 @@ std::vector<std::size_t> MeshNodeSearcher::getMeshNodeIDs(
         }
         case GeoLib::GEOTYPE::SURFACE:
         {
-            std::function<GeoLib::Surface(MeshNodesAlongSurface const&)>
+            std::function<GeoLib::Surface(MeshNodesAlongSurface const&)> const
                 get_cached_item_function = &MeshNodesAlongSurface::getSurface;
             return MeshGeoToolsLib::getMeshNodeIDs(
                 _mesh_nodes_along_surfaces, get_cached_item_function,

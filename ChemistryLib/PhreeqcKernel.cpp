@@ -108,12 +108,12 @@ void PhreeqcKernel::tidyEquilibriumReactants(
     // extract a part of function body from int
     // Phreeqc::tidy_pp_assemblage(void)
     count_elts = 0;
-    double coef = 1.0;
+    double const coef = 1.0;
     for (auto const& phase_component :
          equilibrium_reactants.getPhaseComponents())
     {
         int phase_id;
-        struct phase* phase_component_ptr =
+        struct phase const* phase_component_ptr =
             phase_bsearch(phase_component.first.c_str(), &phase_id, FALSE);
         add_elt_list(phase_component_ptr->next_elt, coef);
     }
@@ -216,7 +216,7 @@ void PhreeqcKernel::setAqueousSolutions(
                 aqueous_solution.Set_ph(pH);
 
                 {
-                    auto hydrogen = components.find("H(1)");
+                    auto const hydrogen = components.find("H(1)");
                     if (hydrogen != components.end())
                     {
                         hydrogen->second.Set_input_conc(pH);

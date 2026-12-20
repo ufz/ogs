@@ -38,7 +38,8 @@ int main(int argc, char* argv[])
         "cell data has been selected (default name is 'Values').",
         false, "", "ARRAY_NAME");
     cmd.add(array_name_arg);
-    std::vector<std::string> pixel_vals{"elevation", "materials", "scalar"};
+    std::vector<std::string> const pixel_vals{"elevation", "materials",
+                                              "scalar"};
     TCLAP::ValuesConstraint<std::string> pixel_val_options(pixel_vals);
     TCLAP::ValueArg<std::string> arg_pixel_type(
         "p", "pixel-type",
@@ -48,7 +49,7 @@ int main(int argc, char* argv[])
         "with mesh elements.",
         true, "", &pixel_val_options);
     cmd.add(arg_pixel_type);
-    std::vector<std::string> allowed_elems{"tri", "quad"};
+    std::vector<std::string> const allowed_elems{"tri", "quad"};
     TCLAP::ValuesConstraint<std::string> allowed_elem_vals(allowed_elems);
     TCLAP::ValueArg<std::string> arg_elem_type(
         "e", "elem-type", "The element type used in the resulting OGS mesh",
@@ -66,7 +67,7 @@ int main(int argc, char* argv[])
     cmd.add(log_level_arg);
     cmd.parse(argc, argv);
 
-    BaseLib::MPI::Setup mpi_setup(argc, argv);
+    BaseLib::MPI::Setup const mpi_setup(argc, argv);
     BaseLib::initOGSLogger(log_level_arg.getValue());
 
     std::string const input_name = input_arg.getValue().c_str();

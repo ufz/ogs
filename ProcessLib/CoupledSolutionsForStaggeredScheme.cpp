@@ -28,7 +28,7 @@ std::vector<double> getCoupledLocalSolutions(
     std::vector<double> local_solutions;
     local_solutions.reserve(local_solutions_size);
 
-    int number_of_processes = static_cast<int>(global_solutions.size());
+    int const number_of_processes = static_cast<int>(global_solutions.size());
     for (int process_id = 0; process_id < number_of_processes; ++process_id)
     {
         auto values = global_solutions[process_id]->get(indices[process_id]);

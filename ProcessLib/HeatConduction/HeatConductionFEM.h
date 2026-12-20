@@ -153,11 +153,11 @@ public:
         // matrices.
         assert(local_matrix_size == ShapeFunction::NPOINTS * NUM_NODAL_DOF);
 
-        auto x = Eigen::Map<NodalVectorType const>(local_x.data(),
-                                                   local_matrix_size);
+        auto const x = Eigen::Map<NodalVectorType const>(local_x.data(),
+                                                         local_matrix_size);
 
-        auto x_prev = Eigen::Map<NodalVectorType const>(local_x_prev.data(),
-                                                        local_matrix_size);
+        auto const x_prev = Eigen::Map<NodalVectorType const>(
+            local_x_prev.data(), local_matrix_size);
 
         auto local_Jac = MathLib::createZeroedMatrix<NodalMatrixType>(
             local_Jac_data, local_matrix_size, local_matrix_size);

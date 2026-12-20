@@ -21,7 +21,7 @@ public:
 public:
     NumLibMeshComponentMapTest()
     {
-        MeshLib::MeshSubset nodesSubset{*mesh, mesh->getNodes()};
+        MeshLib::MeshSubset const nodesSubset{*mesh, mesh->getNodes()};
 
         // Add two components both based on the same nodesSubset.
         components.emplace_back(nodesSubset);
@@ -165,7 +165,7 @@ TEST_F(NumLibMeshComponentMapTest, DISABLED_SubsetOfNodesByComponent)
     // Select some nodes from the full mesh.
     std::vector<std::size_t> const ids = {0, 5, 9};
     // A smaller mesh without elements containing the selected nodes.
-    auto boundary_mesh = createMeshFromSelectedNodes(*mesh, ids);
+    auto const boundary_mesh = createMeshFromSelectedNodes(*mesh, ids);
 
     MeshLib::MeshSubset const selected_component(boundary_mesh,
                                                  boundary_mesh.getNodes());
@@ -201,7 +201,7 @@ TEST_F(NumLibMeshComponentMapTest, DISABLED_SubsetOfNodesByLocation)
     // Select some nodes from the full mesh.
     std::vector<std::size_t> const ids = {0, 5, 9};
     // A smaller mesh without elements containing the selected nodes.
-    auto boundary_mesh = createMeshFromSelectedNodes(*mesh, ids);
+    auto const boundary_mesh = createMeshFromSelectedNodes(*mesh, ids);
 
     MeshLib::MeshSubset const selected_component(boundary_mesh,
                                                  boundary_mesh.getNodes());
@@ -237,7 +237,7 @@ TEST_F(NumLibMeshComponentMapTest, DISABLED_MulticomponentVariable)
     // Select some nodes from the full mesh.
     std::vector<std::size_t> const ids = {0, 5, 9};
     // A smaller mesh without elements containing the selected nodes.
-    auto boundary_mesh = createMeshFromSelectedNodes(*mesh, ids);
+    auto const boundary_mesh = createMeshFromSelectedNodes(*mesh, ids);
 
     MeshLib::MeshSubset const selected_component(boundary_mesh,
                                                  boundary_mesh.getNodes());

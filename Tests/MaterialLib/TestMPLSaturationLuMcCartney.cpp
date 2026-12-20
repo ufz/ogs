@@ -116,7 +116,7 @@ TEST(MaterialPropertyLib, SaturationLuMcCartney)
     ParameterLib::SpatialPosition const pos;
     double const t = std::numeric_limits<double>::quiet_NaN();
     double const dt = std::numeric_limits<double>::quiet_NaN();
-    auto S =
+    auto const S =
         [pos, t, dt, &medium, &variable_array](double const p_L, double const T)
     {
         variable_array.capillary_pressure = -p_L;

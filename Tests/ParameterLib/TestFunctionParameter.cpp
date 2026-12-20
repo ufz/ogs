@@ -74,7 +74,7 @@ struct FunctionParameterOpenMPTest : public ::testing::Test,
 
 TEST_P(FunctionParameterOpenMPTest, DeterministicSameInputEvaluation)
 {
-    auto property = [&](std::array<double, 4> const& input)
+    auto const property = [&](std::array<double, 4> const& input)
     {
 #ifdef _OPENMP
         int const num_threads = omp_get_max_threads();
@@ -87,8 +87,8 @@ TEST_P(FunctionParameterOpenMPTest, DeterministicSameInputEvaluation)
         double const y = input[2];
         double const z = input[3];
 
-        ParameterLib::FunctionParameter<double> param("test", {"x + y + z + t"},
-                                                      {});
+        ParameterLib::FunctionParameter<double> const param(
+            "test", {"x + y + z + t"}, {});
         ParameterLib::SpatialPosition pos;
         pos.setCoordinates(MathLib::Point3d{{x, y, z}});
 
@@ -113,7 +113,7 @@ TEST_P(FunctionParameterOpenMPTest, DeterministicSameInputEvaluation)
         return std::abs(results[0][0] - expected) < 1e-10;
     };
 
-    ac::IntervalGenerator<double> gen(-5.0, 5.0);
+    ac::IntervalGenerator<double> const gen(-5.0, 5.0);
 
     ac::check<std::array<double, 4>>(
         property,
@@ -125,7 +125,7 @@ TEST_P(FunctionParameterOpenMPTest, DeterministicSameInputEvaluation)
 
 TEST_P(FunctionParameterOpenMPTest, SequentialParallelEquivalence)
 {
-    auto property = [&](std::array<double, 4> const& input)
+    auto const property = [&](std::array<double, 4> const& input)
     {
         std::vector<std::array<double, 4>> inputs;
         inputs.reserve(20);
@@ -139,9 +139,9 @@ TEST_P(FunctionParameterOpenMPTest, SequentialParallelEquivalence)
             });
         }
 
-        ParameterLib::FunctionParameter<double> param_seq(
+        ParameterLib::FunctionParameter<double> const param_seq(
             "test", {"x * y + z * t"}, {});
-        ParameterLib::FunctionParameter<double> param_par(
+        ParameterLib::FunctionParameter<double> const param_par(
             "test", {"x * y + z * t"}, {});
 
         std::vector<std::vector<double>> seq_results;
@@ -176,7 +176,7 @@ TEST_P(FunctionParameterOpenMPTest, SequentialParallelEquivalence)
         return seq_results == par_results;
     };
 
-    ac::IntervalGenerator<double> gen(-5.0, 5.0);
+    ac::IntervalGenerator<double> const gen(-5.0, 5.0);
 
     ac::check<std::array<double, 4>>(
         property,
@@ -193,9 +193,10 @@ TEST_P(FunctionParameterOpenMPTest, SequentialParallelEquivalence)
 // variable list, so this threw "no coordinates have been set".
 TEST(FunctionParameterRegressionTest, NonSpatialExpressionNeedsNoCoordinates)
 {
-    ParameterLib::FunctionParameter<double> param("test", {"exp(t)"}, {});
+    ParameterLib::FunctionParameter<double> const param("test", {"exp(t)"}, {});
 
-    ParameterLib::SpatialPosition pos;  // intentionally no coordinates set
+    ParameterLib::SpatialPosition const
+        pos;  // intentionally no coordinates set
     double const t = 1.5;
 
     std::vector<double> values;
@@ -206,9 +207,9 @@ TEST(FunctionParameterRegressionTest, NonSpatialExpressionNeedsNoCoordinates)
 
 TEST_P(FunctionParameterOpenMPTest, IndependentThreadIsolationWithCurves)
 {
-    auto property = [&](std::vector<std::array<double, 4>> const& inputs)
+    auto const property = [&](std::vector<std::array<double, 4>> const& inputs)
     {
-        ParameterLib::FunctionParameter<double> param(
+        ParameterLib::FunctionParameter<double> const param(
             "test", {"linear(t) + x + y + z"}, curves_);
 
         std::vector<std::vector<double>> results(inputs.size());
@@ -226,7 +227,7 @@ TEST_P(FunctionParameterOpenMPTest, IndependentThreadIsolationWithCurves)
             results[static_cast<std::size_t>(i)] = param(t, pos);
         }
 
-        auto linear = [](double t) -> double
+        auto const linear = [](double t) -> double
         {
             if (t < 0.0)
             {

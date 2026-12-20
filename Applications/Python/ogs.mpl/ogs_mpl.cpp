@@ -50,7 +50,7 @@ py::object spatialPositionCoordsToPython(SpatialPosition const& pos)
     return py::none();
 }
 
-void bindSpatialPosition(py::module_& m)
+void bindSpatialPosition(py::module_ const& m)
 {
     py::class_<SpatialPosition>(m, "SpatialPosition",
                                 R"pbdoc(
@@ -146,7 +146,7 @@ void bindSpatialPosition(py::module_& m)
             )pbdoc");
 }
 
-void bindVariableArray(py::module_& m)
+void bindVariableArray(py::module_ const& m)
 {
     py::class_<VariableArray>(m, "VariableArray")
         .def(py::init<>())
@@ -186,7 +186,7 @@ void bindVariableArray(py::module_& m)
         .def_readwrite("volumetric_strain", &VariableArray::volumetric_strain);
 }
 
-void bindVariableEnum(py::module_& m)
+void bindVariableEnum(py::module_ const& m)
 {
     py::enum_<Variable>(m, "Variable")
         .value("capillary_pressure", Variable::capillary_pressure)
@@ -218,7 +218,7 @@ void bindVariableEnum(py::module_& m)
         .export_values();
 }
 
-void bindProperty(py::module_& m)
+void bindProperty(py::module_ const& m)
 {
     py::class_<Property>(m, "Property", R"pbdoc(
         Base class for material properties.
@@ -310,7 +310,7 @@ void bindProperty(py::module_& m)
              )pbdoc");
 }
 
-void bindConstant(py::module_& m)
+void bindConstant(py::module_ const& m)
 {
     py::class_<Constant, Property>(m, "Constant", R"pbdoc(
         Constant property with a fixed value.
@@ -327,7 +327,7 @@ void bindConstant(py::module_& m)
              )pbdoc");
 }
 
-void bindLinear(py::module_& m)
+void bindLinear(py::module_ const& m)
 {
     py::class_<Linear, Property>(m, "Linear", R"pbdoc(
         Linearly interpolated property dependent on independent variables.
@@ -337,11 +337,11 @@ void bindLinear(py::module_& m)
                     std::vector<std::tuple<Variable, VariableType,
                                            VariableType>> const& ivs)
                  {
-                     auto makeIV = [](std::tuple<Variable, VariableType,
-                                                 VariableType> const& iv)
+                     auto const makeIV = [](std::tuple<Variable, VariableType,
+                                                       VariableType> const& iv)
                      { return std::make_from_tuple<IndependentVariable>(iv); };
 
-                     auto independent_variables =
+                     auto const independent_variables =
                          ivs | ranges::views::transform(makeIV) |
                          ranges::to<std::vector>();
                      return std::make_unique<Linear>(name, reference_value,

@@ -42,10 +42,10 @@ int main(int argc, char* argv[])
     cmd.add(log_level_arg);
     cmd.parse(argc, argv);
 
-    BaseLib::MPI::Setup mpi_setup(argc, argv);
+    BaseLib::MPI::Setup const mpi_setup(argc, argv);
     BaseLib::initOGSLogger(log_level_arg.getValue());
 
-    std::unique_ptr<MeshLib::Mesh> mesh(
+    std::unique_ptr<MeshLib::Mesh> const mesh(
         MeshLib::IO::readMeshFromFile(input_arg.getValue()));
     if (!mesh)
     {
@@ -53,7 +53,7 @@ int main(int argc, char* argv[])
     }
 
     INFO("Create a quadratic order mesh");
-    auto new_mesh(MeshToolsLib::createQuadraticOrderMesh(
+    auto const new_mesh(MeshToolsLib::createQuadraticOrderMesh(
         *mesh, add_centre_node_arg.getValue()));
 
     INFO("Save the new mesh into a file");

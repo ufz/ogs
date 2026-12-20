@@ -150,7 +150,7 @@ GocadSGridReader::GocadSGridReader(std::string const& fname)
         readNodesBinary();
     }
     readElementPropertiesBinary();
-    std::vector<Bitset> region_flags = readRegionFlagsBinary();
+    std::vector<Bitset> const region_flags = readRegionFlagsBinary();
     mapRegionFlagsToCellProperties(region_flags);
 
     readSplitInformation();
@@ -177,7 +177,7 @@ std::unique_ptr<MeshLib::Mesh> GocadSGridReader::getMesh() const
                    [](MeshLib::Node const* const node)
                    { return new MeshLib::Node(*node); });
 
-    std::vector<MeshLib::Element*> elements(createElements(nodes));
+    std::vector<MeshLib::Element*> const elements(createElements(nodes));
     applySplitInformation(nodes, elements);
 
     DBUG("Creating mesh from Gocad SGrid.");
@@ -242,7 +242,7 @@ void GocadSGridReader::parseDims(std::string const& line)
     std::size_t x_dim(0);
     std::size_t y_dim(0);
     std::size_t z_dim(0);
-    boost::tokenizer<> tok(line);
+    boost::tokenizer<> const tok(line);
     auto it(tok.begin());
     it++;  // overread token "AXIS"
     it++;  // overread "N"
@@ -266,8 +266,8 @@ void GocadSGridReader::parseDims(std::string const& line)
 void GocadSGridReader::parseFileName(std::string const& line,
                                      std::string& result_string) const
 {
-    boost::char_separator<char> sep(" \r");
-    boost::tokenizer<boost::char_separator<char>> tok(line, sep);
+    boost::char_separator<char> const sep(" \r");
+    boost::tokenizer<boost::char_separator<char>> const tok(line, sep);
     auto it(tok.begin());
     ++it;  // overread POINTS_FILE or FLAGS_FILE or REGION_FLAGS_FILE
     result_string = _path + *it;
@@ -316,8 +316,8 @@ void GocadSGridReader::parseFaceSet(std::string& line, std::istream& in)
         {
             line.pop_back();
         }
-        boost::char_separator<char> sep("\t ");
-        boost::tokenizer<boost::char_separator<char>> tokens(line, sep);
+        boost::char_separator<char> const sep("\t ");
+        boost::tokenizer<boost::char_separator<char>> const tokens(line, sep);
 
         for (auto tok_it = tokens.begin(); tok_it != tokens.end();)
         {
@@ -473,7 +473,7 @@ void GocadSGridReader::mapRegionFlagsToCellProperties(
                 std::size_t const cell_id(
                     _index_calculator.getCellIdx(i, j, k));
                 std::size_t const node_id(_index_calculator({i, j, k}));
-                for (auto& region : regions)
+                for (auto const& region : regions)
                 {
                     if (rf[node_id].test(region.bit))
                     {
@@ -593,7 +593,7 @@ void GocadSGridReader::readSplitInformation()
     std::stringstream ss;
     while (std::getline(in, line))
     {
-        std::size_t pos(line.find("SPLIT "));
+        std::size_t const pos(line.find("SPLIT "));
         if (pos != std::string::npos)
         {
             ss << line.substr(pos + 6, line.size() - (pos + 6));

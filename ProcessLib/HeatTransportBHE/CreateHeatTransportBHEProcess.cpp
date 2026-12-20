@@ -71,7 +71,7 @@ void createAndInsertBHE(
     BHEMeshData const& bhe_mesh_data,
     std::map<int, BHE::BHETypes>& bhes_map)
 {
-    auto bhe_creator_it = bheCreators.find(bhe_type);
+    auto const bhe_creator_it = bheCreators.find(bhe_type);
     if (bhe_creator_it == bheCreators.end())
     {
         OGS_FATAL("Unknown BHE type: {:s}", bhe_type);
@@ -137,7 +137,7 @@ std::unique_ptr<Process> createHeatTransportBHEProcess(
     // reading primary variables for each
     // BHE----------------------------------------------------------
     /// Primary process variables as they appear in the global component vector:
-    auto range =
+    auto const range =
         //! \ogs_file_param{prj__processes__process__HEAT_TRANSPORT_BHE__process_variables__process_variable}
         pv_config.getConfigParameterList<std::string>("process_variable");
     std::vector<std::reference_wrapper<ProcessVariable>> per_process_variables;
@@ -152,9 +152,9 @@ std::unique_ptr<Process> createHeatTransportBHEProcess(
                 "'temperature_soil' or 'temperature_BHE_X'",
                 pv_name);
         }
-        auto variable = std::find_if(variables.cbegin(), variables.cend(),
-                                     [&pv_name](ProcessVariable const& v)
-                                     { return v.getName() == pv_name; });
+        auto const variable = std::find_if(variables.cbegin(), variables.cend(),
+                                           [&pv_name](ProcessVariable const& v)
+                                           { return v.getName() == pv_name; });
 
         if (variable == variables.end())
         {
@@ -297,7 +297,7 @@ std::unique_ptr<Process> createHeatTransportBHEProcess(
     if (using_tespy || using_server_communication)
     {
         // Evaluate Python code in scope of main module
-        pybind11::object scope =
+        pybind11::object const scope =
             pybind11::module::import("__main__").attr("__dict__");
 
         if (!scope.contains("bc_bhe"))

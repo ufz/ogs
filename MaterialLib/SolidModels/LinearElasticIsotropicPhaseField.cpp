@@ -32,7 +32,7 @@ double evaluateHCompSpectral(
     {
         return 0.0;
     }
-    double num_zero = 1.e-14;
+    double const num_zero = 1.e-14;
 
     if (std::fabs(principal_strain[i] - principal_strain[j]) < num_zero)
     {

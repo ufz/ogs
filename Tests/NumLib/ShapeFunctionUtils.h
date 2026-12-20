@@ -99,7 +99,7 @@ auto interpolateNodeCoordinatesFace(MeshLib::Element const& face,
     auto const interpolate =
         [&]<typename FaceElementType>(Type<FaceElementType>)
     {
-        std::integral_constant<unsigned, FaceElementType::dimension + 1>
+        std::integral_constant<unsigned, FaceElementType::dimension + 1> const
             global_dim{};
         return interpolateNodeCoordinates(
             static_cast<FaceElementType const&>(face), N, global_dim);

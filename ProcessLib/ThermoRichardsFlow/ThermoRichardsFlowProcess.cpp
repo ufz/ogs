@@ -62,9 +62,9 @@ void ThermoRichardsFlowProcess::initializeConcreteProcess(
         NumLib::IntegrationOrder{integration_order}, mesh.isAxiallySymmetric(),
         _process_data);
 
-    auto add_secondary_variable = [&](std::string const& name,
-                                      int const num_components,
-                                      auto get_ip_values_function)
+    auto const add_secondary_variable = [&](std::string const& name,
+                                            int const num_components,
+                                            auto get_ip_values_function)
     {
         _secondary_variables.addSecondaryVariable(
             name,

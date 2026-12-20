@@ -16,10 +16,10 @@ TEST(GeoLibAABB, RandomNumberOfPointersToRandomPoints)
 {
     /* initialize random seed: */
     srand(static_cast<unsigned>(time(nullptr)));
-    int n(rand() % 100000);
-    int box_size(rand());
+    int const n(rand() % 100000);
+    int const box_size(rand());
     double half_box_size(box_size / 2);
-    double minus_half_box_size(-half_box_size);
+    double const minus_half_box_size(-half_box_size);
 
     // fill list with points
     std::list<GeoLib::Point*> pnts_list;
@@ -32,7 +32,7 @@ TEST(GeoLibAABB, RandomNumberOfPointersToRandomPoints)
     }
 
     // construct from list points a axis aligned bounding box
-    GeoLib::AABB aabb(pnts_list.begin(), pnts_list.end());
+    GeoLib::AABB const aabb(pnts_list.begin(), pnts_list.end());
 
     auto const& min_pnt(aabb.getMinPoint());
     auto const& max_pnt(aabb.getMaxPoint());
@@ -64,10 +64,10 @@ TEST(GeoLibAABB, RandomNumberOfPointsRandomPointInAList)
 {
     /* initialize random seed: */
     srand(static_cast<unsigned>(time(nullptr)));
-    int n(rand() % 1000000);
-    int box_size(rand());
+    int const n(rand() % 1000000);
+    int const box_size(rand());
     double half_box_size(box_size / 2);
-    double minus_half_box_size(-half_box_size);
+    double const minus_half_box_size(-half_box_size);
 
     // fill list with points
     std::list<GeoLib::Point> pnts_list;
@@ -79,7 +79,7 @@ TEST(GeoLibAABB, RandomNumberOfPointsRandomPointInAList)
     }
 
     // construct from list points a axis aligned bounding box
-    GeoLib::AABB aabb(pnts_list.begin(), pnts_list.end());
+    GeoLib::AABB const aabb(pnts_list.begin(), pnts_list.end());
 
     auto const& min_pnt(aabb.getMinPoint());
     auto const& max_pnt(aabb.getMaxPoint());
@@ -106,10 +106,10 @@ TEST(GeoLibAABB, RandomNumberOfPointersToRandomPointsInAVector)
 {
     /* initialize random seed: */
     srand(static_cast<unsigned>(time(nullptr)));
-    int n(rand() % 100000);
-    int box_size(rand());
+    int const n(rand() % 100000);
+    int const box_size(rand());
     double half_box_size(box_size / 2);
-    double minus_half_box_size(-half_box_size);
+    double const minus_half_box_size(-half_box_size);
 
     // fill list with points
     std::vector<GeoLib::Point*> pnts;
@@ -121,7 +121,7 @@ TEST(GeoLibAABB, RandomNumberOfPointersToRandomPointsInAVector)
     }
 
     // construct from list points a axis aligned bounding box
-    GeoLib::AABB aabb(pnts.begin(), pnts.end());
+    GeoLib::AABB const aabb(pnts.begin(), pnts.end());
 
     auto const& min_pnt(aabb.getMinPoint());
     auto const& max_pnt(aabb.getMaxPoint());
@@ -153,10 +153,10 @@ TEST(GeoLibAABB, RandomNumberOfPointsRandomPointInAVector)
 {
     /* initialize random seed: */
     srand(static_cast<unsigned>(time(nullptr)));
-    int n(rand() % 1000000);
-    int box_size(rand());
+    int const n(rand() % 1000000);
+    int const box_size(rand());
     double half_box_size(box_size / 2);
-    double minus_half_box_size(-half_box_size);
+    double const minus_half_box_size(-half_box_size);
 
     // fill list with points
     std::list<GeoLib::Point> pnts;
@@ -168,7 +168,7 @@ TEST(GeoLibAABB, RandomNumberOfPointsRandomPointInAVector)
     }
 
     // construct from list points a axis aligned bounding box
-    GeoLib::AABB aabb(pnts.begin(), pnts.end());
+    GeoLib::AABB const aabb(pnts.begin(), pnts.end());
 
     auto const& min_pnt(aabb.getMinPoint());
     auto const& max_pnt(aabb.getMaxPoint());
@@ -195,16 +195,16 @@ TEST(GeoLibAABB, RandomNumberOfPointsRandomBox)
 {
     /* initialize random seed: */
     srand(static_cast<unsigned>(time(nullptr)));
-    int n(rand() % 1000000);
-    int box_size_x(rand());
-    int box_size_y(rand());
-    int box_size_z(rand());
+    int const n(rand() % 1000000);
+    int const box_size_x(rand());
+    int const box_size_y(rand());
+    int const box_size_z(rand());
     double half_box_size_x(box_size_x / 2);
     double half_box_size_y(box_size_y / 2);
     double half_box_size_z(box_size_z / 2);
-    auto minus_half_box_size_x(static_cast<int>(-half_box_size_x));
-    auto minus_half_box_size_y(static_cast<int>(-half_box_size_y));
-    auto minus_half_box_size_z(static_cast<int>(-half_box_size_z));
+    auto const minus_half_box_size_x(static_cast<int>(-half_box_size_x));
+    auto const minus_half_box_size_y(static_cast<int>(-half_box_size_y));
+    auto const minus_half_box_size_z(static_cast<int>(-half_box_size_z));
 
     // fill list with points
     std::list<GeoLib::Point> pnts;
@@ -216,7 +216,7 @@ TEST(GeoLibAABB, RandomNumberOfPointsRandomBox)
     }
 
     // construct from list points a axis aligned bounding box
-    GeoLib::AABB aabb(pnts.begin(), pnts.end());
+    GeoLib::AABB const aabb(pnts.begin(), pnts.end());
 
     auto const& min_pnt(aabb.getMinPoint());
     auto const& max_pnt(aabb.getMaxPoint());
@@ -252,7 +252,7 @@ TEST(GeoLib, AABBAllPointsWithNegativeCoordinatesI)
     std::vector<std::size_t> ids;
     ids.push_back(0);
     ids.push_back(1);
-    GeoLib::AABB aabb(pnts, ids);
+    GeoLib::AABB const aabb(pnts, ids);
 
     auto const& max_pnt(aabb.getMaxPoint());
 
@@ -274,7 +274,7 @@ TEST(GeoLib, AABBAllPointsWithNegativeCoordinatesII)
     pnts.emplace_back(-10, -10, -10);
 
     // construct from points of the vector a axis aligned bounding box
-    GeoLib::AABB aabb(pnts.begin(), pnts.end());
+    GeoLib::AABB const aabb(pnts.begin(), pnts.end());
 
     auto const& max_pnt(aabb.getMaxPoint());
 
@@ -301,7 +301,7 @@ TEST(GeoLib, AABBSinglePoint)
     ASSERT_EQ(1u, pnts.size());
 
     // construct from points of the vector a axis aligned bounding box
-    GeoLib::AABB aabb(pnts.begin(), pnts.end());
+    GeoLib::AABB const aabb(pnts.begin(), pnts.end());
 
     double const to_lowest(std::numeric_limits<double>::lowest());
     double const to_max(std::numeric_limits<double>::max());

@@ -20,7 +20,7 @@ InitialAqueousSolution createInitialAqueousSolution(
 {
     std::map<std::string, cxxISolutionComp> components;
     //! \ogs_file_param{prj__chemical_system__solution__components}
-    auto comp_config = config.getConfigSubtree("components");
+    auto const comp_config = config.getConfigSubtree("components");
     for (
         auto const& component_config :
         //! \ogs_file_param{prj__chemical_system__solution__components__component}
@@ -33,7 +33,7 @@ InitialAqueousSolution createInitialAqueousSolution(
 
     for (auto const& component : components)
     {
-        auto process_id_to_component_name_pair =
+        auto const process_id_to_component_name_pair =
             std::find_if(process_id_to_component_name_map.begin(),
                          process_id_to_component_name_map.end(),
                          [&component](auto const& pair)

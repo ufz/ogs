@@ -19,7 +19,7 @@ std::unique_ptr<Property> createRelPermNonWettingPhaseVanGenuchtenMualem(
 
     // Second access for storage.
     //! \ogs_file_param{properties__property__name}
-    auto property_name = config.peekConfigParameter<std::string>("name");
+    auto const property_name = config.peekConfigParameter<std::string>("name");
 
     auto const residual_liquid_saturation =
         //! \ogs_file_param{properties__property__RelativePermeabilityNonWettingPhaseVanGenuchtenMualem__residual_liquid_saturation}

@@ -73,7 +73,7 @@ void LiquidFlowProcess::assembleConcreteProcess(
 {
     DBUG("Assemble LiquidFlowProcess.");
 
-    std::vector<NumLib::LocalToGlobalIndexMap const*> dof_table = {
+    std::vector<NumLib::LocalToGlobalIndexMap const*> const dof_table = {
         _local_to_global_index_map.get()};
 
     // Call global assembler for each local assembly item.
@@ -99,7 +99,7 @@ void LiquidFlowProcess::assembleWithJacobianConcreteProcess(
 {
     DBUG("AssembleWithJacobian LiquidFlowProcess.");
 
-    std::vector<NumLib::LocalToGlobalIndexMap const*> dof_table = {
+    std::vector<NumLib::LocalToGlobalIndexMap const*> const dof_table = {
         _local_to_global_index_map.get()};
 
     // Call global assembler for each local assembly item.
@@ -135,7 +135,7 @@ Eigen::Vector3d LiquidFlowProcess::getFlux(
     auto const r_c_indices = NumLib::getRowColumnIndices(
         element_id, *_local_to_global_index_map, indices_cache);
     constexpr int process_id = 0;  // monolithic scheme.
-    std::vector<double> local_x(x[process_id]->get(r_c_indices.rows));
+    std::vector<double> const local_x(x[process_id]->get(r_c_indices.rows));
 
     return _local_assemblers[element_id]->getFlux(p, t, local_x);
 }

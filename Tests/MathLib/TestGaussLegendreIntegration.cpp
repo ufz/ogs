@@ -399,9 +399,10 @@ static void mathLibIntegrationGaussLegendreTestImpl(
     MeshLib::NodePartitionedMesh const mesh{*mesh_ptr};
 #endif
 
-    for (unsigned integration_order : {1, 2, 3, 4})
+    for (unsigned const integration_order : {1, 2, 3, 4})
     {
-        GaussLegendreTest::IntegrationTestProcess pcs(mesh, integration_order);
+        GaussLegendreTest::IntegrationTestProcess const pcs(mesh,
+                                                            integration_order);
 
         for (unsigned polynomial_order = 0;
              polynomial_order <=

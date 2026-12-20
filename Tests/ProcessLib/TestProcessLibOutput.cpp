@@ -52,11 +52,11 @@ protected:
 TEST_F(ProcessLibOutputDataSpecification,
        FixedOutputTimesAndEmptyRepeatsEachSteps)
 {
-    auto test = [](std::vector<double>& fixed_output_time_points) -> bool
+    auto const test = [](std::vector<double>& fixed_output_time_points) -> bool
     {
         bool const output_residuals = false;
 
-        ProcessLib::OutputDataSpecification output_data_specification{
+        ProcessLib::OutputDataSpecification const output_data_specification{
             {} /* output_variables */,
             std::vector<double>{fixed_output_time_points},
             {} /* repeats_each_steps */,
@@ -109,13 +109,14 @@ TEST_F(ProcessLibOutputDataSpecification,
 
 TEST_F(ProcessLibOutputDataSpecification, UnsortedFixedTimeStepList)
 {
-    auto test = [](std::vector<double>& unsorted_fixed_output_times) -> bool
+    auto const test =
+        [](std::vector<double>& unsorted_fixed_output_times) -> bool
     {
         bool const output_residuals = false;
 
         try
         {
-            ProcessLib::OutputDataSpecification output_data_specification{
+            ProcessLib::OutputDataSpecification const output_data_specification{
                 {} /* output_variables */,
                 std::vector<double>{unsorted_fixed_output_times},
                 {} /* repeats_each_steps */,
@@ -169,7 +170,7 @@ struct IllegalPairRepeatEachStepsGenerator
 
 TEST_F(ProcessLibOutputDataSpecification, TestIllegalConstructorParameter)
 {
-    auto test =
+    auto const test =
         [](std::vector<ProcessLib::PairRepeatEachSteps>& repeats_each_steps)
         -> bool
     {
@@ -177,7 +178,7 @@ TEST_F(ProcessLibOutputDataSpecification, TestIllegalConstructorParameter)
 
         try
         {
-            ProcessLib::OutputDataSpecification output_data_specification{
+            ProcessLib::OutputDataSpecification const output_data_specification{
                 {} /* output_variables */,
                 {} /* fixed_output_times */,
                 std::vector<ProcessLib::PairRepeatEachSteps>{
@@ -192,8 +193,9 @@ TEST_F(ProcessLibOutputDataSpecification, TestIllegalConstructorParameter)
         return false;
     };
 
-    auto list_generator = ac::list_of(IllegalPairRepeatEachStepsGenerator());
-    auto arb =
+    auto const list_generator =
+        ac::list_of(IllegalPairRepeatEachStepsGenerator());
+    auto const arb =
         ac::make_arbitrary(list_generator)
             .discard_if([](std::vector<ProcessLib::PairRepeatEachSteps> pairs)
                         { return pairs.empty(); });
@@ -205,13 +207,13 @@ TEST_F(ProcessLibOutputDataSpecification, TestIllegalConstructorParameter)
 TEST_F(ProcessLibOutputDataSpecification,
        EmptyFixedOutputTimesAndRepeatsEachSteps)
 {
-    auto test =
+    auto const test =
         [](std::vector<ProcessLib::PairRepeatEachSteps>& repeats_each_steps)
         -> bool
     {
         bool const output_residuals = false;
 
-        ProcessLib::OutputDataSpecification output_data_specification{
+        ProcessLib::OutputDataSpecification const output_data_specification{
             {} /* output_variables */,
             {} /* fixed_output_times */,
             std::vector<ProcessLib::PairRepeatEachSteps>{repeats_each_steps},
@@ -243,8 +245,8 @@ TEST_F(ProcessLibOutputDataSpecification,
         return true;
     };
 
-    auto list_generator = ac::list_of(PairRepeatEachStepsGenerator());
-    auto arb = ac::make_arbitrary(list_generator);
+    auto const list_generator = ac::list_of(PairRepeatEachStepsGenerator());
+    auto const arb = ac::make_arbitrary(list_generator);
 
     ac::check<std::vector<ProcessLib::PairRepeatEachSteps>>(
         test, 100, arb, gtest_reporter, pair_classifier);

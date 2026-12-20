@@ -26,7 +26,7 @@ TEST_P(NumLibCreateIterationNumberBasedTimeSteppingEmptyTimeInterval,
         0,         0,
         0,         NumLib::MultiplyerInterpolationType::PiecewiseConstant,
         {},        {}};
-    EXPECT_ANY_THROW(auto fixed_time_step_algorithm =
+    EXPECT_ANY_THROW(auto const fixed_time_step_algorithm =
                          NumLib::createIterationNumberBasedTimeStepping(
                              std::move(parameters)));
 }

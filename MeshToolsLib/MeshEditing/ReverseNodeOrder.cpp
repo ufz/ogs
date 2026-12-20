@@ -116,7 +116,7 @@ bool checkJacobianDeterminant(MeshLib::Element const& e,
         dNdxi;
     Eigen::Map<Eigen::VectorXd> dN_vec(dNdxi.data(), dNdxi.size());
     GradShapeFunction::computeGradShapeFunction(xi.data(), dN_vec);
-    MeshLib::ElementCoordinatesMappingLocal ele_local_coord(
+    MeshLib::ElementCoordinatesMappingLocal const ele_local_coord(
         e, mesh_space_dimension);
 
     Eigen::MatrixXd J = Eigen::MatrixXd::Zero(Dim, Dim);
@@ -178,15 +178,15 @@ const std::array<ElementReorderConfigBase,
                  static_cast<int>(MeshLib::CellType::enum_length)>
     element_configs_array = []
 {
-    auto swap_nodes_i_j = [](MeshLib::Element& element,
-                             const std::vector<MeshLib::Node*>& nodes,
-                             unsigned const i, unsigned const j)
+    auto const swap_nodes_i_j = [](MeshLib::Element& element,
+                                   const std::vector<MeshLib::Node*>& nodes,
+                                   unsigned const i, unsigned const j)
     {
         element.setNode(i, nodes[j]);
         element.setNode(j, nodes[i]);
     };
 
-    auto order_nodes_quadratic_quad =
+    auto const order_nodes_quadratic_quad =
         [swap_nodes_i_j](MeshLib::Element& element,
                          const std::vector<MeshLib::Node*>& nodes)
     {
@@ -398,8 +398,8 @@ std::size_t reverseNodeOrder(std::vector<MeshLib::Element*> const& elements,
 
         // Save nodes before reordering
         const unsigned nElemNodes = element->getNumberOfNodes();
-        std::vector<MeshLib::Node*> nodes(element->getNodes(),
-                                          element->getNodes() + nElemNodes);
+        std::vector<MeshLib::Node*> const nodes(
+            element->getNodes(), element->getNodes() + nElemNodes);
 
         if (volume_check)
         {

@@ -52,7 +52,7 @@ std::vector<std::unique_ptr<BoundaryCondition>> createBoundaryCondition(
         }
     }
 
-    std::vector<std::unique_ptr<BoundaryCondition>> boundary_conditions;
+    std::vector<std::unique_ptr<BoundaryCondition>> const boundary_conditions;
 
     //! \ogs_file_param{prj__process_variables__process_variable__boundary_conditions__boundary_condition__type}
     auto const type = config.config.peekConfigParameter<std::string>("type");

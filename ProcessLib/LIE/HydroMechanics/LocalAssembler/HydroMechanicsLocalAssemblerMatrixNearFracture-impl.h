@@ -31,7 +31,7 @@ HydroMechanicsLocalAssemblerMatrixNearFracture<
           integration_method, is_axially_symmetric, process_data),
       _e_center_coords(getCenterOfGravity(e).data())
 {
-    for (auto fid : process_data.vec_ele_connected_fractureIDs[e.getID()])
+    for (auto const fid : process_data.vec_ele_connected_fractureIDs[e.getID()])
     {
         _fracID_to_local.insert({fid, _fracture_props.size()});
         _fracture_props.push_back(&_process_data.fracture_properties[fid]);
@@ -50,10 +50,10 @@ void HydroMechanicsLocalAssemblerMatrixNearFracture<
                                  Eigen::VectorXd& local_b,
                                  Eigen::MatrixXd& local_J)
 {
-    auto p = const_cast<Eigen::VectorXd&>(local_x).segment(pressure_index,
-                                                           pressure_size);
-    auto p_prev = const_cast<Eigen::VectorXd&>(local_x_prev)
-                      .segment(pressure_index, pressure_size);
+    auto const p = const_cast<Eigen::VectorXd&>(local_x).segment(pressure_index,
+                                                                 pressure_size);
+    auto const p_prev = const_cast<Eigen::VectorXd&>(local_x_prev)
+                            .segment(pressure_index, pressure_size);
     if (_process_data.deactivate_matrix_in_flow)
     {
         Base::setPressureOfInactiveNodes(t, p);
@@ -62,17 +62,17 @@ void HydroMechanicsLocalAssemblerMatrixNearFracture<
     auto const u_prev =
         local_x_prev.segment(displacement_index, displacement_size);
 
-    auto rhs_p = local_b.segment(pressure_index, pressure_size);
-    auto rhs_u = local_b.segment(displacement_index, displacement_size);
+    auto const rhs_p = local_b.segment(pressure_index, pressure_size);
+    auto const rhs_u = local_b.segment(displacement_index, displacement_size);
 
-    auto J_pp = local_J.block(pressure_index, pressure_index, pressure_size,
-                              pressure_size);
-    auto J_pu = local_J.block(pressure_index, displacement_index, pressure_size,
-                              displacement_size);
-    auto J_up = local_J.block(displacement_index, pressure_index,
-                              displacement_size, pressure_size);
-    auto J_uu = local_J.block(displacement_index, displacement_index,
-                              displacement_size, displacement_size);
+    auto const J_pp = local_J.block(pressure_index, pressure_index,
+                                    pressure_size, pressure_size);
+    auto const J_pu = local_J.block(pressure_index, displacement_index,
+                                    pressure_size, displacement_size);
+    auto const J_up = local_J.block(displacement_index, pressure_index,
+                                    displacement_size, pressure_size);
+    auto const J_uu = local_J.block(displacement_index, displacement_index,
+                                    displacement_size, displacement_size);
 
     // levelset value of the element
     // remark: this assumes the levelset function is uniform within an element
@@ -130,13 +130,13 @@ void HydroMechanicsLocalAssemblerMatrixNearFracture<
     postTimestepConcreteWithVector(double const t, double const dt,
                                    Eigen::VectorXd const& local_x)
 {
-    auto p = const_cast<Eigen::VectorXd&>(local_x).segment(pressure_index,
-                                                           pressure_size);
+    auto const p = const_cast<Eigen::VectorXd&>(local_x).segment(pressure_index,
+                                                                 pressure_size);
     if (_process_data.deactivate_matrix_in_flow)
     {
         Base::setPressureOfInactiveNodes(t, p);
     }
-    auto u = local_x.segment(displacement_index, displacement_size);
+    auto const u = local_x.segment(displacement_index, displacement_size);
 
     // levelset value of the element
     // remark: this assumes the levelset function is uniform within an element

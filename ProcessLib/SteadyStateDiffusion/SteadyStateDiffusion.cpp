@@ -57,7 +57,7 @@ void SteadyStateDiffusion::assembleConcreteProcess(
 {
     DBUG("Assemble SteadyStateDiffusion.");
 
-    std::vector<NumLib::LocalToGlobalIndexMap const*> dof_table = {
+    std::vector<NumLib::LocalToGlobalIndexMap const*> const dof_table = {
         _local_to_global_index_map.get()};
     // Call global assembler for each local assembly item.
     GlobalExecutor::executeSelectedMemberDereferenced(
@@ -73,7 +73,7 @@ void SteadyStateDiffusion::assembleWithJacobianConcreteProcess(
 {
     DBUG("AssembleWithJacobian SteadyStateDiffusion.");
 
-    std::vector<NumLib::LocalToGlobalIndexMap const*> dof_table = {
+    std::vector<NumLib::LocalToGlobalIndexMap const*> const dof_table = {
         _local_to_global_index_map.get()};
     // Call global assembler for each local assembly item.
     GlobalExecutor::executeSelectedMemberDereferenced(

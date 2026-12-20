@@ -40,7 +40,7 @@ std::unique_ptr<ParameterBase> createRandomFieldMeshElementParameter(
 
     std::mt19937 generator(seed);
     std::uniform_real_distribution<> distr(range[0], range[1]);
-    auto gen = [&distr, &generator]() { return distr(generator); };
+    auto const gen = [&distr, &generator]() { return distr(generator); };
     generate(begin(values), end(values), gen);
 
     MeshLib::addPropertyToMesh<double>(

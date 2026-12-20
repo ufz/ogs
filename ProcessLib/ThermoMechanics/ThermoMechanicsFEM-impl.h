@@ -39,8 +39,10 @@ ThermoMechanicsLocalAssembler<ShapeFunction, DisplacementDim>::
                                   DisplacementDim>(e, is_axially_symmetric,
                                                    _integration_method);
 
-    auto& solid_material = MaterialLib::Solids::selectSolidConstitutiveRelation(
-        _process_data.solid_materials, _process_data.material_ids, e.getID());
+    auto const& solid_material =
+        MaterialLib::Solids::selectSolidConstitutiveRelation(
+            _process_data.solid_materials, _process_data.material_ids,
+            e.getID());
 
     for (unsigned ip = 0; ip < n_integration_points; ip++)
     {
@@ -148,18 +150,19 @@ void ThermoMechanicsLocalAssembler<ShapeFunction, DisplacementDim>::
     auto const local_matrix_size = local_x.size();
     assert(local_matrix_size == temperature_size + displacement_size);
 
-    auto T = Eigen::Map<typename ShapeMatricesType::template VectorType<
+    auto const T = Eigen::Map<typename ShapeMatricesType::template VectorType<
         temperature_size> const>(local_x.data() + temperature_index,
                                  temperature_size);
 
-    auto u = Eigen::Map<typename ShapeMatricesType::template VectorType<
+    auto const u = Eigen::Map<typename ShapeMatricesType::template VectorType<
         displacement_size> const>(local_x.data() + displacement_index,
                                   displacement_size);
     bool const is_u_non_zero = u.norm() > 0.0;
 
-    auto T_prev = Eigen::Map<typename ShapeMatricesType::template VectorType<
-        temperature_size> const>(local_x_prev.data() + temperature_index,
-                                 temperature_size);
+    auto const T_prev =
+        Eigen::Map<typename ShapeMatricesType::template VectorType<
+            temperature_size> const>(local_x_prev.data() + temperature_index,
+                                     temperature_size);
 
     auto local_Jac = MathLib::createZeroedMatrix<JacobianMatrix>(
         local_Jac_data, local_matrix_size, local_matrix_size);

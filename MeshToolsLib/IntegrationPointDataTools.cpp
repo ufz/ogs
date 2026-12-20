@@ -20,7 +20,7 @@ int getNumberOfElementIntegrationPointsGeneral(
         NumLib::GaussLegendreIntegrationPolicy<ElementType>;
     using NonGenericIntegrationMethod =
         typename IntegrationPolicy::IntegrationMethod;
-    NonGenericIntegrationMethod int_met{
+    NonGenericIntegrationMethod const int_met{
         (unsigned int)ip_meta_data.integration_order};
     return int_met.getNumberOfPoints();
 }

@@ -83,12 +83,12 @@ void do_test(unsigned const num_components,
 #ifdef USE_PETSC
     for (auto order : {CO::BY_LOCATION})
 #else
-    for (auto order : {CO::BY_COMPONENT, CO::BY_LOCATION})
+    for (auto const order : {CO::BY_COMPONENT, CO::BY_LOCATION})
 #endif
     {
-        DOFTableData dtd(num_components, order);
+        DOFTableData const dtd(num_components, order);
 
-        MathLib::MatrixSpecifications mat_specs(
+        MathLib::MatrixSpecifications const mat_specs(
             dtd.dof_table.dofSizeWithoutGhosts(),
             dtd.dof_table.dofSizeWithoutGhosts(),
             &dtd.dof_table.getGhostIndices(),
@@ -124,7 +124,7 @@ TEST(MPI_NumLib, ComponentNormSingleComponent)
     auto const tolerance = 800 * std::numeric_limits<double>::epsilon();
 
     using VNT = MathLib::VecNormType;
-    for (auto norm_type : {VNT::NORM1, VNT::NORM2, VNT::INFINITY_N})
+    for (auto const norm_type : {VNT::NORM1, VNT::NORM2, VNT::INFINITY_N})
     {
         DBUG("norm type: {:s}.",
              MathLib::convertVecNormTypeToString(norm_type));

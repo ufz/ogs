@@ -40,7 +40,7 @@ IntegrationPointMetaData::IntegrationPointMetaData(
 IntegrationPointMetaDataSingleField const& IntegrationPointMetaData::operator[](
     std::string const& field_name) const
 {
-    auto it = ranges::find(
+    auto const it = ranges::find(
         fields_, field_name, &IntegrationPointMetaDataSingleField::field_name);
 
     if (it == fields_.end())

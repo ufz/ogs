@@ -71,7 +71,7 @@ TEST(MathLib, FormattingUtilsEigenDenseExpressions)
 {
     // mathematical expressions
     {
-        Eigen::Array2i v{5, 8};
+        Eigen::Array2i const v{5, 8};
         auto const actual = fmt::format("{}", v * v);
         std::string const expected = "25\n64";
         EXPECT_EQ(expected, actual);

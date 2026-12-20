@@ -136,7 +136,7 @@ int main(int argc, char* argv[])
     cmd.add(log_level_arg);
     cmd.parse(argc, argv);
 
-    BaseLib::MPI::Setup mpi_setup(argc, argv);
+    BaseLib::MPI::Setup const mpi_setup(argc, argv);
     BaseLib::initOGSLogger(log_level_arg.getValue());
 
     const std::string filename(mesh_in_arg.getValue());
@@ -181,7 +181,7 @@ int main(int argc, char* argv[])
         *mesh->getProperties().getPropertyVector<std::size_t>(
             bulk_element_ids_string);
 
-    std::vector<std::size_t> element_ids_reverse_mapping(
+    std::vector<std::size_t> const element_ids_reverse_mapping(
         generateBulkIDsReverseMapping(bulk_element_ids));
 
     auto const& elements = mesh->getElements();

@@ -25,7 +25,7 @@ std::pair<Eigen::Vector3d, double> getNewellPlane(InputIterator pnts_begin,
     }
 
     plane_normal.normalize();
-    auto n_pnts(std::distance(pnts_begin, pnts_end));
+    auto const n_pnts(std::distance(pnts_begin, pnts_end));
     assert(n_pnts > 2);
     double d = 0.0;
     if (n_pnts > 0)
@@ -48,7 +48,7 @@ std::pair<Eigen::Vector3d, double> getNewellPlane(
 {
     Eigen::Vector3d plane_normal({0, 0, 0});
     Eigen::Vector3d centroid({0, 0, 0});
-    std::size_t n_pnts(pnts.size());
+    std::size_t const n_pnts(pnts.size());
     for (std::size_t i = n_pnts - 1, j = 0; j < n_pnts; i = j, j++)
     {
         plane_normal[0] += (pnts[i][1] - pnts[j][1]) *

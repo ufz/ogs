@@ -48,7 +48,7 @@ int main(int argc, char* argv[])
     cmd.add(log_level_arg);
     cmd.parse(argc, argv);
 
-    BaseLib::MPI::Setup mpi_setup(argc, argv);
+    BaseLib::MPI::Setup const mpi_setup(argc, argv);
     BaseLib::initOGSLogger(log_level_arg.getValue());
 
     INFO("Rasterising mesh...");
@@ -111,10 +111,12 @@ int main(int argc, char* argv[])
             // pixel values
             double const x = min[0] + column * cellsize;
             MeshLib::Node const node(x, y, 0);
-            MathLib::Point3d min_vol{{x - max_edge, y - max_edge,
-                                      -std::numeric_limits<double>::max()}};
-            MathLib::Point3d max_vol{{x + max_edge, y + max_edge,
-                                      std::numeric_limits<double>::max()}};
+            MathLib::Point3d const min_vol{
+                {x - max_edge, y - max_edge,
+                 -std::numeric_limits<double>::max()}};
+            MathLib::Point3d const max_vol{
+                {x + max_edge, y + max_edge,
+                 std::numeric_limits<double>::max()}};
             std::vector<const MeshLib::Element*> const& elems =
                 grid.getElementsInVolume(min_vol, max_vol);
             auto const* element =

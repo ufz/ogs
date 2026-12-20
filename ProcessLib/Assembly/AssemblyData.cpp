@@ -24,7 +24,7 @@ CommonAssemblyData::activeElementIDsSorted(
     {
         // We do not own sorted_element_subset, so the returned data must not be
         // deleted by us.
-        auto do_not_delete = [](auto*) {};
+        auto const do_not_delete = [](auto*) {};
         return {sorted_element_subset, do_not_delete};
     }
 

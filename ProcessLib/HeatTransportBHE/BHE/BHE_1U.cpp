@@ -28,7 +28,7 @@ BHE_1U::BHE_1U(BoreholeGeometry const& borehole,
 {
     checkEqualPipeOutsideDiameters(_pipes.inlet, _pipes.outlet, "BHE 1U");
     // Initialize thermal resistances.
-    auto values = visit(
+    auto const values = visit(
         [&](auto const& control)
         {
             return control(refrigerant.reference_temperature,
@@ -85,7 +85,7 @@ BHE_1U::pipeAdvectionVectors(Eigen::Vector3d const& elem_direction) const
     double const& Cp_r = refrigerant.specific_heat_capacity;
 
     auto const legs = flowLegs();
-    auto leg_adv = [&](double const v_signed) -> Eigen::Vector3d
+    auto const leg_adv = [&](double const v_signed) -> Eigen::Vector3d
     { return rho_r * Cp_r * v_signed * elem_direction; };
 
     return {{leg_adv(legs[0]),  // i1
@@ -107,7 +107,7 @@ std::array<double, 3> thermalResistancesGroutSoil(double const chi,
     double R_gg = computeRgg(chi, R_gs, R_ar, R_g);
     double new_chi = chi;
 
-    auto constraint = [&]()
+    auto const constraint = [&]()
     { return 1.0 / ((1.0 / R_gg) + (1.0 / (2.0 * R_gs))); };
 
     std::array<double, 3> const multiplier{chi * 2.0 / 3.0, chi * 1.0 / 3.0,
@@ -270,7 +270,7 @@ std::array<double, BHE_1U::number_of_unknowns> BHE_1U::crossSectionAreas(
 double BHE_1U::updateFlowRateAndTemperature(double const T_out,
                                             double const current_time)
 {
-    auto values =
+    auto const values =
         visit([&](auto const& control) { return control(T_out, current_time); },
               flowAndTemperatureControl);
     updateHeatTransferCoefficients(values.flow_rate);

@@ -250,7 +250,7 @@ TEST_F(ProcessLibGraphApply, ZeroArgFct)
         int g() const { return 41; }
     };
 
-    auto this_should_compile = []<typename... T>(T&&... args)
+    auto const this_should_compile = []<typename... T>(T&&... args)
     {
         std::tuple<> nothing;
         std::tuple<char, int, double> something{'a', 0, 0.5};
@@ -270,9 +270,9 @@ TEST_F(ProcessLibGraphApply, ZeroArgFct)
     };
 
     {
-        auto lambda = []() {};
+        auto const lambda = []() {};
         auto lambda_mut = []() mutable {};
-        auto lambda_capture = [i = 5]() { return i; };
+        auto const lambda_capture = [i = 5]() { return i; };
         auto lambda_capture_mut = [i = 13]() mutable { return ++i; };
 
         this_should_compile(lambda);                        // lambda
@@ -338,7 +338,7 @@ TEST_F(ProcessLibGraphApply, ZeroArgFct)
 
 TEST_F(ProcessLibGraphApply, SingleTupleSingleOutputArgument)
 {
-    auto check = [](DataSingleTuple const& args)
+    auto const check = [](DataSingleTuple const& args)
     {
         EXPECT_EQ(get<int>(args.init) + 1, get<int>(args.t));
         EXPECT_EQ(get<double>(args.init), get<double>(args.t));
@@ -346,7 +346,8 @@ TEST_F(ProcessLibGraphApply, SingleTupleSingleOutputArgument)
         EXPECT_EQ(*get<SDouble>(args.init), *get<SDouble>(args.t));
     };
 
-    for (auto& runner : getRunnersSIncrementSingleTuple<DataSingleTuple>())
+    for (auto const& runner :
+         getRunnersSIncrementSingleTuple<DataSingleTuple>())
     {
         DataSingleTuple args;
         runner(args);
@@ -356,7 +357,7 @@ TEST_F(ProcessLibGraphApply, SingleTupleSingleOutputArgument)
 
 TEST_F(ProcessLibGraphApply, SingleTupleSingleArgumentAndReturnValue)
 {
-    auto check = [](DataSingleTuple const& args)
+    auto const check = [](DataSingleTuple const& args)
     {
         EXPECT_EQ(get<int>(args.init), get<int>(args.t));
         EXPECT_EQ(get<double>(args.init), get<double>(args.t));
@@ -364,7 +365,7 @@ TEST_F(ProcessLibGraphApply, SingleTupleSingleArgumentAndReturnValue)
         EXPECT_EQ(*get<SDouble>(args.init), *get<SDouble>(args.t));
     };
 
-    for (auto& runner : getRunnersSIdentitySingleTuple<DataSingleTuple>())
+    for (auto const& runner : getRunnersSIdentitySingleTuple<DataSingleTuple>())
     {
         DataSingleTuple args;
 
@@ -376,7 +377,7 @@ TEST_F(ProcessLibGraphApply, SingleTupleSingleArgumentAndReturnValue)
 
 TEST_F(ProcessLibGraphApply, SingleTupleSingleArgumentAndReturnReference)
 {
-    auto check = [](DataSingleTuple const& args)
+    auto const check = [](DataSingleTuple const& args)
     {
         EXPECT_EQ(get<int>(args.init), get<int>(args.t));
         EXPECT_EQ(get<double>(args.init), get<double>(args.t));
@@ -409,7 +410,7 @@ TEST_F(ProcessLibGraphApply, SingleTupleSingleArgumentAndReturnReference)
         double& operator()(double& d) const { return d; }
     };
 
-    std::function<double&(DataSingleTuple&)> runners[] = {
+    std::function<double&(DataSingleTuple&)> const runners[] = {
         [&lambda](DataSingleTuple& args) -> double&
         { return PGD::applyImpl(lambda, args.t); },
         // ---
@@ -436,17 +437,17 @@ TEST_F(ProcessLibGraphApply, SingleTupleSingleArgumentAndReturnReference)
         // ---
         [](DataSingleTuple& args) -> double&
         {
-            SConst s;
+            SConst const s;
             return PGD::applyImpl(s, args.t);
         },
         // ---
         [](DataSingleTuple& args) -> double&
         {
-            SConst s;
+            SConst const s;
             return PGD::applyImpl(&SConst::f, s, args.t);
         }};
 
-    for (auto& runner : runners)
+    for (auto const& runner : runners)
     {
         DataSingleTuple args;
 
@@ -466,7 +467,7 @@ TEST_F(ProcessLibGraphApply, SingleTupleSingleArgumentAndReturnReference)
 
 TEST_F(ProcessLibGraphApply, SingleTupleInputAndOutputArgument)
 {
-    auto check = [](DataSingleTuple const& args)
+    auto const check = [](DataSingleTuple const& args)
     {
         EXPECT_EQ(get<int>(args.init), get<int>(args.t));
         EXPECT_EQ(get<double>(args.init) + *get<SInt>(args.init),
@@ -475,7 +476,7 @@ TEST_F(ProcessLibGraphApply, SingleTupleInputAndOutputArgument)
         EXPECT_EQ(*get<SDouble>(args.init), *get<SDouble>(args.t));
     };
 
-    for (auto& runner :
+    for (auto const& runner :
          getRunnersSAddSecondToFirstSingleTuple<DataSingleTuple>())
     {
         DataSingleTuple args;
@@ -486,7 +487,7 @@ TEST_F(ProcessLibGraphApply, SingleTupleInputAndOutputArgument)
 
 TEST_F(ProcessLibGraphApply, SingleTupleMultipleArguments)
 {
-    auto check = [](DataSingleTuple const& args)
+    auto const check = [](DataSingleTuple const& args)
     {
         EXPECT_EQ(get<int>(args.init), get<int>(args.t));
         EXPECT_EQ(get<double>(args.init), get<double>(args.t));
@@ -496,7 +497,7 @@ TEST_F(ProcessLibGraphApply, SingleTupleMultipleArguments)
                   *get<SDouble>(args.t));
     };
 
-    for (auto& runner :
+    for (auto const& runner :
          getRunnersSMultipleArgumentsSingleTuple<DataSingleTuple>())
     {
         DataSingleTuple args;
@@ -509,7 +510,7 @@ TEST_F(ProcessLibGraphApply, SingleTupleMultipleArguments)
 
 TEST_F(ProcessLibGraphApply, SingleTupleWithReferencesSingleOutputArgument)
 {
-    auto check = [](DataSingleTupleWithReferences const& args)
+    auto const check = [](DataSingleTupleWithReferences const& args)
     {
         EXPECT_EQ(get<int>(args.init) + 1, get<int>(args.t));
         EXPECT_EQ(get<double>(args.init), get<double&>(args.t));
@@ -517,7 +518,7 @@ TEST_F(ProcessLibGraphApply, SingleTupleWithReferencesSingleOutputArgument)
         EXPECT_EQ(*get<SDouble>(args.init), *get<SDouble&>(args.t));
     };
 
-    for (auto& runner :
+    for (auto const& runner :
          getRunnersSIncrementSingleTuple<DataSingleTupleWithReferences>())
     {
         DataSingleTupleWithReferences args;
@@ -529,7 +530,7 @@ TEST_F(ProcessLibGraphApply, SingleTupleWithReferencesSingleOutputArgument)
 TEST_F(ProcessLibGraphApply,
        SingleTupleWithReferencesSingleArgumentAndReturnValue)
 {
-    auto check = [](DataSingleTupleWithReferences const& args)
+    auto const check = [](DataSingleTupleWithReferences const& args)
     {
         EXPECT_EQ(get<int>(args.init), get<int>(args.t));
         EXPECT_EQ(get<double>(args.init), get<double&>(args.t));
@@ -537,7 +538,7 @@ TEST_F(ProcessLibGraphApply,
         EXPECT_EQ(*get<SDouble>(args.init), *get<SDouble&>(args.t));
     };
 
-    for (auto& runner :
+    for (auto const& runner :
          getRunnersSIdentitySingleTuple<DataSingleTupleWithReferences>())
     {
         DataSingleTupleWithReferences args;
@@ -550,7 +551,7 @@ TEST_F(ProcessLibGraphApply,
 
 TEST_F(ProcessLibGraphApply, SingleTupleWithReferencesInputAndOutputArgument)
 {
-    auto check = [](DataSingleTupleWithReferences const& args)
+    auto const check = [](DataSingleTupleWithReferences const& args)
     {
         EXPECT_EQ(get<int>(args.init), get<int>(args.t));
         EXPECT_EQ(get<double>(args.init) + *get<SInt>(args.init),
@@ -561,7 +562,7 @@ TEST_F(ProcessLibGraphApply, SingleTupleWithReferencesInputAndOutputArgument)
         EXPECT_EQ(*get<SDouble>(args.init), *get<SDouble&>(args.t));
     };
 
-    for (auto& runner : getRunnersSAddSecondToFirstSingleTuple<
+    for (auto const& runner : getRunnersSAddSecondToFirstSingleTuple<
              DataSingleTupleWithReferences>())
     {
         DataSingleTupleWithReferences args;
@@ -572,7 +573,7 @@ TEST_F(ProcessLibGraphApply, SingleTupleWithReferencesInputAndOutputArgument)
 
 TEST_F(ProcessLibGraphApply, SingleTupleWithReferencesMultipleArguments)
 {
-    auto check = [](DataSingleTupleWithReferences const& args)
+    auto const check = [](DataSingleTupleWithReferences const& args)
     {
         EXPECT_EQ(get<int>(args.init), get<int>(args.t));
         EXPECT_EQ(get<double>(args.init), get<double&>(args.t));
@@ -586,7 +587,7 @@ TEST_F(ProcessLibGraphApply, SingleTupleWithReferencesMultipleArguments)
             << "The original variable has not been modified correctly.";
     };
 
-    for (auto& runner : getRunnersSMultipleArgumentsSingleTuple<
+    for (auto const& runner : getRunnersSMultipleArgumentsSingleTuple<
              DataSingleTupleWithReferences>())
     {
         DataSingleTupleWithReferences args;
@@ -599,7 +600,7 @@ TEST_F(ProcessLibGraphApply, SingleTupleWithReferencesMultipleArguments)
 
 TEST_F(ProcessLibGraphApply, MultipleTuplesSingleOutputArgument)
 {
-    auto check = [](DataMultipleTuples const& args)
+    auto const check = [](DataMultipleTuples const& args)
     {
         EXPECT_EQ(get<int>(args.init) + 1, get<int>(args.t3));
         EXPECT_EQ(get<double>(args.init), get<double&>(args.t3));
@@ -608,7 +609,7 @@ TEST_F(ProcessLibGraphApply, MultipleTuplesSingleOutputArgument)
         EXPECT_EQ(get<std::string>(args.init), get<std::string>(args.t5));
     };
 
-    std::function<void(DataMultipleTuples&)> runners[] = {
+    std::function<void(DataMultipleTuples&)> const runners[] = {
         [](DataMultipleTuples& args)
         {
             PGD::applyImpl(
@@ -627,7 +628,8 @@ TEST_F(ProcessLibGraphApply, MultipleTuplesSingleOutputArgument)
                            args.t5);
         },
         // ---
-        [](DataMultipleTuples& args) {
+        [](DataMultipleTuples& args)
+        {
             PG::apply(
                 lambda_increment, args.t1, args.t2, args.t3, args.t4, args.t5);
         },
@@ -638,7 +640,7 @@ TEST_F(ProcessLibGraphApply, MultipleTuplesSingleOutputArgument)
             PG::eval(s, args.t1, args.t2, args.t3, args.t4, args.t5);
         }};
 
-    for (auto& runner : runners)
+    for (auto const& runner : runners)
     {
         DataMultipleTuples args;
         runner(args);
@@ -648,7 +650,7 @@ TEST_F(ProcessLibGraphApply, MultipleTuplesSingleOutputArgument)
 
 TEST_F(ProcessLibGraphApply, MultipleTuplesSingleArgumentAndReturnValue)
 {
-    auto check = [](DataMultipleTuples const& args)
+    auto const check = [](DataMultipleTuples const& args)
     {
         EXPECT_EQ(get<int>(args.init), get<int>(args.t3));
         EXPECT_EQ(get<double>(args.init), get<double&>(args.t3));
@@ -657,7 +659,7 @@ TEST_F(ProcessLibGraphApply, MultipleTuplesSingleArgumentAndReturnValue)
         EXPECT_EQ(get<std::string>(args.init), get<std::string>(args.t5));
     };
 
-    std::function<double(DataMultipleTuples&)> runners[] = {
+    std::function<double(DataMultipleTuples&)> const runners[] = {
         [](DataMultipleTuples& args)
         {
             return PGD::applyImpl(
@@ -683,7 +685,7 @@ TEST_F(ProcessLibGraphApply, MultipleTuplesSingleArgumentAndReturnValue)
             return PG::eval(s, args.t2, args.t3, args.t4, args.t1, args.t5);
         }};
 
-    for (auto& runner : runners)
+    for (auto const& runner : runners)
     {
         DataMultipleTuples args;
 
@@ -695,7 +697,7 @@ TEST_F(ProcessLibGraphApply, MultipleTuplesSingleArgumentAndReturnValue)
 
 TEST_F(ProcessLibGraphApply, MultipleTuplesInputAndOutputArgument)
 {
-    auto check = [](DataMultipleTuples const& args)
+    auto const check = [](DataMultipleTuples const& args)
     {
         EXPECT_EQ(get<int>(args.init), get<int>(args.t3));
         EXPECT_EQ(get<double>(args.init) + *get<SInt>(args.init),
@@ -707,7 +709,7 @@ TEST_F(ProcessLibGraphApply, MultipleTuplesInputAndOutputArgument)
         EXPECT_EQ(get<std::string>(args.init), get<std::string>(args.t5));
     };
 
-    std::function<void(DataMultipleTuples&)> runners[] = {
+    std::function<void(DataMultipleTuples&)> const runners[] = {
         [](DataMultipleTuples& args)
         {
             SAddSecondToFirstF const s;
@@ -738,7 +740,7 @@ TEST_F(ProcessLibGraphApply, MultipleTuplesInputAndOutputArgument)
             PG::eval(s, args.t5, args.t4, args.t3, args.t2, args.t1);
         }};
 
-    for (auto& runner : runners)
+    for (auto const& runner : runners)
     {
         DataMultipleTuples args;
         runner(args);
@@ -748,7 +750,7 @@ TEST_F(ProcessLibGraphApply, MultipleTuplesInputAndOutputArgument)
 
 TEST_F(ProcessLibGraphApply, MultipleTuplesMultipleArguments)
 {
-    auto check = [](DataMultipleTuples const& args)
+    auto const check = [](DataMultipleTuples const& args)
     {
         EXPECT_EQ(get<int>(args.init), get<int>(args.t3));
         EXPECT_EQ(get<double>(args.init), get<double&>(args.t3));
@@ -763,7 +765,7 @@ TEST_F(ProcessLibGraphApply, MultipleTuplesMultipleArguments)
         EXPECT_EQ(get<std::string>(args.init), get<std::string>(args.t5));
     };
 
-    std::function<int(DataMultipleTuples&)> runners[] = {
+    std::function<int(DataMultipleTuples&)> const runners[] = {
         [](DataMultipleTuples& args)
         {
             SMultipleArguments s;
@@ -798,7 +800,7 @@ TEST_F(ProcessLibGraphApply, MultipleTuplesMultipleArguments)
             return PG::eval(s, args.t1, args.t5, args.t2, args.t3, args.t4);
         }};
 
-    for (auto& runner : runners)
+    for (auto const& runner : runners)
     {
         DataMultipleTuples args;
 

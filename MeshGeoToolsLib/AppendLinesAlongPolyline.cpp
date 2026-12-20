@@ -44,7 +44,7 @@ std::unique_ptr<MeshLib::Mesh> appendLinesAlongPolylines(
         auto const* const ply = ply_vec.getVector()[k];
 
         // search nodes on the polyline
-        MeshGeoToolsLib::MeshNodesAlongPolyline mshNodesAlongPoly(
+        MeshGeoToolsLib::MeshNodesAlongPolyline const mshNodesAlongPoly(
             mesh, *ply, min_edge * 0.5, MeshGeoToolsLib::SearchAllNodes::Yes);
         auto& vec_nodes_on_ply = mshNodesAlongPoly.getNodeIDs();
         if (vec_nodes_on_ply.empty())

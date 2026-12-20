@@ -68,7 +68,7 @@ protected:
     // = tmp_dir/"out".
     void createExampleFile(bool const store_static_data_separately) const
     {
-        MeshLib::IO::XdmfHdfWriter writer(
+        MeshLib::IO::XdmfHdfWriter const writer(
             {std::cref(*mesh)}, tmp_dir / "out", 0, 0.0,
             {"MaterialIDs", "pressure"},
             {"example static attribute"} /* static_attribute_names */, false, 1,

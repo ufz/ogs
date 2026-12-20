@@ -28,7 +28,7 @@ TEST_F(MeshLibFindElementWithinRadius, ZeroRadius)
     auto mesh = std::unique_ptr<Mesh>(
         MeshToolsLib::MeshGenerator::generateRegularQuadMesh(10., 10));
 
-    auto same_element_returned = [&mesh](std::size_t& element_id) -> bool
+    auto const same_element_returned = [&mesh](std::size_t& element_id) -> bool
     {
         auto result =
             findElementsWithinRadius(*mesh->getElement(element_id), 0.);
@@ -132,7 +132,7 @@ TEST_F(MeshLibFindElementWithinRadius, VerySmallRadius)
     auto mesh = std::unique_ptr<Mesh>(
         MeshToolsLib::MeshGenerator::generateRegularQuadMesh(10., 10));
 
-    auto neighboring_elements_returned =
+    auto const neighboring_elements_returned =
         [&mesh](std::size_t& element_id) -> bool
     {
         auto const& element = *mesh->getElement(element_id);
@@ -159,7 +159,7 @@ TEST_F(MeshLibFindElementWithinRadius, VeryLargeRadius)
     auto mesh = std::unique_ptr<Mesh>(
         MeshToolsLib::MeshGenerator::generateRegularQuadMesh(10., 10));
 
-    auto all_elements_returned = [&mesh](std::size_t& element_id) -> bool
+    auto const all_elements_returned = [&mesh](std::size_t& element_id) -> bool
     {
         auto result =
             findElementsWithinRadius(*mesh->getElement(element_id), 1e5);
@@ -198,7 +198,7 @@ struct CompareToBruteForceSearch
 // algorithm.
 TEST_F(MeshLibFindElementWithinRadius, RandomPositiveRadius2d)
 {
-    auto mesh = std::unique_ptr<Mesh>(
+    auto const mesh = std::unique_ptr<Mesh>(
         MeshToolsLib::MeshGenerator::generateRegularQuadMesh(10., 10));
 
     auto const compare_to_brute_force_search = CompareToBruteForceSearch{*mesh};
@@ -216,7 +216,7 @@ TEST_F(MeshLibFindElementWithinRadius, RandomPositiveRadius2d)
 // algorithm.
 TEST_F(MeshLibFindElementWithinRadius, RandomPositiveRadius3d)
 {
-    auto mesh = std::unique_ptr<Mesh>(
+    auto const mesh = std::unique_ptr<Mesh>(
         MeshToolsLib::MeshGenerator::generateRegularHexMesh(10., 10));
 
     auto const compare_to_brute_force_search = CompareToBruteForceSearch{*mesh};

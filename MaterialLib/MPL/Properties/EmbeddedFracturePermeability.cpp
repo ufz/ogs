@@ -61,7 +61,8 @@ PropertyDataType EmbeddedFracturePermeability<DisplacementDim>::value(
         }
         auto const sigma = formEigenTensor<3>(
             std::get<SymmetricTensor>(variable_array.total_stress));
-        Eigen::SelfAdjointEigenSolver<Eigen::Matrix<double, 3, 3>> e_s(sigma);
+        Eigen::SelfAdjointEigenSolver<Eigen::Matrix<double, 3, 3>> const e_s(
+            sigma);
         return (Eigen::Matrix<double, 3, 1>)e_s.eigenvectors().col(2);
     }();
 
@@ -80,7 +81,7 @@ PropertyDataType EmbeddedFracturePermeability<DisplacementDim>::value(
     double const b_f = _b0 + H_de * _a * (e_n - _e0);
     double const coeff = H_de * (b_f / _a) * ((b_f * b_f / 12.0) - _k);
 
-    Eigen::Matrix3d I = Eigen::Matrix3d::Identity();
+    Eigen::Matrix3d const I = Eigen::Matrix3d::Identity();
     return (coeff * (I - n_r * n_r.transpose()) + _k * I)
         .template topLeftCorner<DisplacementDim, DisplacementDim>()
         .eval();
@@ -107,7 +108,8 @@ PropertyDataType EmbeddedFracturePermeability<DisplacementDim>::dValue(
         }
         auto const sigma = formEigenTensor<3>(
             std::get<SymmetricTensor>(variable_array.total_stress));
-        Eigen::SelfAdjointEigenSolver<Eigen::Matrix<double, 3, 3>> e_s(sigma);
+        Eigen::SelfAdjointEigenSolver<Eigen::Matrix<double, 3, 3>> const e_s(
+            sigma);
         return (Eigen::Matrix<double, 3, 1>)e_s.eigenvectors().col(2);
     }();
 

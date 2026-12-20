@@ -601,7 +601,7 @@ CommonPropertyValues<DisplacementDim> ThermoHydroMechanicsLocalAssembler<
     [[maybe_unused]] auto const& [medium, liquid_phase, solid_phase,
                                   frozen_liquid_phase] = getMediumPhases();
 
-    MaterialPropertyLib::VariableArray& vars = cpv.vars;
+    MaterialPropertyLib::VariableArray const& vars = cpv.vars;
     double const porosity = vars.porosity;
 
     if (frozen_liquid_phase)
@@ -654,7 +654,7 @@ FlowPropertyValues<DisplacementDim> ThermoHydroMechanicsLocalAssembler<
                          IpState const& ip_state) const
 {
     auto const& [x_position, t, dt] = space_time_data;
-    auto& ip_data = ip_state.ip_data;
+    auto const& ip_data = ip_state.ip_data;
     auto& ip_data_output = ip_state.ip_data_output;
 
     auto const [T, p, u] = localDOF(local_x);
@@ -713,8 +713,8 @@ HeatCapacityValues ThermoHydroMechanicsLocalAssembler<
                           IpState const& ip_state) const
 {
     auto const& [x_position, t, dt] = space_time_data;
-    auto& ip_data = ip_state.ip_data;
-    auto& ip_data_output = ip_state.ip_data_output;
+    auto const& ip_data = ip_state.ip_data;
+    auto const& ip_data_output = ip_state.ip_data_output;
 
     [[maybe_unused]] auto const& [medium, liquid_phase, solid_phase,
                                   frozen_liquid_phase] = getMediumPhases();
@@ -764,8 +764,8 @@ ThermalPropertyValues<DisplacementDim> ThermoHydroMechanicsLocalAssembler<
                             IpState const& ip_state) const
 {
     auto const& [x_position, t, dt] = space_time_data;
-    auto& ip_data = ip_state.ip_data;
-    auto& ip_data_output = ip_state.ip_data_output;
+    auto const& ip_data = ip_state.ip_data;
+    auto const& ip_data_output = ip_state.ip_data_output;
 
     [[maybe_unused]] auto const& [medium, liquid_phase, solid_phase,
                                   frozen_liquid_phase] = getMediumPhases();
@@ -897,7 +897,7 @@ HydraulicPropertyValues ThermoHydroMechanicsLocalAssembler<
 {
     auto const& [x_position, t, dt] = space_time_data;
     auto& ip_data = ip_state.ip_data;
-    auto& ip_data_output = ip_state.ip_data_output;
+    auto const& ip_data_output = ip_state.ip_data_output;
 
     [[maybe_unused]] auto const& [medium, liquid_phase, solid_phase,
                                   frozen_liquid_phase] = getMediumPhases();
@@ -1008,7 +1008,7 @@ MechanicalPropertyValues<DisplacementDim> ThermoHydroMechanicsLocalAssembler<
 {
     auto const& [x_position, t, dt] = space_time_data;
     auto& ip_data = ip_state.ip_data;
-    auto& ip_data_output = ip_state.ip_data_output;
+    auto const& ip_data_output = ip_state.ip_data_output;
 
     [[maybe_unused]] auto const& [medium, liquid_phase, solid_phase,
                                   frozen_liquid_phase] = getMediumPhases();
@@ -2063,7 +2063,7 @@ void ThermoHydroMechanicsLocalAssembler<
 
     for (unsigned ip = 0; ip < n_integration_points; ip++)
     {
-        auto& ip_data = _ip_data[ip];
+        auto const& ip_data = _ip_data[ip];
 
         phi_fr_avg += ip_data.phi_fr;
         fluid_density_avg += _ip_data_output[ip].fluid_density;

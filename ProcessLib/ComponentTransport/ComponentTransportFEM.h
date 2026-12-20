@@ -337,7 +337,7 @@ public:
 
         for (unsigned ip = 0; ip < n_integration_points; ip++)
         {
-            auto& ip_data = _ip_data[ip];
+            auto const& ip_data = _ip_data[ip];
             auto const& N = Ns[ip];
             auto const& chemical_system_id = ip_data.chemical_system_id;
 
@@ -489,13 +489,13 @@ public:
             local_b_data, local_matrix_size);
 
         // Get block matrices
-        auto Kpp = local_K.template block<pressure_size, pressure_size>(
+        auto const Kpp = local_K.template block<pressure_size, pressure_size>(
             pressure_index, pressure_index);
-        auto Mpp = local_M.template block<pressure_size, pressure_size>(
+        auto const Mpp = local_M.template block<pressure_size, pressure_size>(
             pressure_index, pressure_index);
-        auto Bp = local_b.template segment<pressure_size>(pressure_index);
+        auto const Bp = local_b.template segment<pressure_size>(pressure_index);
 
-        auto local_p = Eigen::Map<const NodalVectorType>(
+        auto const local_p = Eigen::Map<const NodalVectorType>(
             &local_x[pressure_index], pressure_size);
 
         auto const& b =
@@ -515,23 +515,23 @@ public:
              *  |-----|-----|-----|-----|
              *  | c3p |  0  |  0  | c3c3|
              */
-            auto concentration_index =
+            auto const concentration_index =
                 pressure_size + component_id * concentration_size;
 
-            auto KCC =
+            auto const KCC =
                 local_K.template block<concentration_size, concentration_size>(
                     concentration_index, concentration_index);
-            auto MCC =
+            auto const MCC =
                 local_M.template block<concentration_size, concentration_size>(
                     concentration_index, concentration_index);
-            auto MCp =
+            auto const MCp =
                 local_M.template block<concentration_size, pressure_size>(
                     concentration_index, pressure_index);
-            auto MpC =
+            auto const MpC =
                 local_M.template block<pressure_size, concentration_size>(
                     pressure_index, concentration_index);
 
-            auto local_C = Eigen::Map<const NodalVectorType>(
+            auto const local_C = Eigen::Map<const NodalVectorType>(
                 &local_x[concentration_index], concentration_size);
 
             assembleBlockMatrices(b, component_id, t, dt, local_C, local_p, KCC,
@@ -561,9 +561,10 @@ public:
                     auto const coupled_concentration_index =
                         pressure_size +
                         coupled_component_id * concentration_size;
-                    auto KCmCn = local_K.template block<concentration_size,
-                                                        concentration_size>(
-                        concentration_index, coupled_concentration_index);
+                    auto const KCmCn =
+                        local_K.template block<concentration_size,
+                                               concentration_size>(
+                            concentration_index, coupled_concentration_index);
 
                     // account for the coupling between components
                     assembleKCmCn(component_id, t, dt, KCmCn,
@@ -781,7 +782,7 @@ public:
         unsigned const n_integration_points =
             _integration_method.getNumberOfPoints();
 
-        MaterialPropertyLib::VariableArray vars;
+        MaterialPropertyLib::VariableArray const vars;
 
         auto const& medium =
             *_process_data.media_map.getMedium(_element.getID());
@@ -868,7 +869,7 @@ public:
         auto const local_C_prev =
             local_x_prev.segment<concentration_size>(first_concentration_index);
 
-        NodalVectorType local_T = getLocalTemperature(t, local_x);
+        NodalVectorType const local_T = getLocalTemperature(t, local_x);
 
         auto local_M = MathLib::createZeroedMatrix<LocalBlockMatrixType>(
             local_M_data, pressure_size, pressure_size);
@@ -1146,7 +1147,7 @@ public:
         auto const local_p =
             local_x.template segment<pressure_size>(pressure_index);
 
-        NodalVectorType local_T = getLocalTemperature(t, local_x);
+        NodalVectorType const local_T = getLocalTemperature(t, local_x);
 
         auto const local_C = local_x.template segment<concentration_size>(
             first_concentration_index +
@@ -2351,7 +2352,7 @@ private:
         auto const& medium =
             *_process_data.media_map.getMedium(_element.getID());
 
-        auto thermal_conductivity =
+        auto const thermal_conductivity =
             MaterialPropertyLib::formEigenTensor<GlobalDim>(
                 medium
                     .property(

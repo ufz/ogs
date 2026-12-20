@@ -143,7 +143,7 @@ void GMSInterface::writeBoreholesToGMS(
         std::vector<std::string> const& soilNames = station->getSoilNames();
         std::string current_soil_name;
 
-        std::size_t nLayers = profile.size();
+        std::size_t const nLayers = profile.size();
         for (std::size_t i = 1; i < nLayers; i++)
         {
             if ((i > 1) && (soilNames[i] == soilNames[i - 1]))

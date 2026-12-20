@@ -44,9 +44,9 @@ void writeGrid(vtkUnstructuredGrid* grid, std::string const& output_filename)
 
 void checkJSONEntries(nlohmann::json const& data, size_t number_of_anchors)
 {
-    std::vector<std::string> required_keys = {"anchor_stiffness",
-                                              "anchor_cross_sectional_area"};
-    std::vector<std::string> optional_keys = {
+    std::vector<std::string> const required_keys = {
+        "anchor_stiffness", "anchor_cross_sectional_area"};
+    std::vector<std::string> const optional_keys = {
         "maximum_anchor_stress", "initial_anchor_stress",
         "residual_anchor_stress", "free_fraction"};
     if (number_of_anchors == 0)
@@ -136,7 +136,7 @@ std::tuple<AU::ComputeNaturalCoordsResult, Eigen::VectorXd> readJSON(
 
     Eigen::MatrixX3d realcoords(2 * number_of_anchors, 3);
 
-    auto get_coordinates = [&data](const char* key, std::size_t const i)
+    auto const get_coordinates = [&data](const char* key, std::size_t const i)
     {
         const auto& v = data[key][i].get_ref<json::array_t const&>();
         if (v.size() != 3)
@@ -247,24 +247,24 @@ int main(int argc, char** argv)
     auto log_level_arg = BaseLib::makeLogLevelArg();
     cmd.add(log_level_arg);
 
-    TCLAP::ValueArg<std::string> input_filename_arg(
+    TCLAP::ValueArg<std::string> const input_filename_arg(
         "i", "input", "Input (.vtu) bulk mesh file", true, "", "INPUT_FILE",
         cmd);
 
-    TCLAP::ValueArg<std::string> output_filename_arg(
+    TCLAP::ValueArg<std::string> const output_filename_arg(
         "o", "output", "Output (.vtu). Anchor mesh file", true, "",
         "OUTPUT_FILE", cmd);
 
-    TCLAP::ValueArg<std::string> json_filename_arg(
+    TCLAP::ValueArg<std::string> const json_filename_arg(
         "f", "json-file",
         "Input (.json) JSON file containing anchor start and end points", true,
         "", "INPUT_FILE", cmd);
 
-    TCLAP::ValueArg<double> tolerance_arg(
+    TCLAP::ValueArg<double> const tolerance_arg(
         "", "tolerance", "Tolerance/Search length", false,
         std::numeric_limits<double>::epsilon(), "float", cmd);
 
-    TCLAP::ValueArg<unsigned> max_iter_arg(
+    TCLAP::ValueArg<unsigned> const max_iter_arg(
         "", "max-iter",
         "maximum number of iterations of the internal root-finding "
         "algorithm, (min = 0)",
@@ -272,13 +272,13 @@ int main(int argc, char** argv)
 
     cmd.parse(argc, argv);
 
-    BaseLib::MPI::Setup mpi_setup(argc, argv);
+    BaseLib::MPI::Setup const mpi_setup(argc, argv);
     BaseLib::initOGSLogger(log_level_arg.getValue());
 
     auto const& [json_data, free_fraction] = readJSON(json_filename_arg);
     auto const bulk_mesh = readGrid(input_filename_arg.getValue());
 
-    auto split_anchor_coords =
+    auto const split_anchor_coords =
         getOrderedAnchorCoords(bulk_mesh, json_data.real_coords, free_fraction,
                                tolerance_arg.getValue());
 

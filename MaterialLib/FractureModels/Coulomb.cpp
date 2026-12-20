@@ -179,7 +179,7 @@ void Coulomb<DisplacementDim>::computeConstitutiveRelation(
             sigma.noalias() += sigma_prev;
         };
 
-        auto newton_solver = NumLib::NewtonRaphson(
+        auto const newton_solver = NumLib::NewtonRaphson(
             linear_solver, update_jacobian, update_residual, update_solution,
             _nonlinear_solver_parameters);
 

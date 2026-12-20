@@ -72,7 +72,7 @@ void TwoPhaseFlowWithPPProcess::assembleConcreteProcess(
 {
     DBUG("Assemble TwoPhaseFlowWithPPProcess.");
 
-    std::vector<NumLib::LocalToGlobalIndexMap const*> dof_table = {
+    std::vector<NumLib::LocalToGlobalIndexMap const*> const dof_table = {
         _local_to_global_index_map.get()};
 
     // Call global assembler for each local assembly item.
@@ -89,7 +89,7 @@ void TwoPhaseFlowWithPPProcess::assembleWithJacobianConcreteProcess(
 {
     DBUG("AssembleWithJacobian TwoPhaseFlowWithPPProcess.");
 
-    std::vector<NumLib::LocalToGlobalIndexMap const*> dof_table = {
+    std::vector<NumLib::LocalToGlobalIndexMap const*> const dof_table = {
         _local_to_global_index_map.get()};
 
     // Call global assembler for each local assembly item.

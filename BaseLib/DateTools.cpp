@@ -32,9 +32,10 @@ std::string int2date(int date)
 {
     if (date > 10000000 && date < 22000000)
     {
-        auto y = static_cast<int>(std::floor(date / 10000.0));
-        auto m = static_cast<int>(std::floor((date - (y * 10000)) / 100.0));
-        int d = date - (y * 10000) - (m * 100);
+        auto const y = static_cast<int>(std::floor(date / 10000.0));
+        auto const m =
+            static_cast<int>(std::floor((date - (y * 10000)) / 100.0));
+        int const d = date - (y * 10000) - (m * 100);
         std::stringstream ss;
         if (d < 10)
         {
@@ -60,15 +61,15 @@ std::string date2string(double ddate)
     }
 
     auto rest(static_cast<int>(ddate));
-    auto y = static_cast<int>(std::floor(rest / 10000.0));
+    auto const y = static_cast<int>(std::floor(rest / 10000.0));
     rest = rest % (y * 10000);
-    auto m = static_cast<int>(std::floor(rest / 100.0));
+    auto const m = static_cast<int>(std::floor(rest / 100.0));
     if (m < 1 || m > 12)
     {
         WARN("date2String(): month not in [1:12].");
     }
     rest = rest % (m * 100);
-    int d = rest;
+    int const d = rest;
     if (d < 1 || d > 31)
     {
         WARN("date2String(): day not in [1:31].");
@@ -95,11 +96,11 @@ int strDate2int(const std::string& s)
     {
         str = s.substr(0, 10);
     }
-    std::size_t sep(str.find('.', 0));
-    int d(atoi(str.substr(0, sep).c_str()));
-    std::size_t sep2(str.find('.', sep + 1));
-    int m(atoi(str.substr(sep + 1, sep2 - (sep + 1)).c_str()));
-    int y(atoi(str.substr(sep2 + 1, s.length() - (sep2 + 1)).c_str()));
+    std::size_t const sep(str.find('.', 0));
+    int const d(atoi(str.substr(0, sep).c_str()));
+    std::size_t const sep2(str.find('.', sep + 1));
+    int const m(atoi(str.substr(sep + 1, sep2 - (sep + 1)).c_str()));
+    int const y(atoi(str.substr(sep2 + 1, s.length() - (sep2 + 1)).c_str()));
     return date2int(y, m, d);
 }
 
@@ -107,17 +108,17 @@ int xmlDate2int(const std::string& s)
 {
     if (s.length() == 10)
     {
-        int d = atoi(s.substr(8, 2).c_str());
+        int const d = atoi(s.substr(8, 2).c_str());
         if (d < 1 || d > 31)
         {
             WARN("xmlDate2double(): day not in [1:31].");
         }
-        int m = atoi(s.substr(5, 2).c_str());
+        int const m = atoi(s.substr(5, 2).c_str());
         if (m < 1 || m > 12)
         {
             WARN("xmlDate2double(): month not in [1:12].");
         }
-        int y = atoi(s.substr(0, 4).c_str());
+        int const y = atoi(s.substr(0, 4).c_str());
         return date2int(y, m, d);
     }
     return 0;

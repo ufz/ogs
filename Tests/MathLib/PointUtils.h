@@ -135,7 +135,7 @@ struct IsNear
                                         PointA const& a, PointB const& b,
                                         double const abstol) const
     {
-        for (std::size_t d : {0, 1, 2})
+        for (std::size_t const d : {0, 1, 2})
         {
             auto const diff = std::abs(a[d] - b[d]);
             if (std::isnan(diff) || diff > abstol)

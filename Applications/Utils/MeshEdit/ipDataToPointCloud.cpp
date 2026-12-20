@@ -88,7 +88,7 @@ createElementCoordInterpolatorsForAllElementTypes()
 std::vector<MeshLib::Node*> computePointCloudNodes(
     MeshLib::Mesh const& mesh, unsigned const integration_order)
 {
-    NumLib::ShapeMatrixCache sm_cache{integration_order};
+    NumLib::ShapeMatrixCache const sm_cache{integration_order};
     auto const map_cell_type_to_element_coords_interpolator =
         createElementCoordInterpolatorsForAllElementTypes();
 
@@ -256,10 +256,10 @@ try
     cmd.add(log_level_arg);
     cmd.parse(argc, argv);
 
-    BaseLib::MPI::Setup mpi_setup(argc, argv);
+    BaseLib::MPI::Setup const mpi_setup(argc, argv);
     BaseLib::initOGSLogger(log_level_arg.getValue());
 
-    std::unique_ptr<MeshLib::Mesh const> mesh_in(
+    std::unique_ptr<MeshLib::Mesh const> const mesh_in(
         MeshLib::IO::readMeshFromFile(arg_in_file.getValue()));
 
     if (!mesh_in)

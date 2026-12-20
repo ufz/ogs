@@ -84,7 +84,7 @@ bool skipToEND(std::ifstream& in)
 /// Checks if current line is a designated keyword for a GoCAD data set
 bool isKeyword(DataType const t, std::string const& line)
 {
-    std::size_t str_length = dataType2String(t).length();
+    std::size_t const str_length = dataType2String(t).length();
     return (line.substr(0, str_length) == dataType2String(t));
 }
 
@@ -321,7 +321,7 @@ bool parseNodes(std::ifstream& in,
     std::string line;
     while (std::getline(in, line))
     {
-        std::vector<std::string> str = BaseLib::splitString(line);
+        std::vector<std::string> const str = BaseLib::splitString(line);
         if (line.substr(0, 3) == "SEG" || line.substr(0, 4) == "TRGL")
         {
             in.seekg(pos);
@@ -622,6 +622,7 @@ MeshLib::Mesh* createMesh(std::ifstream& in, DataType type,
 {
     std::vector<MeshLib::Node*> nodes;
     std::vector<MeshLib::Element*> elems;
+    // NOLINTNEXTLINE(misc-const-correctness) modified by the parser
     std::map<std::size_t, std::size_t> node_id_map;
     INFO("Parsing {:s} {:s}.", dataType2ShortString(type), mesh_name);
     bool return_val;

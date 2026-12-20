@@ -144,7 +144,7 @@ TEST_F(InSituMesh, DISABLED_MappedMeshSourceRoundtrip)
     // TODO Add more comparison criteria
 
     ASSERT_TRUE(mesh != nullptr);
-    std::string test_data_file =
+    std::string const test_data_file =
         (std::filesystem::temp_directory_path() /= BaseLib::randomString(32))
             .string();
 
@@ -169,7 +169,7 @@ TEST_F(InSituMesh, DISABLED_MappedMeshSourceRoundtrip)
         output->GetPointData()->GetScalars("PointDoubleProperty");
     ASSERT_EQ(pointDoubleArray->GetNumberOfValues(), mesh->getNumberOfNodes());
     ASSERT_EQ(pointDoubleArray->GetComponent(0, 0), 1.0);
-    double* range = pointDoubleArray->GetRange(0);
+    double const* range = pointDoubleArray->GetRange(0);
     ASSERT_EQ(range[0], 1.0);
     ASSERT_EQ(range[1], 1.0 + mesh->getNumberOfNodes() - 1.0);
 
@@ -248,15 +248,15 @@ TEST_F(InSituMesh, DISABLED_MappedMeshSourceRoundtrip)
     // -- Write VTK mesh to file (in all combinations of binary, appended and
     // compressed)
     // TODO: atm vtkXMLWriter::Ascii fails
-    for (int dataMode : {vtkXMLWriter::Appended, vtkXMLWriter::Binary})
+    for (int const dataMode : {vtkXMLWriter::Appended, vtkXMLWriter::Binary})
     {
-        for (bool compressed : {true, false})
+        for (bool const compressed : {true, false})
         {
             if (dataMode == vtkXMLWriter::Ascii && compressed)
             {
                 continue;
             }
-            std::set<std::string> output_variable_names{
+            std::set<std::string> const output_variable_names{
                 {"CellDoubleProperty", "CellIntProperty",
                  "CellUnsignedProperty", "FieldDoubleProperty",
                  "FieldIntProperty", "FieldUnsignedProperty", "MaterialIDs",
@@ -303,7 +303,7 @@ TEST_F(InSituMesh, DISABLED_MappedMeshSourceRoundtrip)
                           ->GetNumberOfTuples(),
                       cellUnsignedArray->GetNumberOfTuples());
 
-            auto get_field_data =
+            auto const get_field_data =
                 [&vtkMesh](std::string const array_name) -> vtkDataArray*
             {
                 return vtkDataArray::SafeDownCast(

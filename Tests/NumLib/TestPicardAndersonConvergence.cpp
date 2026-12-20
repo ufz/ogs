@@ -86,8 +86,8 @@ TEST(NumLibNonlinearSolver,
 
     auto& x = NumLib::GlobalVectorProvider::provider.getVector(x0);
     auto& x_prev = NumLib::GlobalVectorProvider::provider.getVector(x0);
-    std::vector<GlobalVector*> xs{&x};
-    std::vector<GlobalVector*> xs_prev{&x_prev};
+    std::vector<GlobalVector*> const xs{&x};
+    std::vector<GlobalVector*> const xs_prev{&x_prev};
 
     time_disc.setInitialState(0.0);
     time_disc.nextTimestep(1.0, 1.0);

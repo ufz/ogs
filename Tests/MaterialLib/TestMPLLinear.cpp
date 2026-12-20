@@ -36,7 +36,7 @@ TEST(MaterialPropertyLib, Linear)
         {304.15, 305.15, T, y_ref * (1 + m * (304.15 - x_ref)), 0.},
         {302.15, 302.15, T, y_ref * (1 + m * (302.15 - x_ref)), 0.}};
 
-    auto value_or_none = [](std::optional<double> v) -> std::string
+    auto const value_or_none = [](std::optional<double> v) -> std::string
     { return v ? std::to_string(*v) : "(nullopt)"; };
 
     for (auto const& [min, max, T, value_expected, dValue_expected] : params)
@@ -47,8 +47,8 @@ TEST(MaterialPropertyLib, Linear)
         MaterialPropertyLib::IndependentVariable const iv{
             MaterialPropertyLib::Variable::temperature, x_ref, m, min, max};
 
-        std::vector<MaterialPropertyLib::IndependentVariable> ivs{iv};
-        MaterialPropertyLib::Linear linear_property{"linear", y_ref, ivs};
+        std::vector<MaterialPropertyLib::IndependentVariable> const ivs{iv};
+        MaterialPropertyLib::Linear const linear_property{"linear", y_ref, ivs};
 
         MaterialPropertyLib::VariableArray variable_array;
         variable_array.temperature = T;
@@ -97,7 +97,7 @@ TEST(MaterialPropertyLib, LinearWithTime)
         {11, 12, t, y_ref * (1 + m * (11 - x_ref)), 0.},
         {9, 9, t, y_ref * (1 + m * (9 - x_ref)), 0.}};
 
-    auto value_or_none = [](std::optional<double> v) -> std::string
+    auto const value_or_none = [](std::optional<double> v) -> std::string
     { return v ? std::to_string(*v) : "(nullopt)"; };
 
     for (auto const& [min, max, t, value_expected, dValue_expected] : params)
@@ -108,10 +108,10 @@ TEST(MaterialPropertyLib, LinearWithTime)
         MaterialPropertyLib::IndependentVariable const iv{"t", x_ref, m, min,
                                                           max};
 
-        std::vector<MaterialPropertyLib::IndependentVariable> ivs{iv};
-        MaterialPropertyLib::Linear linear_property{"linear", y_ref, ivs};
+        std::vector<MaterialPropertyLib::IndependentVariable> const ivs{iv};
+        MaterialPropertyLib::Linear const linear_property{"linear", y_ref, ivs};
 
-        MaterialPropertyLib::VariableArray variable_array;
+        MaterialPropertyLib::VariableArray const variable_array;
 
         ParameterLib::SpatialPosition const pos;
         double const dt = std::numeric_limits<double>::quiet_NaN();
@@ -160,7 +160,7 @@ TEST(MaterialPropertyLib, LinearWithPos)
             {11, 12, coord, y_ref * (1 + m * (11 - x_ref)), 0.},
             {9, 9, coord, y_ref * (1 + m * (9 - x_ref)), 0.}};
 
-        auto value_or_none = [](std::optional<double> v) -> std::string
+        auto const value_or_none = [](std::optional<double> v) -> std::string
         { return v ? std::to_string(*v) : "(nullopt)"; };
 
         for (auto const& [min, max, x, value_expected, dValue_expected] :
@@ -172,8 +172,9 @@ TEST(MaterialPropertyLib, LinearWithPos)
             MaterialPropertyLib::IndependentVariable const iv{dir, x_ref, m,
                                                               min, max};
 
-            std::vector<MaterialPropertyLib::IndependentVariable> ivs{iv};
-            MaterialPropertyLib::Linear linear_property{"linear", y_ref, ivs};
+            std::vector<MaterialPropertyLib::IndependentVariable> const ivs{iv};
+            MaterialPropertyLib::Linear const linear_property{"linear", y_ref,
+                                                              ivs};
 
             std::array<double, 3> coords = {-1, -2, -3};
             coords[component] = coord;
@@ -208,7 +209,7 @@ TEST(MaterialPropertyLib, BiLinearTemperaturePosition)
         MaterialPropertyLib::Variable::temperature, T_ref, m, std::nullopt,
         std::nullopt};
 
-    MaterialPropertyLib::Linear p{"bi-linear x T", y_ref, {iv_x, iv_T}};
+    MaterialPropertyLib::Linear const p{"bi-linear x T", y_ref, {iv_x, iv_T}};
 
     MaterialPropertyLib::VariableArray variable_array;
     variable_array.temperature = T;

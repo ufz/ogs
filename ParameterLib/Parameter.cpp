@@ -151,7 +151,7 @@ Parameter<double>& getNamedOrCreateInlineParameter(
                        [](auto const& p) { return p->name; });
 
         // assign inline values as constant parameter
-        std::string pname = BaseLib::getUniqueName(
+        std::string const pname = BaseLib::getUniqueName(
             existing_names, property_name + "_" + inline_suffix);
         using P = ConstantParameter<double>;
         parameters.push_back(std::make_unique<P>(pname, std::move(*values)));

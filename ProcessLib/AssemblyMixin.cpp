@@ -30,7 +30,8 @@ void checkResiduumNamesVsProcessVariables(
             per_process_residuum_names.size(), per_process_pvs.size());
     }
 
-    auto check_sizes = [](std::size_t const process_id, auto const& rns_pvs)
+    auto const check_sizes =
+        [](std::size_t const process_id, auto const& rns_pvs)
     {
         auto const& [rns, pvs] = rns_pvs;
 
@@ -74,7 +75,7 @@ createResiduumVectors(
             pv.getNumberOfGlobalComponents());
     };
 
-    auto create_mesh_properties =
+    auto const create_mesh_properties =
         [&create_mesh_property_for_residuum](auto const& rns_pvs)
     {
         auto const& [rns, pvs] = rns_pvs;

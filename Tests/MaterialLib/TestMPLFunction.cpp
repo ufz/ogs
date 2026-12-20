@@ -647,7 +647,7 @@ struct MPLFunctionOpenMPTest : public ::testing::Test,
 
 TEST_P(MPLFunctionOpenMPTest, DeterministicSameInputEvaluation)
 {
-    auto property = [&](TestInput const& input)
+    auto const property = [&](TestInput const& input)
     {
     // Thread-safety check: a single Function instance is evaluated
     // concurrently on every thread with one and the same input. If the
@@ -729,7 +729,7 @@ TEST_P(MPLFunctionOpenMPTest, DeterministicSameInputEvaluation)
 
 TEST_P(MPLFunctionOpenMPTest, SequentialParallelEquivalence)
 {
-    auto property = [&](TestInput const& input_base)
+    auto const property = [&](TestInput const& input_base)
     {
         std::vector<TestInput> inputs;
         inputs.reserve(20);
@@ -764,9 +764,9 @@ TEST_P(MPLFunctionOpenMPTest, SequentialParallelEquivalence)
             ParameterLib::SpatialPosition pos;
             pos.setCoordinates(inp.pos);
 
-            double val = f_seq.value<double>(vars, pos, inp.t, nan);
-            double dval = f_seq.dValue<double>(vars, MPL::Variable::temperature,
-                                               pos, inp.t, nan);
+            double const val = f_seq.value<double>(vars, pos, inp.t, nan);
+            double const dval = f_seq.dValue<double>(
+                vars, MPL::Variable::temperature, pos, inp.t, nan);
             seq_results.emplace_back(val, dval);
         }
 
@@ -783,9 +783,9 @@ TEST_P(MPLFunctionOpenMPTest, SequentialParallelEquivalence)
             ParameterLib::SpatialPosition pos;
             pos.setCoordinates(inp.pos);
 
-            double val = f_par.value<double>(vars, pos, inp.t, nan);
-            double dval = f_par.dValue<double>(vars, MPL::Variable::temperature,
-                                               pos, inp.t, nan);
+            double const val = f_par.value<double>(vars, pos, inp.t, nan);
+            double const dval = f_par.dValue<double>(
+                vars, MPL::Variable::temperature, pos, inp.t, nan);
             par_results[i] = {val, dval};
         }
 
@@ -799,7 +799,7 @@ TEST_P(MPLFunctionOpenMPTest, SequentialParallelEquivalence)
 
 TEST_P(MPLFunctionOpenMPTest, IndependentThreadIsolationWithCurves)
 {
-    auto property = [&](std::vector<TestInput> const& inputs)
+    auto const property = [&](std::vector<TestInput> const& inputs)
     {
         MPL::Property const& f = MPL::Function{"test",
                                                {"linear(t) + temperature + x"},
@@ -839,7 +839,7 @@ TEST_P(MPLFunctionOpenMPTest, IndependentThreadIsolationWithCurves)
                 vars, MPL::Variable::temperature, pos, inp.t, nan);
         }
 
-        auto linear = [](double t) -> double
+        auto const linear = [](double t) -> double
         {
             if (t < 0.0)
             {

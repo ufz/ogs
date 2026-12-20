@@ -27,7 +27,7 @@ MeshNodesAlongPolyline::MeshNodesAlongPolyline(MeshLib::Mesh const& mesh,
     // loop over all nodes
     for (std::size_t i = 0; i < n_nodes; i++)
     {
-        double dist =
+        double const dist =
             _ply.getDistanceAlongPolyline(*mesh_nodes[i], epsilon_radius);
         if (dist >= 0.0)
         {

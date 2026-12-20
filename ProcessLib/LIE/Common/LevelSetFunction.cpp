@@ -64,8 +64,8 @@ std::vector<double> uGlobalEnrichments(
     for (std::size_t i = 0; i < junction_props.size(); i++)
     {
         auto const* junction = junction_props[i];
-        auto fid1 = fracID_to_local.at(junction->fracture_ids[0]);
-        auto fid2 = fracID_to_local.at(junction->fracture_ids[1]);
+        auto const fid1 = fracID_to_local.at(junction->fracture_ids[0]);
+        auto const fid2 = fracID_to_local.at(junction->fracture_ids[1]);
         bool const enrich = levelsets[fid1] && levelsets[fid2];
         enrichments[i + frac_props.size()] = Heaviside(enrich);
     }
@@ -80,7 +80,7 @@ std::vector<double> duGlobalEnrichments(
     std::unordered_map<int, int> const& fracID_to_local,
     Eigen::Vector3d const& x)
 {
-    auto this_frac_local_index = fracID_to_local.at(this_frac_id);
+    auto const this_frac_local_index = fracID_to_local.at(this_frac_id);
     auto const& this_frac = *frac_props[this_frac_local_index];
     // pre-calculate levelsets for all fractures
     std::vector<bool> levelsets(frac_props.size());
@@ -108,9 +108,9 @@ std::vector<double> duGlobalEnrichments(
                 continue;
             }
 
-            double sign = boost::math::sign(
+            double const sign = boost::math::sign(
                 this_frac.normal_vector.dot(branch.normal_vector_branch));
-            auto slave_fid = fracID_to_local.at(branch.slave_fracture_id);
+            auto const slave_fid = fracID_to_local.at(branch.slave_fracture_id);
             double const enrich = levelsets[slave_fid] ? 1. : 0.;
             enrichments[slave_fid] = sign * enrich;
         }
@@ -125,11 +125,11 @@ std::vector<double> duGlobalEnrichments(
             continue;
         }
 
-        auto another_frac_id =
+        auto const another_frac_id =
             (junction->fracture_ids[0] == this_frac.fracture_id)
                 ? junction->fracture_ids[1]
                 : junction->fracture_ids[0];
-        auto fid = fracID_to_local.at(another_frac_id);
+        auto const fid = fracID_to_local.at(another_frac_id);
         double const enrich = levelsets[fid] ? 1. : 0.;
         enrichments[i + frac_props.size()] = enrich;
     }

@@ -29,7 +29,7 @@ PropertyDataType WaterVapourEnthalpyIAPWSIF97Region4::value(
     double const tau = ref_T_ / T_s;
     double const pi = p / ref_p_;
 
-    double dgamma_dtau =
+    double const dgamma_dtau =
         MaterialLib::Fluid::DimensionlessGibbsFreeEnergyRegion2::getdGammadTau(
             tau, pi);
 

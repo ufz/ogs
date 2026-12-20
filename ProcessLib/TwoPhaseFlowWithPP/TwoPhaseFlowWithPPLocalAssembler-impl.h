@@ -123,7 +123,7 @@ void TwoPhaseFlowWithPPLocalAssembler<ShapeFunction, GlobalDim>::assemble(
         auto const& N = _ip_data[ip].N;
         auto const& dNdx = _ip_data[ip].dNdx;
 
-        NodalMatrixType M = N.transpose() * N * w;
+        NodalMatrixType const M = N.transpose() * N * w;
 
         double pc_int_pt = 0.;
         double pn_int_pt = 0.;
@@ -203,7 +203,8 @@ void TwoPhaseFlowWithPPLocalAssembler<ShapeFunction, GlobalDim>::assemble(
         {
             auto const& b = _process_data.specific_body_force;
 
-            NodalVectorType gravity_operator = dNdx.transpose() * K * b * w;
+            NodalVectorType const gravity_operator =
+                dNdx.transpose() * K * b * w;
             Bg.noalias() +=
                 rho_nonwet * rho_nonwet * lambda_nonwet * gravity_operator;
             Bl.noalias() += rho_wet * rho_wet * lambda_wet * gravity_operator;

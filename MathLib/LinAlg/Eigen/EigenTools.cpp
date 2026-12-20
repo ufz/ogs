@@ -14,14 +14,14 @@
 namespace
 {
 void setRowsToZeroOffDiagonal(
-    MathLib::EigenMatrix::RawMatrixType& A_eigen,
+    MathLib::EigenMatrix::RawMatrixType const& A_eigen,
     const std::vector<MathLib::EigenMatrix::IndexType>& row_ids)
 {
     using SpMat = MathLib::EigenMatrix::RawMatrixType;
 
     // A_eigen(k, j) = 0.
     // set row to zero
-    for (auto row_id : row_ids)
+    for (auto const row_id : row_ids)
     {
         for (SpMat::InnerIterator it(A_eigen, row_id); it; ++it)
         {

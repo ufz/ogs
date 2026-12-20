@@ -63,7 +63,7 @@ int main(int argc, char* argv[])
     cmd.add(log_level_arg);
     cmd.parse(argc, argv);
 
-    BaseLib::MPI::Setup mpi_setup(argc, argv);
+    BaseLib::MPI::Setup const mpi_setup(argc, argv);
     BaseLib::initOGSLogger(log_level_arg.getValue());
 
     if ((y_arg.isSet() && !z_arg.isSet()) ||
@@ -88,7 +88,7 @@ int main(int argc, char* argv[])
 
     std::array<double, 3> const cellsize = {x_size, y_size, z_size};
 
-    vtkSmartPointer<vtkUnstructuredGrid> mesh =
+    vtkSmartPointer<vtkUnstructuredGrid> const mesh =
         MeshLib::IO::VtuInterface::readVtuFileToVtkUnstructuredGrid(
             input_arg.getValue());
     if (mesh == nullptr)
@@ -96,7 +96,7 @@ int main(int argc, char* argv[])
         return EXIT_FAILURE;
     }
 
-    double* const bounds = mesh->GetBounds();
+    double const* const bounds = mesh->GetBounds();
     MathLib::Point3d const min(
         std::array<double, 3>{bounds[0], bounds[2], bounds[4]});
     MathLib::Point3d const max(

@@ -86,7 +86,7 @@ TEST_F(MeshLibBoundaryElementSearchInSimpleQuadMesh, PolylineSearch)
 {
     ASSERT_TRUE(_quad_mesh != nullptr);
 
-    MeshGeoToolsLib::MeshNodeSearcher mesh_node_searcher(
+    MeshGeoToolsLib::MeshNodeSearcher const mesh_node_searcher(
         *_quad_mesh,
         std::make_unique<MeshGeoToolsLib::HeuristicSearchLength>(*_quad_mesh),
         MeshGeoToolsLib::SearchAllNodes::Yes);
@@ -116,7 +116,7 @@ TEST_F(MeshLibBoundaryElementSearchInSimpleQuadMesh, PolylineSearch)
         for (unsigned i = 0; i < n_eles_per_dir; i++)
         {
             // edges found on a bottom line
-            auto* edge = found_edges_ply_bottom[i];
+            auto const* edge = found_edges_ply_bottom[i];
             ASSERT_EQ(2u, edge->getNumberOfBaseNodes());
             ASSERT_EQ(i, getNodeIndex(*edge, 0));
             ASSERT_EQ(i + 1, getNodeIndex(*edge, 1));
@@ -136,7 +136,7 @@ TEST_F(MeshLibBoundaryElementSearchInSimpleQuadMesh, PolylineSearch)
         for (unsigned i = 0; i < n_eles_per_dir; i++)
         {
             // edges found on a right line
-            auto* edge = found_edges_ply_right[i];
+            auto const* edge = found_edges_ply_right[i];
             ASSERT_EQ(2u, edge->getNumberOfBaseNodes());
             ASSERT_EQ((i + 1) * n_nodes_per_dir - 1, getNodeIndex(*edge, 0));
             ASSERT_EQ((i + 2) * n_nodes_per_dir - 1, getNodeIndex(*edge, 1));
@@ -156,7 +156,7 @@ TEST_F(MeshLibBoundaryElementSearchInSimpleQuadMesh, PolylineSearch)
         for (unsigned i = 0; i < n_eles_per_dir; i++)
         {
             // edges found on a top line
-            auto* edge = found_edges_ply_top[i];
+            auto const* edge = found_edges_ply_top[i];
             ASSERT_EQ(2u, edge->getNumberOfBaseNodes());
             ASSERT_EQ(n_nodes_per_dir * n_nodes_per_dir - 1 - i,
                       getNodeIndex(*edge, 0));
@@ -178,7 +178,7 @@ TEST_F(MeshLibBoundaryElementSearchInSimpleQuadMesh, PolylineSearch)
         for (unsigned i = 0; i < n_eles_per_dir; i++)
         {
             // edges found on a left line
-            auto* edge = found_edges_ply_left[i];
+            auto const* edge = found_edges_ply_left[i];
             ASSERT_EQ(2u, edge->getNumberOfBaseNodes());
             ASSERT_EQ(n_nodes_per_dir * (n_nodes_per_dir - 1 - i),
                       getNodeIndex(*edge, 0));
@@ -203,7 +203,7 @@ void MeshLibBoundaryElementSearchInSimpleHexMesh::
                                            std::size_t const n_nodes_2d,
                                            std::size_t const n_eles_2d) const
 {
-    MeshGeoToolsLib::MeshNodeSearcher mesh_node_searcher(
+    MeshGeoToolsLib::MeshNodeSearcher const mesh_node_searcher(
         mesh,
         std::make_unique<MeshGeoToolsLib::SearchLength>(),
         MeshGeoToolsLib::SearchAllNodes::Yes);
@@ -223,7 +223,7 @@ void MeshLibBoundaryElementSearchInSimpleHexMesh::
     ASSERT_EQ(_geometric_size * _geometric_size,
               computeAreaOfFaceElements(found_faces_sfc_b.begin(),
                                         found_faces_sfc_b.end()));
-    auto connected_nodes_b = MeshLib::getUniqueNodes(found_faces_sfc_b);
+    auto const connected_nodes_b = MeshLib::getUniqueNodes(found_faces_sfc_b);
     ASSERT_EQ(n_nodes_2d, connected_nodes_b.size());
     for (auto node : connected_nodes_b)
     {
@@ -242,7 +242,7 @@ void MeshLibBoundaryElementSearchInSimpleHexMesh::
     ASSERT_EQ(_geometric_size * _geometric_size,
               computeAreaOfFaceElements(found_faces_sfc_f.begin(),
                                         found_faces_sfc_f.end()));
-    auto connected_nodes_f = MeshLib::getUniqueNodes(found_faces_sfc_f);
+    auto const connected_nodes_f = MeshLib::getUniqueNodes(found_faces_sfc_f);
     ASSERT_EQ(n_nodes_2d, connected_nodes_f.size());
     for (auto node : connected_nodes_f)
     {
@@ -266,7 +266,7 @@ TEST_F(MeshLibBoundaryElementSearchInSimpleHexMesh, SurfaceSearch)
 TEST_F(MeshLibBoundaryElementSearchInSimpleHexMesh, QuadElementsSurfaceSearch)
 {
     ASSERT_TRUE(_hex_mesh != nullptr);
-    auto mesh = MeshToolsLib::createQuadraticOrderMesh(
+    auto const mesh = MeshToolsLib::createQuadraticOrderMesh(
         *_hex_mesh, false /* add centre node*/);
 
     const std::size_t& s = _number_of_subdivisions_per_direction;

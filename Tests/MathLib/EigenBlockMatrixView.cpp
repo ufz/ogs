@@ -9,11 +9,11 @@
 
 TEST(MathLib_EigenBlockMatriView, 1by1)
 {
-    Eigen::Matrix<double, 4, 4> expected =
+    Eigen::Matrix<double, 4, 4> const expected =
         Eigen::Vector4d::Constant(42).asDiagonal();
 
     // fixed size
-    Eigen::Matrix<double, 1, 1> A{42};
+    Eigen::Matrix<double, 1, 1> const A{42};
     ASSERT_EQ(expected, MathLib::eigenBlockMatrixView<4>(A));
 
     // dynamic size
@@ -34,7 +34,7 @@ TEST(MathLib_EigenBlockMatriView, 1byN)
                 0, 0, 2;
     // clang-format on
 
-    Eigen::Vector2d v{1, 2};
+    Eigen::Vector2d const v{1, 2};
     ASSERT_TRUE(expected == MathLib::eigenBlockMatrixView<3>(v));
 
     // dynamic
@@ -52,7 +52,7 @@ TEST(MathLib_EigenBlockMatriView, Nby1)
                 0, 0, 0, 0, 1, 2;
     // clang-format on
 
-    Eigen::RowVector2d v{1, 2};
+    Eigen::RowVector2d const v{1, 2};
     ASSERT_TRUE(expected == MathLib::eigenBlockMatrixView<3>(v));
 
     // dynamic

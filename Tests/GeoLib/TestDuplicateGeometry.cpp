@@ -23,8 +23,8 @@ TEST(GeoLib, DuplicateGeometry)
     // generate points
     std::srand(static_cast<unsigned>(std::time(nullptr)));
     std::size_t n_pnts(rand() % 1000 + 100);
-    int box_size(std::rand());
-    double half_box_size(box_size / 2);
+    int const box_size(std::rand());
+    double const half_box_size(box_size / 2);
     std::vector<GeoLib::Point*> pnts;
     pnts.reserve(n_pnts);
     for (int k(0); k < static_cast<int>(n_pnts); k++)
@@ -38,7 +38,7 @@ TEST(GeoLib, DuplicateGeometry)
     // update number of points in case because possibly non-unique points have
     // been removed
     n_pnts = geo.getPointVec(input_name)->size();
-    std::string output("output_geometry");
+    std::string const output("output_geometry");
 
     // duplicate points
     {
@@ -161,7 +161,7 @@ TEST(GeoLib, DuplicateGeometry)
 
         std::vector<GeoLib::Point*>& mod_pnts(dup.getPointVectorCopy());
         std::vector<GeoLib::Surface*>& mod_sfcs(dup.getSurfaceVectorCopy());
-        std::size_t n_pnts = mod_pnts.size();
+        std::size_t const n_pnts = mod_pnts.size();
         mod_pnts.push_back(new GeoLib::Point(1, 0, 0, n_pnts));
         mod_pnts.push_back(new GeoLib::Point(0, 1, 0, n_pnts + 1));
         mod_pnts.push_back(new GeoLib::Point(0, 0, 1, n_pnts + 2));

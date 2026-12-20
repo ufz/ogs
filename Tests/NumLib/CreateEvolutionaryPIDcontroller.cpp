@@ -19,11 +19,10 @@ TEST_P(NumLibCreateEvolutionaryPIDcontrollerEmptyTimeInterval, CreationThrows)
 {
     auto const [t_initial, t_end] = GetParam();
 
-    NumLib::EvolutionaryPIDcontrollerParameters parameters{
+    NumLib::EvolutionaryPIDcontrollerParameters const parameters{
         t_initial, t_end, 0, 0, 0, 0, 0, 0};
-    EXPECT_ANY_THROW(
-        auto fixed_time_step_algorithm =
-            NumLib::createEvolutionaryPIDcontroller(std::move(parameters)));
+    EXPECT_ANY_THROW(auto const fixed_time_step_algorithm =
+                         NumLib::createEvolutionaryPIDcontroller(parameters));
 }
 
 INSTANTIATE_TEST_SUITE_P(

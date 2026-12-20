@@ -47,7 +47,7 @@ std::vector<std::size_t> findElementsWithinRadius(Element const& start_element,
 
     // Returns true if any of the test element's nodes is inside the start
     // element's radius.
-    auto element_in_radius = [&node_inside_radius](Element const& element)
+    auto const element_in_radius = [&node_inside_radius](Element const& element)
     {
         auto const n_nodes = element.getNumberOfNodes();
         for (unsigned i = 0; i < n_nodes; ++i)
@@ -64,7 +64,7 @@ std::vector<std::size_t> findElementsWithinRadius(Element const& start_element,
     std::vector<Element const*> neighbors_to_visit;
     std::unordered_set<std::size_t> visited_elements;
 
-    auto mark_visited_and_add_neighbors =
+    auto const mark_visited_and_add_neighbors =
         [&found_elements, &neighbors_to_visit, &visited_elements](
             Element const& element)
     {
@@ -78,7 +78,7 @@ std::vector<std::size_t> findElementsWithinRadius(Element const& start_element,
             {
                 continue;
             }
-            auto x = visited_elements.find(neighbor->getID());
+            auto const x = visited_elements.find(neighbor->getID());
             if (x != visited_elements.end())
             {
                 continue;

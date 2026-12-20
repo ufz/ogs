@@ -77,7 +77,8 @@ std::vector<std::reference_wrapper<const MeshLib::Mesh>> findMeshInConfig(
         config.getConfigSubtreeOptional("meshes"))
     {
         //! \ogs_file_param{prj__process_variables__process_variable__boundary_conditions__boundary_condition__meshes__mesh}
-        for (auto mesh_config : meshes_config->getConfigParameterList("mesh"))
+        for (auto const mesh_config :
+             meshes_config->getConfigParameterList("mesh"))
         {
             mesh_names.push_back(mesh_config.getValue<std::string>());
             INFO("Configure mesh '{:s}' for boundary condition.",
@@ -344,7 +345,8 @@ void ProcessVariable::updateDeactivatedSubdomains(double const time)
                !ds.isDeactivated(*_mesh.getElement(element_id), time);
     };
 
-    auto is_active_in_all_subdomains = [&](std::size_t const element_id) -> bool
+    auto const is_active_in_all_subdomains =
+        [&](std::size_t const element_id) -> bool
     {
         return std::all_of(begin(_deactivated_subdomains),
                            end(_deactivated_subdomains),

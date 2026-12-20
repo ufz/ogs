@@ -81,7 +81,7 @@ std::vector<std::unique_ptr<Phase>> createPhases(
 
     std::vector<std::unique_ptr<Phase>> phases;
 
-    for (auto phase_config :
+    for (auto const phase_config :
          //! \ogs_file_param{prj__media__medium__phases__phase}
          config->getConfigSubtreeList("phase"))
     {

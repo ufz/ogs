@@ -66,16 +66,16 @@ std::string readPoints(std::istream& in, std::vector<GeoLib::Point*>* pnt_vec,
             if (line.find("$MD") != std::string::npos)
             {
                 double mesh_density;
-                std::size_t pos1(line.find_first_of('M'));
+                std::size_t const pos1(line.find_first_of('M'));
                 inss.str(line.substr(pos1 + 2, std::string::npos));
                 inss >> mesh_density;
             }
 
             // read name of point
-            std::size_t pos(line.find("$NAME"));
+            std::size_t const pos(line.find("$NAME"));
             if (pos != std::string::npos)  // OK
             {
-                std::size_t end_pos((line.substr(pos + 6)).find(' '));
+                std::size_t const end_pos((line.substr(pos + 6)).find(' '));
                 if (end_pos != std::string::npos)
                 {
                     (*pnt_id_name_map)[line.substr(pos + 6, end_pos)] = id;
@@ -86,7 +86,7 @@ std::string readPoints(std::istream& in, std::vector<GeoLib::Point*>* pnt_vec,
                 }
             }
 
-            std::size_t id_pos(line.find("$ID"));
+            std::size_t const id_pos(line.find("$ID"));
             if (id_pos != std::string::npos)
             {
                 WARN(
@@ -126,7 +126,7 @@ void readPolylinePointVector(const std::string& fname,
     while (in)
     {
         in >> x >> y >> z;
-        std::size_t pnt_id(pnt_vec.size());
+        std::size_t const pnt_id(pnt_vec.size());
         pnt_vec.push_back(new GeoLib::Point(x, y, z));
         ply->addPoint(pnt_id);
     }
@@ -203,7 +203,7 @@ std::string readPolyline(std::istream& in,
                     {
                         pnt_id--;  // one based indexing
                     }
-                    std::size_t ply_size(ply->getNumberOfPoints());
+                    std::size_t const ply_size(ply->getNumberOfPoints());
                     if (ply_size > 0)
                     {
                         if (ply->getPointID(ply_size - 1) != pnt_id_map[pnt_id])
@@ -364,7 +364,7 @@ std::string readSurface(std::istream& in,
 
                 // we did read the name of a polyline -> search the id for
                 // polyline
-                auto it(ply_vec_names.find(line));
+                auto const it(ply_vec_names.find(line));
                 if (it != ply_vec_names.end())
                 {
                     ply_id = it->second;
@@ -477,7 +477,7 @@ std::string readSurfaces(
 
     while (!in.eof() && !in.fail() && tag.find("#SURFACE") != std::string::npos)
     {
-        std::size_t n_polygons(polygon_vec.size());
+        std::size_t const n_polygons(polygon_vec.size());
         tag = readSurface(in, polygon_vec, sfc_vec, sfc_names, ply_vec,
                           ply_vec_names, pnt_vec, path, errors);
         if (n_polygons < polygon_vec.size())
@@ -753,7 +753,7 @@ void writeAllDataToGLIFileV4(const std::string& fname,
     // writing all stations
     std::vector<std::string> stn_names;
     geo.getStationVectorNames(stn_names);
-    for (auto& stn_name : stn_names)
+    for (auto const& stn_name : stn_names)
     {
         os.precision(std::numeric_limits<double>::max_digits10);
         const std::vector<GeoLib::Point*>* pnts(geo.getStationVec(stn_name));

@@ -8,13 +8,13 @@
 TEST(NumLib, TimeStep)
 {
     // initial
-    NumLib::TimeStep t1{NumLib::Time{1.}};
+    NumLib::TimeStep const t1{NumLib::Time{1.}};
     ASSERT_EQ(1., t1.current()());
     ASSERT_EQ(1., t1.previous()());
     ASSERT_EQ(.0, t1.dt());
     ASSERT_EQ(0u, t1.timeStepNumber());
 
-    NumLib::TimeStep t2{NumLib::Time{0.}, NumLib::Time{1.}, 1};
+    NumLib::TimeStep const t2{NumLib::Time{0.}, NumLib::Time{1.}, 1};
     ASSERT_EQ(1., t2.current()());
     ASSERT_EQ(0., t2.previous()());
     ASSERT_EQ(1., t2.dt());

@@ -23,7 +23,7 @@ TEST(MaterialLibSteamDryness, TwoPhaseIsTheEnthalpyFraction)
 {
     using namespace MaterialPropertyLib;
 
-    for (double dryness : {0., 0.25, 0.5, 0.75, 1.})
+    for (double const dryness : {0., 0.25, 0.5, 0.75, 1.})
     {
         double const enthalpy =
             h_sat_liquid + dryness * (h_sat_vapour - h_sat_liquid);

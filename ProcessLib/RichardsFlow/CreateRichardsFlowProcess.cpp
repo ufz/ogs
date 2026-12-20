@@ -91,7 +91,7 @@ std::unique_ptr<Process> createRichardsFlowProcess(
 
     // has mass lumping
     //! \ogs_file_param{prj__processes__process__RICHARDS_FLOW__mass_lumping}
-    auto mass_lumping = config.getConfigParameter<bool>("mass_lumping");
+    auto const mass_lumping = config.getConfigParameter<bool>("mass_lumping");
 
     auto media_map =
         MaterialPropertyLib::createMaterialSpatialDistributionMap(media, mesh);

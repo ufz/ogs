@@ -43,7 +43,7 @@ Station* Station::createStation(const std::string& line)
     }
 
     auto it = fields.begin();
-    std::string name = *it;
+    std::string const name = *it;
     auto const x = std::strtod(
         (BaseLib::replaceString(",", ".", *(++it))).c_str(), nullptr);
     auto const y = std::strtod(

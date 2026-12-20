@@ -150,13 +150,13 @@ TEST(MaterialPropertyLib, RelPermUdellRefValues)
 
         variable_array.liquid_saturation = ref_saturation[idx];
 
-        auto k_rel =
+        auto const k_rel =
             medium
                 ->property(
                     MaterialPropertyLib::PropertyType::relative_permeability)
                 .template value<double>(variable_array, pos, time, dt);
 
-        auto dk_rel_ds_L =
+        auto const dk_rel_ds_L =
             medium
                 ->property(
                     MaterialPropertyLib::PropertyType::relative_permeability)

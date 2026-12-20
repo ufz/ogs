@@ -43,7 +43,7 @@ void GMSHAdaptiveMeshDensity::initialize(
 
     GeoLib::Point min(*pnts[0]);
     GeoLib::Point max(*pnts[0]);
-    std::size_t n_pnts(pnts.size());
+    std::size_t const n_pnts(pnts.size());
     for (std::size_t k(1); k < n_pnts; k++)
     {
         for (std::size_t j(0); j < 2; j++)

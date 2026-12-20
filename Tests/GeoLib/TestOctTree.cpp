@@ -110,7 +110,7 @@ protected:
                std::unique_ptr<GeoLib::OctTree<GeoLib::Point, 2>>>
     generateOctTreeFromPointSet(double const eps)
     {
-        GeoLib::AABB aabb(ps_ptr.begin(), ps_ptr.end());
+        GeoLib::AABB const aabb(ps_ptr.begin(), ps_ptr.end());
         auto const& min(aabb.getMinPoint());
         auto const& max(aabb.getMaxPoint());
         std::unique_ptr<GeoLib::OctTree<GeoLib::Point, 2>> oct_tree(
@@ -387,8 +387,8 @@ TEST_F(GeoLibOctTree, TestRangeQueryOnCube)
     for (auto const* point : ps_ptr)
     {
         std::vector<GeoLib::Point*> found_points;
-        Eigen::Vector3d min = point->asEigenVector3d().array() - eps;
-        Eigen::Vector3d max = point->asEigenVector3d().array() + eps;
+        Eigen::Vector3d const min = point->asEigenVector3d().array() - eps;
+        Eigen::Vector3d const max = point->asEigenVector3d().array() + eps;
         oct_tree->getPointsInRange(min, max, found_points);
         ASSERT_EQ(1u, found_points.size());
         ASSERT_EQ((*point)[0], (*found_points[0])[0]);
@@ -404,7 +404,7 @@ TEST_F(GeoLibOctTree, TestOctTreeWithTwoEqualPoints)
     ps_ptr.push_back(new GeoLib::Point(0, 0, 0, 1));
     double const eps(0.0);
 
-    GeoLib::AABB aabb(ps_ptr.begin(), ps_ptr.end());
+    GeoLib::AABB const aabb(ps_ptr.begin(), ps_ptr.end());
     auto const& min(aabb.getMinPoint());
     auto const& max(aabb.getMaxPoint());
     std::unique_ptr<GeoLib::OctTree<GeoLib::Point, 2>> oct_tree(
@@ -423,7 +423,7 @@ TEST_F(GeoLibOctTree, TestOctTreeWithTwoEqualPointsOne)
     ps_ptr.push_back(new GeoLib::Point(1, 1, 1, 1));
     double const eps(0.0);
 
-    GeoLib::AABB aabb(ps_ptr.begin(), ps_ptr.end());
+    GeoLib::AABB const aabb(ps_ptr.begin(), ps_ptr.end());
     auto const& min(aabb.getMinPoint());
     auto const& max(aabb.getMaxPoint());
     std::unique_ptr<GeoLib::OctTree<GeoLib::Point, 2>> oct_tree(
@@ -442,7 +442,7 @@ TEST_F(GeoLibOctTree, TestOctTreeOnCubicDomain)
     ps_ptr.push_back(new GeoLib::Point(1, 1, 1, 1));
     double const eps(0.0);
 
-    GeoLib::AABB aabb(ps_ptr.begin(), ps_ptr.end());
+    GeoLib::AABB const aabb(ps_ptr.begin(), ps_ptr.end());
     auto const& min(aabb.getMinPoint());
     auto const& max(aabb.getMaxPoint());
     std::unique_ptr<GeoLib::OctTree<GeoLib::Point, 2>> oct_tree(
@@ -459,7 +459,7 @@ TEST_F(GeoLibOctTree, TestAddPointOnSquareDomain)
 {
     generateEquidistantPointsUnitSquare(3);
     double const eps = std::numeric_limits<double>::epsilon() * 0.5;
-    GeoLib::AABB aabb(ps_ptr.begin(), ps_ptr.end());
+    GeoLib::AABB const aabb(ps_ptr.begin(), ps_ptr.end());
     auto const& min(aabb.getMinPoint());
     auto const& max(aabb.getMaxPoint());
     std::unique_ptr<GeoLib::OctTree<GeoLib::Point, 2>> oct_tree(

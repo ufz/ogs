@@ -57,9 +57,9 @@ int VtkMappedMeshSource::RequestData(vtkInformation* /*request*/,
                                      vtkInformationVector** /*inputVector*/,
                                      vtkInformationVector* outputVector)
 {
-    vtkSmartPointer<vtkInformation> outInfo =
+    vtkSmartPointer<vtkInformation> const outInfo =
         outputVector->GetInformationObject(0);
-    vtkSmartPointer<vtkUnstructuredGrid> output =
+    vtkSmartPointer<vtkUnstructuredGrid> const output =
         vtkUnstructuredGrid::SafeDownCast(
             outInfo->Get(vtkDataObject::DATA_OBJECT()));
 
@@ -72,7 +72,7 @@ int VtkMappedMeshSource::RequestData(vtkInformation* /*request*/,
     // Points
     this->Points->Reset();
 
-    MeshNodalCoordinatesBackend backend(_mesh->getNodes());
+    MeshNodalCoordinatesBackend const backend(_mesh->getNodes());
 
     vtkNew<vtkImplicitArray<MeshNodalCoordinatesBackend>> nodeCoords;
     nodeCoords->ConstructBackend(backend);
@@ -82,16 +82,17 @@ int VtkMappedMeshSource::RequestData(vtkInformation* /*request*/,
     output->SetPoints(this->Points.GetPointer());
 
     // Cells
-    auto elems = _mesh->getElements();
+    auto const elems = _mesh->getElements();
     output->Allocate(elems.size());
     for (auto& cell : elems)
     {
-        auto cellType = OGSToVtkCellType(cell->getCellType());
+        auto const cellType = OGSToVtkCellType(cell->getCellType());
 
         const MeshLib::Element* const elem = cell;
         const unsigned numNodes(elem->getNumberOfNodes());
         const MeshLib::Node* const* nodes = cell->getNodes();
-        vtkSmartPointer<vtkIdList> ptIds = vtkSmartPointer<vtkIdList>::New();
+        vtkSmartPointer<vtkIdList> const ptIds =
+            vtkSmartPointer<vtkIdList>::New();
         ptIds->SetNumberOfIds(numNodes);
 
         for (unsigned i = 0; i < numNodes; ++i)
