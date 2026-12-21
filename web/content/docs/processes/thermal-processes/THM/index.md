@@ -280,9 +280,8 @@ $$
 $$
 
 which is evaluated at each integration point after the mechanics solve of the
-previous coupling iteration. It is zero at the start of the simulation, and it
-is written to the integration point output `strain_rate_variable_ip` so that a
-restart continues with the stored value.
+previous coupling iteration. It is zero at the start of the simulation and
+after a restart; it is not written to the output.
 
 At convergence the lagged and the current iterates coincide, the fixed stress
 terms cancel, and $\mathbf r_p$ becomes exactly the monolithic residual. The
@@ -580,7 +579,7 @@ Besides the primary variables the following data are available:
 | Kind | Names |
 | --- | --- |
 | Secondary variables (extrapolated to nodes) | `sigma` (effective stress), `sigma_ice`, `epsilon`, `epsilon_m`, `epsilon_0`, `ice_volume_fraction`, `velocity`, `fluid_density`, `viscosity`, and the internal variables of the solid constitutive model |
-| Integration point data | `sigma_ip`, `sigma_ice_ip`, `ice_volume_fraction_ip`, `epsilon_ip`, `epsilon_m_ip`, `material_state_variable_*_ip`, and `strain_rate_variable_ip` for the staggered scheme |
+| Integration point data | `sigma_ip`, `sigma_ice_ip`, `ice_volume_fraction_ip`, `epsilon_ip`, `epsilon_m_ip` and `material_state_variable_*_ip` |
 | Cell data | `stress_avg`, `sigma_ice_avg`, `ice_volume_fraction_avg`, `fluid_density_avg`, `viscosity_avg`, `sensible_heat` |
 | Node data | `pressure_interpolated`, `temperature_interpolated` (linear fields interpolated to the higher order nodes) |
 | Residuals | `HeatFlowRate`, `VolumetricFlowRate` (volume balance) or `MassFlowRate` (mass balance), `NodalForces` |
@@ -590,10 +589,9 @@ The ice related fields are always written, also without a frozen liquid phase.
 ### Restart
 
 On a restart the integration point data `sigma_ip`, `epsilon_ip`,
-`epsilon_m_ip`, `material_state_variable_*_ip` and `strain_rate_variable_ip`
-are read from the mesh. The ice stress and the ice related strains are not
-restored. Giving `sigma_ip` in the mesh together with an `<initial_stress>`
-parameter is an error.
+`epsilon_m_ip` and `material_state_variable_*_ip` are read from the mesh. The
+ice stress and the ice related strains are not restored. Giving `sigma_ip` in
+the mesh together with an `<initial_stress>` parameter is an error.
 
 ## Benchmarks
 

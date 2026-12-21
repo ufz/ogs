@@ -324,11 +324,6 @@ std::size_t ThermoHydroMechanicsLocalAssembler<
         return ProcessLib::setIntegrationPointKelvinVectorData<DisplacementDim>(
             values, _ip_data, &IpData::eps);
     }
-    if (name == "strain_rate_variable")
-    {
-        return Common::HydroMechanics::setFixedStressSplitVariables(
-            _process_data.coupling_scheme, _element.getID(), values);
-    }
     if (name.starts_with("material_state_variable_"))
     {
         name.remove_prefix(24);

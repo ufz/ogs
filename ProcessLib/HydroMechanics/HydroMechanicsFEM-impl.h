@@ -985,12 +985,6 @@ std::size_t HydroMechanicsLocalAssembler<
             values, _ip_data, &IpData::eps);
     }
 
-    if (name == "strain_rate_variable")
-    {
-        return Common::HydroMechanics::setFixedStressSplitVariables(
-            _process_data.coupling_scheme, _element.getID(), values);
-    }
-
     return 0;
 }
 
@@ -1028,16 +1022,6 @@ HydroMechanicsLocalAssembler<ShapeFunctionDisplacement, ShapeFunctionPressure,
     }
 
     return ip_epsilon_values;
-}
-
-template <typename ShapeFunctionDisplacement, typename ShapeFunctionPressure,
-          int DisplacementDim>
-std::vector<double> HydroMechanicsLocalAssembler<
-    ShapeFunctionDisplacement, ShapeFunctionPressure,
-    DisplacementDim>::getFixedStressSplitVariables() const
-{
-    return Common::HydroMechanics::getFixedStressSplitVariables(
-        _process_data.coupling_scheme, _element.getID());
 }
 
 template <typename ShapeFunctionDisplacement, typename ShapeFunctionPressure,
