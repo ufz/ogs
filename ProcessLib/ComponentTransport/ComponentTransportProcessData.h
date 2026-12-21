@@ -94,6 +94,15 @@ struct ComponentTransportProcessData
     MeshLib::PropertyVector<double>* mesh_prop_velocity = nullptr;
     MeshLib::PropertyVector<double>* mesh_prop_porosity = nullptr;
     MeshLib::PropertyVector<double>* mesh_prop_permeability = nullptr;
+
+    /// Index of the component (and of its transport process variable)
+    /// solved by the given transport process. The transport processes follow
+    /// the hydraulic process and, if the process is not isothermal, the
+    /// thermal process.
+    int componentId(int const transport_process_id) const
+    {
+        return transport_process_id - first_transport_process_id;
+    }
 };
 
 }  // namespace ComponentTransport

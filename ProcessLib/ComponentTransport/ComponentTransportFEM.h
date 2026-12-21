@@ -1151,7 +1151,7 @@ public:
 
         auto const local_C = local_x.template segment<concentration_size>(
             first_concentration_index +
-            (transport_process_id - (_process_data.isothermal ? 1 : 2)) *
+            _process_data.componentId(transport_process_id) *
                 concentration_size);
         auto const local_p_prev =
             local_x_prev.segment<pressure_size>(pressure_index);
@@ -1186,7 +1186,7 @@ public:
         auto const& phase =
             medium.phase(MaterialPropertyLib::PhaseName::AqueousLiquid);
         auto const component_id =
-            transport_process_id - (_process_data.isothermal ? 1 : 2);
+            _process_data.componentId(transport_process_id);
         auto const& component = phase.component(
             _transport_process_variables[component_id].get().getName());
 
@@ -1349,7 +1349,7 @@ public:
         }
         else
         {
-            int const component_id = process_id - 1;
+            int const component_id = _process_data.componentId(process_id);
             assembleWithJacobianComponentTransportEquation(
                 t, dt, local_x, local_x_prev, local_b_data, local_Jac_data,
                 component_id);
@@ -1621,9 +1621,12 @@ public:
         std::vector<double>& local_b_data,
         int const transport_process_id) override
     {
+        auto const component_id =
+            _process_data.componentId(transport_process_id);
+        assert(component_id >= 0);
+
         auto const local_C = local_x.template segment<concentration_size>(
-            first_concentration_index +
-            (transport_process_id - 1) * concentration_size);
+            first_concentration_index + component_id * concentration_size);
 
         auto local_M = MathLib::createZeroedMatrix<LocalBlockMatrixType>(
             local_M_data, concentration_size, concentration_size);
@@ -1640,7 +1643,6 @@ public:
 
         auto const& medium =
             *_process_data.media_map.getMedium(_element.getID());
-        auto const component_id = transport_process_id - 1;
 
         auto const& Ns =
             _process_data.shape_matrix_cache
