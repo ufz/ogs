@@ -81,6 +81,15 @@ if (NOT (OGS_USE_MPI OR OGS_USE_LIS))
     OgsTest(PROJECTFILE HydroMechanics/StrainDependentPermeability/gas_loading.prj RUNTIME 12)
     OgsTest(PROJECTFILE HydroMechanics/TotalInitialStress/total_initial_stress_HM.prj RUNTIME 1)
     OgsTest(PROJECTFILE HydroMechanics/TotalInitialStress/total_initial_stress_HM_staggered.xml RUNTIME 1)
+    OgsTest(
+        PROJECTFILE
+            HydroMechanics/TotalInitialStress/total_initial_stress_HM.prj
+        PATCH_FILES
+            total_initial_stress_HM_staggered.xml
+            total_initial_stress_HM_staggered_compensated.xml
+        NAME_SUFFIX staggered_compensated
+        RUNTIME 1
+    )
     OgsTest(PROJECTFILE HydroMechanics/Verification/hm1_1Dbeam.prj)
     OgsTest(PROJECTFILE HydroMechanics/Verification/hm1_2Dsquare.prj)
     OgsTest(PROJECTFILE HydroMechanics/Verification/hm1_3Dcube.prj)
