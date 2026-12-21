@@ -10,6 +10,7 @@ build linux frontend:
     CCACHE_DIR: "/data/ogs/.ccache"
     CMAKE_PRESET: release
     CMAKE_ARGS: "-DOGS_CPU_ARCHITECTURE=generic"
+    CTEST_SUBMIT: "false"
   before_script:
     - source scripts/env/eve/cli.sh
 
@@ -25,5 +26,6 @@ build linux frontend petsc:
     CCACHE_DIR: "/data/ogs/.ccache"
     CMAKE_PRESET: release-petsc
     CMAKE_ARGS: "-DOGS_CPU_ARCHITECTURE=generic"
+    CTEST_SUBMIT: "false"
   before_script:
     - source scripts/env/eve/petsc.sh
