@@ -81,6 +81,15 @@ if (NOT (OGS_USE_MPI OR OGS_USE_LIS))
     OgsTest(PROJECTFILE HydroMechanics/StrainDependentPermeability/gas_loading.prj RUNTIME 12)
     OgsTest(PROJECTFILE HydroMechanics/TotalInitialStress/total_initial_stress_HM.prj RUNTIME 1)
     OgsTest(PROJECTFILE HydroMechanics/TotalInitialStress/total_initial_stress_HM_staggered.xml RUNTIME 1)
+    OgsTest(
+        PROJECTFILE
+            HydroMechanics/TotalInitialStress/total_initial_stress_HM.prj
+        PATCH_FILES
+            total_initial_stress_HM_staggered.xml
+            total_initial_stress_HM_staggered_compensated.xml
+        NAME_SUFFIX staggered_compensated
+        RUNTIME 1
+    )
     OgsTest(PROJECTFILE HydroMechanics/Verification/hm1_1Dbeam.prj)
     OgsTest(PROJECTFILE HydroMechanics/Verification/hm1_2Dsquare.prj)
     OgsTest(PROJECTFILE HydroMechanics/Verification/hm1_3Dcube.prj)
@@ -91,6 +100,13 @@ if (NOT (OGS_USE_MPI OR OGS_USE_LIS))
     OgsTest(PROJECTFILE HydroMechanics/Verification/hm2_1Dcolumn1.prj RUNTIME 11)
     OgsTest(PROJECTFILE HydroMechanics/Verification/hm2_1Dcolumn2.prj RUNTIME 3)
     OgsTest(PROJECTFILE HydroMechanics/Verification/hm2_2Dmandel.prj RUNTIME 47)
+    # The monolithic HM process is referenced by two process tags, i.e. by more
+    # than the one process id it has.
+    OgsTest(
+        PROJECTFILE HydroMechanics/TotalInitialStress/total_initial_stress_HM_two_process_tags.xml
+        RUNTIME 1
+        PROPERTIES PASS_REGULAR_EXPRESSION "Process 'HM' is referenced by more process tags inside tag \"time_loop\" than it has process ids [(]1[)]"
+    )
     if(NOT ENABLE_ASAN)
         OgsTest(PROJECTFILE HydroMechanics/Linear/Confined_Compression/square_1e2_linear.xml RUNTIME 2)
         OgsTest(PROJECTFILE HydroMechanics/ExcavationNiches/excavation_niches2.prj RUNTIME 4)

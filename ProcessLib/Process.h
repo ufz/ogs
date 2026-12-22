@@ -349,10 +349,10 @@ protected:
     virtual std::tuple<NumLib::LocalToGlobalIndexMap*, bool>
     getDOFTableForExtrapolatorData() const;
 
-    /// \return The global indices for the entries of the global residuum
+    /// \return The global indices for the entries of \c process_id's residuum
     /// vector that do not need initial non-equilibrium compensation.
-    std::vector<GlobalIndexType>
-    getIndicesOfResiduumWithoutInitialCompensation() const override;
+    std::vector<GlobalIndexType> getIndicesOfResiduumWithoutInitialCompensation(
+        int const process_id) const override;
 
     /// Sets the release nodal forces from the computed non-equilibrium
     /// residuum. The forces are used in excavation modelling via the

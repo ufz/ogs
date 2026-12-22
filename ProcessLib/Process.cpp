@@ -506,44 +506,49 @@ void Process::preOutput(const double t, double const dt,
 }
 
 std::vector<GlobalIndexType>
-Process::getIndicesOfResiduumWithoutInitialCompensation() const
+Process::getIndicesOfResiduumWithoutInitialCompensation(
+    int const process_id) const
 {
     std::vector<GlobalIndexType> indices;
 
-    for (std::size_t process_id = 0; process_id < _process_variables.size();
-         process_id++)
+    // Only the variables of this one process id, numbered by its own dof
+    // table. The caller zeroes these entries in the residuum vector of the
+    // equation it is about to solve, and under a staggered coupling the other
+    // process ids have vectors of their own size with a numbering of their
+    // own, in which the same indices mean something else entirely.
+    auto const& dof_table_of_process = getDOFTable(process_id);
+
+    auto const& per_process_variables = _process_variables[process_id];
+    for (std::size_t variable_id = 0;
+         variable_id < per_process_variables.size();
+         variable_id++)
     {
-        auto const& dof_table_of_process = getDOFTable(process_id);
+        auto const& pv = per_process_variables[variable_id];
 
-        auto const& per_process_variables = _process_variables[process_id];
-        for (std::size_t variable_id = 0;
-             variable_id < per_process_variables.size();
-             variable_id++)
+        if (pv.get().compensateNonEquilibriumInitialResiduum())
         {
-            auto const& pv = per_process_variables[variable_id];
-            DBUG("Set the initial condition of variable {:s} of process {:d}.",
-                 pv.get().getName().data(), process_id);
+            continue;
+        }
 
-            if ((pv.get().compensateNonEquilibriumInitialResiduum()))
+        DBUG(
+            "Exclude variable {:s} of process {:d} from the non-equilibrium "
+            "initial residuum compensation.",
+            pv.get().getName().data(), process_id);
+
+        auto const num_comp = pv.get().getNumberOfGlobalComponents();
+
+        for (int component_id = 0; component_id < num_comp; ++component_id)
+        {
+            auto const& mesh_subset =
+                dof_table_of_process.getMeshSubset(variable_id, component_id);
+            for (auto const& l : MeshLib::views::meshLocations(
+                     mesh_subset, MeshLib::MeshItemType::Node))
             {
-                continue;
-            }
+                auto const global_index =
+                    std::abs(dof_table_of_process.getGlobalIndex(l, variable_id,
+                                                                 component_id));
 
-            auto const num_comp = pv.get().getNumberOfGlobalComponents();
-
-            for (int component_id = 0; component_id < num_comp; ++component_id)
-            {
-                auto const& mesh_subset = dof_table_of_process.getMeshSubset(
-                    variable_id, component_id);
-                for (auto const& l : MeshLib::views::meshLocations(
-                         mesh_subset, MeshLib::MeshItemType::Node))
-                {
-                    auto const global_index =
-                        std::abs(dof_table_of_process.getGlobalIndex(
-                            l, variable_id, component_id));
-
-                    indices.push_back(global_index);
-                }
+                indices.push_back(global_index);
             }
         }
     }

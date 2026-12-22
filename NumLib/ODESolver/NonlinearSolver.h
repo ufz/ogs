@@ -5,6 +5,7 @@
 
 #include <memory>
 #include <utility>
+#include <vector>
 
 #include "ConvergenceCriterion.h"
 #include "MathLib/LinAlg/GlobalLinearSolverType.h"
@@ -52,7 +53,43 @@ public:
             postIterationCallback,
         int const process_id) = 0;
 
-    virtual ~NonlinearSolverBase() = default;
+    //! Ask for the non-equilibrium initial residuum of \c process_id to be
+    //! computed and compensated.
+    void compensateNonEquilibriumInitialResiduum(int const process_id);
+
+    virtual ~NonlinearSolverBase();
+
+    NonlinearSolverBase() = default;
+    NonlinearSolverBase(NonlinearSolverBase const&) = delete;
+    NonlinearSolverBase& operator=(NonlinearSolverBase const&) = delete;
+
+protected:
+    //! A new vector for the initial residuum of \c process_id, released by
+    //! this class, or nullptr where that equation compensates none.
+    GlobalVector* acquireNonEquilibriumInitialResiduum(int const process_id);
+
+    //! The initial residuum of \c process_id, or nullptr where that equation
+    //! compensates none.
+    GlobalVector const* nonEquilibriumInitialResiduum(
+        int const process_id) const;
+
+private:
+    /// The non-equilibrium initial residuum \f$ r_{\rm neq} \f$ of one
+    /// equation, computed before the first time step. The forces are zero if
+    /// the external forces are in equilibrium with the initial state/initial
+    /// conditions. During the simulation the new residuum reads \f$ \tilde r =
+    /// r - r_{\rm neq} \f$.
+    struct NonEquilibriumInitialResiduum
+    {
+        //! Set by acquireNonEquilibriumInitialResiduum().
+        GlobalVector* r_neq = nullptr;
+        int process_id = 0;
+    };
+
+    /// One entry per process id that asked for the compensation, and none for
+    /// the others. A vector rather than a map: there are only a few process
+    /// ids, and each entry is small.
+    std::vector<NonEquilibriumInitialResiduum> _r_neq;
 };
 
 //! \addtogroup ODESolver
@@ -97,8 +134,6 @@ public:
     {
     }
 
-    ~NonlinearSolver();
-
     //! Set the nonlinear equation system that will be solved and the
     //! convergence criterion used to terminate the iteration.  Also forwards
     //! the criterion to the step strategy so that strategies that depend on
@@ -122,11 +157,6 @@ public:
         std::function<void(int, std::vector<GlobalVector*> const&)> const&
             postIterationCallback,
         int const process_id) override;
-
-    void compensateNonEquilibriumInitialResiduum(bool const value)
-    {
-        _compensate_non_equilibrium_initial_residuum = value;
-    }
 
     void setTikhonovLambda(double const lambda, int const starting_iteration)
     {
@@ -155,21 +185,12 @@ private:
     int const _recompute_jacobian =
         1;  //!< Recompute Jacobian every this many steps.
 
-    GlobalVector* _r_neq = nullptr;      //!< non-equilibrium initial residuum.
     std::size_t _res_id = 0u;            //!< ID of the residual vector.
     std::size_t _J_id = 0u;              //!< ID of the Jacobian matrix.
     std::size_t _minus_delta_x_id = 0u;  //!< ID of the \f$ -\Delta x\f$ vector.
     std::size_t _x_new_id =
         0u;  //!< ID of the vector storing \f$ x - (-\Delta x) \f$.
-    std::size_t _r_neq_id = 0u;  //!< ID of the non-equilibrium initial
-                                 //! residuum vector.
 
-    /// Enables computation of the non-equilibrium initial residuum \f$ r_{\rm
-    /// neq} \f$ before the first time step. The forces are zero if the external
-    /// forces are in equilibrium with the initial state/initial conditions.
-    /// During the simulation the new residuum reads \f$ \tilde r = r - r_{\rm
-    /// neq} \f$.
-    bool _compensate_non_equilibrium_initial_residuum = false;
     double _tikhonov_lambda = 0.0;  //!< Tikhonov regularization parameter.
     int _tikhonov_starting_iteration =
         0;  //!< Starting iteration for Tikhonov regularization.
@@ -244,8 +265,6 @@ public:
     {
     }
 
-    ~NonlinearSolver();
-
     //! Set the nonlinear equation system that will be solved.
     //! TODO doc
     void setEquationSystem(System& eq, ConvergenceCriterion& conv_crit)
@@ -266,11 +285,6 @@ public:
             postIterationCallback,
         int const process_id) override;
 
-    void compensateNonEquilibriumInitialResiduum(bool const value)
-    {
-        _compensate_non_equilibrium_initial_residuum = value;
-    }
-
 private:
     GlobalLinearSolver& _linear_solver;
     System* _equation_system = nullptr;
@@ -289,18 +303,10 @@ private:
 
     int const _maxiter;  //!< maximum number of iterations
 
-    GlobalVector* _r_neq = nullptr;  //!< non-equilibrium initial residuum.
-    std::size_t _A_id = 0u;          //!< ID of the \f$ A \f$ matrix.
-    std::size_t _rhs_id = 0u;        //!< ID of the right-hand side vector.
+    std::size_t _A_id = 0u;      //!< ID of the \f$ A \f$ matrix.
+    std::size_t _rhs_id = 0u;    //!< ID of the right-hand side vector.
     std::size_t _x_new_id = 0u;  //!< ID of the vector storing the solution of
                                  //! the linearized equation.
-    std::size_t _r_neq_id = 0u;  //!< ID of the non-equilibrium initial
-                                 //! residuum vector.
-
-    // clang-format off
-    /// \copydoc NumLib::NonlinearSolver<NonlinearSolverTag::Newton>::_compensate_non_equilibrium_initial_residuum
-    bool _compensate_non_equilibrium_initial_residuum = false;
-    // clang-format on
 };
 //! @}
 

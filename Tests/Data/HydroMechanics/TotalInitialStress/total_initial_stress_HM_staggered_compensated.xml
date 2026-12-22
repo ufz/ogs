@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- The staggered total initial stress benchmark with an unbalanced flux into
+     the bottom instead of a pressure prescribed there, so that the initial
+     state of the flow equation is not in equilibrium. The non-equilibrium
+     initial residuum is compensated for the pressure only, i.e. for the first
+     process id. The compensation cancels the flux exactly, so the result must
+     equal the monolithic one without it.
+
+     The indices of the uncompensated displacement entries must be taken from
+     the displacement equation's own DOF table: applied to the pressure
+     residuum they would zero it entirely and the flux would act.
+
+     Must be applied after total_initial_stress_HM_staggered.xml, which adds
+     the staggered coupling and sets the output prefix replaced below, so this
+     patch has no base_file of its own and cannot be given as a project file on
+     its own. -->
+<OpenGeoSysProjectDiff>
+    <replace sel="/*/process_variables/process_variable[1]/boundary_conditions/boundary_condition[geometry=&quot;bottom&quot;]/type/text()">Neumann</replace>
+    <replace sel="/*/process_variables/process_variable[1]/boundary_conditions/boundary_condition[geometry=&quot;bottom&quot;]/parameter/text()">flux</replace>
+    <add sel="/*/process_variables/process_variable[1]">
+        <compensate_non_equilibrium_initial_residuum>true</compensate_non_equilibrium_initial_residuum>
+    </add>
+    <add sel="/*/parameters">
+        <parameter>
+            <name>flux</name>
+            <type>Constant</type>
+            <value>1e-3</value>
+        </parameter>
+    </add>
+    <replace sel="/*/time_loop/output/prefix/text()">total_initial_stress_HM_staggered_compensated</replace>
+    <remove sel="/*/test_definition"/>
+    <add sel="/*">
+        <test_definition>
+            <vtkdiff>
+                <file>total_initial_stress_HM_staggered_compensated_ts_1_t_1000000.000000.vtu</file>
+                <reference_file>total_initial_stress_HM_ts_1_t_1000000.000000.vtu</reference_file>
+                <field>pressure</field>
+                <absolute_tolerance>1e-8</absolute_tolerance>
+                <relative_tolerance>0</relative_tolerance>
+            </vtkdiff>
+            <vtkdiff>
+                <file>total_initial_stress_HM_staggered_compensated_ts_1_t_1000000.000000.vtu</file>
+                <reference_file>total_initial_stress_HM_ts_1_t_1000000.000000.vtu</reference_file>
+                <field>displacement</field>
+                <absolute_tolerance>1e-14</absolute_tolerance>
+                <relative_tolerance>0</relative_tolerance>
+            </vtkdiff>
+            <vtkdiff>
+                <file>total_initial_stress_HM_staggered_compensated_ts_1_t_1000000.000000.vtu</file>
+                <reference_file>total_initial_stress_HM_ts_1_t_1000000.000000.vtu</reference_file>
+                <field>sigma</field>
+                <absolute_tolerance>1e-6</absolute_tolerance>
+                <relative_tolerance>0</relative_tolerance>
+            </vtkdiff>
+        </test_definition>
+    </add>
+</OpenGeoSysProjectDiff>

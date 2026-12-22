@@ -25,8 +25,7 @@ std::unique_ptr<TimeLoop> createTimeLoop(
     const std::vector<std::unique_ptr<Process>>& processes,
     const std::map<std::string, std::unique_ptr<NumLib::NonlinearSolverBase>>&
         nonlinear_solvers,
-    std::vector<std::unique_ptr<MeshLib::Mesh>>& meshes,
-    bool const compensate_non_equilibrium_initial_residuum)
+    std::vector<std::unique_ptr<MeshLib::Mesh>>& meshes)
 {
     //! \ogs_file_param{prj__time_loop__output}
     auto output_config_tree = config.getConfigSubtreeOptional("output");
@@ -81,7 +80,7 @@ std::unique_ptr<TimeLoop> createTimeLoop(
     auto per_process_data = createPerProcessData(
         //! \ogs_file_param{prj__time_loop__processes}
         config.getConfigSubtree("processes"), processes, nonlinear_solvers,
-        compensate_non_equilibrium_initial_residuum, fixed_times_for_output);
+        fixed_times_for_output);
 
     const bool use_staggered_scheme = ranges::any_of(
         processes.begin(), processes.end(), [](auto const& process)

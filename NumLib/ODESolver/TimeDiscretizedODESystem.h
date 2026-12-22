@@ -85,12 +85,12 @@ public:
                   std::vector<GlobalVector*> const& x_prev,
                   int const process_id) override;
 
-    /// \return The global indices for the entries of the global residuum
+    /// \return The global indices for the entries of \c process_id's residuum
     /// vector that do not need initial non-equilibrium compensation.
-    std::vector<GlobalIndexType>
-    getIndicesOfResiduumWithoutInitialCompensation() const override
+    std::vector<GlobalIndexType> getIndicesOfResiduumWithoutInitialCompensation(
+        int const process_id) const override
     {
-        return _ode.getIndicesOfResiduumWithoutInitialCompensation();
+        return _ode.getIndicesOfResiduumWithoutInitialCompensation(process_id);
     }
 
     void setReleaseNodalForces(GlobalVector const* r_neq,
@@ -222,12 +222,12 @@ public:
                   std::vector<GlobalVector*> const& x_prev,
                   int const process_id) override;
 
-    /// \return The global indices for the entries of the global residuum
+    /// \return The global indices for the entries of \c process_id's residuum
     /// vector that do not need initial non-equilibrium compensation.
-    std::vector<GlobalIndexType>
-    getIndicesOfResiduumWithoutInitialCompensation() const override
+    std::vector<GlobalIndexType> getIndicesOfResiduumWithoutInitialCompensation(
+        int const process_id) const override
     {
-        return _ode.getIndicesOfResiduumWithoutInitialCompensation();
+        return _ode.getIndicesOfResiduumWithoutInitialCompensation(process_id);
     }
 
     void setReleaseNodalForces(GlobalVector const* r_neq,
