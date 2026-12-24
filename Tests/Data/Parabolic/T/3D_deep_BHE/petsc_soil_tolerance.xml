@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<OpenGeoSysProjectDiff>
+    <!-- PETSc cg/bjacobi instead of Eigen BiCGSTAB/ILUT: the soil temperature
+         differs from the Eigen reference by up to 1.1e-11 (abs). -->
+    <replace sel="//test_definition/vtkdiff[2]/relative_tolerance/text()">1e-11</replace>
+</OpenGeoSysProjectDiff>

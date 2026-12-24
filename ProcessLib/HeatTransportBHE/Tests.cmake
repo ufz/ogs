@@ -49,6 +49,120 @@ if(NOT (OGS_USE_MPI OR OGS_USE_LIS))
     )
 endif()
 
+# PETSc counterparts of the serial tests on one rank. The algebraic BC and the
+# Python BC tests are serial-only.
+if(OGS_USE_MPI)
+    OgsTest(
+        PROJECTFILE Parabolic/T/3D_BHE_Sandwich/sandwich.prj
+        WRAPPER mpirun -np 1
+        RUNTIME 1
+    )
+    OgsTest(
+        PROJECTFILE Parabolic/T/3D_BHE_Sandwich/sandwich_linear.xml
+        WRAPPER mpirun -np 1
+        RUNTIME 1
+    )
+    OgsTest(
+        PROJECTFILE Parabolic/T/3D_BHE_Sandwich/sandwich_newton.xml
+        WRAPPER mpirun -np 1
+        RUNTIME 1
+    )
+    OgsTest(
+        PROJECTFILE Parabolic/T/3D_BHE_Sandwich/sandwich_fixed_power.xml
+        WRAPPER mpirun -np 1
+        RUNTIME 1
+    )
+    OgsTest(
+        PROJECTFILE Parabolic/T/3D_Beier_sandbox/beier_sandbox.prj
+        WRAPPER mpirun -np 1
+        RUNTIME 3
+    )
+    OgsTest(
+        PROJECTFILE Parabolic/T/3D_Beier_sandbox/beier_sandbox_linear.xml
+        WRAPPER mpirun -np 1
+        RUNTIME 2
+    )
+    OgsTest(
+        PROJECTFILE Parabolic/T/3D_Beier_sandbox/beier_sandbox.prj
+        WRAPPER mpirun -np 1
+        PATCH_FILES beier_sandbox_newton.xml petsc_residual_abstol.xml
+        NAME_SUFFIX newton
+        RUNTIME 2
+    )
+    OgsTest(
+        PROJECTFILE Parabolic/T/3D_Beier_sandbox/beier_sandbox_MassLumping.xml
+        WRAPPER mpirun -np 1
+        RUNTIME 3
+    )
+    OgsTest(
+        PROJECTFILE Parabolic/T/3D_Beier_sandbox/beier_sandbox_binary_curve.xml
+        WRAPPER mpirun -np 1
+        RUNTIME 3
+    )
+    OgsTest(
+        PROJECTFILE Parabolic/T/3D_Beier_sandbox/fixed_power_constant_flow.xml
+        WRAPPER mpirun -np 1
+        RUNTIME 19
+    )
+    OgsTest(
+        PROJECTFILE Parabolic/T/3D_deep_BHE/3D_deep_BHE_CXA.prj
+        WRAPPER mpirun -np 1
+        RUNTIME 4
+    )
+    OgsTest(
+        PROJECTFILE Parabolic/T/3D_deep_BHE/3D_deep_BHE_CXA.prj
+        WRAPPER mpirun -np 1
+        PATCH_FILES 3D_deep_BHE_CXC.xml petsc_soil_tolerance.xml
+        NAME_SUFFIX CXC
+        RUNTIME 4
+    )
+    OgsTest(
+        PROJECTFILE Parabolic/T/3D_2U_BHE/3D_2U_BHE.prj
+        WRAPPER mpirun -np 1
+        RUNTIME 3
+    )
+    OgsTest(
+        PROJECTFILE Parabolic/T/3D_2U_BHE/3D_2U_BHE_sections.xml
+        WRAPPER mpirun -np 1
+        RUNTIME 3
+    )
+    OgsTest(
+        PROJECTFILE Parabolic/T/3D_3BHEs/3bhes.prj
+        WRAPPER mpirun -np 1
+        RUNTIME 3
+    )
+    OgsTest(
+        PROJECTFILE Parabolic/T/3D_3BHEs/3bhes_id_1U_2U_1U.prj
+        WRAPPER mpirun -np 1
+        RUNTIME 3
+    )
+    OgsTest(
+        PROJECTFILE Parabolic/T/3D_3BHEs/3bhes_id_1U.prj
+        WRAPPER mpirun -np 1
+        RUNTIME 3
+    )
+    OgsTest(
+        PROJECTFILE Parabolic/T/3D_3BHEs/3bhes_id_1U_sections.xml
+        WRAPPER mpirun -np 1
+        RUNTIME 2
+    )
+    OgsTest(
+        PROJECTFILE Parabolic/T/3D_BHE_GW_advection/BHE_GW_advection.prj
+        WRAPPER mpirun -np 1
+        RUNTIME 3
+    )
+    OgsTest(
+        PROJECTFILE Parabolic/T/BHE_1P/BHE_1P.prj
+        WRAPPER mpirun -np 1
+        RUNTIME 5
+    )
+    OgsTest(
+        PROJECTFILE Parabolic/T/BHE_1P/BHE_1P_newton.xml
+        WRAPPER mpirun -np 1
+        RUNTIME 15
+    )
+endif()
+
 # These benchmarks drive the BHE boundary condition from a Python script that
 # needs extra packages (TESPy/iapws, pandas). PYTHON_PACKAGES is only honored
 # when OGS_USE_PIP is enabled (see scripts/cmake/test/AddTest.cmake), so guard

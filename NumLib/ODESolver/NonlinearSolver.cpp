@@ -481,6 +481,7 @@ NonlinearSolverStatus NonlinearSolver<NonlinearSolverTag::Newton>::solve(
         time_iteration.start();
 
         timer_dirichlet.start();
+        LinAlg::setLocalAccessibleVector(*x[process_id]);
         sys.computeKnownSolutions(*x[process_id], process_id);
         time_dirichlet += timer_dirichlet.elapsed();
 
