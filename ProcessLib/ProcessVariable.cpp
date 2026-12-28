@@ -76,9 +76,10 @@ std::vector<std::reference_wrapper<const MeshLib::Mesh>> findMeshInConfig(
             //! \ogs_file_param{prj__process_variables__process_variable__boundary_conditions__boundary_condition__meshes}
         config.getConfigSubtreeOptional("meshes"))
     {
-        //! \ogs_file_param{prj__process_variables__process_variable__boundary_conditions__boundary_condition__meshes__mesh}
-        for (auto const mesh_config :
-             meshes_config->getConfigParameterList("mesh"))
+        for (
+            auto const mesh_config :
+            //! \ogs_file_param{prj__process_variables__process_variable__boundary_conditions__boundary_condition__meshes__mesh}
+            meshes_config->getConfigParameterList("mesh"))
         {
             mesh_names.push_back(mesh_config.getValue<std::string>());
             INFO("Configure mesh '{:s}' for boundary condition.",

@@ -848,8 +848,8 @@ void ProjectData::parseProcesses(
     (void)output_directory;  // to avoid compilation warning
 
     DBUG("Reading processes:");
-    //! \ogs_file_param{prj__processes__process}
     for (auto const process_config :
+         //! \ogs_file_param{prj__processes__process}
          processes_config.getConfigSubtreeList("process"))
     {
         auto const type =

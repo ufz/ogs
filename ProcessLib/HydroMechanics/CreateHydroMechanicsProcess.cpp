@@ -147,8 +147,8 @@ std::unique_ptr<Process> createHydroMechanicsProcess(
         std::copy_n(b.data(), b.size(), specific_body_force.data());
     }
 
-    //! \ogs_file_param{prj__processes__process__HYDRO_MECHANICS__mass_lumping}
     auto const mass_lumping =
+        //! \ogs_file_param{prj__processes__process__HYDRO_MECHANICS__mass_lumping}
         config.getConfigParameter<bool>("mass_lumping", false);
 
     auto const is_linear =

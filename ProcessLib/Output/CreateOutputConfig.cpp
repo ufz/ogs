@@ -183,8 +183,8 @@ OutputConfig createOutputConfig(
         {
             //! \ogs_file_param{prj__time_loop__output__timesteps__pair__repeat}
             auto const repeat = pair.getConfigParameter<unsigned>("repeat");
-            //! \ogs_file_param{prj__time_loop__output__timesteps__pair__each_steps}
             auto const each_steps =
+                //! \ogs_file_param{prj__time_loop__output__timesteps__pair__each_steps}
                 pair.getConfigParameter<unsigned>("each_steps");
 
             assert(repeat != 0 && each_steps != 0);
@@ -280,8 +280,8 @@ OutputConfig createOutputConfig(
                 "results should be written to, would not be distinguishable "
                 "for different meshes.");
         }
-        //! \ogs_file_param{prj__time_loop__output__meshes__mesh}
         for (auto const mesh_config :
+             //! \ogs_file_param{prj__time_loop__output__meshes__mesh}
              meshes_config->getConfigParameterList("mesh"))
         {
             mesh_names_for_output.push_back(
