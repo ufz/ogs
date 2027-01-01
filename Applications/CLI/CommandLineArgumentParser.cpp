@@ -87,7 +87,7 @@ CommandLineArguments parseCommandLineArguments(int argc, char* argv[],
     TCLAP::CmdLine cmd(
         "OpenGeoSys-6 software."
         "\n"
-        "Copyright (c) 2012-2026, OpenGeoSys Community "
+        "Copyright (c) 2012-2027, OpenGeoSys Community "
         "(https://www.opengeosys.org) "
         "\n"
         "Distributed under a Modified BSD License. "
